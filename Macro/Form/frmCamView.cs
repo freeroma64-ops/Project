@@ -1,0 +1,2779 @@
+﻿using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using DrawDisplayLib;
+
+namespace Macro
+{
+    public partial class frmCamView : Form
+    {
+        public static int nCamID = 0;
+        public static int nModelID = 0;
+
+        public bool m_bLoading = true;
+        public bool m_bLive = true;
+        public bool m_bImageLoad = false;
+        public DrawDisplay[] m_CamView = new DrawDisplay[(int)eCam.Count];
+        public Panel[] pan_Cam;
+        Thread m_AcquireImageThread = new Thread(new ThreadStart(AcquireImageThread));
+        public stMarkResult MarkResult = new stMarkResult();
+        public stMarkResult[] m_CalResult = new stMarkResult[2];
+        bool[] bUseRefPos = new bool[50];
+        double[] dRefPos = new double[50];
+        bool m_bResolution = false;
+        int m_nStep = 0;
+        Stopwatch m_Time = new Stopwatch();
+        double dLastResX = 0;
+        double dLastResY = 0;
+        bool bDataLoading = false;
+        int nSelUnit;
+        AreaIndex[] m_UnitArea = new AreaIndex[300];
+        public string m_sTrayMap;
+        VisionProcessCtrl gVPC = VisionProcessCtrl.Instance;
+        Label[] lbl;
+        Button[] btn;
+        RadioButton[] rdo;
+        TabPage[] tp;
+        GroupBox[] gb;
+        public frmCamView()
+        {
+            InitializeComponent();
+
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.DoubleBuffer, true);
+
+            tab_Cam.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_Teach.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_MarkingInspection.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_Align.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_TopInspection.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_Jog.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tab_Manual.DrawMode = TabDrawMode.OwnerDrawFixed;
+
+            lbl = new Label[] { lbl_13, lbl_14, lbl_15, lbl_16, lbl_18, lbl_19,
+                                    lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25 };
+
+            btn = new Button[] {btn_Blob_0, btn_Blob_1, btn_Blob_2, btn_Calibration, btn_Decode_0, btn_Decode_1, btn_Decode_2,
+                                btn_Matching_0, btn_Matching_1, btn_Matching_2, btn_Matching_3, btn_Matching_4,btn_MKSTART, btn_MKSTOP,
+                                btn_Return, btn_Save, btn_SetExposureTime};
+
+            rdo = new RadioButton[] { rdo_Jog_0, rdo_Jog_4 };
+
+            tp = new TabPage[] { tabPage_Cam_0, tabPage1, tabPage4, tabPage2, tabPage7, tabPage3, tabPage6, tabPage5 };
+            gb = new GroupBox[] { groupBox4 };
+        }
+        protected override bool ProcessCmdKey(ref Message message, Keys keys)
+        {
+            switch (keys)
+            {
+                case Keys.Control | Keys.Tab:
+                    {
+                        return true;
+                    }
+                case Keys.Control | Keys.Shift | Keys.Tab:
+                    {
+                        return true;
+                    }
+            }
+            return base.ProcessCmdKey(ref message, keys);
+        }
+        private void frmCamView_Load(object sender, EventArgs e)
+        {
+            pan_Cam = new Panel[] { pan_Cam_0, pan_Cam_1 };
+
+            for (int i = 0; i < (int)eCam.Count; i++)
+            {
+                m_CamView[i] = new DrawDisplay(pan_Cam[i], true);
+                m_CamView[i].ZoomRatioX = (float)pan_Cam[i].Width / (float)gVis.CamInfo[i].Width;
+                m_CamView[i].ZoomRatioY = (float)pan_Cam[i].Height / (float)gVis.CamInfo[i].Height;
+                m_CamView[i].CamResX = (float)gVis.CamInfo[i].ResolutionX;
+                m_CamView[i].CamResY = (float)gVis.CamInfo[i].ResolutionY;
+                m_CamView[i].LoadImage += new DrawDisplay.EventLoadImage(CamView_LoadImage);
+                m_CamView[i].SaveImage += new DrawDisplay.EventSaveImage(CamView_SaveImage);
+                m_CamView[i].Info = true;
+                m_CamView[i].ColorInfo = Color.Lime;
+            }
+
+            tab_MarkingInspection.Top = tab_TopInspection.Top;
+
+            LoadLanguage();
+            FormInitialize();
+        }
+
+        public void FormInitialize()
+        {
+            this.KeyPreview = true;
+            this.Size = new Size(1274, 875);
+
+            gMC.Window = WindowID.ID_CAMERA;
+
+            m_bImageLoad = false;
+            bDataLoading = true;
+            tab_Cam.SelectedIndex = 0;
+            tab_Teach.SelectedIndex = 0;
+            tab_MarkingInspection.SelectedIndex = 0;
+            pan_Resolution.Visible = gMC.WorkLevel > 0 ? true : false;
+
+            HScroll_Light_0.Maximum = gUse.NewLightController ? 1023 : 255;
+            HScroll_Light_1.Maximum = gUse.NewLightController ? 1023 : 255;
+
+            LoadData();
+
+            if (!m_AcquireImageThread.IsAlive)
+            {
+                m_AcquireImageThread = new Thread(new ThreadStart(AcquireImageThread));
+                m_AcquireImageThread.Start();
+            }
+
+            bDataLoading = false;
+
+            nSelUnit = (int)gDevice.XTray - 1;
+
+            m_sTrayMap = string.Empty;
+
+            for (int i = 0; i < gDevice.XTray * gDevice.YTray; i++)
+            {
+                m_sTrayMap += "0";
+                m_UnitArea[i].Index = i;
+            }
+
+            m_sTrayMap = gData.UpdateMapData(m_sTrayMap, nSelUnit, "1");
+            SetMapData();
+
+            Timer_Scan.Enabled = true;
+
+            lbl_IntersectPointDist.Text = Math.Sqrt(Math.Pow(gDevice.XSize, 2) + Math.Pow(gDevice.YSize, 2)).ToString("F3");
+
+            m_bLive = true;
+            gLog.SaveLog("[Window] Camera Window");
+        }
+
+        public void FormClose()
+        {
+            Timer_Scan.Enabled = false;
+
+            try
+            {
+                gFrm.CamView.m_bLive = false;
+                Thread.Sleep(100);
+
+                if (m_AcquireImageThread.IsAlive)
+                    m_AcquireImageThread.Abort();
+
+                Thread.Sleep(100);
+            }
+            catch
+            {
+
+            }
+
+            gMC.Window = WindowID.ID_TEACHING;
+            gFrm.CamView.KeyPreview = false;
+            this.SendToBack();
+
+            gFrm.Teach.KeyPreview = true;
+            gFrm.Teach.Timer_Scan.Enabled = true;
+        }
+
+        private void frmCamView_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            try
+            {
+                if (m_AcquireImageThread.IsAlive)
+                    m_AcquireImageThread.Abort();
+            }
+            catch
+            {
+
+            }
+        }
+
+        public static void AcquireImageThread()
+        {
+            while (true)
+            {
+                if (gFrm.CamView.m_bLive && gVis.Cam[nCamID] != null && gVis.Cam[nCamID].m_bOpened && !gVis.Cam[nCamID].m_bGrabbing && !gFrm.CamView.m_bImageLoad)
+                {
+                    gVis.Cam[nCamID].Grab();
+
+                    Stopwatch nT = new Stopwatch();
+                    nT.Start();
+
+                    while (gVis.Cam[nCamID].m_bGrabbing && nT.ElapsedMilliseconds < 1000)
+                    { }
+
+                    if (!gVis.Cam[nCamID].m_bGrabbing)
+                    {
+                        gFrm.CamView.GrabImage();
+                    }
+
+                    gVis.Cam[nCamID].m_bGrabbing = false;
+
+                    //nT = gMC.GetTickCount() + 1000 - nT;
+                    //System.Diagnostics.Debug.Print("Grab Time {0}", nT);
+                }
+
+                Thread.Sleep(100);
+            }
+        }
+
+        public void GrabImage()
+        {
+            try
+            {
+                gVPC.Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                gFrm.CamView.m_CamView[nCamID].BitmapImage = gVPC.Cognex[nCamID].GetBitmapImage();
+                gFrm.CamView.m_CamView[nCamID].Update();
+            }
+            catch
+            {
+
+            }
+        }
+
+        public void CamView_LoadImage(DrawDisplay sender, string sPath)
+        {
+            m_bLive = false;
+            Thread.Sleep(100);
+            gVPC.Cognex[nCamID].LoadImage(sPath);
+            gFrm.CamView.m_CamView[nCamID].BitmapImage = gVPC.Cognex[nCamID].GetBitmapImage();
+            m_CamView[nCamID].Update();
+
+            m_bImageLoad = true;
+            m_bLive = true;
+        }
+
+        public void CamView_SaveImage(DrawDisplay sender, string sPath)
+        {
+            gVPC.Cognex[nCamID].SaveImage(sPath);
+        }
+
+        private void btn_Return_Click(object sender, EventArgs e)
+        {
+            FormClose();
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            gUtil.MsgBox("[Camera] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+            if (!gMsg.MsgOk) return;
+
+            SaveData();
+        }
+
+        private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            Font fntTab;
+            Brush bshBack;
+            Brush bshFore;
+
+            TabControl m_tabControl = (TabControl)sender;
+
+            Rectangle rct = this.ClientRectangle;
+            if (e.Index == m_tabControl.SelectedIndex)
+            {
+                fntTab = new Font(e.Font, FontStyle.Bold);
+                bshBack = new LinearGradientBrush(e.Bounds, Color.DodgerBlue, Color.RoyalBlue, LinearGradientMode.Horizontal);
+                //bshBack = new LinearGradientBrush(e.Bounds, Color.Lime, Color.Black, LinearGradientMode.Horizontal);
+                bshFore = Brushes.White;
+            }
+            else
+            {
+                fntTab = e.Font;
+                bshBack = new SolidBrush(Color.FromArgb(64, 64, 64));
+                bshFore = new SolidBrush(Color.White);
+            }
+
+            string tabName = m_tabControl.TabPages[e.Index].Text;
+            StringFormat sftTab = new StringFormat();
+            sftTab.Alignment = StringAlignment.Center;
+            sftTab.LineAlignment = StringAlignment.Center;
+
+            Rectangle recTab = e.Bounds;
+
+            if (e.Index == m_tabControl.SelectedIndex)
+                e.Graphics.FillRectangle(bshBack, recTab);
+            else
+                e.Graphics.FillRectangle(bshBack, recTab.X - 2, recTab.Y - 2, recTab.Width + 4, recTab.Height + 4);
+
+            SolidBrush sb = new SolidBrush(Color.FromArgb(64, 64, 64));
+
+            if (m_tabControl.SelectedIndex > 0)
+                e.Graphics.FillRectangle(sb, 0, 0, 2, m_tabControl.ItemSize.Height + 4);
+
+            e.Graphics.DrawString(tabName, fntTab, bshFore, recTab, sftTab);
+
+            Rectangle LastTabRect = m_tabControl.GetTabRect(m_tabControl.TabPages.Count - 1);
+            Rectangle background = new Rectangle();
+            background.Location = new Point(LastTabRect.Right, 0);
+            background.Size = new Size(m_tabControl.Right - background.Left, LastTabRect.Height + 1);
+
+            e.Graphics.FillRectangle(sb, background);
+
+            sb.Dispose();
+            sftTab.Dispose();
+            if (e.Index == m_tabControl.SelectedIndex)
+            {
+                fntTab.Dispose();
+                bshBack.Dispose();
+            }
+            else
+            {
+                bshBack.Dispose();
+                bshFore.Dispose();
+            }
+        }
+
+        private void Panel_Paint(object sender, PaintEventArgs e)
+        {
+            Color startColor = Color.FromArgb(0, 0, 0);
+            Color middleColor = Color.Gray;
+            Color endColor = Color.FromArgb(0, 0, 0);
+
+            Panel m_sender = (Panel)sender;
+            Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
+
+            LinearGradientBrush br = new LinearGradientBrush(rect
+                , Color.Black, Color.Black, 0, false);
+
+            ColorBlend cb = new ColorBlend();
+            cb.Positions = new[] { 0, 1 / 2f, 1 };
+            cb.Colors = new[] { startColor, middleColor, endColor };
+            br.InterpolationColors = cb;
+
+            //br.RotateTransform(45);
+
+            e.Graphics.FillRectangle(br, rect);
+            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+        }
+
+        private void txt_Click(object sender, EventArgs e)
+        {
+            frmKeypad kb = new frmKeypad();
+
+            TextBox mtxt = (TextBox)sender;
+            string stxtName = mtxt.Text;
+
+            kb.msValue = stxtName;
+
+            if (mtxt.Name == "txt_Light")
+            {
+                kb.minValue = 0;
+                kb.maxValue = 1023;
+                kb.ShowDialog();
+
+                mtxt.Text = kb.msValue;
+
+                HScroll_Light_0.Value = Convert.ToInt32(kb.msValue);
+            }
+            else if (mtxt.Name == "txt_PosMoveSelect")
+            {
+                kb.minValue = 1;
+                kb.maxValue = gDevice.XTray * gDevice.YTray;
+                kb.ShowDialog();
+
+                mtxt.Text = kb.msValue;
+            }
+            else
+            {
+                kb.minValue = -2000;
+                kb.maxValue = 2000;
+                kb.ShowDialog();
+
+                mtxt.Text = kb.msValue;
+            }
+        }
+
+        private void Timer_Scan_Tick(object sender, EventArgs e)
+        {
+            this.BringToFront();
+
+            if (gVis.Cam[nCamID] != null)
+            {
+                lbl_CamStatus_0.Text = gVis.Cam[nCamID].m_bOpened ? "Open" : "Closed";
+                lbl_CamStatus_0.BackColor = gVis.Cam[nCamID].m_bOpened ? Color.Lime : Color.Red;
+            }
+            lbl_APos_SHUTTLE_X.Text = (gAxis.GetCPos(AXIS.SHUTTLE_X) - dRefPos[AXIS.SHUTTLE_X]).ToString("F3");
+            lbl_APos_SHUTTLE_X.ForeColor = bUseRefPos[AXIS.SHUTTLE_X] ? Color.Red : Color.Lime;
+
+            lbl_APos_LASER_Y.Text = (gAxis.GetCPos(AXIS.LASER_Y) - dRefPos[AXIS.LASER_Y]).ToString("F3");
+            lbl_APos_LASER_Y.ForeColor = bUseRefPos[AXIS.LASER_Y] ? Color.Red : Color.Lime;
+
+            lbl_APos_TOPCAM_Y.Text = (gAxis.GetCPos(AXIS.TOPCAM_Y) - dRefPos[AXIS.TOPCAM_Y]).ToString("F3");
+            lbl_APos_TOPCAM_Y.ForeColor = bUseRefPos[AXIS.TOPCAM_Y] ? Color.Red : Color.Lime;
+
+            txt_Resolution_X.Text = gVis.CamInfo[nCamID].ResolutionX.ToString();
+            txt_Resolution_Y.Text = gVis.CamInfo[nCamID].ResolutionY.ToString();
+
+            switch (gMC.Laser.m_Status)
+            {
+                case LaserResponse.NOERROR:
+                    lbl_LaserStatus.Text = "NOERROR";
+                    lbl_LaserStatus.ForeColor = Color.White;
+                    break;
+                case LaserResponse.MARKINGEND:
+                    lbl_LaserStatus.Text = "MARKING END";
+                    lbl_LaserStatus.ForeColor = Color.White;
+                    break;
+                case LaserResponse.MARKINGERROR:
+                    lbl_LaserStatus.Text = "MARKING ERROR";
+                    lbl_LaserStatus.ForeColor = Color.Red;
+                    break;
+                case LaserResponse.UNKNOWNERROR:
+                    lbl_LaserStatus.Text = "UNKNOWN ERROR";
+                    lbl_LaserStatus.ForeColor = Color.Red;
+                    break;
+                case LaserResponse.BUSY:
+                    lbl_LaserStatus.Text = "BUSY";
+                    lbl_LaserStatus.ForeColor = Color.Blue;
+                    break;
+                case LaserResponse.FINDERROR:
+                    lbl_LaserStatus.Text = "FIND ERROR";
+                    lbl_LaserStatus.ForeColor = Color.Red;
+                    break;
+                case LaserResponse.NODATA:
+                    lbl_LaserStatus.Text = "NODATA";
+                    lbl_LaserStatus.ForeColor = Color.Red;
+                    break;
+                case LaserResponse.MARKINGSTART:
+                    lbl_LaserStatus.Text = "MARKING START";
+                    lbl_LaserStatus.ForeColor = Color.Yellow;
+                    break;
+                case LaserResponse.FILENOTFOUND:
+                    lbl_LaserStatus.Text = "FILE NOT FOUND";
+                    lbl_LaserStatus.ForeColor = Color.Red;
+                    break;
+            }
+
+            Resolution();
+        }
+
+        private void lbl_CamStatus_DoubleClick(object sender, EventArgs e)
+        {
+            if (!gVis.Cam[nCamID].m_bOpened)
+                gVis.Cam[nCamID].Initial();
+        }
+
+
+        public void LoadData()
+        {
+            try
+            {
+                bDataLoading = true;
+
+                nCamID = tab_Cam.SelectedIndex;
+
+                txt_ExposureTime.Text = gVis.TeachInfo[nCamID].ExposureTime.ToString();
+
+                picStrip.Visible = nCamID == (int)eCam.Marking;
+                pan_Pos_Marking.Visible = nCamID == (int)eCam.Marking;
+                pan_Pos_Top.Visible = nCamID != (int)eCam.Marking;
+                tab_MarkingInspection.Visible = nCamID == (int)eCam.Marking;
+                tab_TopInspection.Visible = nCamID == (int)eCam.Top;
+
+                if (nCamID == (int)eCam.Marking)
+                {
+                    int nLineID = 0;
+                    if (rdo_Line_0.Checked) nLineID = 0;
+                    if (rdo_Line_1.Checked) nLineID = 1;
+                    if (rdo_Line_2.Checked) nLineID = 2;
+                    if (rdo_Line_3.Checked) nLineID = 3;
+
+                    if (rdo_RefModel_0.Checked)
+                        nModelID = 0;
+                    else
+                        nModelID = 1;
+
+                    pan_Light_2.Visible = true;
+
+                    txt_Light_Ch_0.Text = gVis.Light_Ch[(int)eLight.MarkingTop].ToString();
+                    txt_Light_0.Text = gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex].ToString();
+                    HScroll_Light_0.Value = gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex];
+
+                    txt_Light_Ch_1.Text = gVis.Light_Ch[(int)eLight.MarkingBottom].ToString();
+                    txt_Light_1.Text = gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex].ToString();
+                    HScroll_Light_1.Value = gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex];
+
+                    // ******************************************************
+                    //  얼라인 - 매칭
+                    // ******************************************************
+                    chk_Use_RefMatching.Checked = nModelID == 0 ? gVis.UseRefMatching : gVis.UseRefMatching2;
+
+                    txt_MatchRatio.Text = gVis.TeachInfo[nCamID].Score.ToString();
+                    txt_MatchSpec_X.Text = gVis.TeachInfo[nCamID].Spec.X.ToString();
+                    txt_MatchSpec_Y.Text = gVis.TeachInfo[nCamID].Spec.Y.ToString();
+
+                    txt_OriginPos_X.Text = gVis.TeachInfo[nCamID].OriginPos[nModelID].X.ToString("F3");
+                    txt_OriginPos_Y.Text = gVis.TeachInfo[nCamID].OriginPos[nModelID].Y.ToString("F3");
+
+                    // ******************************************************
+                    //  얼라인 - 라인 피팅
+                    // ******************************************************
+                    chk_Use_XY2LineResult.Checked = gVis.UseXY2LineResult;
+
+                    txt_FindLine_Thresh.Text = gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold.ToString();
+                    cob_FindLine_Polarity.SelectedIndex = (int)gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity;
+                    cob_FindLine_Dir.SelectedIndex = (int)gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir;
+                    txt_FindLine_CaliperCnt.Text = gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount.ToString();
+                    txt_FindLine_IgnoreCnt.Text = gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge.ToString();
+                    txt_LineOriginPos_X.Text = gVis.TeachInfo[nCamID].LineOriginPos.X.ToString("F3");
+                    txt_LineOriginPos_Y.Text = gVis.TeachInfo[nCamID].LineOriginPos.Y.ToString("F3");
+                    txt_LineSpec_X.Text = gVis.TeachInfo[nCamID].LineSpec.X.ToString();
+                    txt_LineSpec_Y.Text = gVis.TeachInfo[nCamID].LineSpec.Y.ToString();
+                    txt_LineSpec_T.Text = gVis.TeachInfo[nCamID].LineSpec.T.ToString();
+                    txt_LineCompareTSpec.Text = gVis.TeachInfo[nCamID].LineCompareTSpec.ToString();
+                    txt_FindLine_X0Thresh.Text = gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh.ToString();
+                    txt_IntersectPointDistSpec.Text = gVis.TeachInfo[nCamID].IntersectPointDistSpec.ToString();
+                    cob_OriginDir.SelectedIndex = (int)gVis.OriginDir;
+
+                    // ******************************************************
+                    //  유무 검사
+                    // ******************************************************
+                    chk_Use_ModuleExist.Checked = gVis.UseModuleExist;
+
+                    cob_BlobPolarity.SelectedIndex = (int)gVis.TeachInfo[nCamID].Blob.Polarity;
+                    txt_BlobThreshold.Text = gVis.TeachInfo[nCamID].Blob.Threshold.ToString();
+                    txt_BlobAreaMin.Text = gVis.TeachInfo[nCamID].Blob.Area_Min.ToString();
+
+                    // ******************************************************
+                    //  디코드 & 치수 검사
+                    // ******************************************************
+                    chk_Use_MasterROI.Checked = gVis.UseMasterROI;
+                    chk_Use_4DirDimensionCalc.Checked = gVis.Use4DirDimensionCalc;
+
+                    txt_Dimension_X.Text = gVis.TeachInfo[nCamID].Dimension.X.ToString();
+                    txt_Dimension_Y.Text = gVis.TeachInfo[nCamID].Dimension.Y.ToString();
+                    txt_Dimension_T.Text = gVis.TeachInfo[nCamID].Dimension.T.ToString();
+                    txt_DimensionSpec_X.Text = gVis.TeachInfo[nCamID].DimensionSpec.X.ToString();
+                    txt_DimensionSpec_Y.Text = gVis.TeachInfo[nCamID].DimensionSpec.Y.ToString();
+                    txt_DimensionSpec_T.Text = gVis.TeachInfo[nCamID].DimensionSpec.T.ToString();
+                    txt_DimensionResultOffset_X.Text = gVis.TeachInfo[nCamID].DimensionResultOffset.X.ToString();
+                    txt_DimensionResultOffset_Y.Text = gVis.TeachInfo[nCamID].DimensionResultOffset.Y.ToString();
+                    txt_DimensionResultOffset_X2.Text = gVis.TeachInfo[nCamID].DimensionResultOffset2.X.ToString();
+                    txt_DimensionResultOffset_Y2.Text = gVis.TeachInfo[nCamID].DimensionResultOffset2.Y.ToString();
+
+                    txt_BarcodeSize_X.Text = gVis.TeachInfo[nCamID].BarcodeSize.X.ToString();
+                    txt_BarcodeSize_Y.Text = gVis.TeachInfo[nCamID].BarcodeSize.Y.ToString();
+                    txt_BarcodeSizeSpec.Text = gVis.TeachInfo[nCamID].BarcodeSizeSpec.ToString();
+                    txt_BarcodeSizeOffset_X.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.X.ToString();
+                    txt_BarcodeSizeOffset_Y.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y.ToString();
+                    txt_DimensionLineLength_X.Text = gVis.TeachInfo[nCamID].DimensionLineLength.X.ToString();
+                    txt_DimensionLineLength_Y.Text = gVis.TeachInfo[nCamID].DimensionLineLength.Y.ToString();
+
+                    txt_MasterROISpec_X.Text = gVis.TeachInfo[nCamID].MasterROISpec.X.ToString();
+                    txt_MasterROISpec_Y.Text = gVis.TeachInfo[nCamID].MasterROISpec.Y.ToString();
+
+                    pic_Model.Image = null;
+
+                    if (gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID) != null)
+                    {
+                        Bitmap t = gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
+                        Bitmap zoom = new Bitmap(t, pic_Model.Width, pic_Model.Height);
+
+                        pic_Model.Image = zoom;
+                    }
+                }
+                else
+                {
+                    chk_Use_TrayBarcode.Checked = gVis.UseTrayBarcode;
+
+                    // ******************************************************
+                    //  혼입 검사
+                    // ******************************************************
+                    cob_Use_Mixing.SelectedIndex = gVis.UseMixing;
+
+                    cob_Mixing_Polarity.SelectedIndex = (int)gVis.TeachInfo[nCamID].Blob.Polarity;
+                    txt_Mixing_Threshold.Text = gVis.TeachInfo[nCamID].Blob.Threshold.ToString();
+                    txt_Mixing_AreaMin.Text = gVis.TeachInfo[nCamID].Blob.Area_Min.ToString();
+                    txt_Mixing_OKAreaMin.Text = gVis.TeachInfo[nCamID].Blob.OKArea_Min.ToString();
+                    txt_Mixing_OKAreaMax.Text = gVis.TeachInfo[nCamID].Blob.OKArea_Max.ToString();
+
+                    pan_Light_2.Visible = false;
+
+                    txt_Light_Ch_0.Text = gVis.Light_Ch[(int)eLight.Top].ToString();
+                    txt_Light_0.Text = gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex].ToString();
+                    HScroll_Light_0.Value = gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex];
+                }
+
+                gVis.Cam[nCamID].SetExposureTime(gVis.TeachInfo[nCamID].ExposureTime);
+                bDataLoading = false;
+            }
+            catch
+            {
+                bDataLoading = false;
+            }
+        }
+
+        public void SaveData()
+        {
+            try
+            {
+                nCamID = tab_Cam.SelectedIndex;
+                PameterChangeLog();
+
+                gVis.TeachInfo[nCamID].ExposureTime = Convert.ToDouble(txt_ExposureTime.Text);
+
+                if (nCamID == (int)eCam.Marking)
+                {
+                    int nLineID = 0;
+
+                    if (rdo_Line_0.Checked) nLineID = 0;
+                    if (rdo_Line_1.Checked) nLineID = 1;
+                    if (rdo_Line_2.Checked) nLineID = 2;
+                    if (rdo_Line_3.Checked) nLineID = 3;
+
+                    gVis.Light_Ch[(int)eLight.MarkingTop] = Convert.ToInt32(txt_Light_Ch_0.Text);
+                    gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex] = Convert.ToInt32(txt_Light_0.Text);
+
+                    gVis.Light_Ch[(int)eLight.MarkingBottom] = Convert.ToInt32(txt_Light_Ch_1.Text);
+                    gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex] = Convert.ToInt32(txt_Light_1.Text);
+
+                    // ******************************************************
+                    //  얼라인 - 매칭
+                    // ******************************************************
+                    if (nModelID == 0)
+                        gVis.UseRefMatching = chk_Use_RefMatching.Checked;
+                    else
+                        gVis.UseRefMatching2 = chk_Use_RefMatching.Checked;
+
+                    gVis.TeachInfo[nCamID].Score = Convert.ToDouble(txt_MatchRatio.Text);
+                    gVis.TeachInfo[nCamID].Spec.X = Convert.ToDouble(txt_MatchSpec_X.Text);
+                    gVis.TeachInfo[nCamID].Spec.Y = Convert.ToDouble(txt_MatchSpec_Y.Text);
+                    gVis.TeachInfo[nCamID].OriginPos[nModelID].X = Convert.ToDouble(txt_OriginPos_X.Text);
+                    gVis.TeachInfo[nCamID].OriginPos[nModelID].Y = Convert.ToDouble(txt_OriginPos_Y.Text);
+
+                    // ******************************************************
+                    //  얼라인 - 라인피팅
+                    // ******************************************************
+                    gVis.UseXY2LineResult = chk_Use_XY2LineResult.Checked;
+
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold = Convert.ToInt32(txt_FindLine_Thresh.Text);
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity = (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex;
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir = (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex;
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount = Convert.ToInt32(txt_FindLine_CaliperCnt.Text);
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge = Convert.ToInt32(txt_FindLine_IgnoreCnt.Text);
+                    gVis.TeachInfo[nCamID].LineOriginPos.X = Convert.ToDouble(txt_LineOriginPos_X.Text);
+                    gVis.TeachInfo[nCamID].LineOriginPos.Y = Convert.ToDouble(txt_LineOriginPos_Y.Text);
+                    gVis.TeachInfo[nCamID].LineSpec.X = Convert.ToDouble(txt_LineSpec_X.Text);
+                    gVis.TeachInfo[nCamID].LineSpec.Y = Convert.ToDouble(txt_LineSpec_Y.Text);
+                    gVis.TeachInfo[nCamID].LineSpec.T = Convert.ToDouble(txt_LineSpec_T.Text);
+                    gVis.TeachInfo[nCamID].LineCompareTSpec = Convert.ToDouble(txt_LineCompareTSpec.Text);
+                    gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh = Convert.ToDouble(txt_FindLine_X0Thresh.Text);
+                    gVis.TeachInfo[nCamID].IntersectPointDistSpec = Convert.ToDouble(txt_IntersectPointDistSpec.Text);
+
+                    gVis.OriginDir = (eOriginDir)cob_OriginDir.SelectedIndex;
+
+                    // ******************************************************
+                    //  유무 검사
+                    // ******************************************************
+                    gVis.UseModuleExist = chk_Use_ModuleExist.Checked;
+
+                    gVis.TeachInfo[nCamID].Blob.Polarity = (eBlobPolarity)cob_BlobPolarity.SelectedIndex;
+                    gVis.TeachInfo[nCamID].Blob.Threshold = Convert.ToInt32(txt_BlobThreshold.Text);
+                    gVis.TeachInfo[nCamID].Blob.Area_Min = Convert.ToDouble(txt_BlobAreaMin.Text);
+
+                    // ******************************************************
+                    //  디코드 & 치수 검사
+                    // ******************************************************
+                    gVis.Use4DirDimensionCalc = chk_Use_4DirDimensionCalc.Checked;
+                    gVis.UseMasterROI = chk_Use_MasterROI.Checked;
+
+                    gVis.TeachInfo[nCamID].Dimension.X = Convert.ToDouble(txt_Dimension_X.Text);
+                    gVis.TeachInfo[nCamID].Dimension.Y = Convert.ToDouble(txt_Dimension_Y.Text);
+                    gVis.TeachInfo[nCamID].Dimension.T = Convert.ToDouble(txt_Dimension_T.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpec.X = Convert.ToDouble(txt_DimensionSpec_X.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpec.Y = Convert.ToDouble(txt_DimensionSpec_Y.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpec.T = Convert.ToDouble(txt_DimensionSpec_T.Text);
+                    gVis.TeachInfo[nCamID].DimensionResultOffset.X = Convert.ToDouble(txt_DimensionResultOffset_X.Text);
+                    gVis.TeachInfo[nCamID].DimensionResultOffset.Y = Convert.ToDouble(txt_DimensionResultOffset_Y.Text);
+                    gVis.TeachInfo[nCamID].DimensionResultOffset2.X = Convert.ToDouble(txt_DimensionResultOffset_X2.Text);
+                    gVis.TeachInfo[nCamID].DimensionResultOffset2.Y = Convert.ToDouble(txt_DimensionResultOffset_Y2.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSize.X = Convert.ToDouble(txt_BarcodeSize_X.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSize.Y = Convert.ToDouble(txt_BarcodeSize_Y.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSizeSpec = Convert.ToDouble(txt_BarcodeSizeSpec.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.X = Convert.ToDouble(txt_BarcodeSizeOffset_X.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y = Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text);
+                    gVis.TeachInfo[nCamID].DimensionLineLength.X = Convert.ToDouble(txt_DimensionLineLength_X.Text);
+                    gVis.TeachInfo[nCamID].DimensionLineLength.Y = Convert.ToDouble(txt_DimensionLineLength_Y.Text);
+
+                    gVis.TeachInfo[nCamID].MasterROISpec.X = Convert.ToDouble(txt_MasterROISpec_X.Text);
+                    gVis.TeachInfo[nCamID].MasterROISpec.Y = Convert.ToDouble(txt_MasterROISpec_Y.Text);
+                }
+                else
+                {
+                    gVis.UseTrayBarcode = chk_Use_TrayBarcode.Checked;
+
+                    // ******************************************************
+                    //  혼입 검사
+                    // ******************************************************
+                    gVis.UseMixing = cob_Use_Mixing.SelectedIndex;
+
+                    gVis.TeachInfo[nCamID].Blob.Polarity = (eBlobPolarity)cob_Mixing_Polarity.SelectedIndex;
+                    gVis.TeachInfo[nCamID].Blob.Threshold = Convert.ToInt32(txt_Mixing_Threshold.Text);
+                    gVis.TeachInfo[nCamID].Blob.Area_Min = Convert.ToDouble(txt_Mixing_AreaMin.Text);
+                    gVis.TeachInfo[nCamID].Blob.OKArea_Min = Convert.ToDouble(txt_Mixing_OKAreaMin.Text);
+                    gVis.TeachInfo[nCamID].Blob.OKArea_Max = Convert.ToDouble(txt_Mixing_OKAreaMax.Text);
+
+                    gVis.Light_Ch[(int)eLight.Top] = Convert.ToInt32(txt_Light_Ch_0.Text);
+                    gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex] = Convert.ToInt32(txt_Light_0.Text);
+                }
+
+                gData.SaveVisionData(gMC.LastDevice);
+            }
+            catch
+            {
+
+            }
+        }
+
+        public void PameterChangeLog()
+        {
+            try
+            {
+                int nLineID = 0;
+                string sCamInfo = $"Cam {nCamID}";
+                if (gVis.TeachInfo[nCamID].ExposureTime != Convert.ToDouble(txt_ExposureTime.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} ExposureTime  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_ExposureTime.Text}");
+
+                if (nCamID == (int)eCam.Marking)
+                {
+                    if (rdo_Line_0.Checked) nLineID = 0;
+                    if (rdo_Line_1.Checked) nLineID = 1;
+                    if (rdo_Line_2.Checked) nLineID = 2;
+                    if (rdo_Line_3.Checked) nLineID = 3;
+
+                    sCamInfo += $"  Model {nModelID} Line {nLineID}";
+
+                    if (gVis.Light_Ch[(int)eLight.MarkingTop] != Convert.ToInt32(txt_Light_Ch_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingTop  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_Light_Ch_0.Text}");
+                    if (gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingTop  : {gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_0.Text}");
+
+                    if (gVis.Light_Ch[(int)eLight.MarkingBottom] != Convert.ToInt32(txt_Light_Ch_1.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingBottom : {gVis.Light_Ch[(int)eLight.MarkingBottom]} -> {txt_Light_Ch_1.Text}");
+                    if (gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_1.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingBottom : {gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_1.Text}");
+
+                    // ******************************************************
+                    //  얼라인 - 매칭
+                    // ******************************************************
+                    if (nModelID == 0)
+                        if (gVis.UseRefMatching != chk_Use_RefMatching.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching  : {gVis.UseRefMatching} -> {chk_Use_RefMatching.Checked}");
+                        else
+                         if (gVis.UseRefMatching2 != chk_Use_RefMatching.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching2  : {gVis.UseRefMatching2} -> {chk_Use_RefMatching.Checked}");
+
+                    if (gVis.TeachInfo[nCamID].Score != Convert.ToDouble(txt_MatchRatio.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Score  : {gVis.TeachInfo[nCamID].Score} -> {txt_MatchRatio.Text}");
+                    if (gVis.TeachInfo[nCamID].Spec.X != Convert.ToDouble(txt_MatchSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.X  : {gVis.TeachInfo[nCamID].Spec.X} -> {txt_MatchSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].Spec.Y != Convert.ToDouble(txt_MatchSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.Y  : {gVis.TeachInfo[nCamID].Spec.Y} -> {txt_MatchSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].X != Convert.ToDouble(txt_OriginPos_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].X  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].X} -> {txt_OriginPos_X.Text}");
+                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].Y != Convert.ToDouble(txt_OriginPos_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].Y  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].Y} -> {txt_OriginPos_Y.Text}");
+
+                    // ******************************************************
+                    //  얼라인 - 라인피팅
+                    // ******************************************************
+                    if (gVis.UseXY2LineResult != chk_Use_XY2LineResult.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseXY2LineResult  : {gVis.UseXY2LineResult} -> {chk_Use_XY2LineResult.Checked}");
+
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold != Convert.ToInt32(txt_FindLine_Thresh.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.Threshold  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold} -> {txt_FindLine_Thresh.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity != (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgePolarity  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity} -> {cob_FindLine_Polarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir != (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgeDir  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir} -> {txt_FindLine_CaliperCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount != Convert.ToInt32(txt_FindLine_CaliperCnt.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.CaliperCount  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount} -> {txt_FindLine_CaliperCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge != Convert.ToInt32(txt_FindLine_IgnoreCnt.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.IgnoreEdge  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge} -> {txt_FindLine_IgnoreCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].LineOriginPos.X != Convert.ToDouble(txt_LineOriginPos_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.X  : {gVis.TeachInfo[nCamID].LineOriginPos.X} -> {txt_LineOriginPos_X.Text}");
+                    if (gVis.TeachInfo[nCamID].LineOriginPos.Y != Convert.ToDouble(txt_LineOriginPos_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.Y  : {gVis.TeachInfo[nCamID].LineOriginPos.Y} -> {txt_LineOriginPos_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.X != Convert.ToDouble(txt_LineSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.X  : {gVis.TeachInfo[nCamID].LineSpec.X} -> {txt_LineSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.Y != Convert.ToDouble(txt_LineSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.Y  : {gVis.TeachInfo[nCamID].LineSpec.Y} -> {txt_LineSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.T != Convert.ToDouble(txt_LineSpec_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.T  : {gVis.TeachInfo[nCamID].LineSpec.T} -> {txt_LineSpec_T.Text}");
+                    if (gVis.TeachInfo[nCamID].LineCompareTSpec != Convert.ToDouble(txt_LineCompareTSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineCompareTSpec  : {gVis.TeachInfo[nCamID].LineCompareTSpec} -> {txt_LineCompareTSpec.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh != Convert.ToDouble(txt_FindLine_X0Thresh.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.X0Thresh  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh} -> {txt_FindLine_X0Thresh.Text}");
+                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != Convert.ToDouble(txt_IntersectPointDistSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} IntersectPointDistSpec  : {gVis.TeachInfo[nCamID].IntersectPointDistSpec} -> {txt_IntersectPointDistSpec.Text}");
+
+                    if (gVis.OriginDir != (eOriginDir)cob_OriginDir.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginDir  : {gVis.OriginDir} -> {cob_OriginDir.SelectedIndex}");
+
+                    // ******************************************************
+                    //  유무 검사
+                    // ******************************************************
+                    if (gVis.UseModuleExist != chk_Use_ModuleExist.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseModuleExist  : {gVis.UseModuleExist} -> {chk_Use_ModuleExist.Checked}");
+
+                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_BlobPolarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_BlobPolarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_BlobThreshold.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_BlobThreshold.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_BlobAreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_BlobAreaMin.Text}");
+
+                    // ******************************************************
+                    //  디코드 & 치수 검사
+                    // ******************************************************
+                    if (gVis.Use4DirDimensionCalc != chk_Use_4DirDimensionCalc.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Use4DirDimensionCalc  : {gVis.Use4DirDimensionCalc} -> {chk_Use_4DirDimensionCalc.Checked}");
+                    if (gVis.UseMasterROI != chk_Use_MasterROI.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMasterROI  : {gVis.UseMasterROI} -> {chk_Use_MasterROI.Checked}");
+
+                    if (gVis.TeachInfo[nCamID].Dimension.X != Convert.ToDouble(txt_Dimension_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.X  : {gVis.TeachInfo[nCamID].Dimension.X} -> {txt_Dimension_X.Text}");
+                    if (gVis.TeachInfo[nCamID].Dimension.Y != Convert.ToDouble(txt_Dimension_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.Y  : {gVis.TeachInfo[nCamID].Dimension.Y} -> {txt_Dimension_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].Dimension.T != Convert.ToDouble(txt_Dimension_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.T  : {gVis.TeachInfo[nCamID].Dimension.T} -> {txt_Dimension_T.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.X != Convert.ToDouble(txt_DimensionSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.X  : {gVis.TeachInfo[nCamID].DimensionSpec.X} -> {txt_DimensionSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.Y != Convert.ToDouble(txt_DimensionSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.Y  : {gVis.TeachInfo[nCamID].DimensionSpec.Y} -> {txt_DimensionSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.T != Convert.ToDouble(txt_DimensionSpec_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.T  : {gVis.TeachInfo[nCamID].DimensionSpec.T} -> {txt_DimensionSpec_T.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.X != Convert.ToDouble(txt_DimensionResultOffset_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X  : {gVis.TeachInfo[nCamID].DimensionResultOffset.X} -> {txt_DimensionResultOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.Y != Convert.ToDouble(txt_DimensionResultOffset_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y  : {gVis.TeachInfo[nCamID].DimensionResultOffset.Y} -> {txt_DimensionResultOffset_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.X != Convert.ToDouble(txt_DimensionResultOffset_X2.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.X} -> {txt_DimensionResultOffset_X2.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.Y != Convert.ToDouble(txt_DimensionResultOffset_Y2.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.Y} -> {txt_DimensionResultOffset_Y2.Text}");
+
+                    if (gVis.TeachInfo[nCamID].BarcodeSize.X != Convert.ToDouble(txt_BarcodeSize_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.X  : {gVis.TeachInfo[nCamID].BarcodeSize.X} -> {txt_BarcodeSize_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSize.Y != Convert.ToDouble(txt_BarcodeSize_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.Y  : {gVis.TeachInfo[nCamID].BarcodeSize.Y} -> {txt_BarcodeSize_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
+
+                    if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].MasterROISpec.Y != Convert.ToDouble(txt_MasterROISpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.Y  : {gVis.TeachInfo[nCamID].MasterROISpec.Y} -> {txt_MasterROISpec_Y.Text}");
+                }
+                else
+                {
+                    if (gVis.UseTrayBarcode != chk_Use_TrayBarcode.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseTrayBarcode  : {gVis.UseTrayBarcode} -> {chk_Use_TrayBarcode.Checked}");
+
+                    // ******************************************************
+                    //  혼입 검사
+                    // ******************************************************
+                    if (gVis.UseMixing != cob_Use_Mixing.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMixing  : {gVis.UseMixing} -> {cob_Use_Mixing.SelectedIndex}");
+
+                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_Mixing_Polarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_Mixing_Polarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_Mixing_Threshold.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_Mixing_Threshold.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_Mixing_AreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_Mixing_AreaMin.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Min != Convert.ToDouble(txt_Mixing_OKAreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Min  : {gVis.TeachInfo[nCamID].Blob.OKArea_Min} -> {txt_Mixing_OKAreaMin.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Max != Convert.ToDouble(txt_Mixing_OKAreaMax.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Max  : {gVis.TeachInfo[nCamID].Blob.OKArea_Max} -> {txt_Mixing_OKAreaMax.Text}");
+
+                    if (gVis.Light_Ch[(int)eLight.Top] != Convert.ToInt32(txt_Light_Ch_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch  : {gVis.Light_Ch[(int)eLight.Top]} -> {txt_Light_Ch_0.Text}");
+                    if (gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light  : {gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex]} -> {txt_Light_0.Text}");
+                }
+            }
+            catch
+            {
+            }
+        }
+        private void pan_Cam_Scroll(object sender, ScrollEventArgs e)
+        {
+            m_CamView[nCamID].Update();
+        }
+
+        private void tab_Cam_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+            LoadData();
+        }
+
+        private void frmCamView_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (gMC.WorkLevel == 3 && e.Alt && e.KeyCode == Keys.S && gMC.CurrMode == CurrModeID.ID_MANUAL)
+            {
+                gUtil.MsgBox("Save Language?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                if (gMsg.MsgOk)
+                {
+                    SaveLanguage(gMC.Language);
+                }
+            }
+            if (gMC.WorkLevel == 3 && e.Alt && e.KeyCode == Keys.L && gMC.CurrMode == CurrModeID.ID_MANUAL)
+            {
+                gUtil.MsgBox("Load Language?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                if (gMsg.MsgOk)
+                {
+                    LoadLanguage(gMC.Language);
+                }
+            }
+        }
+
+        private void btn_Calibration_Click(object sender, EventArgs e)
+        {
+            if (m_bResolution) return;
+
+            gUtil.MsgBox("Resolution?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+            if (!gMsg.MsgOk) return;
+
+            m_nStep = 0;
+            m_bResolution = true;
+        }
+
+        public void Resolution()
+        {
+            if (!m_bResolution) return;
+
+            switch (m_nStep)
+            {
+                case 0:
+                    m_bLive = false;
+                    m_Time.Restart();
+                    break;
+
+                case 1:
+                    if (m_Time.ElapsedMilliseconds < 1000) return;
+
+                    if (!gVis.Cam[nCamID].m_bGrabbing)
+                    {
+                        gVis.Cam[nCamID].Grab();
+                        Stopwatch nT = new Stopwatch();
+
+                        while (gVis.Cam[nCamID].m_bGrabbing && nT.ElapsedMilliseconds < 1000)
+                        { }
+                    }
+
+                    if (gVis.Cam[nCamID].m_bGrabbing)  //Grab Fail
+                    {
+                        gUtil.MsgBox("Grab Fail");
+                        m_bLive = true;
+                        m_bResolution = false;
+                        gVis.Cam[nCamID].m_bGrabbing = false;
+                        return;
+                    }
+                    else
+                    {
+                        gFrm.CamView.GrabImage();
+                    }
+
+                    m_CalResult = new stMarkResult[2];
+
+                    dLastResX = gVis.CamInfo[nCamID].ResolutionX;
+                    dLastResY = gVis.CamInfo[nCamID].ResolutionY;
+
+                    gVis.CamInfo[nCamID].ResolutionX = 1;
+                    gVis.CamInfo[nCamID].ResolutionY = 1;
+
+                    m_CamView[nCamID].Clear();
+                    gFrm.Main.m_CamView[nCamID].Clear();
+
+                    m_CalResult[0] = gVPC.ReferenceMatching(nCamID, 0);
+                    m_CamView[nCamID].Update();
+
+                    gAxis.MoveInc(AXIS.SHUTTLE_X, Convert.ToDouble(txt_CalDist_X.Text), 10, 200);
+                    gAxis.MoveInc(AXIS.LASER_Y, Convert.ToDouble(txt_CalDist_Y.Text), 10, 200);
+
+                    break;
+
+                case 2:
+                    switch (gAxis.MotionDone(AXIS.SHUTTLE_X))
+                    {
+                        case 0: break;
+                        case 1: return;
+                        case 2:
+                            gVis.CamInfo[nCamID].ResolutionX = dLastResX;
+                            gVis.CamInfo[nCamID].ResolutionY = dLastResY;
+                            m_bLive = true;
+                            m_bResolution = false;
+                            gVis.Cam[nCamID].m_bGrabbing = false;
+                            gErr.ErrorMessage(AXIS.SHUTTLE_X + 1);
+                            return;
+                    }
+                    switch (gAxis.MotionDone(AXIS.LASER_Y))
+                    {
+                        case 0: break;
+                        case 1: return;
+                        case 2:
+                            gVis.CamInfo[nCamID].ResolutionX = dLastResX;
+                            gVis.CamInfo[nCamID].ResolutionY = dLastResY;
+                            m_bLive = true;
+                            m_bResolution = false;
+                            gVis.Cam[nCamID].m_bGrabbing = false;
+                            gErr.ErrorMessage(AXIS.LASER_Y + 1);
+                            return;
+                    }
+                    break;
+
+                case 3:
+                    m_Time.Restart();
+                    break;
+
+                case 4:
+                    if (m_Time.ElapsedMilliseconds < 1000) return;
+
+                    if (!gVis.Cam[nCamID].m_bGrabbing)
+                    {
+                        gVis.Cam[nCamID].Grab();
+                        Stopwatch nT = new Stopwatch();
+
+                        while (gVis.Cam[nCamID].m_bGrabbing && nT.ElapsedMilliseconds < 1000)
+                        { }
+                    }
+
+                    if (gVis.Cam[nCamID].m_bGrabbing)  //Grab Fail
+                    {
+                        gUtil.MsgBox("Grab Fail");
+                        gVis.CamInfo[nCamID].ResolutionX = dLastResX;
+                        gVis.CamInfo[nCamID].ResolutionY = dLastResY;
+                        m_bLive = true;
+                        m_bResolution = false;
+                        gVis.Cam[nCamID].m_bGrabbing = false;
+                        return;
+                    }
+                    else
+                    {
+                        gFrm.CamView.GrabImage();
+                    }
+                    break;
+
+                case 5:
+                    m_Time.Restart();
+                    break;
+
+                case 6:
+                    if (m_Time.ElapsedMilliseconds < 1000) return;
+
+                    m_CamView[nCamID].Clear();
+                    m_CalResult[1] = gVPC.ReferenceMatching(nCamID, 0);
+                    m_CamView[nCamID].Update();
+
+                    m_CalResult[0].X = Convert.ToDouble(txt_CalDist_X.Text) / Math.Abs(m_CalResult[0].X - m_CalResult[1].X);
+                    m_CalResult[0].Y = Convert.ToDouble(txt_CalDist_Y.Text) / Math.Abs(m_CalResult[0].Y - m_CalResult[1].Y);
+
+                    txt_Resolution_X.Text = m_CalResult[0].X.ToString();
+                    txt_Resolution_Y.Text = m_CalResult[0].Y.ToString();
+
+                    m_bLive = true;
+                    m_nStep = 10;
+                    return;
+
+                case 10:
+                    gUtil.MsgBox("Save Resolution?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk)
+                    {
+                        gVis.CamInfo[nCamID].ResolutionX = dLastResX;
+                        gVis.CamInfo[nCamID].ResolutionY = dLastResY;
+                        m_bResolution = false;
+                        return;
+                    }
+
+                    gVis.CamInfo[nCamID].ResolutionX = Math.Abs(m_CalResult[0].X);
+                    gVis.CamInfo[nCamID].ResolutionY = Math.Abs(m_CalResult[0].Y);
+                    gData.SaveConfigData();
+                    m_bResolution = false;
+                    m_nStep = 0;
+                    return;
+            }
+
+            m_nStep++;
+        }
+        private void tab_Teach_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            if (tab_Teach.SelectedIndex < 2)
+                LoadData();
+        }
+
+        private void HScroll_Light_0_ValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                txt_Light_0.Text = HScroll_Light_0.Value.ToString();
+
+                if (nCamID == (int)eCam.Top && !gUse.NewLightController)
+                    gVis.LightCtrl[1].AddLightQueue(Convert.ToInt32(txt_Light_Ch_0.Text), HScroll_Light_0.Value);
+                else
+                    gVis.LightCtrl[0].AddLightQueue(Convert.ToInt32(txt_Light_Ch_0.Text), HScroll_Light_0.Value);
+
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void txt_Light_0_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                HScroll_Light_0.Value = Convert.ToInt32(txt_Light_0.Text);
+            }
+            catch
+            {
+
+            }
+        }
+        private void txt_Light_1_TextChanged(object sender, EventArgs e)
+        {
+            if (nCamID != (int)eCam.Marking) return;
+            try
+            {
+                HScroll_Light_1.Value = Convert.ToInt32(txt_Light_1.Text);
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void HScroll_Light_1_ValueChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (nCamID != (int)eCam.Marking) return;
+                txt_Light_1.Text = HScroll_Light_1.Value.ToString();
+                gVis.LightCtrl[0].AddLightQueue(Convert.ToInt32(txt_Light_Ch_1.Text), HScroll_Light_1.Value);
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void tab_Inspection_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            LoadData();
+        }
+
+        private void btn_SetExposureTime_Click(object sender, EventArgs e)
+        {
+            if (gVis.Cam[nCamID].m_bOpened)
+                gVis.Cam[nCamID].SetExposureTime(Convert.ToDouble(txt_ExposureTime.Text));
+        }
+
+        private void btn_LD_TRAY_Z_Jog_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (rdo_Jog_0.Checked == false) return;
+            gAxis.Stop(AXIS.LD_TRAY_Z);
+        }
+
+        private void btn_LD_TRAY_Z_Jog_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gOP.DoorOpen()) return;
+
+            double dPos = 0;
+            double dVel = 10;
+            try
+            {
+                if (rdo_Jog_1.Checked)
+                    dPos = 0.1;
+                else if (rdo_Jog_2.Checked)
+                    dPos = 0.5;
+                else if (rdo_Jog_3.Checked)
+                    dPos = 1;
+                else if (rdo_Jog_4.Checked)
+                    dPos = Convert.ToDouble(txt_JogDistance.Text);
+
+                dVel = Convert.ToDouble(txt_JogVel.Text);
+
+                if (dVel > 100) dVel = 100;
+            }
+            catch
+            {
+                return;
+            }
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (dPos > 1 || rdo_Jog_0.Checked)
+            {
+                if (gSeq.LD.Interlock()) return;
+            }
+            if (rdo_Jog_0.Checked)
+            {
+                gAxis.Jog(AXIS.LD_TRAY_Z, nIndex, dVel, 200);
+                return;
+            }
+
+            switch (nIndex)
+            {
+                case 0:
+                    gAxis.MoveInc(AXIS.LD_TRAY_Z, -dPos, dVel, 200);
+                    break;
+                case 1:
+                    gAxis.MoveInc(AXIS.LD_TRAY_Z, dPos, dVel, 200);
+                    break;
+            }
+        }
+
+        private void btn_CAM_Y_Jog_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (rdo_Jog_0.Checked == false) return;
+            gAxis.Stop(AXIS.TOPCAM_Y);
+        }
+
+        private void btn_CAM_Y_Jog_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gOP.DoorOpen()) return;
+
+            double dPos = 0;
+            double dVel = 10;
+            try
+            {
+                if (rdo_Jog_1.Checked)
+                    dPos = 0.1;
+                else if (rdo_Jog_2.Checked)
+                    dPos = 0.5;
+                else if (rdo_Jog_3.Checked)
+                    dPos = 1;
+                else if (rdo_Jog_4.Checked)
+                    dPos = Convert.ToDouble(txt_JogDistance.Text);
+
+                dVel = Convert.ToDouble(txt_JogVel.Text);
+
+                if (dVel > 100) dVel = 100;
+            }
+            catch
+            {
+                return;
+            }
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (dPos > 1 || rdo_Jog_0.Checked)
+            {
+            }
+            if (rdo_Jog_0.Checked)
+            {
+                gAxis.Jog(AXIS.TOPCAM_Y, nIndex, dVel, 200);
+                return;
+            }
+
+            switch (nIndex)
+            {
+                case 0:
+                    gAxis.MoveInc(AXIS.TOPCAM_Y, -dPos, dVel, 200);
+                    break;
+                case 1:
+                    gAxis.MoveInc(AXIS.TOPCAM_Y, dPos, dVel, 200);
+                    break;
+            }
+        }
+
+        private void btn_LASER_Y_Jog_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (rdo_Jog_0.Checked == false) return;
+            gAxis.Stop(AXIS.LASER_Y);
+        }
+
+        private void btn_LASER_Y_Jog_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gOP.DoorOpen()) return;
+
+            double dPos = 0;
+            double dVel = 10;
+            try
+            {
+                if (rdo_Jog_1.Checked)
+                    dPos = 0.1;
+                else if (rdo_Jog_2.Checked)
+                    dPos = 0.5;
+                else if (rdo_Jog_3.Checked)
+                    dPos = 1;
+                else if (rdo_Jog_4.Checked)
+                    dPos = Convert.ToDouble(txt_JogDistance.Text);
+
+                dVel = Convert.ToDouble(txt_JogVel.Text);
+
+                if (dVel > 100) dVel = 100;
+            }
+            catch
+            {
+                return;
+            }
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (dPos > 1 || rdo_Jog_0.Checked)
+            {
+            }
+            if (rdo_Jog_0.Checked)
+            {
+                gAxis.Jog(AXIS.LASER_Y, nIndex, dVel, 200);
+                return;
+            }
+
+            switch (nIndex)
+            {
+                case 0:
+                    gAxis.MoveInc(AXIS.LASER_Y, -dPos, dVel, 200);
+                    break;
+                case 1:
+                    gAxis.MoveInc(AXIS.LASER_Y, dPos, dVel, 200);
+                    break;
+            }
+        }
+        private void btn_SHUTTLE_X_Jog_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (rdo_Jog_0.Checked == false) return;
+            gAxis.Stop(AXIS.SHUTTLE_X);
+        }
+
+        private void btn_SHUTTLE_X_Jog_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gOP.DoorOpen()) return;
+
+            double dPos = 0;
+            double dVel = 10;
+            try
+            {
+                if (rdo_Jog_1.Checked)
+                    dPos = 0.1;
+                else if (rdo_Jog_2.Checked)
+                    dPos = 0.5;
+                else if (rdo_Jog_3.Checked)
+                    dPos = 1;
+                else if (rdo_Jog_4.Checked)
+                    dPos = Convert.ToDouble(txt_JogDistance.Text);
+
+                dVel = Convert.ToDouble(txt_JogVel.Text);
+
+                if (dVel > 100) dVel = 100;
+            }
+            catch
+            {
+                return;
+            }
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (dPos > 1 || rdo_Jog_0.Checked)
+            {
+                if (gSeq.Shuttle.Interlock()) return;
+            }
+            if (rdo_Jog_0.Checked)
+            {
+                gAxis.Jog(AXIS.SHUTTLE_X, nIndex, dVel, 200);
+                return;
+            }
+
+            switch (nIndex)
+            {
+                case 0:
+                    gAxis.MoveInc(AXIS.SHUTTLE_X, -dPos, dVel, 200);
+                    break;
+                case 1:
+                    gAxis.MoveInc(AXIS.SHUTTLE_X, dPos, dVel, 200);
+                    break;
+            }
+        }
+
+        private void lbl_APos_SHUTTLE_X_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                bUseRefPos[AXIS.SHUTTLE_X] = !bUseRefPos[AXIS.SHUTTLE_X];
+
+                if (bUseRefPos[AXIS.SHUTTLE_X])
+                    dRefPos[AXIS.SHUTTLE_X] = gAxis.GetCPos(AXIS.SHUTTLE_X);
+                else
+                    dRefPos[AXIS.SHUTTLE_X] = 0;
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void lbl_APos_LASER_Y_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                bUseRefPos[AXIS.LASER_Y] = !bUseRefPos[AXIS.LASER_Y];
+
+                if (bUseRefPos[AXIS.LASER_Y])
+                    dRefPos[AXIS.LASER_Y] = gAxis.GetCPos(AXIS.LASER_Y);
+                else
+                    dRefPos[AXIS.LASER_Y] = 0;
+            }
+            catch
+            {
+
+            }
+        }
+        private void lbl_APos_TOPCAM_Y_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                bUseRefPos[AXIS.TOPCAM_Y] = !bUseRefPos[AXIS.TOPCAM_Y];
+
+                if (bUseRefPos[AXIS.TOPCAM_Y])
+                    dRefPos[AXIS.TOPCAM_Y] = gAxis.GetCPos(AXIS.TOPCAM_Y);
+                else
+                    dRefPos[AXIS.TOPCAM_Y] = 0;
+            }
+            catch
+            {
+
+            }
+        }
+        private void rdo_Line_0_CheckedChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            LoadData();
+        }
+
+        private void btn_LineFind_0_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            int nLineID = 0;
+
+            if (rdo_Line_0.Checked) nLineID = 0;
+            if (rdo_Line_1.Checked) nLineID = 1;
+            if (rdo_Line_2.Checked) nLineID = 2;
+            if (rdo_Line_3.Checked) nLineID = 3;
+
+            RectangleF rtROI = new RectangleF();
+
+            switch (nIndex)
+            {
+                case 0:  // ROI 설정
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("라인 검사 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Line ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        rtROI = m_CamView[nCamID].ROIRect;
+
+                        gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI = m_CamView[nCamID].ROIRect;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 1:  // ROI 보기
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+
+                        m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI, Color.Magenta);
+                        rtROI = new RectangleF();
+                        rtROI.X = gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI.X * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Y = gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI.Y * m_CamView[nCamID].ZoomRatioY;
+                        rtROI.Width = gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI.Width * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Height = gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI.Height * m_CamView[nCamID].ZoomRatioY;
+
+                        m_CamView[nCamID].ROIRect = rtROI;
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 2:  // 측정 테스트
+                    try
+                    {
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        m_bLive = false;
+
+                        Thread.Sleep(100);
+                        m_CamView[nCamID].Clear();
+
+                        stLineResult result = new stLineResult();
+
+                        result = gVPC.Cognex[nCamID].FindLine(
+                            nLineID,
+                            (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex,
+                            Convert.ToInt32(txt_FindLine_CaliperCnt.Text),
+                            (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex,
+                            gVis.TeachInfo[nCamID].EdgeLine[nLineID].SearchROI,
+                            Convert.ToInt32(txt_FindLine_Thresh.Text),
+                            Convert.ToInt32(txt_FindLine_IgnoreCnt.Text),
+                            Convert.ToDouble(txt_FindLine_X0Thresh.Text));
+
+                        if (result.Result == 1)
+                        {
+                            m_CamView[nCamID].DrawLine(new Pen(Color.Lime), (float)result.LineStartX, (float)result.LineStartY, (float)result.LineEndX, (float)result.LineEndY);
+
+                            for (int i = 0; i < result.Points.Count; i++)
+                            {
+                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? new Pen(Color.Lime) : new Pen(Color.Red), result.Points[i].X - 2, result.Points[i].Y, result.Points[i].X + 2, result.Points[i].Y);
+                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? new Pen(Color.Lime) : new Pen(Color.Red), result.Points[i].X, result.Points[i].Y - 2, result.Points[i].X, result.Points[i].Y + 2);
+                            }
+
+                            m_CamView[nCamID].Update();
+                        }
+
+                        Thread.Sleep(200);
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 3:  // 전체 ROI
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+                        Color[] ROIColor = new Color[] { Color.Cyan, Color.Magenta, Color.Cyan, Color.Magenta };
+
+                        for (int nDimensionCnt = 0; nDimensionCnt < 4; nDimensionCnt++)
+                        {
+                            m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].EdgeLine[nDimensionCnt].SearchROI, ROIColor[nDimensionCnt]);
+                        }
+
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 4:  //얼라인 측정
+                    try
+                    {
+                        m_bLive = false;
+
+                        Thread.Sleep(500);
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        m_CamView[nCamID].Clear();
+
+                        gVPC.EdgeAlign(nCamID);
+
+                        m_CamView[nCamID].Update();
+
+                        Thread.Sleep(200);
+
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 5:  // 원점 등록
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("얼라인 원점 등록 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Align Origin?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        txt_LineOriginPos_X.Text = MarkResult.X.ToString("F3");
+                        txt_LineOriginPos_Y.Text = MarkResult.Y.ToString("F3");
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+
+                case 6:  //얼라인 측정
+                    try
+                    {
+                        m_bLive = false;
+
+                        Thread.Sleep(500);
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        m_CamView[nCamID].Clear();
+
+                        var result = gVPC.EdgeAlignRun(nCamID, "", true);
+
+                        m_CamView[nCamID].Update();
+
+                        Thread.Sleep(200);
+
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+            }
+        }
+
+        private void btn_Matching_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+            RectangleF rtROI = new RectangleF();
+
+            switch (nIndex)
+            {
+                case 0:  // 템플릿 이미지
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("매칭 이미지 등록 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Matching Image?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        RectangleF roi = new RectangleF(m_CamView[nCamID].ROIRect.X, m_CamView[nCamID].ROIRect.Y, m_CamView[nCamID].ROIRect.Width, m_CamView[nCamID].ROIRect.Height);
+                        gVPC.Cognex[nCamID].SetMatchingModel((eModelID)nModelID, roi);
+
+                        Bitmap t = gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
+                        Bitmap zoom = new Bitmap(t, pic_Model.Width, pic_Model.Height);
+
+                        gVis.TeachInfo[nCamID].Match_ModelROI[nModelID] = roi;
+                        pic_Model.Image = zoom;
+
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 1:  // ROI 설정
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("매칭 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Matching ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        gVis.TeachInfo[nCamID].Match_SearchROI[nModelID] = m_CamView[nCamID].ROIRect;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 2:  // ROI 보기
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Match_SearchROI[nModelID], Color.Magenta);
+                        rtROI = new RectangleF();
+                        rtROI.X = gVis.TeachInfo[nCamID].Match_SearchROI[nModelID].X * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Y = gVis.TeachInfo[nCamID].Match_SearchROI[nModelID].Y * m_CamView[nCamID].ZoomRatioY;
+                        rtROI.Width = gVis.TeachInfo[nCamID].Match_SearchROI[nModelID].Width * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Height = gVis.TeachInfo[nCamID].Match_SearchROI[nModelID].Height * m_CamView[nCamID].ZoomRatioY;
+                        m_CamView[nCamID].ROIRect = rtROI;
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 3:  // 원점 등록
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("매칭 원점 등록 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Matching Origin?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        txt_OriginPos_X.Text = MarkResult.X.ToString("F3");
+                        txt_OriginPos_Y.Text = MarkResult.Y.ToString("F3");
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 4:  // 측정 테스트
+                    try
+                    {
+                        m_bLive = false;
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        Thread.Sleep(100);
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+                        gVPC.ReferenceMatching(nCamID, nModelID);
+
+                        m_CamView[nCamID].Update();
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+            }
+        }
+
+        private void btn_Decode_0_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+            RectangleF rtROI = new RectangleF();
+
+            switch (nIndex)
+            {
+                case 0:  // ROI 설정
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("바코드 검사 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Decode ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        gVis.TeachInfo[nCamID].Decode_SearchROI = m_CamView[nCamID].ROIRect;
+
+                        gLog.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_SearchROI Change", nCamID));
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 1:  // ROI 보기
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Decode_SearchROI, Color.Magenta);
+                        rtROI = new RectangleF();
+                        rtROI.X = gVis.TeachInfo[nCamID].Decode_SearchROI.X * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Y = gVis.TeachInfo[nCamID].Decode_SearchROI.Y * m_CamView[nCamID].ZoomRatioY;
+                        rtROI.Width = gVis.TeachInfo[nCamID].Decode_SearchROI.Width * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Height = gVis.TeachInfo[nCamID].Decode_SearchROI.Height * m_CamView[nCamID].ZoomRatioY;
+                        m_CamView[nCamID].ROIRect = rtROI;
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 2:  // 측정 테스트
+                    try
+                    {
+                        m_bLive = false;
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        Thread.Sleep(100);
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+
+                        var result = gVPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
+
+                        if (result.Result == 1)
+                        {
+                            result.T = Math.Atan((result.PolygonPoints[3].Y - result.PolygonPoints[0].Y) / (result.PolygonPoints[3].X - result.PolygonPoints[0].X)) * gVis.RtoD;
+
+                            m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
+                            m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
+
+                            var dX = Math.Sqrt(Math.Pow(result.PolygonPoints[0].X - result.PolygonPoints[3].X, 2) + Math.Pow(result.PolygonPoints[0].Y - result.PolygonPoints[3].Y, 2)) * gVis.CamInfo[nCamID].ResolutionX;
+                            var dY = Math.Sqrt(Math.Pow(result.PolygonPoints[0].X - result.PolygonPoints[1].X, 2) + Math.Pow(result.PolygonPoints[0].Y - result.PolygonPoints[1].Y, 2)) * gVis.CamInfo[nCamID].ResolutionY;
+
+                            m_CamView[nCamID].DrawText(string.Format("X {0:F3} Y {1:F3} T {2:F1}", Math.Abs(dX), Math.Abs(dY), result.T), 1, 150, 40, Color.Lime);
+                        }
+
+                        m_CamView[nCamID].Update();
+                        Thread.Sleep(200);
+
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+
+                case 3:  // 외곽 거리 측정 테스트
+                    try
+                    {
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        m_bLive = false;
+
+                        Thread.Sleep(100);
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+
+                        var result = gVPC.DecodeRun(nCamID, gVPC.m_AlignResult, "", true);
+
+                        m_CamView[nCamID].Update();
+                        Thread.Sleep(200);
+
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 4:  // Master ROI 설정
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("Master ROI 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Master ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        gVis.TeachInfo[nCamID].Decode_MasterROI = m_CamView[nCamID].ROIRect;
+
+                        gLog.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_MasterROI Change", nCamID));
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 5:  // Master ROI 보기
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Decode_MasterROI, Color.Yellow);
+                        rtROI = new RectangleF();
+                        rtROI.X = gVis.TeachInfo[nCamID].Decode_MasterROI.X * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Y = gVis.TeachInfo[nCamID].Decode_MasterROI.Y * m_CamView[nCamID].ZoomRatioY;
+                        rtROI.Width = gVis.TeachInfo[nCamID].Decode_MasterROI.Width * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Height = gVis.TeachInfo[nCamID].Decode_MasterROI.Height * m_CamView[nCamID].ZoomRatioY;
+                        m_CamView[nCamID].ROIRect = rtROI;
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+            }
+        }
+
+        private void btn_Blob_0_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(9, sBtnName.Length - 9));
+            var rtROI = new RectangleF();
+            switch (nIndex)
+            {
+                case 0:  // ROI 설정
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox(string.Format("제품 유무 검사 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox(string.Format("Set Module Exist ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.X = m_CamView[nCamID].ROIRect.X;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Y = m_CamView[nCamID].ROIRect.Y;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Width = m_CamView[nCamID].ROIRect.Width;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Height = m_CamView[nCamID].ROIRect.Height;
+                    break;
+
+                case 1:  // ROI 보기
+                    m_CamView[nCamID].Clear();
+                    m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Blob.SearchROI, Color.Magenta);
+                    rtROI = new RectangleF();
+                    rtROI.X = gVis.TeachInfo[nCamID].Blob.SearchROI.X * m_CamView[nCamID].ZoomRatioX;
+                    rtROI.Y = gVis.TeachInfo[nCamID].Blob.SearchROI.Y * m_CamView[nCamID].ZoomRatioY;
+                    rtROI.Width = gVis.TeachInfo[nCamID].Blob.SearchROI.Width * m_CamView[nCamID].ZoomRatioX;
+                    rtROI.Height = gVis.TeachInfo[nCamID].Blob.SearchROI.Height * m_CamView[nCamID].ZoomRatioY;
+                    m_CamView[nCamID].ROIRect = rtROI;
+                    m_CamView[nCamID].Update();
+                    break;
+
+                case 2:  // 측정 테스트
+                    try
+                    {
+                        m_bLive = false;
+
+                        Thread.Sleep(500);
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+
+                        gVPC.FindBlob(nCamID);
+
+                        m_CamView[nCamID].Update();
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+                        m_bLive = false;
+                    }
+                    break;
+
+                case 3:  // ROI 설정
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox(string.Format("제품 캡쳐 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox(string.Format("Set Module ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gVis.TeachInfo[nCamID].Model_CropROI.X = m_CamView[nCamID].ROIRect.X;
+                    gVis.TeachInfo[nCamID].Model_CropROI.Y = m_CamView[nCamID].ROIRect.Y;
+                    gVis.TeachInfo[nCamID].Model_CropROI.Width = m_CamView[nCamID].ROIRect.Width;
+                    gVis.TeachInfo[nCamID].Model_CropROI.Height = m_CamView[nCamID].ROIRect.Height;
+                    break;
+
+                case 4:  // ROI 보기
+                    m_CamView[nCamID].Clear();
+                    m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Model_CropROI, Color.Magenta);
+                    rtROI = new RectangleF();
+                    rtROI.X = gVis.TeachInfo[nCamID].Model_CropROI.X * m_CamView[nCamID].ZoomRatioX;
+                    rtROI.Y = gVis.TeachInfo[nCamID].Model_CropROI.Y * m_CamView[nCamID].ZoomRatioY;
+                    rtROI.Width = gVis.TeachInfo[nCamID].Model_CropROI.Width * m_CamView[nCamID].ZoomRatioX;
+                    rtROI.Height = gVis.TeachInfo[nCamID].Model_CropROI.Height * m_CamView[nCamID].ZoomRatioY;
+                    m_CamView[nCamID].ROIRect = rtROI;
+                    m_CamView[nCamID].Update();
+                    break;
+            }
+        }
+
+        private void btn_Mixing_0_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            switch (nIndex)
+            {
+                case 0:  // ROI 설정
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox(string.Format("혼입 검사 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox(string.Format("Set Mixing ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.X = m_CamView[nCamID].ROIRect.X;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Y = m_CamView[nCamID].ROIRect.Y;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Width = m_CamView[nCamID].ROIRect.Width;
+                    gVis.TeachInfo[nCamID].Blob.SearchROI.Height = m_CamView[nCamID].ROIRect.Height;
+                    break;
+
+                case 1:  // ROI 보기
+                    m_CamView[nCamID].Clear();
+                    m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Blob.SearchROI, Color.Magenta);
+                    m_CamView[nCamID].Update();
+                    break;
+
+                case 2:  // 측정 테스트
+                    try
+                    {
+                        m_bLive = false;
+
+                        Thread.Sleep(500);
+
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+
+                        gVPC.FindBlob(nCamID);
+
+                        m_CamView[nCamID].Update();
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+                        m_bLive = false;
+                    }
+                    break;
+            }
+        }
+
+        private void btn_TrayDecode_0_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+            RectangleF rtROI = new RectangleF();
+
+            switch (nIndex)
+            {
+                case 0:  // ROI 설정
+                    try
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox(string.Format("트레이 바코드 검사 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        else
+                            gUtil.MsgBox(string.Format("Set Tray Barocde ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                        if (!gMsg.MsgOk) return;
+
+                        gVis.TeachInfo[nCamID].TrayID_SearchROI = m_CamView[nCamID].ROIRect;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 1:  // ROI 보기
+                    try
+                    {
+                        m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].TrayID_SearchROI, Color.Magenta);
+                        rtROI = new RectangleF();
+                        rtROI.X = gVis.TeachInfo[nCamID].TrayID_SearchROI.X * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Y = gVis.TeachInfo[nCamID].TrayID_SearchROI.Y * m_CamView[nCamID].ZoomRatioY;
+                        rtROI.Width = gVis.TeachInfo[nCamID].TrayID_SearchROI.Width * m_CamView[nCamID].ZoomRatioX;
+                        rtROI.Height = gVis.TeachInfo[nCamID].TrayID_SearchROI.Height * m_CamView[nCamID].ZoomRatioY;
+                        m_CamView[nCamID].ROIRect = rtROI;
+                        m_CamView[nCamID].Update();
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+
+                case 2:  // 측정 테스트
+                    try
+                    {
+                        if (gVis.Cam[nCamID] != null)
+                        {
+                            m_Time.Restart();
+                            while (gVis.Cam[nCamID].m_bGrabbing)
+                            {
+                                if (m_Time.ElapsedMilliseconds > 1000)
+                                {
+                                    gUtil.MsgBox("Grab Fail");
+                                    return;
+                                }
+                            }
+                        }
+
+                        m_bLive = false;
+
+                        Thread.Sleep(100);
+
+                        gFrm.Main.m_CamView[nCamID].Clear();
+                        m_CamView[nCamID].Clear();
+
+                        var result = gVPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].TrayID_SearchROI);
+
+                        if (result.Result == 1)
+                        {
+                            m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
+                            m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
+                        }
+
+                        m_CamView[nCamID].Update();
+                        Thread.Sleep(200);
+
+                        m_bLive = true;
+                    }
+                    catch
+                    {
+
+                    }
+                    break;
+            }
+        }
+        private void btn_MKSELECT_Click(object sender, EventArgs e)
+        {
+            gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
+        }
+        private void btn_MKSTART_Click(object sender, EventArgs e)
+        {
+            gUtil.MsgBox("Marking Start?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+            if (!gMsg.MsgOk) return;
+
+            XYT xytOffset = new XYT();
+            xytOffset.X = gDevice.LaserOffset.X + Convert.ToDouble(txt_LaserAlign_X.Text);
+            xytOffset.Y = gDevice.LaserOffset.Y + Convert.ToDouble(txt_LaserAlign_Y.Text);
+            xytOffset.T = gDevice.LaserOffset.T + Convert.ToDouble(txt_LaserAlign_T.Text);
+
+            XY xyRotateRefPos = new XY();
+
+            if (gVis.OriginDir == eOriginDir.LeftTop)
+            {
+                xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
+                xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
+            }
+            else if (gVis.OriginDir == eOriginDir.LeftBottom)
+            {
+                xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
+                xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
+            }
+            else if (gVis.OriginDir == eOriginDir.RightTop)
+            {
+                xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
+                xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
+            }
+            else if (gVis.OriginDir == eOriginDir.RightBottom)
+            {
+                xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
+                xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
+            }
+
+            gMC.Laser.SendData(LaserCommand.MKMSTART, string.Format("1,{0:F3},{1:F3},{2:F3},{3:F3},{4:F3}",
+                xyRotateRefPos.X,
+                xyRotateRefPos.Y,
+                xytOffset.T,
+                xytOffset.X,
+                xytOffset.Y));
+        }
+        private void btn_MKSTOP_Click(object sender, EventArgs e)
+        {
+            gMC.Laser.SendData(LaserCommand.MKSTOP);
+        }
+
+        private void btn_MKOPEN_Click(object sender, EventArgs e)
+        {
+            gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
+        }
+
+        private void btn_PosMove_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (!gMC.HomeFinish)
+            {
+                gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "원점 복귀 해주세요..." : "Please Initialize...");
+                return;
+            }
+            if (gMC.CurrMode == CurrModeID.ID_ERROR)
+            {
+                gOP.SetReset();
+                return;
+            }
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gOP.SemiRunCheck(0)) return;
+            if (gOP.DoorOpen() || gOP.AxisMoving()) return;
+
+
+            switch (nIndex)
+            {
+                case 0: //Move to Mark Pos
+                    int nMenuUnitIndex = nSelUnit;
+                    if (nMenuUnitIndex == -1) return;
+
+                    int nSeqUnit = gData.DirectionPocketID(nMenuUnitIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
+
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox($"모듈 {nSeqUnit} 마킹 위치 이동 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Move to Module {nSeqUnit} Marking Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (gMsg.MsgOk)
+                    {
+                        if (gSeq.Laser.Interlock()) return;
+
+                        gSeq.Laser.CalcPos();
+
+                        gIO.O_PushBarDown = false;
+                        m_Time.Restart();
+
+                        while ((!gIO.I_PushBarUp || gIO.I_PushBarDown) && (m_Time.ElapsedMilliseconds < 3000))
+                        {
+                            Thread.Sleep(1);
+                        }
+
+                        if (gSeq.Shuttle.Interlock()) return;
+
+                        gIO.O_ShuttleAlignFwd = true;
+                        Thread.Sleep(500);
+
+                        gAxis.MoveAbs(AXIS.SHUTTLE_X, gSeq.Laser.xyPos[nMenuUnitIndex].X, 200, 200);
+                        gAxis.MoveAbs(AXIS.LASER_Y, gSeq.Laser.xyPos[nMenuUnitIndex].Y, 200, 200);
+                    }
+                    break;
+
+                case 1: //Move Tray ID Pos
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox($"트레이 바코드 리딩 위치 이동 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Move to Tray ID Reading Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (gMsg.MsgOk)
+                    {
+                        if (gSeq.Laser.Interlock()) return;
+
+                        gIO.O_PushBarDown = false;
+                        m_Time.Restart();
+
+                        while ((!gIO.I_PushBarUp || gIO.I_PushBarDown) && (m_Time.ElapsedMilliseconds < 3000))
+                        {
+                            Thread.Sleep(1);
+                        }
+
+                        if (gSeq.Shuttle.Interlock()) return;
+
+                        gIO.O_ShuttleAlignFwd = true;
+                        Thread.Sleep(500);
+
+                        gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXTrayID, 200, 200);
+                        gAxis.MoveAbs(AXIS.LASER_Y, gPos.LaserYTrayID, 200, 200);
+                    }
+                    break;
+
+                case 2: //Move Top Cam Pos
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox($"상부 카메라 검사 위치 이동 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Move to Top Camera Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (gMsg.MsgOk)
+                    {
+                        if (gSeq.Laser.Interlock()) return;
+
+                        gIO.O_PushBarDown = false;
+                        m_Time.Restart();
+
+                        while ((!gIO.I_PushBarUp || gIO.I_PushBarDown) && (m_Time.ElapsedMilliseconds < 3000))
+                        {
+                            Thread.Sleep(1);
+                        }
+
+
+                        if (gSeq.Shuttle.Interlock()) return;
+
+                        gIO.O_ShuttleAlignFwd = true;
+                        Thread.Sleep(500);
+
+                        gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXTopCam, 200, 200);
+                        gAxis.MoveAbs(AXIS.TOPCAM_Y, gPos.TopCamYFirst, 200, 200);
+                    }
+                    break;
+
+            }
+
+        }
+
+        private void btn_PosSet_Click(object sender, EventArgs e)
+        {
+            Button btnSender = (Button)sender;
+            string sBtnName = btnSender.Name.ToString();
+            int nIndex = Convert.ToInt32(sBtnName.Substring(sBtnName.Length - 1, 1));
+
+            if (!gMC.HomeFinish)
+            {
+                gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "원점 복귀 해주세요..." : "Please Initialize...");
+                return;
+            }
+
+            switch (nIndex)
+            {
+                case 0: //Set Mark Pos
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox("첫번째 마킹 위치로 설정 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Set 1st Marking Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gPos.ShuttleXMarking = gAxis.GetCPos(AXIS.SHUTTLE_X);
+                    gPos.LaserYMarking = gAxis.GetCPos(AXIS.LASER_Y);
+
+                    gFrm.Teach.txt_Pos_7.Text = gPos.ShuttleXMarking.ToString();
+                    gFrm.Teach.txt_Pos_12.Text = gPos.LaserYMarking.ToString();
+
+                    gFrm.Teach.SaveData();
+                    break;
+
+                case 1: //Set Tray Barcode
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox($"트레이 바코드 리딩 위치로 설정 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Set Tray ID Reading Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gPos.ShuttleXTrayID = gAxis.GetCPos(AXIS.SHUTTLE_X);
+                    gPos.LaserYTrayID = gAxis.GetCPos(AXIS.LASER_Y);
+
+                    gFrm.Teach.txt_Pos_6.Text = gPos.ShuttleXTrayID.ToString();
+                    gFrm.Teach.txt_Pos_13.Text = gPos.LaserYTrayID.ToString();
+
+                    gFrm.Teach.SaveData();
+                    break;
+
+
+                case 2: //Set Top Cam Pos
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox($"상부 카메라 검사 위치로 설정 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                    else
+                        gUtil.MsgBox($"Set Top Camera Position?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
+                    if (!gMsg.MsgOk) return;
+
+                    gPos.ShuttleXTopCam = gAxis.GetCPos(AXIS.SHUTTLE_X);
+                    gPos.TopCamYFirst = gAxis.GetCPos(AXIS.TOPCAM_Y);
+
+                    gFrm.Teach.txt_Pos_4.Text = gPos.ShuttleXTopCam.ToString();
+                    gFrm.Teach.txt_Pos_10.Text = gPos.TopCamYFirst.ToString();
+
+                    gFrm.Teach.SaveData();
+                    break;
+            }
+        }
+        public void ViewStrip()
+        {
+            try
+            {
+                short nIndex = 0;
+                float fUnitWidth = 0;
+                float fUnitHeight = 0;
+                float fXUnitGap = 0;
+                float fYUnitGap = 0;
+                float fXEmptyGap = 0;
+                float fYEmptyGap = 0;
+                float fXPoint = 0;
+                float fYPoint = 0;
+                float fXNum = 0;
+                float fYNum = 0;
+
+                fXNum = (float)gDevice.XTray;
+                fYNum = (float)gDevice.YTray;
+
+                string sMap = m_sTrayMap;
+
+                Bitmap oImage = new Bitmap(picStrip.Width, picStrip.Height);
+                Graphics Graphics = Graphics.FromImage(oImage);
+
+                fUnitWidth = (float)Math.Truncate(picStrip.Width / fXNum);
+                fXEmptyGap = (picStrip.Width % fXNum) / 2;
+
+                fXUnitGap = (float)(fUnitWidth * 0.1);
+                fUnitWidth = (float)(fUnitWidth - fXUnitGap);
+
+                fUnitHeight = (float)Math.Truncate(picStrip.Height / fYNum);
+                fYEmptyGap = (picStrip.Height % fYNum) / 2;
+
+                fYUnitGap = (float)(fUnitHeight * 0.1);
+                fUnitHeight = (float)(fUnitHeight - fYUnitGap);
+
+                nIndex = 0;
+
+                if (sMap == null || sMap == "")
+                {
+                    for (int i = 0; i < fXNum * fYNum; i++)
+                    {
+                        sMap = sMap + "2";
+                    }
+
+                    m_sTrayMap = sMap;
+                }
+
+                for (float fYUnit = 0; fYUnit < fYNum; fYUnit++)
+                {
+                    for (float fXUnit = 0; fXUnit < fXNum; fXUnit++)
+                    {
+                        fXPoint = fXEmptyGap + ((fUnitWidth + fXUnitGap) * fXUnit);
+                        fYPoint = fYEmptyGap + ((fUnitHeight + fYUnitGap) * fYUnit);
+
+                        Graphics.DrawRectangle(new Pen(Color.Black, 1), fXPoint, fYPoint, Convert.ToSingle(fUnitWidth), Convert.ToSingle(fUnitHeight));
+
+                        RectangleF rect = new RectangleF(Convert.ToSingle(fXPoint + 1), Convert.ToSingle(fYPoint + 1), Convert.ToSingle(fUnitWidth - 2), Convert.ToSingle(fUnitHeight - 2));
+
+                        if (sMap.Substring(nIndex, 1) == "0")
+                        {
+                            Brush bsh = new LinearGradientBrush(rect, Color.White, Color.White, LinearGradientMode.Horizontal);
+                            Graphics.FillRectangle(bsh, rect);
+                        }
+                        else if (sMap.Substring(nIndex, 1) == "1")
+                        {
+                            Brush bsh = new LinearGradientBrush(rect, Color.Yellow, Color.Yellow, LinearGradientMode.Horizontal);
+                            Graphics.FillRectangle(bsh, rect);
+                        }
+
+                        int nSeqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
+                        Graphics.DrawString(nSeqUnit.ToString(), new Font("tahoma", 8.5F), Brushes.Blue, (fXPoint + 1), (fYPoint + 1));
+
+                        m_UnitArea[nIndex].x1 = fXPoint;
+                        m_UnitArea[nIndex].x2 = fXPoint + fUnitWidth;
+                        m_UnitArea[nIndex].y1 = fYPoint;
+                        m_UnitArea[nIndex].y2 = fYPoint + fUnitHeight;
+
+                        nIndex++;
+                    }
+                }
+                picStrip.Image = oImage;
+                picStrip.Refresh();
+            }
+            catch
+            {
+
+            }
+        }
+
+
+        private void btn_AllOff_Click(object sender, EventArgs e)
+        {
+            gVis.LightCtrl[0].SetAllOff();
+            gVis.LightCtrl[1].SetAllOff();
+        }
+
+        public void SetMapData()
+        {
+            try
+            {
+                int nXNum = 0;
+                int nYNum = 0;
+
+                nXNum = (int)gDevice.XTray;
+                nYNum = (int)gDevice.YTray;
+
+                if (m_sTrayMap == null || m_sTrayMap == "")
+                {
+                    for (int i = 0; i < nXNum * nYNum; i++)
+                    {
+                        m_sTrayMap += "0";
+                        m_UnitArea[i].Index = i;
+                    }
+                }
+
+                ViewStrip();
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void picStrip_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
+            if (gManu.MarkingTest) return;
+
+            int nUnitIndex = -1;
+            nSelUnit = -1;
+
+            int nXNum = 0;
+            int nYNum = 0;
+
+            nXNum = (int)gDevice.XTray;
+            nYNum = (int)gDevice.YTray;
+
+            for (int i = 0; i < nXNum * nYNum; i++)
+            {
+                if ((e.X >= m_UnitArea[i].x1 && e.X <= m_UnitArea[i].x2) && (e.Y >= m_UnitArea[i].y1 && e.Y <= m_UnitArea[i].y2))
+                {
+                    nUnitIndex = m_UnitArea[i].Index;
+                    nSelUnit = nUnitIndex;
+                }
+            }
+
+            if (nUnitIndex == -1) return;
+
+            m_sTrayMap = string.Empty;
+
+            for (int i = 0; i < nXNum * nYNum; i++)
+            {
+                m_sTrayMap += "0";
+                m_UnitArea[i].Index = i;
+            }
+
+            m_sTrayMap = gData.UpdateMapData(m_sTrayMap, nUnitIndex, "1");
+
+            SetMapData();
+        }
+        private void Label_Paint(object sender, PaintEventArgs e)
+        {
+            Brush bshFore;
+            Brush bshBack;
+            Label m_Sender = (Label)sender;
+            Rectangle rect = new Rectangle(0, 0, m_Sender.Width, m_Sender.Height);
+
+            bshBack = new LinearGradientBrush(rect, Color.DimGray, Color.Black, LinearGradientMode.Horizontal);
+            bshFore = Brushes.White;
+
+            e.Graphics.FillRectangle(bshBack, rect);
+
+            e.Graphics.DrawRectangle(new Pen(Color.White, 1), 0, 0, m_Sender.Width - 1, m_Sender.Height - 1);
+
+            StringFormat sf = new StringFormat();
+            sf.Alignment = StringAlignment.Center;
+            sf.LineAlignment = StringAlignment.Center;
+            e.Graphics.DrawString(m_Sender.Text, m_Sender.Font, bshFore, rect, sf);
+        }
+        public void LoadLanguage(eLanguage nLanguage = 0)
+        {
+            string FilePath = gDir.Language + @"\CamView";
+
+            if (gMC.Language == eLanguage.English)
+                FilePath += "_Eng.dat";
+
+            if (!System.IO.File.Exists(FilePath)) return;
+
+            StringBuilder sParamsString = new StringBuilder(80);
+
+            try
+            {
+                for (int i = 0; i < lbl.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", lbl[i].Name.ToString(), lbl[i].Text, sParamsString, 80, FilePath);
+                    lbl[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < btn.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", btn[i].Name.ToString(), btn[i].Text, sParamsString, 80, FilePath);
+                    btn[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < rdo.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", rdo[i].Name.ToString(), rdo[i].Text, sParamsString, 80, FilePath);
+                    rdo[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < tp.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", tp[i].Name.ToString(), tp[i].Text, sParamsString, 80, FilePath);
+                    tp[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < gb.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", gb[i].Name.ToString(), "", sParamsString, 80, FilePath);
+                    gb[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+        }
+
+        public void SaveLanguage(eLanguage nLanguage = 0)
+        {
+            string FilePath = gDir.Language + "CamView";
+
+            if (gMC.Language == eLanguage.English)
+                FilePath += "_Eng.dat";
+
+            try
+            {
+                for (int i = 0; i < lbl.Length; i++)
+                {
+                    gData.WritePrivateProfileString("Language File", lbl[i].Name.ToString(), lbl[i].Text, FilePath);
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < btn.Length; i++)
+                {
+                    gData.WritePrivateProfileString("Language File", btn[i].Name.ToString(), btn[i].Text, FilePath);
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < rdo.Length; i++)
+                {
+                    gData.WritePrivateProfileString("Language File", rdo[i].Name.ToString(), rdo[i].Text, FilePath);
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < tp.Length; i++)
+                {
+                    gData.WritePrivateProfileString("Language File", tp[i].Name.ToString(), tp[i].Text, FilePath);
+                }
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void cob_OriginDir_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cob_OriginDir.SelectedIndex == (int)eOriginDir.LeftTop)
+            {
+                lbl_L.Text = "X1";
+                lbl_T.Text = "Y1";
+                lbl_R.Text = "X2";
+                lbl_B.Text = "Y2";
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightTop)
+            {
+                lbl_L.Text = "X2";
+                lbl_T.Text = "Y1";
+                lbl_R.Text = "X1";
+                lbl_B.Text = "Y2";
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.LeftBottom)
+            {
+                lbl_L.Text = "X1";
+                lbl_T.Text = "Y2";
+                lbl_R.Text = "X2";
+                lbl_B.Text = "Y1";
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightBottom)
+            {
+                lbl_L.Text = "X2";
+                lbl_T.Text = "Y2";
+                lbl_R.Text = "X1";
+                lbl_B.Text = "Y1";
+            }
+        }
+
+        private void rdo_RefModel_0_CheckedChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            LoadData();
+        }
+    }
+}

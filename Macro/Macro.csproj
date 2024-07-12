@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6508C4CD-297C-4B44-9737-52CA91143F36}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Macro</RootNamespace>
+    <AssemblyName>Macro</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationIcon>Logo.ico</ApplicationIcon>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;WIN64</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;WIN64</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Remote|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\..\..\..\MacroMachine\LGIT_TrayMarking\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Remote|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\..\..\..\MacroMachine\LGIT_TrayMarking\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WIN64</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Basler.Pylon, Version=1.1.0.0, Culture=neutral, PublicKeyToken=e389355f398382ab, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Basler.Pylon.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Blob, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.Blob.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Caliper, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.Caliper.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Core, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.Dimensioning, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.Dimensioning.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ID, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.ID.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ImageFile, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.ImageFile.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ImageProcessing, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.ImageProcessing.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.PMAlign, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.PMAlign.dll</HintPath>
+    </Reference>
+    <Reference Include="Cognex.VisionPro.ToolGroup, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Cognex.VisionPro.ToolGroup.dll</HintPath>
+    </Reference>
+    <Reference Include="Macro.DrawDisplay">
+      <HintPath>..\..\..\..\..\..\Dll_Util Program\DrawDisplay\DrawDisplay Ver.1.0.3\bin\Macro.DrawDisplay.dll</HintPath>
+    </Reference>
+    <Reference Include="Macro.SocketControl">
+      <HintPath>..\..\..\..\..\..\Dll_Util Program\SocketControl\SocketControl\bin\Macro.SocketControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Design" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class\AxisIO\BoardInfo.cs" />
+    <Compile Include="Class\Camera\CameraControl.cs" />
+    <Compile Include="Class\Common.cs" />
+    <Compile Include="Class\Error.cs" />
+    <Compile Include="Class\AxisIO\IO.cs" />
+    <Compile Include="Class\LogManager.cs" />
+    <Compile Include="Class\LogStandardization.cs" />
+    <Compile Include="Class\MarkedData.cs" />
+    <Compile Include="Class\MotionBoard\Ajin.cs" />
+    <Compile Include="Class\MotionBoard\AlphaMotion_MotionComposer.cs" />
+    <Compile Include="Class\MotionBoard\AlphaMotion_MotionNet.cs" />
+    <Compile Include="Class\MotionBoard\AlphaMotion_MotionPro.cs" />
+    <Compile Include="Class\MotionBoard\Paix.cs" />
+    <Compile Include="Class\Sequence\SeqLaser.cs" />
+    <Compile Include="Class\Sequence\ISequenceDeclare.cs" />
+    <Compile Include="Class\Sequence\SeqUnloader.cs" />
+    <Compile Include="Class\Sequence\SeqLoader.cs" />
+    <Compile Include="Class\Sequence\SeqShuttle.cs" />
+    <Compile Include="Class\Sequence\SeqManual.cs" />
+    <Compile Include="Class\OP.cs" />
+    <Compile Include="Class\Data.cs" />
+    <Compile Include="Class\AxisIO\Axis.cs" />
+    <Compile Include="Class\Process.cs" />
+    <Compile Include="Class\TowerLamp.cs" />
+    <Compile Include="Class\Util.cs" />
+    <Compile Include="Class\Scan.cs" />
+    <Compile Include="Class\Camera\BaslerCamera.cs" />
+    <Compile Include="Class\Vision\CamView.cs" />
+    <Compile Include="Class\Vision\Cognex.cs" />
+    <Compile Include="Class\Vision\IVisionLibrary.cs" />
+    <Compile Include="Class\Vision\LightController.cs" />
+    <Compile Include="Class\Vision\VisionProcessCtrl.cs" />
+    <Compile Include="Form\frmAxisSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmAxisSetting.Designer.cs">
+      <DependentUpon>frmAxisSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmAxisTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmAxisTest.Designer.cs">
+      <DependentUpon>frmAxisTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmCamView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmCamView.designer.cs">
+      <DependentUpon>frmCamView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmIdleReason.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmIdleReason.designer.cs">
+      <DependentUpon>frmIdleReason.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmIdleReasonNew.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmIdleReasonNew.designer.cs">
+      <DependentUpon>frmIdleReasonNew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmJob.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmJob.designer.cs">
+      <DependentUpon>frmJob.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmKeyboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmKeyboard.Designer.cs">
+      <DependentUpon>frmKeyboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmLoading.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmLoading.designer.cs">
+      <DependentUpon>frmLoading.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmManualInput.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmManualInput.designer.cs">
+      <DependentUpon>frmManualInput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmServerMsg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmServerMsg.designer.cs">
+      <DependentUpon>frmServerMsg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\mdiFrame.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\mdiFrame.Designer.cs">
+      <DependentUpon>mdiFrame.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Class\Program.cs" />
+    <Compile Include="Form\frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmMsg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmMsg.Designer.cs">
+      <DependentUpon>frmMsg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmUser.Designer.cs">
+      <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmIO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmIO.Designer.cs">
+      <DependentUpon>frmIO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmErrorEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmErrorEdit.Designer.cs">
+      <DependentUpon>frmErrorEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmHistory.Designer.cs">
+      <DependentUpon>frmHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmIOTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmIOTest.Designer.cs">
+      <DependentUpon>frmIOTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmIOEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmIOEdit.Designer.cs">
+      <DependentUpon>frmIOEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmDummy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmDummy.Designer.cs">
+      <DependentUpon>frmDummy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmError.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmError.designer.cs">
+      <DependentUpon>frmError.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmConfig.designer.cs">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmKeypad.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmKeypad.Designer.cs">
+      <DependentUpon>frmKeypad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\frmTeach.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmTeach.designer.cs">
+      <DependentUpon>frmTeach.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Class\Laser\LaserControl.cs" />
+    <Compile Include="Class\Laser\Laser_Rayxion.cs" />
+    <Compile Include="Class\MES\MES.cs" />
+    <Compile Include="Class\MES\MESDefine.cs" />
+    <Compile Include="Class\BCR\HandBarcode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Class\zRevision.cs" />
+    <Compile Include="Class\SingletonBase.cs" />
+    <EmbeddedResource Include="Form\frmAxisSetting.resx">
+      <DependentUpon>frmAxisSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmAxisTest.resx">
+      <DependentUpon>frmAxisTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmCamView.resx">
+      <DependentUpon>frmCamView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmErrorEdit.resx">
+      <DependentUpon>frmErrorEdit.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmHistory.resx">
+      <DependentUpon>frmHistory.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmIdleReason.resx">
+      <DependentUpon>frmIdleReason.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmIdleReasonNew.resx">
+      <DependentUpon>frmIdleReasonNew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmIO.resx">
+      <DependentUpon>frmIO.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmIOEdit.resx">
+      <DependentUpon>frmIOEdit.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmIOTest.resx">
+      <DependentUpon>frmIOTest.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmJob.resx">
+      <DependentUpon>frmJob.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmKeyboard.resx">
+      <DependentUpon>frmKeyboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmLoading.resx">
+      <DependentUpon>frmLoading.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmManualInput.resx">
+      <DependentUpon>frmManualInput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmMsg.resx">
+      <DependentUpon>frmMsg.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmServerMsg.resx">
+      <DependentUpon>frmServerMsg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmUser.resx">
+      <DependentUpon>frmUser.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\mdiFrame.resx">
+      <DependentUpon>mdiFrame.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmDummy.resx">
+      <DependentUpon>frmDummy.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmError.resx">
+      <DependentUpon>frmError.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmConfig.resx">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmKeypad.resx">
+      <DependentUpon>frmKeypad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmTeach.resx">
+      <DependentUpon>frmTeach.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0%28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0%28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Logo.ico" />
+    <None Include="Resources\Spin.jpg" />
+    <None Include="Resources\Blue_Cw %281_3%29.png" />
+    <None Include="Resources\Blue_Cw %281_2%29.png" />
+    <None Include="Resources\Front.png" />
+    <None Include="Resources\Up.png" />
+    <None Include="Resources\Right.png" />
+    <None Include="Resources\Rear.png" />
+    <None Include="Resources\Left.png" />
+    <None Include="Resources\Down.png" />
+    <None Include="Resources\cw.png" />
+    <None Include="Resources\Ccw.png" />
+    <None Include="Resources\spinner.gif" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if $(ConfigurationName)==Release call "$(SolutionDir)\ConfuserEx\AutoObfuscator.exe" "$(SolutionDir),$(TargetDir),$(TargetFileName)"
+if $(ConfigurationName)==Remote call xcopy D:\MacroMachine\LGIT_TrayMarking\Macro.exe \\192.168.123.123\MacroMachine\LGIT_TrayMarking\Macro.exe /d /e /y /i</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

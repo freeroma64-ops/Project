@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="In_DataView.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="In_DataView.Size" type="System.Drawing.Size, System.Drawing">
+    <value>626, 757</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="In_DataView.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;In_DataView.Name" xml:space="preserve">
+    <value>In_DataView</value>
+  </data>
+  <data name="&gt;&gt;In_DataView.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;In_DataView.Parent" xml:space="preserve">
+    <value>IO_INPUT</value>
+  </data>
+  <data name="&gt;&gt;In_DataView.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="IO_INPUT.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 34</value>
+  </data>
+  <data name="IO_INPUT.Size" type="System.Drawing.Size, System.Drawing">
+    <value>628, 759</value>
+  </data>
+  <data name="IO_INPUT.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="IO_INPUT.Text" xml:space="preserve">
+    <value>INPUT LIST</value>
+  </data>
+  <data name="&gt;&gt;IO_INPUT.Name" xml:space="preserve">
+    <value>IO_INPUT</value>
+  </data>
+  <data name="&gt;&gt;IO_INPUT.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;IO_INPUT.Parent" xml:space="preserve">
+    <value>Tab_Input</value>
+  </data>
+  <data name="&gt;&gt;IO_INPUT.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Tab_Input.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="Tab_Input.ItemSize" type="System.Drawing.Size, System.Drawing">
+    <value>200, 30</value>
+  </data>
+  <data name="Tab_Input.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 4</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="Tab_Input.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>1, 1, 1, 1</value>
+  </data>
+  <data name="Tab_Input.Size" type="System.Drawing.Size, System.Drawing">
+    <value>636, 797</value>
+  </data>
+  <data name="Tab_Input.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;Tab_Input.Name" xml:space="preserve">
+    <value>Tab_Input</value>
+  </data>
+  <data name="&gt;&gt;Tab_Input.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Tab_Input.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Tab_Input.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="Out_DataView_0.Location" type="System.Drawing.Point, System.Drawing">
+    <value>-1, 0</value>
+  </data>
+  <data name="Out_DataView_0.Size" type="System.Drawing.Size, System.Drawing">
+    <value>627, 757</value>
+  </data>
+  <data name="Out_DataView_0.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;Out_DataView_0.Name" xml:space="preserve">
+    <value>Out_DataView_0</value>
+  </data>
+  <data name="&gt;&gt;Out_DataView_0.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Out_DataView_0.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;Out_DataView_0.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btn_Test.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_Test.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="btn_Test.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        B+mQh+UU8LOOAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="btn_Test.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="btn_Test.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btn_Test.Location" type="System.Drawing.Point, System.Drawing">
+    <value>149, 5</value>
+  </data>
+  <data name="btn_Test.Size" type="System.Drawing.Size, System.Drawing">
+    <value>134, 60</value>
+  </data>
+  <data name="btn_Test.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="btn_Test.Text" xml:space="preserve">
+    <value>I/O 반복</value>
+  </data>
+  <data name="btn_Test.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;btn_Test.Name" xml:space="preserve">
+    <value>btn_Test</value>
+  </data>
+  <data name="&gt;&gt;btn_Test.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_Test.Parent" xml:space="preserve">
+    <value>Pan_Bar</value>
+  </data>
+  <data name="&gt;&gt;btn_Test.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btn_Edit.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_Edit.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="btn_Edit.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAABbRJREFUWEe9
+        l2lMVGcYhe/f/u0PrTU1XdJqLYuoqKOCoLiAw6KCIqCgICJBWQQKsgoCIqCyKGqb2lZMxKY6torW2lJE
+        qgYUBBTEC4Ls6xhoIRXp6fd+840MqOOC9iQnefPe853ncm+4yUi6ijulnhOVq/4+9Li6IiRHXRuao5bf
+        hHkX64xk3fE/qucI3EjF/qBWeR7uxvqDPXDPfjumbi/GiGEsgdUo+mSPyi2zi4W6seHQ2zUx3LK6EJ3b
+        o7mJqNwehUd2J9wPdMFD2CW9E7bJ7a/lFantT3rI67M64Zo5sp/PjBl5skchheZ057hmdLAlhTrhtLcd
+        yWce4nXVN/AYDiltvMslvQNO+9qx40QPVqa2wXn/MMeNMUMYW9p2tKvSJaONPRYWSG+D/7edOF7YK+pe
+        Xb0DQ7Db0wLHva3Y8nWn2GqUeLqb3VwLZxHT75uuSomFatemt8Itsw3WSc0iCsza0QjrxOZXtm1yMxzT
+        WuDzVYdoGqmEU13s5lpATF/GlnyOdMhr97XAdX8rlsY3iRj4TLtX9aqUZmw+3CZani375CY4s5sgtuR1
+        qF1es7eZvZ8WLI5rFBHwmXavYoc9TfA+1Coanq+s82qeJba08WCbvDqVwdKaYBVbLyLgM+1e1va7H2BT
+        9vAT1Kfv8tWwS2oAsSWPrBbZMbUBTmkNsIypExHwmXYvY9uk+/A8MPz09Okv9l+iTKhnr6oe7owtrcto
+        llcl18MppQEWUbUiBj7T7kVWJtzHhswH4pR+EXxZXB1W7mY3wJjEllz2NcordtexRR3MI2pEFHymnT7b
+        xMnwyGgQJ/Srr38Ii2PuwT5Rc5aYxJbWpD2Q7RNr4ZBUh/nhd0UcfKbd86yMr4V7xn2R1i/6OC2MqoHt
+        Lg2HTExiS0576mX7XffgkCBjXmiVOAI+0+55NgsbzuoTPXbLiGoo4zQMrYnpyNjSyqQ62TbuLuzia6AI
+        vi2Ogc+0G22b2LtYEHYHFuFVyL3SJdLPVl//Y5at4mdG9xCT2JL9LlleHlsF5c5qzA6qEEfBZ9rpell0
+        FVxTatDc/Q8rrYbJtnKcvPzsm+gbGIR5WCU/M7qHTExiS8qdNbJ19G3YxNzBTP9b4jj4TDtdm4VU4EKJ
+        WiSGYLWjEkZ+pcgtGPnN7+0fxPzgciyJvA3F9lvco7uISWzJOrpKXhpRgWWRlZjOyrSimXa6pt2jwSGR
+        IP2LhWHlMPC5gRMFmm9/X/8jzA0sg1V4BWYHlKL370FumnW7iElsif0V8pKwMiwJL8M0n2JeQqKZdlov
+        Ci2FdWS5uDpSFqFlMPEtQdCRWiwILuXZF/URk9iSRegteVHoTSxkhww2XRdx8Jl2Ws8LKEHEUVlcfVoK
+        /2LMD7wBy2BN14v6iElsySzwpmy5vRiW20swdWORiIPPtNPa1Pcajl1qEVdHqrj6IWb7XYdFkKZHa319
+        xCS2pNhaLJsHXIN5wHV85n5ZxMFn2mlt4l2EvGua99zYPoBTha0IPFAFI68i5isw89d06FpfHzGJLZn6
+        XJXnbf0Tc5k/cc0XcfCZdro28ryMT9flY4p7AQzZPGNzIRR+RU/ltNbXR0zTLVdlaZpXoazYUgCFTwE+
+        Wn1RxMFn2o3FevsYk9iSgccftbO8f4epdz4mOZ4XceCdRSpMWpU3JlOHVh86XeAMrYlpxNjSFLffKmd6
+        /gqy8fpfYBd2BUFZwx+kserL7ArM8LwEE4+LnKFrYksfO13Mmc4uThOe7JwH25BCcXzs8k0t5p3afq2J
+        SWxpgu15haFbHozXXYCxm8ZTnc9hvI0K42xOj8njmSevPvek94kZi5jv2+Up+K+jCcpzKmO3szB0zftf
+        TKz3GJPDtRpv/bPq8zU/wdDlLAzWnsUXb9jUSd3EGMdYAjtS71qdUYxbqjo2cbmqYqJSVfuBUiW/CVMX
+        dVL3u1YqzWPnkqT/AMBKWh2RDQ8uAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="btn_Edit.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="btn_Edit.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btn_Edit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 5</value>
+  </data>
+  <data name="btn_Edit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>134, 60</value>
+  </data>
+  <data name="btn_Edit.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="btn_Edit.Text" xml:space="preserve">
+    <value>수정</value>
+  </data>
+  <data name="btn_Edit.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;btn_Edit.Name" xml:space="preserve">
+    <value>btn_Edit</value>
+  </data>
+  <data name="&gt;&gt;btn_Edit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_Edit.Parent" xml:space="preserve">
+    <value>Pan_Bar</value>
+  </data>
+  <data name="&gt;&gt;btn_Edit.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btn_Return.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_Return.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="btn_Return.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        zVdhu+3WEPIvYpsj1akC9R0AAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btn_Return.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="btn_Return.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btn_Return.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1116, 5</value>
+  </data>
+  <data name="btn_Return.Size" type="System.Drawing.Size, System.Drawing">
+    <value>134, 60</value>
+  </data>
+  <data name="btn_Return.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="btn_Return.Text" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="btn_Return.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>BottomCenter</value>
+  </data>
+  <data name="&gt;&gt;btn_Return.Name" xml:space="preserve">
+    <value>btn_Return</value>
+  </data>
+  <data name="&gt;&gt;btn_Return.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btn_Return.Parent" xml:space="preserve">
+    <value>Pan_Bar</value>
+  </data>
+  <data name="&gt;&gt;btn_Return.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="Pan_Bar.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="Pan_Bar.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 804</value>
+  </data>
+  <data name="Pan_Bar.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1274, 72</value>
+  </data>
+  <data name="Pan_Bar.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="&gt;&gt;Pan_Bar.Name" xml:space="preserve">
+    <value>Pan_Bar</value>
+  </data>
+  <data name="&gt;&gt;Pan_Bar.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Pan_Bar.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Pan_Bar.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <metadata name="Timer_Scan.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 34</value>
+  </data>
+  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>628, 759</value>
+  </data>
+  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>OUTPUT LIST</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
+    <value>Tab_Output</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="Tab_Output.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="Tab_Output.ItemSize" type="System.Drawing.Size, System.Drawing">
+    <value>200, 30</value>
+  </data>
+  <data name="Tab_Output.Location" type="System.Drawing.Point, System.Drawing">
+    <value>637, 4</value>
+  </data>
+  <data name="Tab_Output.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>1, 1, 1, 1</value>
+  </data>
+  <data name="Tab_Output.Size" type="System.Drawing.Size, System.Drawing">
+    <value>636, 797</value>
+  </data>
+  <data name="Tab_Output.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;Tab_Output.Name" xml:space="preserve">
+    <value>Tab_Output</value>
+  </data>
+  <data name="&gt;&gt;Tab_Output.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;Tab_Output.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;Tab_Output.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>50</value>
+  </metadata>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>1274, 876</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>Manual</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>frmIO</value>
+  </data>
+  <data name="&gt;&gt;Timer_Scan.Name" xml:space="preserve">
+    <value>Timer_Scan</value>
+  </data>
+  <data name="&gt;&gt;Timer_Scan.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Timer, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmIO</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+</root>
