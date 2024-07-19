@@ -58,7 +58,7 @@ namespace Macro
                 byte[] _ReceiveData = new byte[BytesTotal];
                 sck_Laser.GetData(ref _ReceiveData);
 
-                gLog.SaveLog(string.Format("[Rayxion Laser] Received   ID : {0}  Data : {1}", nID, Encoding.Default.GetString(_ReceiveData)));
+                gData.SaveLog(string.Format("[Rayxion Laser] Received   ID : {0}  Data : {1}", nID, Encoding.Default.GetString(_ReceiveData)));
 
                 if (BytesTotal >= 2)
                 {
@@ -113,12 +113,12 @@ namespace Macro
                 sck_Laser.SendData(sSendData);
                 //Application.DoEvents();
 
-                gLog.SaveLog(string.Format("[Rayxion Laser] Send   ID : {0}  Data : {1}", nID, sSendData));
+                gData.SaveLog(string.Format("[Rayxion Laser] Send   ID : {0}  Data : {1}", nID, sSendData));
                 return true;
             }
             catch
             {
-                gLog.SaveLog(string.Format("[Rayxion Laser] Send  Fail  ID : {0}  Data : {1}", nID, sSendData));
+                gData.SaveLog(string.Format("[Rayxion Laser] Send  Fail  ID : {0}  Data : {1}", nID, sSendData));
                 return false;
             }
         }

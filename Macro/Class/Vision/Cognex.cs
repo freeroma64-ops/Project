@@ -77,7 +77,7 @@ namespace Macro
                     Debug.WriteLine("Cognex License Check {0} ", Feature);
                     if (Feature.ToString() == "VxBarCode")
                     {
-                        gLog.SaveLog("Cognex License OK");
+                        gData.SaveLog("Cognex License OK");
                         return true;
                     }
                 }

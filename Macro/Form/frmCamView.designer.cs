@@ -227,6 +227,7 @@
             this.tabPage_Teach_1 = new System.Windows.Forms.TabPage();
             this.tab_Jog = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.label25 = new System.Windows.Forms.Label();
             this.lbl_APos_LASER_Y = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.btn_LASER_Y_Jog_0 = new System.Windows.Forms.Button();
@@ -253,6 +254,7 @@
             this.btn_PosMove_2 = new System.Windows.Forms.Button();
             this.btn_PosSet_2 = new System.Windows.Forms.Button();
             this.pan_Pos_Marking = new System.Windows.Forms.Panel();
+            this.btn_PosMove_3 = new System.Windows.Forms.Button();
             this.btn_PosMove_1 = new System.Windows.Forms.Button();
             this.btn_PosMove_0 = new System.Windows.Forms.Button();
             this.btn_PosSet_1 = new System.Windows.Forms.Button();
@@ -278,7 +280,6 @@
             this.HScroll_Light_1 = new System.Windows.Forms.HScrollBar();
             this.txt_Light_1 = new System.Windows.Forms.TextBox();
             this.btn_AllOff = new System.Windows.Forms.Button();
-            this.label25 = new System.Windows.Forms.Label();
             this.tab_TopInspection.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.GroupBox3.SuspendLayout();
@@ -3093,6 +3094,18 @@
             this.tabPage3.TabIndex = 4;
             this.tabPage3.Text = "축 조그 이동";
             // 
+            // label25
+            // 
+            this.label25.AutoSize = true;
+            this.label25.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.label25.ForeColor = System.Drawing.Color.White;
+            this.label25.Location = new System.Drawing.Point(1, 343);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(153, 34);
+            this.label25.TabIndex = 1691;
+            this.label25.Text = "※ 위치 값을 클릭 시 \r\n상대 값으로 변경 됩니다.";
+            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // lbl_APos_LASER_Y
             // 
             this.lbl_APos_LASER_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
@@ -3416,7 +3429,7 @@
             this.btn_PosSet_2.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_PosSet_2.ForeColor = System.Drawing.Color.White;
             this.btn_PosSet_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_PosSet_2.Location = new System.Drawing.Point(2, 65);
+            this.btn_PosSet_2.Location = new System.Drawing.Point(2, 61);
             this.btn_PosSet_2.Name = "btn_PosSet_2";
             this.btn_PosSet_2.Size = new System.Drawing.Size(150, 44);
             this.btn_PosSet_2.TabIndex = 1799;
@@ -3427,6 +3440,7 @@
             // 
             // pan_Pos_Marking
             // 
+            this.pan_Pos_Marking.Controls.Add(this.btn_PosMove_3);
             this.pan_Pos_Marking.Controls.Add(this.btn_PosMove_1);
             this.pan_Pos_Marking.Controls.Add(this.btn_PosMove_0);
             this.pan_Pos_Marking.Controls.Add(this.btn_PosSet_1);
@@ -3436,6 +3450,23 @@
             this.pan_Pos_Marking.Size = new System.Drawing.Size(161, 283);
             this.pan_Pos_Marking.TabIndex = 1800;
             // 
+            // btn_PosMove_3
+            // 
+            this.btn_PosMove_3.BackColor = System.Drawing.Color.Gray;
+            this.btn_PosMove_3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_PosMove_3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PosMove_3.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.btn_PosMove_3.ForeColor = System.Drawing.Color.White;
+            this.btn_PosMove_3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_PosMove_3.Location = new System.Drawing.Point(8, 119);
+            this.btn_PosMove_3.Name = "btn_PosMove_3";
+            this.btn_PosMove_3.Size = new System.Drawing.Size(148, 44);
+            this.btn_PosMove_3.TabIndex = 1799;
+            this.btn_PosMove_3.Text = "누름바 상승/하강";
+            this.btn_PosMove_3.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btn_PosMove_3.UseVisualStyleBackColor = false;
+            this.btn_PosMove_3.Click += new System.EventHandler(this.btn_PosMove_Click);
+            // 
             // btn_PosMove_1
             // 
             this.btn_PosMove_1.BackColor = System.Drawing.Color.Gray;
@@ -3444,7 +3475,7 @@
             this.btn_PosMove_1.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_PosMove_1.ForeColor = System.Drawing.Color.White;
             this.btn_PosMove_1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_PosMove_1.Location = new System.Drawing.Point(8, 162);
+            this.btn_PosMove_1.Location = new System.Drawing.Point(8, 177);
             this.btn_PosMove_1.Name = "btn_PosMove_1";
             this.btn_PosMove_1.Size = new System.Drawing.Size(148, 44);
             this.btn_PosMove_1.TabIndex = 1798;
@@ -3478,7 +3509,7 @@
             this.btn_PosSet_1.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_PosSet_1.ForeColor = System.Drawing.Color.White;
             this.btn_PosSet_1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_PosSet_1.Location = new System.Drawing.Point(8, 226);
+            this.btn_PosSet_1.Location = new System.Drawing.Point(8, 234);
             this.btn_PosSet_1.Name = "btn_PosSet_1";
             this.btn_PosSet_1.Size = new System.Drawing.Size(148, 44);
             this.btn_PosSet_1.TabIndex = 1795;
@@ -3495,7 +3526,7 @@
             this.btn_PosSet_0.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_PosSet_0.ForeColor = System.Drawing.Color.White;
             this.btn_PosSet_0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_PosSet_0.Location = new System.Drawing.Point(8, 65);
+            this.btn_PosSet_0.Location = new System.Drawing.Point(8, 61);
             this.btn_PosSet_0.Name = "btn_PosSet_0";
             this.btn_PosSet_0.Size = new System.Drawing.Size(148, 44);
             this.btn_PosSet_0.TabIndex = 1795;
@@ -3780,18 +3811,6 @@
             this.btn_AllOff.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btn_AllOff.UseVisualStyleBackColor = false;
             this.btn_AllOff.Click += new System.EventHandler(this.btn_AllOff_Click);
-            // 
-            // label25
-            // 
-            this.label25.AutoSize = true;
-            this.label25.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label25.ForeColor = System.Drawing.Color.White;
-            this.label25.Location = new System.Drawing.Point(1, 343);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(153, 34);
-            this.label25.TabIndex = 1691;
-            this.label25.Text = "※ 위치 값을 클릭 시 \r\n상대 값으로 변경 됩니다.";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // frmCamView
             // 
@@ -4125,5 +4144,6 @@
         public System.Windows.Forms.Label label27;
         public System.Windows.Forms.Label lbl_IntersectPointDist;
         public System.Windows.Forms.Label label25;
+        public System.Windows.Forms.Button btn_PosMove_3;
     }
 }

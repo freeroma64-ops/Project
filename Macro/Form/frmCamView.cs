@@ -33,7 +33,7 @@ namespace Macro
         int nSelUnit;
         AreaIndex[] m_UnitArea = new AreaIndex[300];
         public string m_sTrayMap;
-        VisionProcessCtrl gVPC = VisionProcessCtrl.Instance;
+        VisionProcessCtrl m_VPC = VisionProcessCtrl.Instance;
         Label[] lbl;
         Button[] btn;
         RadioButton[] rdo;
@@ -148,7 +148,7 @@ namespace Macro
             lbl_IntersectPointDist.Text = Math.Sqrt(Math.Pow(gDevice.XSize, 2) + Math.Pow(gDevice.YSize, 2)).ToString("F3");
 
             m_bLive = true;
-            gLog.SaveLog("[Window] Camera Window");
+            gData.SaveLog("[Window] Camera Window");
         }
 
         public void FormClose()
@@ -224,9 +224,9 @@ namespace Macro
         {
             try
             {
-                gVPC.Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                m_VPC.Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
 
-                gFrm.CamView.m_CamView[nCamID].BitmapImage = gVPC.Cognex[nCamID].GetBitmapImage();
+                gFrm.CamView.m_CamView[nCamID].BitmapImage = m_VPC.Cognex[nCamID].GetBitmapImage();
                 gFrm.CamView.m_CamView[nCamID].Update();
             }
             catch
@@ -239,8 +239,8 @@ namespace Macro
         {
             m_bLive = false;
             Thread.Sleep(100);
-            gVPC.Cognex[nCamID].LoadImage(sPath);
-            gFrm.CamView.m_CamView[nCamID].BitmapImage = gVPC.Cognex[nCamID].GetBitmapImage();
+            m_VPC.Cognex[nCamID].LoadImage(sPath);
+            gFrm.CamView.m_CamView[nCamID].BitmapImage = m_VPC.Cognex[nCamID].GetBitmapImage();
             m_CamView[nCamID].Update();
 
             m_bImageLoad = true;
@@ -249,7 +249,7 @@ namespace Macro
 
         public void CamView_SaveImage(DrawDisplay sender, string sPath)
         {
-            gVPC.Cognex[nCamID].SaveImage(sPath);
+            m_VPC.Cognex[nCamID].SaveImage(sPath);
         }
 
         private void btn_Return_Click(object sender, EventArgs e)
@@ -568,9 +568,9 @@ namespace Macro
 
                     pic_Model.Image = null;
 
-                    if (gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID) != null)
+                    if (m_VPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID) != null)
                     {
-                        Bitmap t = gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
+                        Bitmap t = m_VPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
                         Bitmap zoom = new Bitmap(t, pic_Model.Width, pic_Model.Height);
 
                         pic_Model.Image = zoom;
@@ -735,7 +735,7 @@ namespace Macro
             {
                 int nLineID = 0;
                 string sCamInfo = $"Cam {nCamID}";
-                if (gVis.TeachInfo[nCamID].ExposureTime != Convert.ToDouble(txt_ExposureTime.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} ExposureTime  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_ExposureTime.Text}");
+                if (gVis.TeachInfo[nCamID].ExposureTime != Convert.ToDouble(txt_ExposureTime.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} ExposureTime  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_ExposureTime.Text}");
 
                 if (nCamID == (int)eCam.Marking)
                 {
@@ -746,99 +746,99 @@ namespace Macro
 
                     sCamInfo += $"  Model {nModelID} Line {nLineID}";
 
-                    if (gVis.Light_Ch[(int)eLight.MarkingTop] != Convert.ToInt32(txt_Light_Ch_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingTop  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_Light_Ch_0.Text}");
-                    if (gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingTop  : {gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_0.Text}");
+                    if (gVis.Light_Ch[(int)eLight.MarkingTop] != Convert.ToInt32(txt_Light_Ch_0.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingTop  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_Light_Ch_0.Text}");
+                    if (gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingTop  : {gVis.Light[(int)eLight.MarkingTop, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_0.Text}");
 
-                    if (gVis.Light_Ch[(int)eLight.MarkingBottom] != Convert.ToInt32(txt_Light_Ch_1.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingBottom : {gVis.Light_Ch[(int)eLight.MarkingBottom]} -> {txt_Light_Ch_1.Text}");
-                    if (gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_1.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingBottom : {gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_1.Text}");
+                    if (gVis.Light_Ch[(int)eLight.MarkingBottom] != Convert.ToInt32(txt_Light_Ch_1.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch MarkingBottom : {gVis.Light_Ch[(int)eLight.MarkingBottom]} -> {txt_Light_Ch_1.Text}");
+                    if (gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex] != Convert.ToInt32(txt_Light_1.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light MarkingBottom : {gVis.Light[(int)eLight.MarkingBottom, tab_MarkingInspection.SelectedIndex]} -> {txt_Light_1.Text}");
 
                     // ******************************************************
                     //  얼라인 - 매칭
                     // ******************************************************
                     if (nModelID == 0)
-                        if (gVis.UseRefMatching != chk_Use_RefMatching.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching  : {gVis.UseRefMatching} -> {chk_Use_RefMatching.Checked}");
+                        if (gVis.UseRefMatching != chk_Use_RefMatching.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching  : {gVis.UseRefMatching} -> {chk_Use_RefMatching.Checked}");
                         else
-                         if (gVis.UseRefMatching2 != chk_Use_RefMatching.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching2  : {gVis.UseRefMatching2} -> {chk_Use_RefMatching.Checked}");
+                         if (gVis.UseRefMatching2 != chk_Use_RefMatching.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseRefMatching2  : {gVis.UseRefMatching2} -> {chk_Use_RefMatching.Checked}");
 
-                    if (gVis.TeachInfo[nCamID].Score != Convert.ToDouble(txt_MatchRatio.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Score  : {gVis.TeachInfo[nCamID].Score} -> {txt_MatchRatio.Text}");
-                    if (gVis.TeachInfo[nCamID].Spec.X != Convert.ToDouble(txt_MatchSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.X  : {gVis.TeachInfo[nCamID].Spec.X} -> {txt_MatchSpec_X.Text}");
-                    if (gVis.TeachInfo[nCamID].Spec.Y != Convert.ToDouble(txt_MatchSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.Y  : {gVis.TeachInfo[nCamID].Spec.Y} -> {txt_MatchSpec_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].X != Convert.ToDouble(txt_OriginPos_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].X  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].X} -> {txt_OriginPos_X.Text}");
-                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].Y != Convert.ToDouble(txt_OriginPos_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].Y  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].Y} -> {txt_OriginPos_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].Score != Convert.ToDouble(txt_MatchRatio.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Score  : {gVis.TeachInfo[nCamID].Score} -> {txt_MatchRatio.Text}");
+                    if (gVis.TeachInfo[nCamID].Spec.X != Convert.ToDouble(txt_MatchSpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.X  : {gVis.TeachInfo[nCamID].Spec.X} -> {txt_MatchSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].Spec.Y != Convert.ToDouble(txt_MatchSpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Spec.Y  : {gVis.TeachInfo[nCamID].Spec.Y} -> {txt_MatchSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].X != Convert.ToDouble(txt_OriginPos_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].X  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].X} -> {txt_OriginPos_X.Text}");
+                    if (gVis.TeachInfo[nCamID].OriginPos[nModelID].Y != Convert.ToDouble(txt_OriginPos_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginPos[nModelID].Y  : {gVis.TeachInfo[nCamID].OriginPos[nModelID].Y} -> {txt_OriginPos_Y.Text}");
 
                     // ******************************************************
                     //  얼라인 - 라인피팅
                     // ******************************************************
-                    if (gVis.UseXY2LineResult != chk_Use_XY2LineResult.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseXY2LineResult  : {gVis.UseXY2LineResult} -> {chk_Use_XY2LineResult.Checked}");
+                    if (gVis.UseXY2LineResult != chk_Use_XY2LineResult.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseXY2LineResult  : {gVis.UseXY2LineResult} -> {chk_Use_XY2LineResult.Checked}");
 
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold != Convert.ToInt32(txt_FindLine_Thresh.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.Threshold  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold} -> {txt_FindLine_Thresh.Text}");
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity != (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgePolarity  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity} -> {cob_FindLine_Polarity.SelectedIndex}");
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir != (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgeDir  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir} -> {txt_FindLine_CaliperCnt.Text}");
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount != Convert.ToInt32(txt_FindLine_CaliperCnt.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.CaliperCount  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount} -> {txt_FindLine_CaliperCnt.Text}");
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge != Convert.ToInt32(txt_FindLine_IgnoreCnt.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.IgnoreEdge  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge} -> {txt_FindLine_IgnoreCnt.Text}");
-                    if (gVis.TeachInfo[nCamID].LineOriginPos.X != Convert.ToDouble(txt_LineOriginPos_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.X  : {gVis.TeachInfo[nCamID].LineOriginPos.X} -> {txt_LineOriginPos_X.Text}");
-                    if (gVis.TeachInfo[nCamID].LineOriginPos.Y != Convert.ToDouble(txt_LineOriginPos_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.Y  : {gVis.TeachInfo[nCamID].LineOriginPos.Y} -> {txt_LineOriginPos_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].LineSpec.X != Convert.ToDouble(txt_LineSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.X  : {gVis.TeachInfo[nCamID].LineSpec.X} -> {txt_LineSpec_X.Text}");
-                    if (gVis.TeachInfo[nCamID].LineSpec.Y != Convert.ToDouble(txt_LineSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.Y  : {gVis.TeachInfo[nCamID].LineSpec.Y} -> {txt_LineSpec_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].LineSpec.T != Convert.ToDouble(txt_LineSpec_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.T  : {gVis.TeachInfo[nCamID].LineSpec.T} -> {txt_LineSpec_T.Text}");
-                    if (gVis.TeachInfo[nCamID].LineCompareTSpec != Convert.ToDouble(txt_LineCompareTSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} LineCompareTSpec  : {gVis.TeachInfo[nCamID].LineCompareTSpec} -> {txt_LineCompareTSpec.Text}");
-                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh != Convert.ToDouble(txt_FindLine_X0Thresh.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.X0Thresh  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh} -> {txt_FindLine_X0Thresh.Text}");
-                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != Convert.ToDouble(txt_IntersectPointDistSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} IntersectPointDistSpec  : {gVis.TeachInfo[nCamID].IntersectPointDistSpec} -> {txt_IntersectPointDistSpec.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold != Convert.ToInt32(txt_FindLine_Thresh.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.Threshold  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].Threshold} -> {txt_FindLine_Thresh.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity != (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgePolarity  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgePolarity} -> {cob_FindLine_Polarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir != (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.EdgeDir  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].EdgeDir} -> {txt_FindLine_CaliperCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount != Convert.ToInt32(txt_FindLine_CaliperCnt.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.CaliperCount  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].CaliperCount} -> {txt_FindLine_CaliperCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge != Convert.ToInt32(txt_FindLine_IgnoreCnt.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.IgnoreEdge  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].IgnoreEdge} -> {txt_FindLine_IgnoreCnt.Text}");
+                    if (gVis.TeachInfo[nCamID].LineOriginPos.X != Convert.ToDouble(txt_LineOriginPos_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.X  : {gVis.TeachInfo[nCamID].LineOriginPos.X} -> {txt_LineOriginPos_X.Text}");
+                    if (gVis.TeachInfo[nCamID].LineOriginPos.Y != Convert.ToDouble(txt_LineOriginPos_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineOriginPos.Y  : {gVis.TeachInfo[nCamID].LineOriginPos.Y} -> {txt_LineOriginPos_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.X != Convert.ToDouble(txt_LineSpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.X  : {gVis.TeachInfo[nCamID].LineSpec.X} -> {txt_LineSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.Y != Convert.ToDouble(txt_LineSpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.Y  : {gVis.TeachInfo[nCamID].LineSpec.Y} -> {txt_LineSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].LineSpec.T != Convert.ToDouble(txt_LineSpec_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineSpec.T  : {gVis.TeachInfo[nCamID].LineSpec.T} -> {txt_LineSpec_T.Text}");
+                    if (gVis.TeachInfo[nCamID].LineCompareTSpec != Convert.ToDouble(txt_LineCompareTSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} LineCompareTSpec  : {gVis.TeachInfo[nCamID].LineCompareTSpec} -> {txt_LineCompareTSpec.Text}");
+                    if (gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh != Convert.ToDouble(txt_FindLine_X0Thresh.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} EdgeLine.X0Thresh  : {gVis.TeachInfo[nCamID].EdgeLine[nLineID].X0Thresh} -> {txt_FindLine_X0Thresh.Text}");
+                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != Convert.ToDouble(txt_IntersectPointDistSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} IntersectPointDistSpec  : {gVis.TeachInfo[nCamID].IntersectPointDistSpec} -> {txt_IntersectPointDistSpec.Text}");
 
-                    if (gVis.OriginDir != (eOriginDir)cob_OriginDir.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginDir  : {gVis.OriginDir} -> {cob_OriginDir.SelectedIndex}");
+                    if (gVis.OriginDir != (eOriginDir)cob_OriginDir.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} OriginDir  : {gVis.OriginDir} -> {cob_OriginDir.SelectedIndex}");
 
                     // ******************************************************
                     //  유무 검사
                     // ******************************************************
-                    if (gVis.UseModuleExist != chk_Use_ModuleExist.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseModuleExist  : {gVis.UseModuleExist} -> {chk_Use_ModuleExist.Checked}");
+                    if (gVis.UseModuleExist != chk_Use_ModuleExist.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseModuleExist  : {gVis.UseModuleExist} -> {chk_Use_ModuleExist.Checked}");
 
-                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_BlobPolarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_BlobPolarity.SelectedIndex}");
-                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_BlobThreshold.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_BlobThreshold.Text}");
-                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_BlobAreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_BlobAreaMin.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_BlobPolarity.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_BlobPolarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_BlobThreshold.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_BlobThreshold.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_BlobAreaMin.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_BlobAreaMin.Text}");
 
                     // ******************************************************
                     //  디코드 & 치수 검사
                     // ******************************************************
-                    if (gVis.Use4DirDimensionCalc != chk_Use_4DirDimensionCalc.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Use4DirDimensionCalc  : {gVis.Use4DirDimensionCalc} -> {chk_Use_4DirDimensionCalc.Checked}");
-                    if (gVis.UseMasterROI != chk_Use_MasterROI.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMasterROI  : {gVis.UseMasterROI} -> {chk_Use_MasterROI.Checked}");
+                    if (gVis.Use4DirDimensionCalc != chk_Use_4DirDimensionCalc.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Use4DirDimensionCalc  : {gVis.Use4DirDimensionCalc} -> {chk_Use_4DirDimensionCalc.Checked}");
+                    if (gVis.UseMasterROI != chk_Use_MasterROI.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMasterROI  : {gVis.UseMasterROI} -> {chk_Use_MasterROI.Checked}");
 
-                    if (gVis.TeachInfo[nCamID].Dimension.X != Convert.ToDouble(txt_Dimension_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.X  : {gVis.TeachInfo[nCamID].Dimension.X} -> {txt_Dimension_X.Text}");
-                    if (gVis.TeachInfo[nCamID].Dimension.Y != Convert.ToDouble(txt_Dimension_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.Y  : {gVis.TeachInfo[nCamID].Dimension.Y} -> {txt_Dimension_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].Dimension.T != Convert.ToDouble(txt_Dimension_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.T  : {gVis.TeachInfo[nCamID].Dimension.T} -> {txt_Dimension_T.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.X != Convert.ToDouble(txt_DimensionSpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.X  : {gVis.TeachInfo[nCamID].DimensionSpec.X} -> {txt_DimensionSpec_X.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.Y != Convert.ToDouble(txt_DimensionSpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.Y  : {gVis.TeachInfo[nCamID].DimensionSpec.Y} -> {txt_DimensionSpec_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.T != Convert.ToDouble(txt_DimensionSpec_T.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.T  : {gVis.TeachInfo[nCamID].DimensionSpec.T} -> {txt_DimensionSpec_T.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.X != Convert.ToDouble(txt_DimensionResultOffset_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X  : {gVis.TeachInfo[nCamID].DimensionResultOffset.X} -> {txt_DimensionResultOffset_X.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.Y != Convert.ToDouble(txt_DimensionResultOffset_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y  : {gVis.TeachInfo[nCamID].DimensionResultOffset.Y} -> {txt_DimensionResultOffset_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.X != Convert.ToDouble(txt_DimensionResultOffset_X2.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.X} -> {txt_DimensionResultOffset_X2.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.Y != Convert.ToDouble(txt_DimensionResultOffset_Y2.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.Y} -> {txt_DimensionResultOffset_Y2.Text}");
+                    if (gVis.TeachInfo[nCamID].Dimension.X != Convert.ToDouble(txt_Dimension_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.X  : {gVis.TeachInfo[nCamID].Dimension.X} -> {txt_Dimension_X.Text}");
+                    if (gVis.TeachInfo[nCamID].Dimension.Y != Convert.ToDouble(txt_Dimension_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.Y  : {gVis.TeachInfo[nCamID].Dimension.Y} -> {txt_Dimension_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].Dimension.T != Convert.ToDouble(txt_Dimension_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.T  : {gVis.TeachInfo[nCamID].Dimension.T} -> {txt_Dimension_T.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.X != Convert.ToDouble(txt_DimensionSpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.X  : {gVis.TeachInfo[nCamID].DimensionSpec.X} -> {txt_DimensionSpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.Y != Convert.ToDouble(txt_DimensionSpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.Y  : {gVis.TeachInfo[nCamID].DimensionSpec.Y} -> {txt_DimensionSpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpec.T != Convert.ToDouble(txt_DimensionSpec_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.T  : {gVis.TeachInfo[nCamID].DimensionSpec.T} -> {txt_DimensionSpec_T.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.X != Convert.ToDouble(txt_DimensionResultOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X  : {gVis.TeachInfo[nCamID].DimensionResultOffset.X} -> {txt_DimensionResultOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset.Y != Convert.ToDouble(txt_DimensionResultOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y  : {gVis.TeachInfo[nCamID].DimensionResultOffset.Y} -> {txt_DimensionResultOffset_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.X != Convert.ToDouble(txt_DimensionResultOffset_X2.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.X} -> {txt_DimensionResultOffset_X2.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionResultOffset2.Y != Convert.ToDouble(txt_DimensionResultOffset_Y2.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.Y} -> {txt_DimensionResultOffset_Y2.Text}");
 
-                    if (gVis.TeachInfo[nCamID].BarcodeSize.X != Convert.ToDouble(txt_BarcodeSize_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.X  : {gVis.TeachInfo[nCamID].BarcodeSize.X} -> {txt_BarcodeSize_X.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSize.Y != Convert.ToDouble(txt_BarcodeSize_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.Y  : {gVis.TeachInfo[nCamID].BarcodeSize.Y} -> {txt_BarcodeSize_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSize.X != Convert.ToDouble(txt_BarcodeSize_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.X  : {gVis.TeachInfo[nCamID].BarcodeSize.X} -> {txt_BarcodeSize_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSize.Y != Convert.ToDouble(txt_BarcodeSize_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.Y  : {gVis.TeachInfo[nCamID].BarcodeSize.Y} -> {txt_BarcodeSize_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
 
-                    if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");
-                    if (gVis.TeachInfo[nCamID].MasterROISpec.Y != Convert.ToDouble(txt_MasterROISpec_Y.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.Y  : {gVis.TeachInfo[nCamID].MasterROISpec.Y} -> {txt_MasterROISpec_Y.Text}");
+                    if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");
+                    if (gVis.TeachInfo[nCamID].MasterROISpec.Y != Convert.ToDouble(txt_MasterROISpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.Y  : {gVis.TeachInfo[nCamID].MasterROISpec.Y} -> {txt_MasterROISpec_Y.Text}");
                 }
                 else
                 {
-                    if (gVis.UseTrayBarcode != chk_Use_TrayBarcode.Checked) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseTrayBarcode  : {gVis.UseTrayBarcode} -> {chk_Use_TrayBarcode.Checked}");
+                    if (gVis.UseTrayBarcode != chk_Use_TrayBarcode.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseTrayBarcode  : {gVis.UseTrayBarcode} -> {chk_Use_TrayBarcode.Checked}");
 
                     // ******************************************************
                     //  혼입 검사
                     // ******************************************************
-                    if (gVis.UseMixing != cob_Use_Mixing.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMixing  : {gVis.UseMixing} -> {cob_Use_Mixing.SelectedIndex}");
+                    if (gVis.UseMixing != cob_Use_Mixing.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMixing  : {gVis.UseMixing} -> {cob_Use_Mixing.SelectedIndex}");
 
-                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_Mixing_Polarity.SelectedIndex) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_Mixing_Polarity.SelectedIndex}");
-                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_Mixing_Threshold.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_Mixing_Threshold.Text}");
-                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_Mixing_AreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_Mixing_AreaMin.Text}");
-                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Min != Convert.ToDouble(txt_Mixing_OKAreaMin.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Min  : {gVis.TeachInfo[nCamID].Blob.OKArea_Min} -> {txt_Mixing_OKAreaMin.Text}");
-                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Max != Convert.ToDouble(txt_Mixing_OKAreaMax.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Max  : {gVis.TeachInfo[nCamID].Blob.OKArea_Max} -> {txt_Mixing_OKAreaMax.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Polarity != (eBlobPolarity)cob_Mixing_Polarity.SelectedIndex) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Polarity  : {gVis.TeachInfo[nCamID].Blob.Polarity} -> {cob_Mixing_Polarity.SelectedIndex}");
+                    if (gVis.TeachInfo[nCamID].Blob.Threshold != Convert.ToInt32(txt_Mixing_Threshold.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Threshold  : {gVis.TeachInfo[nCamID].Blob.Threshold} -> {txt_Mixing_Threshold.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.Area_Min != Convert.ToDouble(txt_Mixing_AreaMin.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.Area_Min  : {gVis.TeachInfo[nCamID].Blob.Area_Min} -> {txt_Mixing_AreaMin.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Min != Convert.ToDouble(txt_Mixing_OKAreaMin.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Min  : {gVis.TeachInfo[nCamID].Blob.OKArea_Min} -> {txt_Mixing_OKAreaMin.Text}");
+                    if (gVis.TeachInfo[nCamID].Blob.OKArea_Max != Convert.ToDouble(txt_Mixing_OKAreaMax.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Blob.OKArea_Max  : {gVis.TeachInfo[nCamID].Blob.OKArea_Max} -> {txt_Mixing_OKAreaMax.Text}");
 
-                    if (gVis.Light_Ch[(int)eLight.Top] != Convert.ToInt32(txt_Light_Ch_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch  : {gVis.Light_Ch[(int)eLight.Top]} -> {txt_Light_Ch_0.Text}");
-                    if (gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gLog.SaveParameterChangeLog($"[Vision] {sCamInfo} Light  : {gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex]} -> {txt_Light_0.Text}");
+                    if (gVis.Light_Ch[(int)eLight.Top] != Convert.ToInt32(txt_Light_Ch_0.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light_Ch  : {gVis.Light_Ch[(int)eLight.Top]} -> {txt_Light_Ch_0.Text}");
+                    if (gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex] != Convert.ToInt32(txt_Light_0.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Light  : {gVis.Light[(int)eLight.Top, tab_TopInspection.SelectedIndex]} -> {txt_Light_0.Text}");
                 }
             }
             catch
@@ -936,7 +936,7 @@ namespace Macro
                     m_CamView[nCamID].Clear();
                     gFrm.Main.m_CamView[nCamID].Clear();
 
-                    m_CalResult[0] = gVPC.ReferenceMatching(nCamID, 0);
+                    m_CalResult[0] = m_VPC.ReferenceMatching(nCamID, 0);
                     m_CamView[nCamID].Update();
 
                     gAxis.MoveInc(AXIS.SHUTTLE_X, Convert.ToDouble(txt_CalDist_X.Text), 10, 200);
@@ -1013,7 +1013,7 @@ namespace Macro
                     if (m_Time.ElapsedMilliseconds < 1000) return;
 
                     m_CamView[nCamID].Clear();
-                    m_CalResult[1] = gVPC.ReferenceMatching(nCamID, 0);
+                    m_CalResult[1] = m_VPC.ReferenceMatching(nCamID, 0);
                     m_CamView[nCamID].Update();
 
                     m_CalResult[0].X = Convert.ToDouble(txt_CalDist_X.Text) / Math.Abs(m_CalResult[0].X - m_CalResult[1].X);
@@ -1487,7 +1487,7 @@ namespace Macro
 
                         stLineResult result = new stLineResult();
 
-                        result = gVPC.Cognex[nCamID].FindLine(
+                        result = m_VPC.Cognex[nCamID].FindLine(
                             nLineID,
                             (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex,
                             Convert.ToInt32(txt_FindLine_CaliperCnt.Text),
@@ -1561,7 +1561,7 @@ namespace Macro
 
                         m_CamView[nCamID].Clear();
 
-                        gVPC.EdgeAlign(nCamID);
+                        m_VPC.EdgeAlign(nCamID);
 
                         m_CamView[nCamID].Update();
 
@@ -1618,7 +1618,7 @@ namespace Macro
 
                         m_CamView[nCamID].Clear();
 
-                        var result = gVPC.EdgeAlignRun(nCamID, "", true);
+                        var result = m_VPC.EdgeAlignRun(nCamID, "", true);
 
                         m_CamView[nCamID].Update();
 
@@ -1654,9 +1654,9 @@ namespace Macro
                         if (!gMsg.MsgOk) return;
 
                         RectangleF roi = new RectangleF(m_CamView[nCamID].ROIRect.X, m_CamView[nCamID].ROIRect.Y, m_CamView[nCamID].ROIRect.Width, m_CamView[nCamID].ROIRect.Height);
-                        gVPC.Cognex[nCamID].SetMatchingModel((eModelID)nModelID, roi);
+                        m_VPC.Cognex[nCamID].SetMatchingModel((eModelID)nModelID, roi);
 
-                        Bitmap t = gVPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
+                        Bitmap t = m_VPC.Cognex[nCamID].GetMatchingModel((eModelID)nModelID);
                         Bitmap zoom = new Bitmap(t, pic_Model.Width, pic_Model.Height);
 
                         gVis.TeachInfo[nCamID].Match_ModelROI[nModelID] = roi;
@@ -1748,7 +1748,7 @@ namespace Macro
 
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
-                        gVPC.ReferenceMatching(nCamID, nModelID);
+                        m_VPC.ReferenceMatching(nCamID, nModelID);
 
                         m_CamView[nCamID].Update();
                         m_bLive = true;
@@ -1783,7 +1783,7 @@ namespace Macro
 
                         gVis.TeachInfo[nCamID].Decode_SearchROI = m_CamView[nCamID].ROIRect;
 
-                        gLog.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_SearchROI Change", nCamID));
+                        gData.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_SearchROI Change", nCamID));
                     }
                     catch
                     {
@@ -1834,7 +1834,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        var result = gVPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
+                        var result = m_VPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
 
                         if (result.Result == 1)
                         {
@@ -1885,7 +1885,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        var result = gVPC.DecodeRun(nCamID, gVPC.m_AlignResult, "", true);
+                        var result = m_VPC.DecodeRun(nCamID, m_VPC.m_AlignResult, "", true);
 
                         m_CamView[nCamID].Update();
                         Thread.Sleep(200);
@@ -1910,7 +1910,7 @@ namespace Macro
 
                         gVis.TeachInfo[nCamID].Decode_MasterROI = m_CamView[nCamID].ROIRect;
 
-                        gLog.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_MasterROI Change", nCamID));
+                        gData.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_MasterROI Change", nCamID));
                     }
                     catch
                     {
@@ -1997,7 +1997,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        gVPC.FindBlob(nCamID);
+                        m_VPC.FindBlob(nCamID);
 
                         m_CamView[nCamID].Update();
                         m_bLive = true;
@@ -2088,7 +2088,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        gVPC.FindBlob(nCamID);
+                        m_VPC.FindBlob(nCamID);
 
                         m_CamView[nCamID].Update();
                         m_bLive = true;
@@ -2170,7 +2170,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        var result = gVPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].TrayID_SearchROI);
+                        var result = m_VPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].TrayID_SearchROI);
 
                         if (result.Result == 1)
                         {
@@ -2360,6 +2360,11 @@ namespace Macro
                     }
                     break;
 
+                case 3:
+                    if (gOP.AxisMoving()) return;
+
+                    gIO.O_PushBarDown = !gIO.O_PushBarDown;
+                    return;
             }
 
         }

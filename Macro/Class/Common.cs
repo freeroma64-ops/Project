@@ -285,7 +285,7 @@ namespace Macro
         public static string Version;
         public static long QtyTrayIn;
         public static long QtyTrayOut;
-        public static long QtyReject;
+        public static long QtyNG;
         public static long QtyIn;
         public static long QtyOut;
         /// <summary>
@@ -301,7 +301,7 @@ namespace Macro
         public static HandBarcode HandBarcode;
         public static bool UseManualInputData;
         public static string ManualInputData;
-
+        public static DateTime LastLotCompleteTime;
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
     }
@@ -511,6 +511,9 @@ namespace Macro
         /// eLight
         /// </summary>
         public static int[] Light_Ch = new int[(int)eLight.Count];
+        /// <summary>
+        /// 0 = 신형 대곤 4 채널 1EA,  0,1 = 구형. 2 채널 2EA
+        /// </summary>
         public static LightController[] LightCtrl = new LightController[2];
 
         public static bool UseRefMatching;
@@ -580,8 +583,9 @@ namespace Macro
     {
         public int QtyTotal;
         public int QtyIn;
-        public int QtyGood;
+        public int QtyMarking;
         public int QtyOut;
+        public int QtyAlignNG;
         public int QtyNG;
         public int QtyTrayIn;
         public int QtyTrayOut;
@@ -592,11 +596,11 @@ namespace Macro
         public string CompanyCode;
         public string ConfigCode;
         public string EEEERCode;
-        public int MarkingCnt;
+
         public List<string> MarkingData;
         public List<TrayInfo> Tray;
         public bool Loaded;
-        public bool Started;
+        public bool LotStarted;
         public bool MixingComplete;
         public DateTime StartTime;
         public DateTime EndTime;
@@ -604,7 +608,7 @@ namespace Macro
     public struct CompletedLotInfo
     {
         public int QtyTotal;
-        public int QtyGood;
+        public int QtyMarking;
         public int QtyNG;
         public string LotID;
         public string RecipeID;
@@ -617,6 +621,7 @@ namespace Macro
     }
     public class LotSaveInfo  // Lot 정보 파일 저장 용
     {
+        public DateTime LastLotCompleteTime;
         public LotInfo Lot = new LotInfo();
     }
     public class CompletedLotSaveInfo  // CompletedLot 정보 파일 저장 용
@@ -631,7 +636,8 @@ namespace Macro
         /// <para/>  2 = 마킹 완료           [Lime]  
         /// <para/>  3 = 얼라인 NG           [Orange]  
         /// <para/>  4 = 치수   NG           [Red]  
-        /// <para/>  5 = 레이저 NG           [Magenta]  
+        /// <para/>  5 = 레이저 NG           [Magenta] 
+        /// <para/>  6 = 중복 마킹 NG        [cyan]  
         /// </summary>
         public int On;
         public string Barcode;
@@ -716,6 +722,9 @@ namespace Macro
         public static bool LASImage;
         public static bool LASLog;
         public static bool PushBar;
+        public static bool SensorShuttleTray;
+        public static bool SensorPushBarBType;
+
         public static bool NewLightController;
         public static bool MarkedDataCheck;
         public static bool LogStandardization;

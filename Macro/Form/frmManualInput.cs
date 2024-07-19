@@ -37,7 +37,7 @@ namespace Macro
                
             }
 
-            gLog.SaveLog(string.Format("[Barcode Manual Input] Mode : {0} Barcode : {1}", nMode, sBarcode));
+            gData.SaveLog(string.Format("[Barcode Manual Input] Mode : {0} Barcode : {1}", nMode, sBarcode));
 
             gData.SaveDeviceInfo();
 

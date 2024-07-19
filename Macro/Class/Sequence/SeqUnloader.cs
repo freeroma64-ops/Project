@@ -14,8 +14,7 @@ namespace Macro
         public Stopwatch m_Time { get; set; } = new Stopwatch();
         public int m_nHomeStep { get; set; } = 0;
         public bool m_bSemiHome { get; set; } = false;
-        public bool m_bAlwaysRunStop { get; set; } = false ;
-
+        public bool m_bAlwaysRunStop { get; set; } = false;
         Stopwatch sw = new Stopwatch();
 
         public bool AlwaysRun(bool bStopReset = false)
@@ -50,7 +49,7 @@ namespace Macro
                 //  Ready Condition
                 // ******************************************************
                 case 0:
-                    gLog.SaveLog(string.Format("[Unloader] Ready Condition"));
+                    gData.SaveLog(string.Format("[Unloader] Ready Condition"));
                     break;
 
                 case 1:
@@ -77,9 +76,9 @@ namespace Macro
                 //  자재 대기
                 // ******************************************************
                 case 10:
-                    if (AllDeviceEmpty() && (gSeq.LD.m_bLotEnd))
+                    if (AllDeviceEmpty() && (!gUse.DryRun && !gManu.MarkingTest && !gManu.ULDTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal))
                     {
-                        gLog.SaveLog(string.Format("[Unloader] Lot Complete Checked"));
+                        gData.SaveLog(string.Format("[Unloader] Lot Complete Checked"));
                         m_nStep = 20;
                         return;
                     }
@@ -91,7 +90,7 @@ namespace Macro
 
                     sw.Restart();
                     gSeq.Shuttle.m_Status = eStatus.ULDBusy;
-                    gLog.SaveLog(string.Format("[Unloader] Tray Unloading Start"));
+                    gData.SaveLog(string.Format("[Unloader] Tray Unloading Start"));
                     break;
 
                 // ******************************************************
@@ -126,7 +125,7 @@ namespace Macro
                     break;
 
                 case 14:
-                    if (m_Time.ElapsedMilliseconds < 500) return;
+                    if (m_Time.ElapsedMilliseconds < 300) return;
                     break;
 
                 case 15:
@@ -148,7 +147,7 @@ namespace Macro
 
                 case 17:
                     sw.Stop();
-                    gLog.SaveLog(string.Format($"[Unloader] Tray Unloading Finish  Tray ID : {gSt.Shuttle.TrayID} Lot ID : {gSt.Shuttle.LotID} Time : {sw.ElapsedMilliseconds}"));
+                    gData.SaveLog(string.Format($"[Unloader] Tray Unloading Finish  Tray ID : {gSt.Shuttle.TrayID} Lot ID : {gSt.Shuttle.LotID} Time : {sw.ElapsedMilliseconds}"));
 
                     if (gManu.ULDTest)
                     {
@@ -179,9 +178,11 @@ namespace Macro
                         dCycle = dCycle / (double)nModuleCnt;
 
                         gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.UpdateCycleTime, nModuleCnt.ToString() });
-                        gLog.SaveLog(string.Format("[Unloader] Cycle Time : {0:F3}  UPH {1:F1}", dCycle, 3600 / dCycle));
+                        gData.SaveLog(string.Format("[Unloader] Cycle Time : {0:F3}  UPH {1:F1}", dCycle, 3600 / dCycle));
                     }
 
+                    gMC.QtyOut += nModuleCnt;
+                    gMC.Lot.QtyOut += nModuleCnt;
                     gMC.Lot.QtyTrayOut++;
 
                     if (gMC.Lot.Tray == null)
@@ -196,18 +197,26 @@ namespace Macro
                     gData.SaveThreadLotInfo();
                     gData.SaveThreadDeviceInfo();
 
+                    if (!gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
+                    {
+                        gManu.CycleStop = false;
+                        gManu.Remaining = false;
+                        gData.SaveLog($"[Unloader] Lot Completed Checked Lot ID {gMC.Lot.LotID}");
+                        m_nStep = 20;
+                        return;
+                    }
                     if (gManu.CycleStop)
                     {
                         gManu.CycleStop = false;
                         gOP.SetStop();
                         gUtil.MsgBox("Cycle 정지 완료");
                     }
-
                     if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
                     {
+                        gSeq.LD.SequenceReset();
                         gManu.Remaining = false;
                         gOP.SetStop();
-                        gLog.SaveLog(string.Format("[Unloader] Remaining Stop"));
+                        gData.SaveLog($"[Unloader] Remaining Stop");
                     }
 
                     m_nStep = 0;
@@ -220,12 +229,10 @@ namespace Macro
                     gOP.SetStop();
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
 
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], 0);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], 0);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.Top], 0);
-                    gVis.LightCtrl[1].AddLightQueue(gVis.Light_Ch[(int)eLight.Top], 0);
+                    gVis.LightCtrl[0].SetAllOff();
+                    gVis.LightCtrl[1].SetAllOff();
 
-                    gMC.Lot.QtyIn = gMC.Lot.QtyGood + gMC.Lot.QtyNG;
+                    gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
                     gMC.Lot.EndTime = DateTime.Now;
 
                     LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
@@ -234,31 +241,25 @@ namespace Macro
                         gData.MoveLASFile(lot);
                     });
 
+                    gData.SaveLotResult();
                     gFrm.Main.AddLotCompleteInfo(gMC.Lot);
 
-                    if (gMC.Lot.QtyNG > 0 || gMC.Lot.QtyGood != gMC.Lot.QtyTotal)
-                    {
-                        gErr.ErrorMessage(29);
-                        if (gMC.Language == eLanguage.Korean)
-                            gUtil.MsgBox(string.Format("작 업 종 료. 수량 확인 후 [수동 LOT 완공] 하세요.{0} LOT ID : {1}{2}  전체 수량 : {3}  작업 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyGood, gMC.Lot.QtyNG), 2);
-                        else
-                            gUtil.MsgBox(string.Format("LOT END. After checking the quantity, manualy complete the LOT.{0} LOT ID : {1}{2}  TOTAL : {3}  GOOD : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyGood, gMC.Lot.QtyNG), 2);
-                    }
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  전체 수량 : {3}  인쇄 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
                     else
-                    {
-                        if (gMC.Language == eLanguage.Korean)
-                            gUtil.MsgBox(string.Format("작 업 종 료. {0} LOT ID : {1}{2}  전체 수량 : {3}  작업 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyGood, gMC.Lot.QtyNG), 2);
-                        else
-                            gUtil.MsgBox(string.Format("LOT END. {0} LOT ID : {1}{2}  TOTAL : {3}  GOOD : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyGood, gMC.Lot.QtyNG), 2);
+                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
 
-                        if (gUse.MES)
-                            gMES.SetLotProcessingCompleted(gMC.Lot);
+                    gMES.SetLotProcessingCompleted(gMC.Lot);
+                    gMC.Lot = new LotInfo();
 
-                        gData.LotSave();
-                        gMC.Lot = new LotInfo();
-                    }
+                    if (gUse.MES)
+                        gScan.SetLotCompleteTime();
 
                     gSeq.LD.SequenceReset();
+                    gSeq.ULD.SequenceReset();
+                    gSeq.Shuttle.SequenceReset();
+                    gSeq.Laser.SequenceReset();
+
                     gData.SaveThreadLotInfo();
                     m_nStep = 0;
                     break;
@@ -268,7 +269,7 @@ namespace Macro
         }
         public bool AllDeviceEmpty()
         {
-            if (!gUse.DryRun && gMC.Lot.QtyIn > 0 && gSeq.Shuttle.m_Status != eStatus.LDBusy && gSt.Shuttle.On == 0 && !gIO.I_LDTray)
+            if (!gUse.DryRun && gMC.Lot.QtyTrayIn > 0 && gSeq.Shuttle.m_Status != eStatus.LDBusy && gSt.Shuttle.On == 0)
             {
                 return true;
             }
@@ -289,7 +290,7 @@ namespace Macro
                     SequenceReset();
 
                     gMC.Home[3] = false;
-                    gLog.SaveLog("[Unloader] Initial Start");
+                    gData.SaveLog("[Unloader] Initial Start");
                     break;
 
                 case 1:
@@ -317,7 +318,7 @@ namespace Macro
                     return;
 
                 case 100:
-                    gLog.SaveLog("[Unloader] Initial Finish");
+                    gData.SaveLog("[Unloader] Initial Finish");
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
                     gMC.Home[3] = true;

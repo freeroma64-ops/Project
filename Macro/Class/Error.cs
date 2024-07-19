@@ -31,7 +31,7 @@ namespace Macro
 
             gMES.SetAlarm();
             gMES.SetEquipmentStateChange(eEQPState.Pause);
-            gLog.SaveLog(string.Format("[Error Code] - {0} [Error Name] - {1}", ErrCode, gMC.ErrorName[ErrCode]));
+            gData.SaveLog(string.Format("[Error Code] - {0} [Error Name] - {1}", ErrCode, gMC.ErrorName[ErrCode]));
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Down, LogUnitName.ALL, (int)LogEfficiencyType.Down, "");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Red, LogUnitName.ALL, (int)LogEfficiencyType.Red, "Tower Lamp Red");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Unlock, LogUnitName.ALL, (int)LogEfficiencyType.Unlock, "Interlock Unlock");
@@ -89,7 +89,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Error Data Load Fail - {0}", ex.Message));
+                gData.SaveLog(string.Format("Error Data Load Fail - {0}", ex.Message));
             }
         }
     }

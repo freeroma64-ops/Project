@@ -15,7 +15,7 @@ namespace Macro
         public string GetHistory()
         {
             StringBuilder Revision = new StringBuilder();
-            Revision.Append("Ver.1.0.0 SH Oh" + Environment.NewLine);
+            Revision.Append("Ver.6.3.0 SH Oh" + Environment.NewLine);
             Revision.Append("Create program - 프로그램 작성" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 

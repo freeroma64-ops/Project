@@ -265,7 +265,7 @@ namespace Macro
             switch (m_nAliveStep)
             {
                 case 0:
-                    gLog.SaveLog(string.Format("[MES] Alive Check"));
+                    gData.SaveLog(string.Format("[MES] Alive Check"));
                     AddSendData(eSF.S1F1);
                     m_nAliveTime.Restart();
                     break;
@@ -274,14 +274,14 @@ namespace Macro
                     if (Acknowledge_SF[(int)eSF.S1F1] == -1)
                     {
                         if (m_nAliveTime.ElapsedMilliseconds < 5000) return;
-                        gLog.SaveLog(string.Format("[MES] Alive Check Fail"));
+                        gData.SaveLog(string.Format("[MES] Alive Check Fail"));
                     }
                     else if (Acknowledge_SF[(int)eSF.S1F1] == 1)
                     {
-                        gLog.SaveLog(string.Format("[MES] Alive Check OK"));
+                        gData.SaveLog(string.Format("[MES] Alive Check OK"));
                     }
 
-                    gLog.SaveLog(string.Format("[MES] Alive Check Finish"));
+                    gData.SaveLog(string.Format("[MES] Alive Check Finish"));
                     m_bAlive = false;
                     return;
             }
@@ -298,7 +298,7 @@ namespace Macro
                 if (m_bReceiveWait)
                     Thread.Sleep(1000);
 
-                gLog.SaveMESLog(string.Format("[RECV] {0}", sReceivedData));
+                gData.SaveMESLog(string.Format("[RECV] {0}", sReceivedData));
 
                 if (sReceivedData.Substring(0, 1) != Convert.ToChar(2).ToString()) return;
                 if (sReceivedData.Substring(sReceivedData.Length - 1, 1) != Convert.ToChar(3).ToString()) return;
@@ -504,13 +504,13 @@ namespace Macro
 //                             if (m_LotStartLot.LotID != sLotID)
 //                             {
 //                                 FPP.Res = 2;
-//                                 gLog.SaveLog(string.Format("[MES] S7F25 Lot ID Mismatch {0}/{1}", m_LotStartLot.LotID, sLotID));
+//                                 gData.SaveLog(string.Format("[MES] S7F25 Lot ID Mismatch {0}/{1}", m_LotStartLot.LotID, sLotID));
 //                                 return;
 //                             }
 //                             if (m_LotStartLot.RecipeID != sRecipeID)
 //                             {
 //                                 FPP.Res = 2;
-//                                 gLog.SaveLog(string.Format("[MES] S7F25 Recipe ID Mismatch {0}/{1}", m_LotStartLot.RecipeID, sRecipeID));
+//                                 gData.SaveLog(string.Format("[MES] S7F25 Recipe ID Mismatch {0}/{1}", m_LotStartLot.RecipeID, sRecipeID));
 //                                 return;
 //                             }
 
@@ -550,7 +550,7 @@ namespace Macro
             }
             catch (Exception e)
             {
-                gLog.SaveLog(string.Format("[MES] Receive Fail {0} , XML : {1}  Recv : {2}", e.Message, sXML, sReceivedData));
+                gData.SaveLog(string.Format("[MES] Receive Fail {0} , XML : {1}  Recv : {2}", e.Message, sXML, sReceivedData));
             }
         }
 
@@ -562,7 +562,7 @@ namespace Macro
                 if (!gUse.MES) return -1;
                 if (sck_Server.GetState != States.Connected)
                 {
-                    gLog.SaveLog(string.Format("[MES] Send Fail.. Socket is Disconnected  SF : {0} Data : {1}", _SF, sData));
+                    gData.SaveLog(string.Format("[MES] Send Fail.. Socket is Disconnected  SF : {0} Data : {1}", _SF, sData));
                     return -1;
                 }
 
@@ -579,7 +579,7 @@ namespace Macro
                 lock (m_LockSendDataQ)
                     sSendDataQ.Enqueue(new stSendData { SF = _SF, SystemByte = sSystemByte, Data = sData });
 
-                gLog.SaveLog($"[MES] AddSendData SF : {_SF} SystemByte {sSystemByte}");
+                gData.SaveLog($"[MES] AddSendData SF : {_SF} SystemByte {sSystemByte}");
                 return nSystemByte;
             }
             catch
@@ -953,7 +953,7 @@ namespace Macro
 
                 sck_Server.SendData(sSendData);
 
-                gLog.SaveMESLog(string.Format("[SEND] {0}", sSendData));
+                gData.SaveMESLog(string.Format("[SEND] {0}", sSendData));
                 return true;
             }
             catch
@@ -1302,7 +1302,7 @@ namespace Macro
                             if (STOP.TEXT != "")
                                 gUtil.ServerMsg(string.Format("[STOP] [{0}] {1}", STOP.CODE, STOP.TEXT), ServerMsgType.STOP);
 
-                            gErr.ErrorMessage(231);
+                            gErr.ErrorMessage(59);
                             STOP.Res = 1;
                         }
                         catch
@@ -1638,7 +1638,7 @@ namespace Macro
                                 new XElement("DV", new XAttribute("NAME", "RECIPEID"), new XAttribute("VALUE", gMC.LastDevice.Substring(0, gMC.LastDevice.Length - 4))),
                                 new XElement("DV", new XAttribute("NAME", "TOTALQTY"), new XAttribute("VALUE", Lot.QtyTotal)),
                                 new XElement("DV", new XAttribute("NAME", "INQTY"), new XAttribute("VALUE", Lot.QtyIn)),
-                                new XElement("DV", new XAttribute("NAME", "OUTQTY"), new XAttribute("VALUE", Lot.MarkingCnt)),
+                                new XElement("DV", new XAttribute("NAME", "OUTQTY"), new XAttribute("VALUE", Lot.QtyMarking)),
                                 new XElement("DV", new XAttribute("NAME", "NGQTY"), new XAttribute("VALUE", Lot.QtyNG)),
                                 new XElement("DV", new XAttribute("NAME", "DATAQTY"), new XAttribute("VALUE", "0")),
                                 new XElement("DV", new XAttribute("NAME", "OPERATORID"), new XAttribute("VALUE", gMC.OPID))))

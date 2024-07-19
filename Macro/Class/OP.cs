@@ -40,17 +40,17 @@ namespace Macro
                 {
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.BringToFront, "" });
                 }
-                gLog.SaveLog("[OP Start] Now Handler Error Condition");
+                gData.SaveLog("[OP Start] Now Handler Error Condition");
                 return;
             }
             if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
             {
-                gLog.SaveLog("[OP Start] Now Handler Initialize...");
+                gData.SaveLog("[OP Start] Now Handler Initialize...");
                 return;
             }
             if (gMC.CurrMode == CurrModeID.ID_SEMIORIGIN)
             {
-                gLog.SaveLog("[OP Start] Now Handler Semi Initialize...");
+                gData.SaveLog("[OP Start] Now Handler Semi Initialize...");
                 return;
             }
             if (gFrm.Msg != null)
@@ -93,20 +93,33 @@ namespace Macro
 
                 if (gUse.IdleReasonNew)
                 {
-                    if (gMC.IdleSelected)
+                    if (gMC.Lot.LotStarted)
                     {
-                        gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                        gFrm.Main.IdleTimeReset();
+                        if (gMC.IdleSelected)
+                        {
+                            gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
+                            gFrm.Main.IdleTimeReset();
+                        }
+                        else if (!gMC.IdleSelected && gMC.IdleTimeChecked)
+                        {
+                            gFrm.IdleReasonNew = new frmIdleReasonNew();
+                            var result = gFrm.IdleReasonNew.ShowDialog();
+
+                            if (result == System.Windows.Forms.DialogResult.Abort) return;
+
+                            gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
+                            gFrm.Main.IdleTimeReset();
+                        }
                     }
-                    else if (!gMC.IdleSelected && gMC.IdleTimeChecked)
+                    else
                     {
-                        gFrm.IdleReasonNew = new frmIdleReasonNew();
-                        var result = gFrm.IdleReasonNew.ShowDialog();
+                        if (!gMC.IdleSelected && !gMC.Lot.LotStarted)
+                        {
+                            gFrm.IdleReasonNew = new frmIdleReasonNew();
+                            gFrm.IdleReasonNew.ShowDialog();
 
-                        if (result == System.Windows.Forms.DialogResult.Abort) return;
-
-                        gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                        gFrm.Main.IdleTimeReset();
+                            gMC.IdleStart = gMC.LastLotCompleteTime;
+                        }
                     }
                 }
                 else
@@ -118,7 +131,7 @@ namespace Macro
                     }
                 }
 
-                if (gMC.Lot.Started)
+                if (gMC.Lot.LotStarted)
                     gMES.SetEquipmentStateChange(eEQPState.Executing);
             }
             else
@@ -153,11 +166,14 @@ namespace Macro
                 return;
             }
 
+            if (!gUse.DryRun && !gManu.MarkingTest)
+                gSeq.Laser.m_bAlreadyMarkInsp = true;
+
             gSeq.LD.AlwaysRun(true);
             gSeq.Laser.AlwaysRun(true);
             gSeq.ULD.AlwaysRun(true);
 
-            gLog.SaveLog("[OP Start] Auto Runing");
+            gData.SaveLog("[OP Start] Auto Runing");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Run, LogUnitName.ALL, (int)LogEfficiencyType.Run, "All Run");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Green, LogUnitName.ALL, (int)LogEfficiencyType.Green, "Tower Lamp Green");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Lock, LogUnitName.ALL, (int)LogEfficiencyType.Lock, "Interlock Lock");
@@ -179,22 +195,22 @@ namespace Macro
                 {
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.BringToFront, "" });
                 }
-                gLog.SaveLog("[OP SemiStart] Now Handler Error Condition");
+                gData.SaveLog("[OP SemiStart] Now Handler Error Condition");
                 return;
             }
             if (gMC.CurrMode == CurrModeID.ID_AUTO)
             {
-                gLog.SaveLog("[OP SemiStart] Now Auto Run...");
+                gData.SaveLog("[OP SemiStart] Now Auto Run...");
                 return;
             }
             if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
             {
-                gLog.SaveLog("[OP SemiStart] Now Handler Initialize...");
+                gData.SaveLog("[OP SemiStart] Now Handler Initialize...");
                 return;
             }
             if (gMC.CurrMode == CurrModeID.ID_SEMIORIGIN)
             {
-                gLog.SaveLog("[OP SemiStart] Now Handler Semi Initialize...");
+                gData.SaveLog("[OP SemiStart] Now Handler Semi Initialize...");
                 return;
             }
             if (gFrm.Msg != null)
@@ -208,13 +224,13 @@ namespace Macro
             if (gManu.MarkingTest)
                 m_bSemiRunInterlock = true;
 
-            gLog.SaveLog("[OP SemiStart] Semi Auto Runing");
+            gData.SaveLog("[OP SemiStart] Semi Auto Runing");
             gMC.CurrMode = CurrModeID.ID_TEST;
         }
 
         public static void SetStop()
         {
-            gLog.SaveLog("[OP Stop] Stop Mode");
+            gData.SaveLog("[OP Stop] Stop Mode");
 
             gMC.IgnoreBuzzer = false;
 
@@ -277,10 +293,10 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Error Save Fail - {0}", ex.Message));
+                gData.SaveLog(string.Format("Error Save Fail - {0}", ex.Message));
             }
 
-            gLog.SaveLog(string.Format("[OP Reset] Reset Button On - {0}", strErrorData));
+            gData.SaveLog(string.Format("[OP Reset] Reset Button On - {0}", strErrorData));
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Reset, LogUnitName.ALL, (int)LogEfficiencyType.Reset, "Reset Button");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Yellow, LogUnitName.ALL, (int)LogEfficiencyType.Yellow, "Tower Lamp Yellow");
 
@@ -351,7 +367,7 @@ namespace Macro
         }
         public static void SetInitial()
         {
-            gLog.SaveLog(string.Format("[OP Initial] All Part Initial Start...      Equipment ID  :  {0}", gMC.EQPID));
+            gData.SaveLog(string.Format("[OP Initial] All Part Initial Start...      Equipment ID  :  {0}", gMC.EQPID));
 
             if (gMC.CurrMode == CurrModeID.ID_ERROR)
             {
@@ -406,10 +422,10 @@ namespace Macro
 
         public static void CurrStepLog()
         {
-            gLog.SaveLog($"Loader Step : {gSeq.LD.m_nStep} / {gSeq.LD.m_nLotStartStep}");
-            gLog.SaveLog($"Shuttle Step : {gSeq.Shuttle.m_nStep}");
-            gLog.SaveLog($"Laser Step : {gSeq.Laser.m_nStep} / {gSeq.Laser.m_nDataSetStep}");
-            gLog.SaveLog($"Unloader Step : {gSeq.ULD.m_nStep}");
+            gData.SaveLog($"Loader Step : {gSeq.LD.m_nStep} / {gSeq.LD.m_nLotStartStep}");
+            gData.SaveLog($"Shuttle Step : {gSeq.Shuttle.m_nStep}");
+            gData.SaveLog($"Laser Step : {gSeq.Laser.m_nStep} / {gSeq.Laser.m_nDataSetStep}");
+            gData.SaveLog($"Unloader Step : {gSeq.ULD.m_nStep}");
         }
 
         public static bool SemiRunCheck(int iType)

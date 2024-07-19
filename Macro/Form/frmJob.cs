@@ -187,6 +187,18 @@ namespace Macro
                     gData.SaveData(m_sSortData);
                     gData.SaveVisionData(m_sSortData);
 
+                    try
+                    {
+                        string sLastPath = gDir.Data + "\\" + gMC.LastDevice.Substring(0, gMC.LastDevice.Length - 4);
+                        string sCreatePath = gDir.Data + "\\" + m_sSortData.Substring(0, m_sSortData.Length - 4);
+
+                        gUtil.CopyAllFile(sLastPath, sCreatePath);
+                    }
+                    catch
+                    {
+
+                    }
+
                     lbl_Device.Text = gMC.LastDevice;
                     break;
 

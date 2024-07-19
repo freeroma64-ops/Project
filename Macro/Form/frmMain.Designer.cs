@@ -70,7 +70,6 @@ namespace Macro
             this.lbl_Shuttle = new System.Windows.Forms.Label();
             this.btn_Manu_3 = new System.Windows.Forms.Button();
             this.btn_Manu_0 = new System.Windows.Forms.Button();
-            this.btn_Manu_1 = new System.Windows.Forms.Button();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.label1 = new System.Windows.Forms.Label();
             this.lbl_HomeStep_3 = new System.Windows.Forms.Label();
@@ -131,8 +130,6 @@ namespace Macro
             this.lbl_Count_Reject = new System.Windows.Forms.Label();
             this.lbl_Count_Out = new System.Windows.Forms.Label();
             this.lbl_4 = new System.Windows.Forms.Label();
-            this.lbl_Count_In = new System.Windows.Forms.Label();
-            this.lbl_3 = new System.Windows.Forms.Label();
             this.lbl_Dgt_UPH = new System.Windows.Forms.Label();
             this.lbl_Dgt_UPH_Cycle = new System.Windows.Forms.Label();
             this.lbl_12 = new System.Windows.Forms.Label();
@@ -170,8 +167,6 @@ namespace Macro
             this.label4 = new System.Windows.Forms.Label();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
-            this.lbl_ShuttleOn = new System.Windows.Forms.Label();
-            this.lbl_ShuttleOff = new System.Windows.Forms.Label();
             this.pan_Side.SuspendLayout();
             this.pan_Bottom.SuspendLayout();
             this.pan_Main.SuspendLayout();
@@ -573,7 +568,7 @@ namespace Macro
             // 
             this.btn_Reset_TotalCnt.BackColor = System.Drawing.Color.White;
             this.btn_Reset_TotalCnt.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_Reset_TotalCnt.Location = new System.Drawing.Point(3, 153);
+            this.btn_Reset_TotalCnt.Location = new System.Drawing.Point(3, 129);
             this.btn_Reset_TotalCnt.Name = "btn_Reset_TotalCnt";
             this.btn_Reset_TotalCnt.Size = new System.Drawing.Size(119, 38);
             this.btn_Reset_TotalCnt.TabIndex = 1528;
@@ -658,7 +653,7 @@ namespace Macro
             // 
             // lbl_Shuttle
             // 
-            this.lbl_Shuttle.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Shuttle.BackColor = System.Drawing.Color.MidnightBlue;
             this.lbl_Shuttle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Shuttle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_Shuttle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
@@ -667,7 +662,7 @@ namespace Macro
             this.lbl_Shuttle.Name = "lbl_Shuttle";
             this.lbl_Shuttle.Size = new System.Drawing.Size(268, 39);
             this.lbl_Shuttle.TabIndex = 1675;
-            this.lbl_Shuttle.Text = "Tray ID : ";
+            this.lbl_Shuttle.Text = "TRAY ID : ";
             this.lbl_Shuttle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_Manu_3
@@ -699,21 +694,6 @@ namespace Macro
             this.btn_Manu_0.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_Manu_0.UseVisualStyleBackColor = false;
             this.btn_Manu_0.Click += new System.EventHandler(this.btn_Manu_0_Click);
-            // 
-            // btn_Manu_1
-            // 
-            this.btn_Manu_1.BackColor = System.Drawing.Color.White;
-            this.btn_Manu_1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_Manu_1.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_1.Image")));
-            this.btn_Manu_1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_1.Location = new System.Drawing.Point(821, 224);
-            this.btn_Manu_1.Name = "btn_Manu_1";
-            this.btn_Manu_1.Size = new System.Drawing.Size(103, 50);
-            this.btn_Manu_1.TabIndex = 1672;
-            this.btn_Manu_1.Text = "트레이 \r\n정보 삭제";
-            this.btn_Manu_1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btn_Manu_1.UseVisualStyleBackColor = false;
-            this.btn_Manu_1.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
             // groupBox7
             // 
@@ -1382,7 +1362,7 @@ namespace Macro
             this.lbl_Count_TrayOut.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Count_TrayOut.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Count_TrayOut.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Count_TrayOut.Location = new System.Drawing.Point(123, 128);
+            this.lbl_Count_TrayOut.Location = new System.Drawing.Point(123, 104);
             this.lbl_Count_TrayOut.Name = "lbl_Count_TrayOut";
             this.lbl_Count_TrayOut.Size = new System.Drawing.Size(117, 23);
             this.lbl_Count_TrayOut.TabIndex = 102;
@@ -1395,7 +1375,7 @@ namespace Macro
             this.lbl_7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_7.ForeColor = System.Drawing.Color.Black;
-            this.lbl_7.Location = new System.Drawing.Point(3, 128);
+            this.lbl_7.Location = new System.Drawing.Point(3, 104);
             this.lbl_7.Name = "lbl_7";
             this.lbl_7.Size = new System.Drawing.Size(119, 23);
             this.lbl_7.TabIndex = 104;
@@ -1407,7 +1387,7 @@ namespace Macro
             this.lbl_Count_TrayIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Count_TrayIn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Count_TrayIn.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Count_TrayIn.Location = new System.Drawing.Point(123, 104);
+            this.lbl_Count_TrayIn.Location = new System.Drawing.Point(123, 80);
             this.lbl_Count_TrayIn.Name = "lbl_Count_TrayIn";
             this.lbl_Count_TrayIn.Size = new System.Drawing.Size(117, 23);
             this.lbl_Count_TrayIn.TabIndex = 101;
@@ -1420,7 +1400,7 @@ namespace Macro
             this.lbl_6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_6.ForeColor = System.Drawing.Color.Black;
-            this.lbl_6.Location = new System.Drawing.Point(3, 104);
+            this.lbl_6.Location = new System.Drawing.Point(3, 80);
             this.lbl_6.Name = "lbl_6";
             this.lbl_6.Size = new System.Drawing.Size(119, 23);
             this.lbl_6.TabIndex = 103;
@@ -1433,7 +1413,7 @@ namespace Macro
             this.lbl_5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_5.ForeColor = System.Drawing.Color.Black;
-            this.lbl_5.Location = new System.Drawing.Point(3, 80);
+            this.lbl_5.Location = new System.Drawing.Point(3, 56);
             this.lbl_5.Name = "lbl_5";
             this.lbl_5.Size = new System.Drawing.Size(119, 23);
             this.lbl_5.TabIndex = 89;
@@ -1445,7 +1425,7 @@ namespace Macro
             this.lbl_Count_Reject.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Count_Reject.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Count_Reject.ForeColor = System.Drawing.Color.Red;
-            this.lbl_Count_Reject.Location = new System.Drawing.Point(123, 80);
+            this.lbl_Count_Reject.Location = new System.Drawing.Point(123, 56);
             this.lbl_Count_Reject.Name = "lbl_Count_Reject";
             this.lbl_Count_Reject.Size = new System.Drawing.Size(117, 23);
             this.lbl_Count_Reject.TabIndex = 88;
@@ -1457,7 +1437,7 @@ namespace Macro
             this.lbl_Count_Out.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Count_Out.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Count_Out.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Count_Out.Location = new System.Drawing.Point(123, 56);
+            this.lbl_Count_Out.Location = new System.Drawing.Point(123, 32);
             this.lbl_Count_Out.Name = "lbl_Count_Out";
             this.lbl_Count_Out.Size = new System.Drawing.Size(117, 23);
             this.lbl_Count_Out.TabIndex = 54;
@@ -1470,37 +1450,12 @@ namespace Macro
             this.lbl_4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_4.ForeColor = System.Drawing.Color.Black;
-            this.lbl_4.Location = new System.Drawing.Point(3, 56);
+            this.lbl_4.Location = new System.Drawing.Point(3, 32);
             this.lbl_4.Name = "lbl_4";
             this.lbl_4.Size = new System.Drawing.Size(119, 23);
             this.lbl_4.TabIndex = 70;
             this.lbl_4.Text = "모듈 배출";
             this.lbl_4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_Count_In
-            // 
-            this.lbl_Count_In.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_Count_In.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lbl_Count_In.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Count_In.Location = new System.Drawing.Point(123, 32);
-            this.lbl_Count_In.Name = "lbl_Count_In";
-            this.lbl_Count_In.Size = new System.Drawing.Size(117, 23);
-            this.lbl_Count_In.TabIndex = 53;
-            this.lbl_Count_In.Text = "0";
-            this.lbl_Count_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_3
-            // 
-            this.lbl_3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_3.ForeColor = System.Drawing.Color.Black;
-            this.lbl_3.Location = new System.Drawing.Point(3, 32);
-            this.lbl_3.Name = "lbl_3";
-            this.lbl_3.Size = new System.Drawing.Size(119, 23);
-            this.lbl_3.TabIndex = 68;
-            this.lbl_3.Text = "모듈 투입";
-            this.lbl_3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Dgt_UPH
             // 
@@ -1662,7 +1617,7 @@ namespace Macro
             this.pan_IdleSummary.Controls.Add(this.lbl_IdleStartTime);
             this.pan_IdleSummary.Location = new System.Drawing.Point(3, 7);
             this.pan_IdleSummary.Name = "pan_IdleSummary";
-            this.pan_IdleSummary.Size = new System.Drawing.Size(322, 88);
+            this.pan_IdleSummary.Size = new System.Drawing.Size(322, 93);
             this.pan_IdleSummary.TabIndex = 1792;
             this.pan_IdleSummary.Visible = false;
             // 
@@ -1809,6 +1764,7 @@ namespace Macro
             this.btn_Reset_LotComplete.TabIndex = 1810;
             this.btn_Reset_LotComplete.Text = "초기화";
             this.btn_Reset_LotComplete.UseVisualStyleBackColor = false;
+            this.btn_Reset_LotComplete.Click += new System.EventHandler(this.btn_Reset_LotComplete_Click);
             // 
             // listView_LotComplete
             // 
@@ -1957,9 +1913,7 @@ namespace Macro
             this.tabPage2.Controls.Add(this.lbl_20);
             this.tabPage2.Controls.Add(this.btn_Reset_TotalCnt);
             this.tabPage2.Controls.Add(this.lbl_18);
-            this.tabPage2.Controls.Add(this.lbl_3);
             this.tabPage2.Controls.Add(this.lbl_Serial_HandBarcode);
-            this.tabPage2.Controls.Add(this.lbl_Count_In);
             this.tabPage2.Controls.Add(this.lbl_19);
             this.tabPage2.Controls.Add(this.lbl_4);
             this.tabPage2.Controls.Add(this.lbl_Tcp_Server);
@@ -2035,43 +1989,14 @@ namespace Macro
             this.btn_Manu_2.UseVisualStyleBackColor = false;
             this.btn_Manu_2.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
-            // lbl_ShuttleOn
-            // 
-            this.lbl_ShuttleOn.BackColor = System.Drawing.Color.White;
-            this.lbl_ShuttleOn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_ShuttleOn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_ShuttleOn.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ShuttleOn.Location = new System.Drawing.Point(655, 226);
-            this.lbl_ShuttleOn.Name = "lbl_ShuttleOn";
-            this.lbl_ShuttleOn.Size = new System.Drawing.Size(159, 23);
-            this.lbl_ShuttleOn.TabIndex = 1819;
-            this.lbl_ShuttleOn.Text = "트레이 정보 있음";
-            this.lbl_ShuttleOn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_ShuttleOff
-            // 
-            this.lbl_ShuttleOff.BackColor = System.Drawing.Color.White;
-            this.lbl_ShuttleOff.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_ShuttleOff.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_ShuttleOff.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ShuttleOff.Location = new System.Drawing.Point(655, 249);
-            this.lbl_ShuttleOff.Name = "lbl_ShuttleOff";
-            this.lbl_ShuttleOff.Size = new System.Drawing.Size(159, 23);
-            this.lbl_ShuttleOff.TabIndex = 1820;
-            this.lbl_ShuttleOff.Text = "트레이 정보 없음";
-            this.lbl_ShuttleOff.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // frmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(82)))), ((int)(((byte)(109)))), ((int)(((byte)(168)))));
             this.ClientSize = new System.Drawing.Size(1274, 875);
             this.ControlBox = false;
-            this.Controls.Add(this.lbl_ShuttleOff);
-            this.Controls.Add(this.lbl_ShuttleOn);
             this.Controls.Add(this.lbl_Shuttle);
             this.Controls.Add(this.btn_Manu_2);
-            this.Controls.Add(this.btn_Manu_1);
             this.Controls.Add(this.pan_IdleSummary);
             this.Controls.Add(this.btn_Manu_3);
             this.Controls.Add(this.btn_Manu_0);
@@ -2153,7 +2078,6 @@ namespace Macro
         internal Button btn_Test_1;
         internal Button btn_Test_3;
         internal Panel pan_Debug;
-        private Button btn_Manu_1;
         public Label lbl_16;
         public Label lbl_17;
         public Label lbl_Cam_1;
@@ -2212,8 +2136,6 @@ namespace Macro
         public Label lbl_Count_Reject;
         public Label lbl_Count_Out;
         public Label lbl_4;
-        public Label lbl_Count_In;
-        public Label lbl_3;
         public Label lbl_Dgt_UPH;
         public Label lbl_Dgt_UPH_Cycle;
         public Label lbl_12;
@@ -2256,8 +2178,6 @@ namespace Macro
         private TabPage tabPage3;
         private TabPage tabPage2;
         private Button btn_Manu_2;
-        public Label lbl_ShuttleOn;
-        public Label lbl_ShuttleOff;
         public Label lbl_MarkingData;
         public Label label4;
         public Button btn_CycleStop;

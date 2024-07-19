@@ -109,6 +109,10 @@
             this.Grp_Tcp = new System.Windows.Forms.GroupBox();
             this.tab_Cam = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.txt_CamHeight_0 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.txt_CamWidth_0 = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.btn_CamClose_0 = new System.Windows.Forms.Button();
             this.btn_CamOpen_0 = new System.Windows.Forms.Button();
             this.txt_CamResY_0 = new System.Windows.Forms.TextBox();
@@ -118,6 +122,10 @@
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.txt_CamHeight_1 = new System.Windows.Forms.TextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txt_CamWidth_1 = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.btn_CamClose_1 = new System.Windows.Forms.Button();
             this.btn_CamOpen_1 = new System.Windows.Forms.Button();
             this.txt_CamResY_1 = new System.Windows.Forms.TextBox();
@@ -190,14 +198,8 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.txt_CamWidth_0 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txt_CamHeight_0 = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.txt_CamHeight_1 = new System.Windows.Forms.TextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.txt_CamWidth_1 = new System.Windows.Forms.TextBox();
-            this.label11 = new System.Windows.Forms.Label();
+            this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
+            this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -682,6 +684,8 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
+            this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
             this.Grp_Process.Controls.Add(this.chk_Use_PushBar);
             this.Grp_Process.Controls.Add(this.chk_Use_LASLog);
             this.Grp_Process.Controls.Add(this.chk_Use_IdleReasonCase_IdleRun);
@@ -1141,7 +1145,7 @@
             this.chk_Use_DryRun.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_DryRun.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_DryRun.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_DryRun.Location = new System.Drawing.Point(230, 277);
+            this.chk_Use_DryRun.Location = new System.Drawing.Point(230, 269);
             this.chk_Use_DryRun.Name = "chk_Use_DryRun";
             this.chk_Use_DryRun.Size = new System.Drawing.Size(143, 21);
             this.chk_Use_DryRun.TabIndex = 435;
@@ -1155,7 +1159,7 @@
             this.chk_Use_Door.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_Door.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_Door.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Door.Location = new System.Drawing.Point(230, 56);
+            this.chk_Use_Door.Location = new System.Drawing.Point(230, 164);
             this.chk_Use_Door.Name = "chk_Use_Door";
             this.chk_Use_Door.Size = new System.Drawing.Size(126, 21);
             this.chk_Use_Door.TabIndex = 419;
@@ -1238,6 +1242,50 @@
             this.tabPage1.Size = new System.Drawing.Size(316, 122);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "CAM MARKING";
+            // 
+            // txt_CamHeight_0
+            // 
+            this.txt_CamHeight_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_CamHeight_0.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_CamHeight_0.Location = new System.Drawing.Point(250, 92);
+            this.txt_CamHeight_0.Name = "txt_CamHeight_0";
+            this.txt_CamHeight_0.Size = new System.Drawing.Size(63, 23);
+            this.txt_CamHeight_0.TabIndex = 36;
+            this.txt_CamHeight_0.Text = "1";
+            this.txt_CamHeight_0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label8
+            // 
+            this.label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label8.ForeColor = System.Drawing.Color.White;
+            this.label8.Location = new System.Drawing.Point(159, 92);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(88, 23);
+            this.label8.TabIndex = 35;
+            this.label8.Text = "Height";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // txt_CamWidth_0
+            // 
+            this.txt_CamWidth_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_CamWidth_0.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_CamWidth_0.Location = new System.Drawing.Point(94, 92);
+            this.txt_CamWidth_0.Name = "txt_CamWidth_0";
+            this.txt_CamWidth_0.Size = new System.Drawing.Size(63, 23);
+            this.txt_CamWidth_0.TabIndex = 34;
+            this.txt_CamWidth_0.Text = "1";
+            this.txt_CamWidth_0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label7
+            // 
+            this.label7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label7.ForeColor = System.Drawing.Color.White;
+            this.label7.Location = new System.Drawing.Point(2, 92);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(88, 23);
+            this.label7.TabIndex = 33;
+            this.label7.Text = "Width";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_CamClose_0
             // 
@@ -1353,6 +1401,50 @@
             this.tabPage2.Size = new System.Drawing.Size(316, 122);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CAM TOP";
+            // 
+            // txt_CamHeight_1
+            // 
+            this.txt_CamHeight_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_CamHeight_1.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_CamHeight_1.Location = new System.Drawing.Point(250, 92);
+            this.txt_CamHeight_1.Name = "txt_CamHeight_1";
+            this.txt_CamHeight_1.Size = new System.Drawing.Size(63, 23);
+            this.txt_CamHeight_1.TabIndex = 40;
+            this.txt_CamHeight_1.Text = "1";
+            this.txt_CamHeight_1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label10
+            // 
+            this.label10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label10.ForeColor = System.Drawing.Color.White;
+            this.label10.Location = new System.Drawing.Point(159, 92);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(88, 23);
+            this.label10.TabIndex = 39;
+            this.label10.Text = "Height";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // txt_CamWidth_1
+            // 
+            this.txt_CamWidth_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_CamWidth_1.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_CamWidth_1.Location = new System.Drawing.Point(94, 92);
+            this.txt_CamWidth_1.Name = "txt_CamWidth_1";
+            this.txt_CamWidth_1.Size = new System.Drawing.Size(63, 23);
+            this.txt_CamWidth_1.TabIndex = 38;
+            this.txt_CamWidth_1.Text = "1";
+            this.txt_CamWidth_1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label11
+            // 
+            this.label11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label11.ForeColor = System.Drawing.Color.White;
+            this.label11.Location = new System.Drawing.Point(2, 92);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(88, 23);
+            this.label11.TabIndex = 37;
+            this.label11.Text = "Width";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_CamClose_1
             // 
@@ -2306,93 +2398,33 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
-            // txt_CamWidth_0
+            // chk_Use_SensorShuttleTray
             // 
-            this.txt_CamWidth_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_CamWidth_0.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txt_CamWidth_0.Location = new System.Drawing.Point(94, 92);
-            this.txt_CamWidth_0.Name = "txt_CamWidth_0";
-            this.txt_CamWidth_0.Size = new System.Drawing.Size(63, 23);
-            this.txt_CamWidth_0.TabIndex = 34;
-            this.txt_CamWidth_0.Text = "1";
-            this.txt_CamWidth_0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.chk_Use_SensorShuttleTray.AutoSize = true;
+            this.chk_Use_SensorShuttleTray.Checked = true;
+            this.chk_Use_SensorShuttleTray.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_SensorShuttleTray.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_SensorShuttleTray.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_SensorShuttleTray.Location = new System.Drawing.Point(230, 56);
+            this.chk_Use_SensorShuttleTray.Name = "chk_Use_SensorShuttleTray";
+            this.chk_Use_SensorShuttleTray.Size = new System.Drawing.Size(113, 21);
+            this.chk_Use_SensorShuttleTray.TabIndex = 1812;
+            this.chk_Use_SensorShuttleTray.Text = "셔틀 센서 사용";
+            this.chk_Use_SensorShuttleTray.UseVisualStyleBackColor = true;
             // 
-            // label7
+            // chk_Use_SensorPushBarBType
             // 
-            this.label7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(2, 92);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(88, 23);
-            this.label7.TabIndex = 33;
-            this.label7.Text = "Width";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txt_CamHeight_0
-            // 
-            this.txt_CamHeight_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_CamHeight_0.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txt_CamHeight_0.Location = new System.Drawing.Point(250, 92);
-            this.txt_CamHeight_0.Name = "txt_CamHeight_0";
-            this.txt_CamHeight_0.Size = new System.Drawing.Size(63, 23);
-            this.txt_CamHeight_0.TabIndex = 36;
-            this.txt_CamHeight_0.Text = "1";
-            this.txt_CamHeight_0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label8
-            // 
-            this.label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label8.ForeColor = System.Drawing.Color.White;
-            this.label8.Location = new System.Drawing.Point(159, 92);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(88, 23);
-            this.label8.TabIndex = 35;
-            this.label8.Text = "Height";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txt_CamHeight_1
-            // 
-            this.txt_CamHeight_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_CamHeight_1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txt_CamHeight_1.Location = new System.Drawing.Point(250, 92);
-            this.txt_CamHeight_1.Name = "txt_CamHeight_1";
-            this.txt_CamHeight_1.Size = new System.Drawing.Size(63, 23);
-            this.txt_CamHeight_1.TabIndex = 40;
-            this.txt_CamHeight_1.Text = "1";
-            this.txt_CamHeight_1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label10
-            // 
-            this.label10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(159, 92);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(88, 23);
-            this.label10.TabIndex = 39;
-            this.label10.Text = "Height";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txt_CamWidth_1
-            // 
-            this.txt_CamWidth_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_CamWidth_1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txt_CamWidth_1.Location = new System.Drawing.Point(94, 92);
-            this.txt_CamWidth_1.Name = "txt_CamWidth_1";
-            this.txt_CamWidth_1.Size = new System.Drawing.Size(63, 23);
-            this.txt_CamWidth_1.TabIndex = 38;
-            this.txt_CamWidth_1.Text = "1";
-            this.txt_CamWidth_1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label11
-            // 
-            this.label11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(2, 92);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(88, 23);
-            this.label11.TabIndex = 37;
-            this.label11.Text = "Width";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.chk_Use_SensorPushBarBType.AutoSize = true;
+            this.chk_Use_SensorPushBarBType.Checked = true;
+            this.chk_Use_SensorPushBarBType.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_SensorPushBarBType.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_SensorPushBarBType.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_SensorPushBarBType.Location = new System.Drawing.Point(230, 83);
+            this.chk_Use_SensorPushBarBType.Name = "chk_Use_SensorPushBarBType";
+            this.chk_Use_SensorPushBarBType.Size = new System.Drawing.Size(198, 21);
+            this.chk_Use_SensorPushBarBType.TabIndex = 1813;
+            this.chk_Use_SensorPushBarBType.Text = "누름바 안착 감지 B 타입 사용";
+            this.chk_Use_SensorPushBarBType.UseVisualStyleBackColor = true;
             // 
             // frmConfig
             // 
@@ -2618,5 +2650,7 @@
         public System.Windows.Forms.Label label10;
         public System.Windows.Forms.TextBox txt_CamWidth_1;
         public System.Windows.Forms.Label label11;
+        internal System.Windows.Forms.CheckBox chk_Use_SensorPushBarBType;
+        internal System.Windows.Forms.CheckBox chk_Use_SensorShuttleTray;
     }
 }

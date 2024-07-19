@@ -46,7 +46,7 @@ namespace Macro
                 // Ready Condition
                 // ******************************************************
                 case 0:
-                    gLog.SaveLog(string.Format("[Shuttle] Ready Condition"));
+                    gData.SaveLog(string.Format("[Shuttle] Ready Condition"));
 
                     swTotal.Restart();
                     break;
@@ -71,8 +71,6 @@ namespace Macro
                     if (Interlock()) return;
 
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
-                    gAxis.MoveAbs(AXIS.TOPCAM_Y, gPos.TopCamYFirst, gVel.TopCamYFirst, gAcl.TopCamYFirst);
-                    gAxis.MoveAbs(AXIS.LASER_Y, gPos.LaserYTrayID, gVel.LaserYTrayID, gAcl.LaserYTrayID);
                     break;
 
                 case 4:
@@ -82,22 +80,6 @@ namespace Macro
                         case 1: return;
                         case 2:
                             gErr.ErrorMessage(AXIS.SHUTTLE_X + 1);
-                            return;
-                    }
-                    switch (gAxis.MotionDone(AXIS.TOPCAM_Y))
-                    {
-                        case 0: break;
-                        case 1: return;
-                        case 2:
-                            gErr.ErrorMessage(AXIS.TOPCAM_Y + 1);
-                            return;
-                    }
-                    switch (gAxis.MotionDone(AXIS.LASER_Y))
-                    {
-                        case 0: break;
-                        case 1: return;
-                        case 2:
-                            gErr.ErrorMessage(AXIS.LASER_Y + 1);
                             return;
                     }
                     break;
@@ -114,7 +96,7 @@ namespace Macro
                 case 7:
                     if (gSt.Shuttle.On == 0)
                     {
-                        if (gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                         {
                             gErr.ErrorMessage(18);
                             return;
@@ -122,14 +104,14 @@ namespace Macro
                     }
                     else
                     {
-                        if (!gUse.DryRun && !gIO.I_ShuttleTray)
+                        if (!gUse.DryRun && gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
                         {
                             gErr.ErrorMessage(19);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 10, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 없음");
                             return;
                         }
 
-                        gLog.SaveLog(string.Format("[Shuttle] Tray Dectected"));
+                        gData.SaveLog(string.Format("[Shuttle] Tray Dectected"));
                         m_nStep = 16;
                         return;
                     }
@@ -146,7 +128,7 @@ namespace Macro
                 case 10:
                     if (Interlock()) return;
 
-                    gLog.SaveLog(string.Format("[Shuttle] Move to Loader"));
+                    gData.SaveLog(string.Format("[Shuttle] Move to Loader"));
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
                     break;
 
@@ -171,12 +153,12 @@ namespace Macro
                     break;
 
                 case 14:
-                    if (!gUse.DryRun && gIO.I_ShuttleTray)
+                    if (!gUse.DryRun && gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                     {
                         gErr.ErrorMessage(18);
                         return;
                     }
-                    gLog.SaveLog(string.Format("[Shuttle] Loading Ready"));
+                    gData.SaveLog(string.Format("[Shuttle] Loading Ready"));
                     m_Status = eStatus.LDReady;
                     break;
 
@@ -189,14 +171,14 @@ namespace Macro
                     if (m_Status != eStatus.LDComplete) return;
                     if (gSt.Shuttle.On == 0) return;
 
-                    if (!gUse.DryRun && !gIO.I_ShuttleTray)
+                    if (!gUse.DryRun && gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
                     {
                         gErr.ErrorMessage(19);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 10, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 없음");
                         return;
                     }
 
-                    gLog.SaveLog(string.Format("[Shuttle] Move to Loading Finish"));
+                    gData.SaveLog(string.Format("[Shuttle] Move to Loading Finish"));
                     break;
 
                 case 16:
@@ -231,13 +213,29 @@ namespace Macro
                 // 트레이 배출 위치 이동
                 // ******************************************************
                 case 50:
-                    if (Interlock()) return;
+                    gIO.O_PushBarDown = false;
 
-                    gLog.SaveLog(string.Format("[Shuttle] Move to Unloader"));
-                    gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXULD, gVel.ShuttleXULD, gAcl.ShuttleXULD);
+                    m_Time.Restart();
                     break;
 
                 case 51:
+                    if (!gIO.I_PushBarUp || gIO.I_PushBarDown)
+                    {
+                        if (m_Time.ElapsedMilliseconds < 3000) return;
+                        gErr.ErrorMessage(25);
+                        m_nStep--;
+                        return;
+                    }
+                    break;
+
+                case 52:
+                    if (Interlock()) return;
+
+                    gData.SaveLog(string.Format("[Shuttle] Move to Unloader"));
+                    gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXULD, gVel.ShuttleXULD, gAcl.ShuttleXULD);
+                    break;
+
+                case 53:
                     switch (gAxis.MotionDone(AXIS.SHUTTLE_X))
                     {
                         case 0: break;
@@ -248,42 +246,46 @@ namespace Macro
                     }
                     break;
 
-                case 52:
+                case 54:
                     gIO.O_ShuttleAlignFwd = false;
                     m_Time.Restart();
                     break;
 
-                case 53:
+                case 55:
                     if (m_Time.ElapsedMilliseconds < gDelay.ShuttleAlign) return;
                     break;
 
-                case 54:
-                    if (!gUse.DryRun && !gIO.I_ShuttleTray)
+                case 56:
+                    if (!gUse.DryRun && gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
                     {
                         gErr.ErrorMessage(19);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 10, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 없음");
                         return;
                     }
 
-                    gLog.SaveLog(string.Format("[Shuttle] Unloading Ready  Tray ID : {0}", gSt.Shuttle.TrayID));
+                    gData.SaveLog(string.Format("[Shuttle] Unloading Ready  Tray ID : {0}", gSt.Shuttle.TrayID));
                     m_Status = eStatus.ULDReady;
                     break;
+
+                case 57:
+                    m_nStep = 60;
+                    return;
 
                 // ******************************************************
                 // 트레이 배출 대기
                 // ******************************************************
-                case 55:
+                case 60:
                     if (gManu.ULDTest) return;
                     if (m_Status != eStatus.ULDComplete) return;
                     if (gSt.Shuttle.On > 0) return;
 
-                    if (!gUse.DryRun && gIO.I_ShuttleTray)
+                    if (!gUse.DryRun && gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                     {
                         gErr.ErrorMessage(18);
                         return;
                     }
 
-                    gLog.SaveLog(string.Format("[Shuttle] Move to Unloading Finish"));
+                    gData.SaveLog(string.Format("[Shuttle] Move to Unloading Finish"));
 
                     m_Status = eStatus.None;
                     m_nStep = 10;
@@ -309,8 +311,10 @@ namespace Macro
                 case 0:
                     SequenceReset();
 
+                    gSt.Shuttle = new TrayInfo();
+
                     gMC.Home[1] = false;
-                    gLog.SaveLog("[Shuttle] Initial Start");
+                    gData.SaveLog("[Shuttle] Initial Start");
                     break;
 
                 case 1:
@@ -453,7 +457,7 @@ namespace Macro
                 case 32:
                     if (gSt.Shuttle.On == 0)
                     {
-                        if (gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                         {
                             gErr.ErrorMessage(18);
                             return;
@@ -461,7 +465,7 @@ namespace Macro
                     }
                     else
                     {
-                        if (!gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
                         {
                             gErr.ErrorMessage(19);
                             return;
@@ -472,7 +476,7 @@ namespace Macro
                     return;
 
                 case 100:
-                    gLog.SaveLog("[Shuttle] Initial Finish");
+                    gData.SaveLog("[Shuttle] Initial Finish");
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
                     gMC.Home[1] = true;

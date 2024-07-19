@@ -82,7 +82,7 @@ namespace Macro
             switch (m_nMarkingTestStep)
             {
                 case 0:
-                    gLog.SaveLog(string.Format("[Manual] MarkingTest Start"));
+                    gData.SaveLog(string.Format("[Manual] MarkingTest Start"));
 
                     gSeq.LD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
@@ -117,7 +117,7 @@ namespace Macro
                     break;
 
                 case 10:
-                    gLog.SaveLog("[Manual] MarkingTest Finish");
+                    gData.SaveLog("[Manual] MarkingTest Finish");
                     gManu.MarkingTest = false;
                     gOP.SetStop();
                     return;
@@ -141,7 +141,7 @@ namespace Macro
             switch (m_nLDTestStep)
             {
                 case 0:
-                    gLog.SaveLog(string.Format("[Manual] Loader Test Start"));
+                    gData.SaveLog(string.Format("[Manual] Loader Test Start"));
 
                     gSeq.LD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
@@ -159,7 +159,7 @@ namespace Macro
                     break;
 
                 case 10:
-                    gLog.SaveLog(string.Format("[Manual] Loader  Test Finish"));
+                    gData.SaveLog(string.Format("[Manual] Loader  Test Finish"));
 
                     gSt.Shuttle = new TrayInfo();
                     gSeq.LD.SequenceReset();
@@ -188,7 +188,7 @@ namespace Macro
             switch (m_nULDTestStep)
             {
                 case 0:
-                    gLog.SaveLog(string.Format("[Manual] Loader Test Start"));
+                    gData.SaveLog(string.Format("[Manual] Loader Test Start"));
 
                     gSeq.ULD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
@@ -207,7 +207,7 @@ namespace Macro
                     break;
 
                 case 10:
-                    gLog.SaveLog(string.Format("[Manual] Loader  Test Finish"));
+                    gData.SaveLog(string.Format("[Manual] Loader  Test Finish"));
 
                     gSt.Shuttle = new TrayInfo();
                     gSeq.ULD.SequenceReset();
@@ -288,7 +288,7 @@ namespace Macro
 
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.UpdateDisplay, "" });
                     gMC.WorkLevel = 0;
-                    gLog.SaveLog(string.Format("---   Auto Level Down On   ---      Set Time  :  {0}", gDelay.AutoLvlDown));
+                    gData.SaveLog(string.Format("---   Auto Level Down On   ---      Set Time  :  {0}", gDelay.AutoLvlDown));
                     m_bAutoLevelDown = false;
                     m_nAutoLevelDownStep = 0;
                     return;
@@ -327,7 +327,7 @@ namespace Macro
 
                     gUse.Door = true;
 
-                    gLog.SaveLog(string.Format("---   Auto Door Interlock On   ---      Set Time  :  {0}", gDelay.AutoEnableDoor));
+                    gData.SaveLog(string.Format("---   Auto Door Interlock On   ---      Set Time  :  {0}", gDelay.AutoEnableDoor));
                     m_nAutoDoorInterlockStep = 0;
                     return;
             }

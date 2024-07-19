@@ -269,7 +269,7 @@ namespace Macro
             }
             catch (Exception exception)
             {
-                gLog.SaveLog(string.Format("SetExposureTime Fail Cam {0} Exception {1}", (int)CamID, exception));
+                gData.SaveLog(string.Format("SetExposureTime Fail Cam {0} Exception {1}", (int)CamID, exception));
                 return false;
             }
         }
@@ -284,7 +284,7 @@ namespace Macro
             }
             catch (Exception exception)
             {
-                gLog.SaveLog(string.Format("SetGain Fail Cam {0} Exception {1}", (int)CamID, exception));
+                gData.SaveLog(string.Format("SetGain Fail Cam {0} Exception {1}", (int)CamID, exception));
                 return false;
             }
         }
@@ -308,7 +308,7 @@ namespace Macro
             }
             catch (Exception exception)
             {
-                gLog.SaveLog(string.Format("SetExposureTime Fail Cam {0} Exception {1}", (int)CamID, exception));
+                gData.SaveLog(string.Format("SetExposureTime Fail Cam {0} Exception {1}", (int)CamID, exception));
                 return false;
             }
         }

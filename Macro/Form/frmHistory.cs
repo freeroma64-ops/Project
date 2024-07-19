@@ -85,13 +85,13 @@ namespace Macro
             ETimeT.Value = 23;
             DataGrid_Error.EditMode = DataGridViewEditMode.EditProgrammatically;
 
-            //TabHistory.TabPages.Remove(TabProduct);
+            TabHistory.TabPages.Remove(TabProduct);
 
             DateTime dtDateF = Convert.ToDateTime(PDateF.Value);
             DateTime dtDateT = Convert.ToDateTime(PDateT.Value);
 
-            LoadProduction(eSeach.Date, "", dtDateF.ToString("d") + " " + PTimeF.Value + ":00:00", dtDateT.ToString("d") + " " + PTimeT.Value + ":59:59");
-            //LoadErrorData(eSeach.Date, 0, dtDateF.ToString("d") + " " + ETimeF.Value + ":00:00", dtDateT.ToString("d") + " " + ETimeT.Value + ":59:59", "");
+            //LoadProduction(eSeach.Date, "", dtDateF.ToString("d") + " " + PTimeF.Value + ":00:00", dtDateT.ToString("d") + " " + PTimeT.Value + ":59:59");
+            LoadErrorData(eSeach.Date, 0, dtDateF.ToString("d") + " " + ETimeF.Value + ":00:00", dtDateT.ToString("d") + " " + ETimeT.Value + ":59:59", "");
 
             ChartOn(false);
             DataGrid_Error.EditMode = DataGridViewEditMode.EditProgrammatically;

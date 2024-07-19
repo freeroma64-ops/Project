@@ -160,8 +160,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Cognex.VisionPro.ToolGroup.dll</HintPath>
     </Reference>
-    <Reference Include="Macro.DrawDisplay">
-      <HintPath>..\..\..\..\..\..\Dll_Util Program\DrawDisplay\DrawDisplay Ver.1.0.3\bin\Macro.DrawDisplay.dll</HintPath>
+    <Reference Include="Macro.DrawDisplay, Version=1.0.0.7, Culture=neutral, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Macro.DrawDisplay.dll</HintPath>
     </Reference>
     <Reference Include="Macro.SocketControl">
       <HintPath>..\..\..\..\..\..\Dll_Util Program\SocketControl\SocketControl\bin\Macro.SocketControl.dll</HintPath>

@@ -890,6 +890,12 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use PushBar", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.PushBar = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Use Params", "Use Sensor Shuttle Tray", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.SensorShuttleTray = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use Sensor PushBar B Type", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.SensorPushBarBType = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 nLen = GetPrivateProfileString("Use Params", "Use New Light Controller", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
@@ -1110,6 +1116,12 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.PushBar);
                 WritePrivateProfileString("Use Params", "Use PushBar", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.SensorShuttleTray);
+                WritePrivateProfileString("Use Params", "Use Sensor Shuttle Tray", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.SensorPushBarBType);
+                WritePrivateProfileString("Use Params", "Use Sensor PushBar B Type", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.NewLightController);
                 WritePrivateProfileString("Use Params", "Use New Light Controller", sParamsString, gDir.Setting + "\\System.cfg");
@@ -1425,7 +1437,7 @@ namespace Macro
 
             }
         }
-        public static bool LotSave()
+        public static bool SaveLotResult()
         {
             StreamWriter swFile;
 
@@ -1488,7 +1500,7 @@ namespace Macro
                 sWriteData = string.Format("QTY LOAD : {0}", gMC.Lot.QtyIn);
                 swFile.WriteLine(sWriteData);
 
-                sWriteData = string.Format("QTY UNLOAD : {0}", gMC.Lot.MarkingCnt);
+                sWriteData = string.Format("QTY UNLOAD : {0}", gMC.Lot.QtyMarking);
                 swFile.WriteLine(sWriteData);
 
                 sWriteData = string.Format("QTY NG : {0}", gMC.Lot.QtyNG);
@@ -1506,7 +1518,7 @@ namespace Macro
                 sWriteData = string.Format("MARKING DATA");
                 swFile.WriteLine(sWriteData);
 
-                for (int i = 0; i < gMC.Lot.MarkingCnt; i++)
+                for (int i = 0; i < gMC.Lot.QtyMarking; i++)
                 {
                     sWriteData = string.Format("{0}", gMC.Lot.MarkingData[i]);
                     swFile.WriteLine(sWriteData);
@@ -1524,7 +1536,7 @@ namespace Macro
                     var EndTime = string.Format("{0}", gMC.Lot.EndTime.ToString("yyyy-MM-dd HH:mm:ss"));
                     var QtyTotal = string.Format("{0}", gMC.Lot.QtyTotal);
                     var QtyIn = string.Format("{0}", gMC.Lot.QtyIn);
-                    var QtyOut = string.Format("{0}", gMC.Lot.MarkingCnt);
+                    var QtyOut = string.Format("{0}", gMC.Lot.QtyMarking);
                     var QtyNG = string.Format("{0}", gMC.Lot.QtyNG);
                     var QtyTrayIn = string.Format("{0}", gMC.Lot.QtyTrayIn);
                     var QtyTrayOut = string.Format("{0}", gMC.Lot.QtyTrayOut);
@@ -1549,7 +1561,7 @@ namespace Macro
                 }
                 catch (Exception ex)
                 {
-                    gLog.SaveLog(string.Format("Product DB Save Fail - {0}", ex.Message));
+                    gData.SaveLog(string.Format("Product DB Save Fail - {0}", ex.Message));
                 }
 
                 return true;
@@ -1689,6 +1701,10 @@ namespace Macro
                 LotLoad = (LotSaveInfo)reader.Deserialize(file);
 
                 gMC.Lot = LotLoad.Lot;
+                gMC.LastLotCompleteTime = LotLoad.LastLotCompleteTime;
+
+                if (gMC.LastLotCompleteTime == DateTime.MinValue)
+                    gMC.LastLotCompleteTime = DateTime.Now;
 
                 file.Close();
                 return;
@@ -1720,6 +1736,7 @@ namespace Macro
                     LotSaveInfo LotSave = new LotSaveInfo();
 
                     LotSave.Lot = gMC.Lot;
+                    LotSave.LastLotCompleteTime = gMC.LastLotCompleteTime;
 
                     writer.Serialize(file, LotSave);
                     file.Close();
@@ -2354,6 +2371,105 @@ namespace Macro
             catch
             {
                 return false;
+            }
+        }
+
+        public static void SaveLog(object message)
+        {
+            try
+            {
+                gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.MainList, LogManager.Instance.Write("System", message.ToString()) });
+            }
+            catch
+            {
+
+            }
+        }
+
+        public static void SaveMESLog(object message)
+        {
+            try
+            {
+                LogManager.Instance.Write("MES", message.ToString());
+            }
+            catch
+            {
+
+            }
+        }
+
+        public static bool SaveSequenceLog(eSequencePart sPart, string sAction, long nTime = 0)
+        {
+            Stopwatch sw = new Stopwatch();
+            sw.Start();
+            StreamWriter swFile;
+
+            string sWriteData = string.Empty;
+            string strSaveDate = DateTime.Now.ToString("yyyyMMdd");
+
+            try
+            {
+                if (!Directory.Exists(gDir.SequenceLog)) Directory.CreateDirectory(gDir.SequenceLog);
+
+                string sFilePath = gDir.SequenceLog;
+                if (!Directory.Exists(sFilePath)) Directory.CreateDirectory(sFilePath);
+
+                sFilePath = sFilePath + "\\" + strSaveDate + ".csv";
+
+                if (File.Exists(sFilePath))
+                {
+                    swFile = File.AppendText(sFilePath);
+                }
+                else
+                {
+                    swFile = File.CreateText(sFilePath);
+
+                    sWriteData = "Time,Part,Action,TackTime(msec)";
+                    swFile.WriteLine(sWriteData);
+                }
+
+                sWriteData = string.Format("[{0}],[{1}],[{2}],{3}", DateTime.Now.ToString("HH:mm:ss.fff"), sPart.ToString(), sAction, nTime);
+                swFile.WriteLine(sWriteData);
+                swFile.Close();
+
+                sw.Stop();
+                Debug.WriteLine("Save Seq Log Time : {0}ms", sw.ElapsedMilliseconds);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+        public static void SaveParameterChangeLog(string sMsg)
+        {
+            StreamWriter swFile;
+
+            string sWriteData = string.Empty;
+            string strSaveDate = DateTime.Now.ToString("yyyyMMdd");
+
+            try
+            {
+                if (!Directory.Exists(gDir.ParameterChangeLog)) Directory.CreateDirectory(gDir.ParameterChangeLog);
+
+                string sFilePath = gDir.ParameterChangeLog;
+                if (!Directory.Exists(sFilePath)) Directory.CreateDirectory(sFilePath);
+
+                sFilePath = sFilePath + "\\" + strSaveDate + ".log";
+
+                sWriteData = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + sMsg;
+
+                if (File.Exists(sFilePath))
+                    swFile = File.AppendText(sFilePath);
+                else
+                    swFile = File.CreateText(sFilePath);
+
+                swFile.WriteLine(sWriteData);
+                swFile.Close();
+            }
+            catch
+            {
+
             }
         }
     }

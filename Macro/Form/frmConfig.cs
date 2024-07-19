@@ -73,7 +73,7 @@ namespace Macro
             TowerDisplay(0);
             btn_SetUp.Visible = gMC.WorkLevel > 2 ? true : false;
 
-            gLog.SaveLog("[Window] Config Window");
+            gData.SaveLog("[Window] Config Window");
         }
         public void FormClose()
         {
@@ -543,6 +543,9 @@ namespace Macro
             chk_Use_LASImage.Checked = gUse.LASImage;
             chk_Use_LASLog.Checked = gUse.LASLog;
             chk_Use_PushBar.Checked = gUse.PushBar;
+            chk_Use_PushBar.Checked = gUse.PushBar;
+            chk_Use_SensorShuttleTray.Checked = gUse.SensorShuttleTray;
+            chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
 
             chk_Use_NewLightController.Checked = gUse.NewLightController;
             chk_Use_IdleReasonNew.Checked = gUse.IdleReasonNew;
@@ -629,7 +632,8 @@ namespace Macro
                 gUse.LASLog = chk_Use_LASImage.Checked;
                 gUse.PushBar = chk_Use_PushBar.Checked;
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
-
+                gUse.SensorShuttleTray = chk_Use_SensorShuttleTray.Checked;
+                gUse.SensorPushBarBType = chk_Use_SensorPushBarBType.Checked;
                 gUse.IdleReasonNew = chk_Use_IdleReasonNew.Checked;
                 gUse.IdleReasonCase_ErrorRun = chk_Use_IdleReasonCase_ErrorRun.Checked;
                 gUse.IdleReasonCase_ErrorIdleRun = chk_Use_IdleReasonCase_ErrorIdleRun.Checked;
@@ -700,7 +704,7 @@ namespace Macro
                 gData.SaveConfigData();
                 gFrm.Main.DisplaySetting();
 
-                gLog.SaveLog("[SETUP SCREEN] Data Saved");
+                gData.SaveLog("[SETUP SCREEN] Data Saved");
             }
             catch
             {

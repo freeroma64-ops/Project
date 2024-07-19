@@ -121,7 +121,7 @@ namespace Macro
                 gMsg.FormType = formType;
                 gMsg.FormLoad = true;
                 gMsg.MsgRedColor = bMsgRedColor;
-                gLog.SaveLog(string.Format("[Msg Box] {0}", Msg));
+                gData.SaveLog(string.Format("[Msg Box] {0}", Msg));
 
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.MsgBox, "" });
             }
@@ -190,7 +190,7 @@ namespace Macro
                 gServerMsg.FormType = formType;
                 gServerMsg.FormLoad = true;
 
-                gLog.SaveLog(string.Format("[Server Msg Box] {0}", Msg));
+                gData.SaveLog(string.Format("[Server Msg Box] {0}", Msg));
 
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ServerMsg, "" });
             }

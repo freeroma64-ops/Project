@@ -78,7 +78,7 @@ namespace Macro
                 case ServerMsgType.ABORT:
                     break;
             }
-            gLog.SaveLog(string.Format("[Server Msg Box] OK Click  Type : {0} Msg : {1}", gServerMsg.MsgType, gServerMsg.Msg));
+            gData.SaveLog(string.Format("[Server Msg Box] OK Click  Type : {0} Msg : {1}", gServerMsg.MsgType, gServerMsg.Msg));
 
             gServerMsg.MsgType = 0;
             gServerMsg.MsgOk = true;

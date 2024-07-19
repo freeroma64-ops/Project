@@ -23,7 +23,6 @@ namespace Macro
         public LotInfo m_LotStartLot;
         static Stopwatch m_nLotStartTime = new Stopwatch();
         public bool m_bReceiveDelay;
-        public bool m_bLotEnd;
         int m_nRetryCnt;
         Stopwatch sw = new Stopwatch();
 
@@ -58,7 +57,7 @@ namespace Macro
                 //  Ready Condition
                 // ******************************************************
                 case 0:
-                    gLog.SaveLog($"[Loader] Ready Condition");
+                    gData.SaveLog($"[Loader] Ready Condition");
                     break;
 
                 case 1:
@@ -106,8 +105,8 @@ namespace Macro
                 // ******************************************************
                 case 10:
                     if (gManu.LDStop) return;
-                    if (m_bLotEnd) return;
-                    if (!gUse.MES && !gMC.Lot.Loaded) return;
+                    if (!gManu.LDTest && !gManu.MarkingTest && !gUse.MES && !gMC.Lot.Loaded) return;
+                    if (!gUse.DryRun && !gManu.MarkingTest && !gManu.LDTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal) return;
                     if (gSeq.Shuttle.m_Status != eStatus.LDReady) return;
 
                     if (!gUse.DryRun && !gIO.I_LDTray)
@@ -119,7 +118,7 @@ namespace Macro
                     gSeq.Shuttle.m_Status = eStatus.LDBusy;
 
                     sw.Restart();
-                    gLog.SaveLog($"[Loader] Tray Loading Start");
+                    gData.SaveLog($"[Loader] Tray Loading Start");
                     break;
 
                 // ******************************************************
@@ -138,12 +137,12 @@ namespace Macro
                     }
                     if (!gUse.MES)
                     {
-                        gLog.SaveLog($"[Loader] MES Skip");
+                        gData.SaveLog($"[Loader] MES Skip");
 
                         m_nStep = 15;
                         return;
                     }
-                    if (gMC.Lot.Started)
+                    if (gMC.Lot.LotStarted)
                     {
                         m_nStep = 20;
                         return;
@@ -173,7 +172,7 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog($"[Loader] MES EQP State Change Report event [Executing] Check OK");
+                        gData.SaveLog($"[Loader] MES EQP State Change Report event [Executing] Check OK");
                     }
 
                     m_nRetryCnt = 0;
@@ -186,12 +185,12 @@ namespace Macro
                 case 13:
                     if (!gUse.MES)
                     {
-                        gLog.SaveLog($"[Loader] MES Skip");
+                        gData.SaveLog($"[Loader] MES Skip");
 
                         m_nStep = 15;
                         return;
                     }
-                    if (gMC.Lot.Started)
+                    if (gMC.Lot.LotStarted)
                     {
                         m_nStep = 20;
                         return;
@@ -212,7 +211,7 @@ namespace Macro
 
                         if (gSet.Retry_MES != 0 && m_nRetryCnt < gSet.Retry_MES)
                         {
-                            gLog.SaveLog($"[Loader] MES SetLotProcessingStarted Fail  Retry Count : {m_nRetryCnt}");
+                            gData.SaveLog($"[Loader] MES SetLotProcessingStarted Fail  Retry Count : {m_nRetryCnt}");
                             m_nStep--;
                             return;
                         }
@@ -230,7 +229,7 @@ namespace Macro
 
                         if (gSet.Retry_MES != 0 && m_nRetryCnt < gSet.Retry_MES)
                         {
-                            gLog.SaveLog($"[Loader] MES SetLotProcessingStarted Fail  Retry Count : {m_nRetryCnt}");
+                            gData.SaveLog($"[Loader] MES SetLotProcessingStarted Fail  Retry Count : {m_nRetryCnt}");
                             m_nStep--;
                             return;
                         }
@@ -243,17 +242,24 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog($"[Loader] MES LotProcessingStarted Check OK");
+                        gData.SaveLog($"[Loader] MES LotProcessingStarted Check OK");
                     }
                     break;
 
                 case 15:
-                    gMC.Lot.Started = true;
+                    gMC.Lot.LotStarted = true;
                     gMC.Lot.StartTime = DateTime.Now;
+
+                    if (gUse.MES && gUse.IdleReasonNew)
+                    {
+                        gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.LastLotCompleteTime.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
+                        gFrm.Main.IdleTimeReset();
+                        gData.SaveLog($"MES Idle Reason Report Code {gMC.IdleReasonCode[gMC.IdleReasonCodeNo]} Start {gMC.LastLotCompleteTime} End {DateTime.Now}");
+                    }
 
                     gData.SaveThreadLotInfo();
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.LotStart, "" });
-                    gLog.SaveLog($"[Loader] LotProcessingStarted Report  Lot ID : {gMC.Lot.LotID}");
+                    gData.SaveLog($"[Loader] LotProcessingStarted Report  Lot ID : {gMC.Lot.LotID}");
 
                     gLogStandard.CreateLotMSSCLog(m_LotStartLot.LotID);
                     gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Start, LogUnitName.LD, (int)LogEfficiencyType.Start, "Lot Start");
@@ -293,7 +299,7 @@ namespace Macro
                     if (Interlock()) return;
 
                     gAxis.MoveAbs(AXIS.LD_TRAY_Z, gPos.LDTrayZUp, gVel.LDTrayZUp, gAcl.LDTrayZUp);
-                    gLog.SaveLog($"[Loader] Move to Z Up Position");
+                    gData.SaveLog($"[Loader] Move to Z Up Position");
                     break;
 
                 case 23:
@@ -342,7 +348,7 @@ namespace Macro
                     if (Interlock()) return;
 
                     gAxis.MoveAbs(AXIS.LD_TRAY_Z, gPos.LDTrayZSeperate, gVel.LDTrayZSeperate, gAcl.LDTrayZSeperate);
-                    gLog.SaveLog($"[Loader] Move to Z Seperate Position");
+                    gData.SaveLog($"[Loader] Move to Z Seperate Position");
                     break;
 
                 case 31:
@@ -383,7 +389,7 @@ namespace Macro
                     if (Interlock()) return;
 
                     gAxis.MoveAbs(AXIS.LD_TRAY_Z, gPos.LDTrayZShuttle, gVel.LDTrayZShuttle, gAcl.LDTrayZShuttle);
-                    gLog.SaveLog($"[Loader] Move to Z Shuttel Position");
+                    gData.SaveLog($"[Loader] Move to Z Shuttel Position");
                     break;
 
                 case 35:
@@ -401,7 +407,7 @@ namespace Macro
                     if (Interlock()) return;
 
                     gAxis.MoveAbs(AXIS.LD_TRAY_Z, gPos.LDTrayZDown, gVel.LDTrayZDown, gAcl.LDTrayZDown);
-                    gLog.SaveLog($"[Loader] Move to Z Down Position");
+                    gData.SaveLog($"[Loader] Move to Z Down Position");
                     break;
 
                 case 37:
@@ -438,7 +444,6 @@ namespace Macro
                         if (!gUse.DryRun && !gManu.MarkingTest)
                         {
                             gSt.Shuttle.LotID = gMC.Lot.LotID;
-                            gMC.Lot.QtyIn += (int)(gDevice.XTray * gDevice.YTray);
                         }
                         else if (gUse.DryRun || gManu.MarkingTest)
                         {
@@ -483,20 +488,10 @@ namespace Macro
                             }
                         }
 
-                        if (!gUse.DryRun && !gManu.MarkingTest)
-                            gMC.QtyIn += (int)(gDevice.XTray * gDevice.YTray);
-
                         if (gManu.MarkingTest)
                             gSt.Shuttle.Map = gFrm.Teach.m_sTrayMap.Replace('2', '1');
 
                         gSt.Shuttle.On = 1;
-                    }
-
-                    if (!gUse.DryRun && !gManu.MarkingTest && gMC.Lot.QtyIn >= gMC.Lot.QtyTotal)
-                    {
-                        m_bLotEnd = true;
-                        gSt.Shuttle.LastTray = true;
-                        gLog.SaveLog($"[Loader] Lot In Completed  Lot ID {gSt.Shuttle.LotID}");
                     }
 
                     gSt.Shuttle.TrayNo = gMC.Lot.QtyTrayIn;
@@ -513,7 +508,7 @@ namespace Macro
                     gData.SaveThreadLotInfo();
                     gFrm.Main.UpdateViewStrip();
 
-                    gLog.SaveLog($"[Loader] Tray Loading Finish Time : {sw.ElapsedMilliseconds}");
+                    gData.SaveLog($"[Loader] Tray Loading Finish Time : {sw.ElapsedMilliseconds}");
                     m_nStep = 0;
                     return;
             }
@@ -535,7 +530,7 @@ namespace Macro
             switch (m_nLotStartStep)
             {
                 case 0:
-                    gLog.SaveLog($"[MES] LotStart  Scan Data : {m_sLotStartScanData}");
+                    gData.SaveLog($"[MES] LotStart  Scan Data : {m_sLotStartScanData}");
 
                     m_LotStartLot = new LotInfo();
                     m_LotStartLot.HandScan = m_sLotStartScanData;
@@ -618,7 +613,7 @@ namespace Macro
                             return;
                         }
 
-                        gLog.SaveLog($"[MES] EQP State Change Report event [Setup] Check OK");
+                        gData.SaveLog($"[MES] EQP State Change Report event [Setup] Check OK");
                         gMES.SetEquipmentStateChange(eEQPState.Ready);
                     }
                     break;
@@ -667,7 +662,7 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog($"[MES] S7F25_FormattedProcessProgram Check OK");
+                        gData.SaveLog($"[MES] S7F25_FormattedProcessProgram Check OK");
                     }
                     break;
 
@@ -697,7 +692,7 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog($"[MES] RCMD_PP_UPLOAD_CONFIRM Check OK  Lot ID : {gMES.PP_UPLOAD_CONFIRM.LOTID}   Recipe ID : {gMES.PP_UPLOAD_CONFIRM.RECIPEID}");
+                        gData.SaveLog($"[MES] RCMD_PP_UPLOAD_CONFIRM Check OK  Lot ID : {gMES.PP_UPLOAD_CONFIRM.LOTID}   Recipe ID : {gMES.PP_UPLOAD_CONFIRM.RECIPEID}");
                     }
                     break;
 
@@ -768,9 +763,9 @@ namespace Macro
                         m_LotStartLot.QtyIn = 0;
                         m_LotStartLot.QtyOut = 0;
                         m_LotStartLot.ModelCode = gMES.LOT_START.LOTID.Substring(3, 3);
-                        m_LotStartLot.MarkingCnt = 0;
+                        m_LotStartLot.QtyMarking = 0;
                         m_LotStartLot.Tray = new List<TrayInfo>();
-                        m_LotStartLot.Started = false;
+                        m_LotStartLot.LotStarted = false;
 
                         try
                         {
@@ -780,7 +775,7 @@ namespace Macro
                         catch
                         { }
 
-                        gLog.SaveLog(string.Format("[MES] LOT_START Check OK  Lot ID : {0}  Recipe ID : {1}  EEEER : {2}  CompanyCode : {3}  Total Qty : {4} Product ID : {5}"
+                        gData.SaveLog(string.Format("[MES] LOT_START Check OK  Lot ID : {0}  Recipe ID : {1}  EEEER : {2}  CompanyCode : {3}  Total Qty : {4} Product ID : {5}"
                             , m_LotStartLot.LotID
                             , m_LotStartLot.RecipeID
                             , m_LotStartLot.EEEERCode
@@ -806,7 +801,7 @@ namespace Macro
                     return;
 
                 case 100:
-                    gLog.SaveLog($"[MES] LotStart Finish  Scan Data : {m_sLotStartScanData}");
+                    gData.SaveLog($"[MES] LotStart Finish  Scan Data : {m_sLotStartScanData}");
                     m_bLotStart = false;
                     return;
             }
@@ -815,7 +810,6 @@ namespace Macro
 
         public void SequenceReset()
         {
-            m_bLotEnd = false;
             m_Time = new Stopwatch();
             m_nStep = 0;
         }
@@ -829,7 +823,7 @@ namespace Macro
                     SequenceReset();
 
                     gMC.Home[0] = false;
-                    gLog.SaveLog("[Loader] Initial Start");
+                    gData.SaveLog("[Loader] Initial Start");
                     break;
 
                 case 1:
@@ -938,7 +932,7 @@ namespace Macro
                     return;
 
                 case 100:
-                    gLog.SaveLog("[Loader] Initial Finish");
+                    gData.SaveLog("[Loader] Initial Finish");
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
                     gMC.Home[0] = true;

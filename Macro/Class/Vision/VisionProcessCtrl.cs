@@ -1,16 +1,26 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Threading;
+using System.Windows.Forms;
 
 namespace Macro
 {
+    public struct stAlreadyMarkResult
+    {
+        public stIDResult DecodeResult;
+        /// <summary>
+        ///0 = None  1 = OK  2 = Grab Fail    4 = 바코드 Already Mark Fail  6 = Empty Device
+        /// </summary>
+        public int Result;
+    }
     public struct stAlignResult
     {
         public stMarkResult[] MarkResult;
         public stUnitLineResult UnitResult;
         public stBlobResult BlobResult;
         /// <summary>
-        ///0 = None  1 = OK  2 = Grab Fail  3 = Match Fail  4 = Spec Over  5 = Score Fail 6 = 유/무 Fail
+        ///0 = None  1 = OK  2 = Grab Fail  3 = Match Fail  4 = Spec Over  5 = Score Fail 6 = 유/무 Fail  7 = 바코드 Already Mark Fail
         /// </summary>
         public int Result;
     }
@@ -28,6 +38,7 @@ namespace Macro
     {
         public bool m_bLicense = false;
         public Cognex[] Cognex = new Cognex[(int)eCam.Count];
+        public stAlreadyMarkResult m_AlreadyMarkResult = new stAlreadyMarkResult();
         public stAlignResult m_AlignResult = new stAlignResult();
         public stIDResult m_TrayIDResult = new stIDResult();
         public stDecodeResult m_DecodeResult = new stDecodeResult();
@@ -128,7 +139,7 @@ namespace Macro
 
             m_CamView[nCamID].Clear();
 
-            gLog.SaveLog(string.Format("TrayID Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+            gData.SaveLog(string.Format("TrayID Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
 
             int nResult = 0;
 
@@ -149,12 +160,12 @@ namespace Macro
                         nRetryCnt++;
                         if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
                         }
                         else
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
                             result.Result = 2;
                             goto FinishSequence;
                         }
@@ -182,7 +193,7 @@ namespace Macro
                     nRetryCnt++;
                     if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                     {
-                        gLog.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                        gData.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                         goto StartSequence;
                     }
                     else
@@ -190,7 +201,7 @@ namespace Macro
                         result.Result = 3;
 
                         m_CamView[nCamID].DrawText(string.Format("BCR Reading Fail"), 1, 1, m_nTextSize[nCamID], Color.Red);
-                        gLog.SaveLog(string.Format("TrayID Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("TrayID Fail   Cam : {0}", nCamID));
 
                         goto FinishSequence;
                     }
@@ -205,7 +216,7 @@ namespace Macro
             }
             catch
             {
-                gLog.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
+                gData.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
                 result.Result = 2;
                 goto FinishSequence;
             }
@@ -226,7 +237,7 @@ namespace Macro
             swSave.Stop();
 
             swTotal.Stop();
-            gLog.SaveLog($"TrayID Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
+            gData.SaveLog($"TrayID Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
 
             return result.Result;
         }
@@ -246,7 +257,7 @@ namespace Macro
 
             m_CamView[nCamID].Clear();
 
-            gLog.SaveLog(string.Format("Mixing Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+            gData.SaveLog(string.Format("Mixing Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
 
             int nResult = 0;
 
@@ -267,12 +278,12 @@ namespace Macro
                         nRetryCnt++;
                         if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
                         }
                         else
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
                             result.Result = 2;
                             goto FinishSequence;
                         }
@@ -297,7 +308,7 @@ namespace Macro
 
                 if (resutl.Result != 1)
                 {
-                    gLog.SaveLog(string.Format("Mixing Blob Fail   Cam : {0}", nCamID));
+                    gData.SaveLog(string.Format("Mixing Blob Fail   Cam : {0}", nCamID));
                     result.Result = 3;
                     goto FinishSequence;
                 }
@@ -306,7 +317,7 @@ namespace Macro
             }
             catch
             {
-                gLog.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
+                gData.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
                 result.Result = 2;
                 goto FinishSequence;
             }
@@ -328,7 +339,114 @@ namespace Macro
             swSave.Stop();
 
             swTotal.Stop();
-            gLog.SaveLog($"Mixing Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
+            gData.SaveLog($"Mixing Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
+
+            return result.Result;
+        }
+
+        public int AlreadyMarkRun(int nCamID, string sDeviceNo = "", bool bWithOutGrab = false)
+        {
+            int nRetryCnt = 0;
+
+            Stopwatch swTotal = new Stopwatch();
+            Stopwatch swGrab = new Stopwatch();
+            Stopwatch swInspection = new Stopwatch();
+            Stopwatch swSave = new Stopwatch();
+
+            swTotal.Start();
+
+        StartSequence:
+            m_CamView[nCamID].Clear();
+
+            gData.SaveLog(string.Format("AlreadyMark Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+
+            int nResult = 0;
+
+            stAlreadyMarkResult result = new stAlreadyMarkResult();
+            result.DecodeResult = new stIDResult();
+
+            try
+            {
+                // ******************************************************
+                //  카메라 그랩
+                // ******************************************************
+                if (!bWithOutGrab)
+                {
+                    swGrab.Restart();
+                    nResult = gVis.Cam[nCamID].GrabOne();
+
+                    if (nResult != 1)
+                    {
+                        nRetryCnt++;
+                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        {
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                            goto StartSequence;
+                        }
+                        else
+                        {
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
+                            result.Result = 2;
+                            goto FinishSequence;
+                        }
+                    }
+
+                    swGrab.Stop();
+                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                }
+                else
+                {
+                    nResult = 1;
+                }
+
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+
+                swInspection.Restart();
+
+                // ******************************************************
+                //  바코드 중복 마킹 검사
+                // ******************************************************
+                result.DecodeResult = Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
+
+                if (result.DecodeResult.Result != 1)
+                {
+                    result.Result = 1;
+                    m_CamView[nCamID].DrawText(string.Format("Already Marked PASS"), 1, 1, m_nTextSize[nCamID], Color.Lime);
+                    gData.SaveLog(string.Format("BarcodeExistCheck OK   Cam : {0}", nCamID));
+                }
+                else
+                {
+                    m_CamView[nCamID].DrawPoligon(new Pen(Color.Red), result.DecodeResult.PolygonPoints);
+                    m_CamView[nCamID].DrawText(string.Format("Already Marked {0}", result.DecodeResult.Decode), 1, 1, m_nTextSize[nCamID], Color.Red);
+                    result.Result = 3;
+                }
+                
+                swInspection.Stop();
+            }
+            catch
+            {
+                gData.SaveLog(string.Format("Fail Cam : {0}", nCamID));
+                result.Result = 2;
+                goto FinishSequence;
+            }
+
+        FinishSequence:
+            m_AlreadyMarkResult = result;
+
+            m_CamView[nCamID].Update();
+
+            swSave.Restart();
+
+            if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
+            {
+                m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
+                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+            }
+
+            swSave.Stop();
+
+            swTotal.Stop();
+            gData.SaveLog($"AlreadyMark Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
 
             return result.Result;
         }
@@ -346,7 +464,7 @@ namespace Macro
         StartSequence:
             m_CamView[nCamID].Clear();
 
-            gLog.SaveLog(string.Format("EdgeAlign Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+            gData.SaveLog(string.Format("EdgeAlign Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
 
             int nResult = 0;
 
@@ -370,12 +488,12 @@ namespace Macro
                         nRetryCnt++;
                         if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
                         }
                         else
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
                             result.Result = 2;
                             goto FinishSequence;
                         }
@@ -401,7 +519,7 @@ namespace Macro
 
                     if (result.BlobResult.Result != 1)
                     {
-                        gLog.SaveLog(string.Format("EdgeAlign Blob Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("EdgeAlign Blob Fail   Cam : {0}", nCamID));
                         result.Result = 6;
                         goto FinishSequence;
                     }
@@ -415,7 +533,7 @@ namespace Macro
 
                     if (result.MarkResult[(int)eModelID.Align].Result != 1)
                     {
-                        gLog.SaveLog(string.Format("EdgeAlign Matching Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("EdgeAlign Matching Fail   Cam : {0}", nCamID));
                         result.Result = 3;
                         goto FinishSequence;
                     }
@@ -426,7 +544,7 @@ namespace Macro
 
                     if (result.MarkResult[(int)eModelID.Align2].Result != 1)
                     {
-                        gLog.SaveLog(string.Format("EdgeAlign Matching Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("EdgeAlign Matching Fail   Cam : {0}", nCamID));
                         result.Result = 3;
                         goto FinishSequence;
                     }
@@ -453,12 +571,12 @@ namespace Macro
                     nRetryCnt++;
                     if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                     {
-                        gLog.SaveLog(string.Format("EdgeAlign Align Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                        gData.SaveLog(string.Format("EdgeAlign Align Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                         goto StartSequence;
                     }
                     else
                     {
-                        gLog.SaveLog(string.Format("EdgeAlign Align Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("EdgeAlign Align Fail   Cam : {0}", nCamID));
                         result.Result = 3;
                         goto FinishSequence;
                     }
@@ -469,7 +587,7 @@ namespace Macro
             }
             catch
             {
-                gLog.SaveLog(string.Format("Fail Cam : {0}", nCamID));
+                gData.SaveLog(string.Format("Fail Cam : {0}", nCamID));
                 result.Result = 2;
                 goto FinishSequence;
             }
@@ -486,13 +604,13 @@ namespace Macro
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
             }
 
-            if (!bWithOutGrab && result.Result == 6)
+            if (!bWithOutGrab && result.Result == 6 && gMC.Window != WindowID.ID_CAMERA)
                 m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             swSave.Stop();
 
             swTotal.Stop();
-            gLog.SaveLog($"Edge Align Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
+            gData.SaveLog($"Edge Align Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
 
             return result.Result;
         }
@@ -657,21 +775,21 @@ namespace Macro
 
                     if (Math.Abs(UnitLineResult.X) > gVis.TeachInfo[nCamID].LineSpec.X)
                     {
-                        gLog.SaveLog(string.Format("Spec X Fail   Cam : {0}  Fail : {1}", nCamID, UnitLineResult.X));
+                        gData.SaveLog(string.Format("Spec X Fail   Cam : {0}  Fail : {1}", nCamID, UnitLineResult.X));
                         UnitLineResult.Result = 4;
                         ColorResultText[0] = Color.Red;
                         goto FailDisplay;
                     }
                     else if (Math.Abs(UnitLineResult.Y) > gVis.TeachInfo[nCamID].LineSpec.Y)
                     {
-                        gLog.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Fail : {1}", nCamID, UnitLineResult.Y));
+                        gData.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Fail : {1}", nCamID, UnitLineResult.Y));
                         UnitLineResult.Result = 4;
                         ColorResultText[0] = Color.Red;
                         goto FailDisplay;
                     }
                     else if (gVis.TeachInfo[nCamID].LineSpec.T != 0 && Math.Abs(UnitLineResult.T) > gVis.TeachInfo[nCamID].LineSpec.T)
                     {
-                        gLog.SaveLog(string.Format("Spec T Fail   Cam : {0}  Y Fail : {1}", nCamID, UnitLineResult.T));
+                        gData.SaveLog(string.Format("Spec T Fail   Cam : {0}  Y Fail : {1}", nCamID, UnitLineResult.T));
                         UnitLineResult.Result = 4;
                         ColorResultText[0] = Color.Red;
                         goto FailDisplay;
@@ -679,7 +797,7 @@ namespace Macro
                     else if (gVis.TeachInfo[nCamID].LineCompareTSpec != 0
                             && Math.Abs(UnitLineResult.LineResult[0].T + 90 - UnitLineResult.LineResult[1].T) > gVis.TeachInfo[nCamID].LineCompareTSpec)
                     {
-                        gLog.SaveLog(string.Format("Line Compare T Spec T Fail   Cam : {0}  T Fail : {1},{2}", nCamID, UnitLineResult.LineResult[0].T + 90, UnitLineResult.LineResult[1].T));
+                        gData.SaveLog(string.Format("Line Compare T Spec T Fail   Cam : {0}  T Fail : {1},{2}", nCamID, UnitLineResult.LineResult[0].T + 90, UnitLineResult.LineResult[1].T));
                         UnitLineResult.Result = 5;
                         ColorResultText[1] = Color.Red;
                         goto FailDisplay;
@@ -687,21 +805,21 @@ namespace Macro
                     else if (gVis.UseXY2LineResult && gVis.TeachInfo[nCamID].LineCompareTSpec != 0
                             && Math.Abs(UnitLineResult.LineResult[2].T + 90 - UnitLineResult.LineResult[3].T) > gVis.TeachInfo[nCamID].LineCompareTSpec)
                     {
-                        gLog.SaveLog(string.Format("Line Compare T Spec T Fail   Cam : {0}  T2 Fail : {1},{2}", nCamID, UnitLineResult.LineResult[2].T + 90, UnitLineResult.LineResult[3].T));
+                        gData.SaveLog(string.Format("Line Compare T Spec T Fail   Cam : {0}  T2 Fail : {1},{2}", nCamID, UnitLineResult.LineResult[2].T + 90, UnitLineResult.LineResult[3].T));
                         UnitLineResult.Result = 5;
                         ColorResultText[2] = Color.Red;
                         goto FailDisplay;
                     }
                     else if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0 && Math.Abs(UnitLineResult.IntersectPointDist - dIntersectPointDist) > gVis.TeachInfo[nCamID].IntersectPointDistSpec)
                     {
-                        gLog.SaveLog(string.Format("IntersectPointDist Spec Over Cam : {0}  Size : {1}", nCamID, UnitLineResult.IntersectPointDist));
+                        gData.SaveLog(string.Format("IntersectPointDist Spec Over Cam : {0}  Size : {1}", nCamID, UnitLineResult.IntersectPointDist));
                         UnitLineResult.Result = 6;
                         ColorResultText[3] = Color.Red;
                         goto FailDisplay;
                     }
                     else if ((double.IsNaN(UnitLineResult.X) || double.IsNaN(UnitLineResult.Y) || double.IsNaN(UnitLineResult.T)))
                     {
-                        gLog.SaveLog(string.Format("Align Fail NaN  Cam : {0}  X  : {1}  Y  : {2}", nCamID, UnitLineResult.X, UnitLineResult.Y));
+                        gData.SaveLog(string.Format("Align Fail NaN  Cam : {0}  X  : {1}  Y  : {2}", nCamID, UnitLineResult.X, UnitLineResult.Y));
                         UnitLineResult.Result = 4;
                         ColorResultText[0] = Color.Red;
                         goto FailDisplay;
@@ -711,7 +829,7 @@ namespace Macro
                 }
                 else
                 {
-                    gLog.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Top : {1}  Side : {2}", nCamID, nResult[0].Result, nResult[1].Result));
+                    gData.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Top : {1}  Side : {2}", nCamID, nResult[0].Result, nResult[1].Result));
                     UnitLineResult.Result = 3;
                     goto FailDisplay;
                 }
@@ -805,25 +923,25 @@ namespace Macro
 
                 if (result.score < gVis.TeachInfo[nCamID].Score)
                 {
-                    gLog.SaveLog(string.Format("Match Fail   Cam : {0}  Score Fail : {1}", nCamID, result.score));
+                    gData.SaveLog(string.Format("Match Fail   Cam : {0}  Score Fail : {1}", nCamID, result.score));
                     MatchResult.Result = 3;
                     goto FailDisplay;
                 }
                 else if (Math.Abs(MatchResult.X) > gVis.TeachInfo[nCamID].Spec.X)
                 {
-                    gLog.SaveLog(string.Format("Spec X Fail   Cam : {0}  X : {1}", nCamID, MatchResult.X));
+                    gData.SaveLog(string.Format("Spec X Fail   Cam : {0}  X : {1}", nCamID, MatchResult.X));
                     MatchResult.Result = 4;
                     goto FailDisplay;
                 }
                 else if (Math.Abs(MatchResult.Y) > gVis.TeachInfo[nCamID].Spec.Y)
                 {
-                    gLog.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Y : {1}", nCamID, MatchResult.Y));
+                    gData.SaveLog(string.Format("Spec Y Fail   Cam : {0}  Y : {1}", nCamID, MatchResult.Y));
                     MatchResult.Result = 4;
                     goto FailDisplay;
                 }
                 else if ((double.IsNaN(MatchResult.X) || double.IsNaN(MatchResult.Y)))
                 {
-                    gLog.SaveLog(string.Format("Align Fail NaN  Cam : {0}  X : {1}  Y : {2}", nCamID, MatchResult.X, MatchResult.Y));
+                    gData.SaveLog(string.Format("Align Fail NaN  Cam : {0}  X : {1}  Y : {2}", nCamID, MatchResult.X, MatchResult.Y));
                     MatchResult.Result = 4;
                     goto FailDisplay;
                 }
@@ -963,7 +1081,7 @@ namespace Macro
                 else
                 {
                     m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Blob.SearchROI, Color.Red);
-                    m_CamView[nCamID].DrawText("Find Fail", (float)gVis.TeachInfo[nCamID].Blob.SearchROI.X, (float)gVis.TeachInfo[nCamID].Blob.SearchROI.Y - 150, m_nTextSize[nCamID], Color.Red);
+                    m_CamView[nCamID].DrawText("Not Found", (float)gVis.TeachInfo[nCamID].Blob.SearchROI.X, (float)gVis.TeachInfo[nCamID].Blob.SearchROI.Y - 150, m_nTextSize[nCamID], Color.Red);
                 }
                 return BlobResult;
             }
@@ -988,7 +1106,7 @@ namespace Macro
         StartSequence:
             m_CamView[nCamID].Clear();
 
-            gLog.SaveLog(string.Format("Decode Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+            gData.SaveLog(string.Format("Decode Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
 
             int nResult = 0;
 
@@ -1012,12 +1130,12 @@ namespace Macro
                         nRetryCnt++;
                         if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
                         }
                         else
                         {
-                            gLog.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
+                            gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0}", nCamID));
                             result.Result = 2;
                             goto FinishSequence;
                         }
@@ -1045,7 +1163,7 @@ namespace Macro
                     nRetryCnt++;
                     if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                     {
-                        gLog.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                        gData.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                         goto StartSequence;
                     }
                     else
@@ -1053,7 +1171,7 @@ namespace Macro
                         result.Result = 3;
 
                         m_CamView[nCamID].DrawText(string.Format("BCR Reading Fail"), 1, 1, m_nTextSize[nCamID], Color.Red);
-                        gLog.SaveLog(string.Format("Decode Fail   Cam : {0}", nCamID));
+                        gData.SaveLog(string.Format("Decode Fail   Cam : {0}", nCamID));
 
                         goto FinishSequence;
                     }
@@ -1138,13 +1256,13 @@ namespace Macro
                             nRetryCnt++;
                             if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
                             {
-                                gLog.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
+                                gData.SaveLog(string.Format("Result Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                                 goto StartSequence;
                             }
                             else
                             {
                                 result.Result = 4;
-                                gLog.SaveLog(string.Format("Decode Angle Fail   Cam : {0} {1}", nCamID, result.DecodeResult.T));
+                                gData.SaveLog(string.Format("Decode Angle Fail   Cam : {0} {1}", nCamID, result.DecodeResult.T));
                                 goto FinishSequence;
                             }
                         }
@@ -1166,7 +1284,7 @@ namespace Macro
 
                 if (DimensionResult.Result != 1)
                 {
-                    gLog.SaveLog(string.Format("DimensionEdgeToBarcode Fail   Cam : {0}", nCamID));
+                    gData.SaveLog(string.Format("DimensionEdgeToBarcode Fail   Cam : {0}", nCamID));
 
                     result.Result = 3;
                     goto FinishSequence;
@@ -1177,7 +1295,7 @@ namespace Macro
             }
             catch
             {
-                gLog.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
+                gData.SaveLog(string.Format("Fail   Cam : {0}", nCamID));
                 result.Result = 2;
                 goto FinishSequence;
             }
@@ -1194,13 +1312,13 @@ namespace Macro
                 m_CamView[nCamID].SaveImage((int)eInspType.Decode, sDeviceNo, result.Result);
             }
 
-            if (!bWithOutGrab && result.Result != 2)
+            if (!bWithOutGrab && result.Result != 2 && gMC.Window != WindowID.ID_CAMERA)
                 m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             swSave.Stop();
 
             swTotal.Stop();
-            gLog.SaveLog($"Decode Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
+            gData.SaveLog($"Decode Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
 
             return result.Result;
         }

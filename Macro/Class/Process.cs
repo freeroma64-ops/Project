@@ -44,7 +44,7 @@ namespace Macro
                 gMC.HomeFinish = true;
                 gSeq.Manual.OnceBuzzer(true);
                 gOP.SetStop();
-                gLog.SaveLog("Handler Initial Finish");
+                gData.SaveLog("Handler Initial Finish");
             }
 
             if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
@@ -81,7 +81,7 @@ namespace Macro
             LogManager.Instance.Add(gDir.Log, "MES");
 
             Assembly assemObj = Assembly.GetExecutingAssembly();
-            gLog.SaveLog(string.Format("Macro Machine Program Start Version. {0}.{1}.{2}", assemObj.GetName().Version.Major, assemObj.GetName().Version.Minor, assemObj.GetName().Version.Revision));
+            gData.SaveLog(string.Format("Macro Machine Program Start Version. {0}.{1}.{2}", assemObj.GetName().Version.Major, assemObj.GetName().Version.Minor, assemObj.GetName().Version.Revision));
 
             try
             {
@@ -186,7 +186,7 @@ namespace Macro
                 if (!Directory.Exists(gDir.Result)) Directory.CreateDirectory(gDir.Result);
 
                 gData.LoadConfigData();
-                gLog.SaveLog("LoadConfigData OK");
+                gData.SaveLog("LoadConfigData OK");
 
                 try
                 {
@@ -194,7 +194,7 @@ namespace Macro
                     //  Motion Board Initial
                     //**************************************************************
                     gAxis.LoadMotionParameter();
-                    gLog.SaveLog("LoadMotionParameter OK");
+                    gData.SaveLog("LoadMotionParameter OK");
 
                     if (!gAxis.Open())
                     {
@@ -238,23 +238,23 @@ namespace Macro
                     }
                 }
 
-                gLog.SaveLog("Cam OK");
+                gData.SaveLog("Cam OK");
                 gData.LoadUserLevel();
-                gLog.SaveLog("LoadUserLevel OK");
+                gData.SaveLog("LoadUserLevel OK");
                 gData.LoadDeviceInfo();
-                gLog.SaveLog("LoadDeviceInfo OK");
+                gData.SaveLog("LoadDeviceInfo OK");
                 MarkedData.Instance.LoadData();
-                gLog.SaveLog("LoadMarkedData OK");
+                gData.SaveLog("LoadMarkedData OK");
                 gData.LoadLotInfo();
-                gLog.SaveLog("LoadLotInfo OK");
+                gData.SaveLog("LoadLotInfo OK");
                 gData.LoadCompletedLotInfo();
-                gLog.SaveLog("LoadCompletedLotInfo OK");
+                gData.SaveLog("LoadCompletedLotInfo OK");
                 gData.LoadData(gMC.LastDevice);
-                gLog.SaveLog("LoadData OK");
+                gData.SaveLog("LoadData OK");
                 gData.LoadInOutName();
-                gLog.SaveLog("LoadInOutName OK");
+                gData.SaveLog("LoadInOutName OK");
                 gErr.DataLoad();
-                gLog.SaveLog("DataLoad OK");
+                gData.SaveLog("DataLoad OK");
 
                 TowerLamp.Instance.LoadTower();
 
@@ -267,7 +267,7 @@ namespace Macro
                     if (!gMC.BoardFail)
                         gMC.Laser.Connect();
 
-                    gLog.SaveLog(string.Format("Laser {0} OK", 0));
+                    gData.SaveLog(string.Format("Laser {0} OK", 0));
                 }
                 catch (Exception ex)
                 {
@@ -276,12 +276,12 @@ namespace Macro
 
                 gVis.LightCtrl[0] = new LightController(0, LightController.Type.DAEGON_SPC150_4CH, gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
                 gVis.LightCtrl[1] = new LightController(1, LightController.Type.DAEGON_SPC150_4CH, gSerial.Light_Port[1], gSerial.Light_Baudrate[1]);
-                gLog.SaveLog("LightCtrl OK");
+                gData.SaveLog("LightCtrl OK");
 
                 gMC.HandBarcode = new HandBarcode(0, gSerial.HandBarcode_Port, gSerial.HandBarcode_Baudrate);
-                gLog.SaveLog("HandBarcode OK");
+                gData.SaveLog("HandBarcode OK");
                 gMES.Initial();
-                gLog.SaveLog("MES Initial OK");
+                gData.SaveLog("MES Initial OK");
 
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.FrameFormMove, "" });
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.UpdateDisplay , ""});

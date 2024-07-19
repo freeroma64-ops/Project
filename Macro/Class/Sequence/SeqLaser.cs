@@ -26,8 +26,10 @@ namespace Macro
         public int m_nDeviceNo = 0;
         public int m_nWorkCnt = 0;
         public bool m_bPushbarAction = false;
+        public bool m_bAlreadyMarkInsp = false;
         public Thread m_VisionTrayID;
         public Thread m_VisionMixing;
+        public Thread m_VisionAlreadyMark;
         public Thread m_VisionAlign;
         public Thread m_VisionDecode;
         public Acknowledge TrayAck;
@@ -44,6 +46,10 @@ namespace Macro
         public void Mixing()
         {
             m_VPC.MixingRun((int)eCam.Top, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayNo.ToString() + "_" + gSt.Shuttle.TrayID);
+        }
+        public void AlreadyMark()
+        {
+            m_VPC.AlreadyMarkRun((int)eCam.Marking, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" + gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" + m_sMarkingData);
         }
         public void Align()
         {
@@ -66,7 +72,7 @@ namespace Macro
 
             if (m_bAlwaysRunStop) return false;
 
-            if (m_nStep > 60 && m_nStep < 100)
+            if (m_nStep > 60)
                 return true;
             else
                 return false;
@@ -92,7 +98,7 @@ namespace Macro
             switch (m_nStep)
             {
                 case 0:
-                    gLog.SaveLog(string.Format("[Laser] Start"));
+                    gData.SaveLog(string.Format("[Laser] Start"));
                     break;
 
                 case 1:
@@ -122,19 +128,19 @@ namespace Macro
                 case 10:
                     if (!gVis.UseTrayBarcode)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Tray BCR Skip"));
+                        gData.SaveLog(string.Format("[Laser] Tray BCR Skip"));
                         m_nStep = 25;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseTrayBarcode)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
                         m_nStep = 30;
                         return;
                     }
                     if (gSt.Shuttle.TrayBCRComplete)
                     {
-                        gLog.SaveLog(string.Format("[Laser] BCR TrayBCRComplete  Tray ID {0}", gSt.Shuttle.TrayID));
+                        gData.SaveLog(string.Format("[Laser] BCR TrayBCRComplete  Tray ID {0}", gSt.Shuttle.TrayID));
                         m_nStep = 30;
                         return;
                     }
@@ -194,13 +200,13 @@ namespace Macro
                 case 15:
                     if (!gVis.UseTrayBarcode)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Tray BCR Skip"));
+                        gData.SaveLog(string.Format("[Laser] Tray BCR Skip"));
                         m_nStep = 25;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseTrayBarcode)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
                         m_nStep = 30;
                         return;
                     }
@@ -211,7 +217,7 @@ namespace Macro
                     }
                     if (gSt.Shuttle.On > 1 || gSt.Shuttle.On == 0)
                     {
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
 
@@ -244,12 +250,12 @@ namespace Macro
                     else
                     {
                         gSt.Shuttle.TrayID = m_VPC.m_TrayIDResult.Decode;
-                        gLog.SaveLog(string.Format($"[Laser] Tray ID Decode  Result : {gSt.Shuttle.TrayID}  Lot ID : {gSt.Shuttle.LotID}"));
+                        gData.SaveLog(string.Format($"[Laser] Tray ID Decode  Result : {gSt.Shuttle.TrayID}  Lot ID : {gSt.Shuttle.LotID}"));
                     }
 
                     gData.SaveThreadDeviceInfo();
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Tray ID Decode Time  Tack : {0}", sw.ElapsedMilliseconds));
+                    gData.SaveLog(string.Format("[Laser] Tray ID Decode Time  Tack : {0}", sw.ElapsedMilliseconds));
                     m_nStep = 20;
                     return;
 
@@ -269,13 +275,13 @@ namespace Macro
                 case 20:
                     if (!gUse.MES)
                     {
-                        gLog.SaveLog(string.Format("[Laser] MES Skip Tray ID Report"));
+                        gData.SaveLog(string.Format("[Laser] MES Skip Tray ID Report"));
                         m_nStep = 30;
                         return;
                     }
                     if (gManu.MarkingTest)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Tray BCR Skip"));
                         m_nStep = 30;
                         return;
                     }
@@ -314,7 +320,7 @@ namespace Macro
                             gErr.ErrorMessage(59);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
-                            gLog.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Lot ID : {gSt.Shuttle.LotID}");
+                            gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Lot ID : {gSt.Shuttle.LotID}");
                             m_nStep--;
                             return;
                         }
@@ -323,12 +329,12 @@ namespace Macro
                             gErr.ErrorMessage(60);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 1, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
-                            gLog.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
+                            gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
                             m_nStep--;
                             return;
                         }
 
-                        gLog.SaveLog($"[Laser] TRAY_ID_CONFIRM Check OK  Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Tray ID : {gSt.Shuttle.LotID}  Recipe ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}");
+                        gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Check OK  Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Tray ID : {gSt.Shuttle.LotID}  Recipe ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}");
                     }
                     break;
 
@@ -342,13 +348,13 @@ namespace Macro
                 case 25:
                     if (!gUse.MES)
                     {
-                        gLog.SaveLog(string.Format("[Laser] MES Skip Tray Processing Started Report"));
+                        gData.SaveLog(string.Format("[Laser] MES Skip Tray Processing Started Report"));
                         m_nStep = 30;
                         return;
                     }
                     if (gManu.MarkingTest)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Tray Processing Started Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Tray Processing Started Skip"));
                         m_nStep = 30;
                         return;
                     }
@@ -381,7 +387,7 @@ namespace Macro
                         gSt.Shuttle.TrayBCRComplete = true;
                         gData.SaveThreadDeviceInfo();
 
-                        gLog.SaveLog(string.Format("[Laser] MES SetTrayProcessingStarted Check OK"));
+                        gData.SaveLog(string.Format("[Laser] MES SetTrayProcessingStarted Check OK"));
                     }
                     break;
 
@@ -396,25 +402,25 @@ namespace Macro
                 case 30:
                     if (gVis.UseMixing == 0)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Mixing Skip"));
+                        gData.SaveLog(string.Format("[Laser] Mixing Skip"));
                         m_nStep = 50;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseTopVision)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Mixing Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Mixing Skip"));
                         m_nStep = 50;
                         return;
                     }
                     if (!gManu.MarkingTest && gVis.UseMixing == 1 && gSt.Shuttle.MixingComplete)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Tray Mixing Completed  Tray ID {0}", gSt.Shuttle.TrayID));
+                        gData.SaveLog(string.Format("[Laser] Tray Mixing Completed  Tray ID {0}", gSt.Shuttle.TrayID));
                         m_nStep = 50;
                         return;
                     }
                     if (!gManu.MarkingTest && gVis.UseMixing == 2 && gMC.Lot.MixingComplete)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Lot Mixing Completed"));
+                        gData.SaveLog(string.Format("[Laser] Lot Mixing Completed"));
                         m_nStep = 50;
                         return;
                     }
@@ -476,25 +482,25 @@ namespace Macro
                 case 35:
                     if (gVis.UseMixing == 0)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Mixing Skip"));
+                        gData.SaveLog(string.Format("[Laser] Mixing Skip"));
                         m_nStep = 50;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseTopVision)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Mixing Skip"));
+                        gData.SaveLog(string.Format("[Laser] Manual Mixing Skip"));
                         m_nStep = 50;
                         return;
                     }
                     if (!gManu.MarkingTest && gVis.UseMixing == 1 && gSt.Shuttle.MixingComplete)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Tray Mixing Completed  Tray ID {0}", gSt.Shuttle.TrayID));
+                        gData.SaveLog(string.Format("[Laser] Tray Mixing Completed  Tray ID {0}", gSt.Shuttle.TrayID));
                         m_nStep = 50;
                         return;
                     }
                     if (!gManu.MarkingTest && gVis.UseMixing == 2 && gMC.Lot.MixingComplete)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Lot Mixing Completed"));
+                        gData.SaveLog(string.Format("[Laser] Lot Mixing Completed"));
                         m_nStep = 50;
                         return;
                     }
@@ -505,7 +511,7 @@ namespace Macro
                     }
                     if (gSt.Shuttle.On > 1 || gSt.Shuttle.On == 0)
                     {
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
 
@@ -546,7 +552,7 @@ namespace Macro
                     }
 
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Mixing Complete  Time  Tack : {0}", sw.ElapsedMilliseconds));
+                    gData.SaveLog(string.Format("[Laser] Mixing Complete  Time  Tack : {0}", sw.ElapsedMilliseconds));
                     m_nStep = 50;
                     return;
 
@@ -565,7 +571,7 @@ namespace Macro
                 //******************************************************
                 case 50:
                     swTotal.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Tray Marking Start", swTotal.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Tray Marking Start", swTotal.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.TackTime_Y, (int)LogUnitName.LASER, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Start);
 
                     m_nWorkCnt = 0;
@@ -579,8 +585,8 @@ namespace Macro
                     swUnit.Restart();
                     sw.Restart();
 
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Module Unit Marking Start", swUnit.ElapsedMilliseconds);
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Up Pos. Move Start", sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Module Unit Marking Start", swUnit.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Up Pos. Move Start", sw.ElapsedMilliseconds);
 
                     gIO.O_PushBarDown = false;
                     m_Time.Restart();
@@ -597,8 +603,8 @@ namespace Macro
 
                     m_bPushbarAction = true;
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Pushbar Z Up Tack Time : {0} ms", sw.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Up Pos. Move End", sw.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Pushbar Z Up Tack Time : {0} ms", sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Up Pos. Move End", sw.ElapsedMilliseconds);
                     break;
 
                 case 53:
@@ -620,19 +626,19 @@ namespace Macro
                 case 55:
                     if (gManu.TrayOut)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Checked Tray Out"));
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
 
                         gManu.TrayOut = false;
                         gSt.Shuttle.On = 2;
                         gData.SaveThreadDeviceInfo();
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
                     if (m_nWorkCnt >= gDevice.XTray * gDevice.YTray)
                     {
                         gSt.Shuttle.On = 2;
                         gData.SaveThreadDeviceInfo();
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
 
@@ -661,7 +667,7 @@ namespace Macro
 
                     if (!gUse.DryRun && (!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData)))
                     {
-                        if (gMC.Lot.MarkingData.Count == 0 || gMC.Lot.MarkingCnt >= gMC.Lot.QtyTotal)
+                        if (gMC.Lot.MarkingData.Count == 0 || gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                         {
                             gSt.Shuttle.Unit[m_nDeviceNo].On = 0;
                             gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
@@ -672,7 +678,7 @@ namespace Macro
                             gData.SaveThreadDeviceInfo();
                             gFrm.Main.UpdateViewStrip();
 
-                            gLog.SaveLog($"[Laser] Module Count Over   Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
+                            gData.SaveLog($"[Laser] Module Count Over   Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
                             m_nWorkCnt++;
                             return;
                         }
@@ -681,7 +687,7 @@ namespace Macro
 
                 case 56:
                     sw.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "X Y Pos. Move Start", sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "X Y Pos. Move Start", sw.ElapsedMilliseconds);
 
                     CalcPos();
 
@@ -713,7 +719,7 @@ namespace Macro
 
                     gIO.O_ShuttleAlignFwd = true;
 
-                    gLog.SaveLog($"[Laser] Pitch Move  Work Cnt : {m_nWorkCnt + 1}");
+                    gData.SaveLog($"[Laser] Pitch Move  Work Cnt : {m_nWorkCnt + 1}");
                     gLogStandard.SaveMSSCLog(LogKeyType.Motor_X, (int)LogUnitName.LASER, LogPosIndex.Marking, LogStartEnd.Start);
                     bFirstMove = false;
                     break;
@@ -737,8 +743,8 @@ namespace Macro
                     }
 
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Pitch Move Time  Tack Time : {0} ms", sw.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "X Y Pos. Move End", sw.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Pitch Move Time  Tack Time : {0} ms", sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "X Y Pos. Move End", sw.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.Motor_X, (int)LogUnitName.LASER, LogPosIndex.Marking, LogStartEnd.End);
                     break;
 
@@ -772,7 +778,7 @@ namespace Macro
                     }
 
                     sw.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Down Pos. Move Start", sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Down Pos. Move Start", sw.ElapsedMilliseconds);
                     break;
 
                 case 61:
@@ -795,42 +801,77 @@ namespace Macro
                     break;
 
                 case 63:
-                    if ((!gIO.I_PushBarSeat1) ||
-                        (!gIO.I_PushBarSeat2) ||
-                        (!gIO.I_PushBarSeat3) ||
-                        (!gIO.I_PushBarSeat4) ||
-                        (!gIO.I_PushBarSeat5) ||
-                        (!gIO.I_PushBarSeat6) ||
-                        (!gIO.I_PushBarSeat7) ||
-                        (!gIO.I_PushBarSeat8) ||
-                        (!gIO.I_PushBarSeat9) ||
-                        (!gIO.I_PushBarSeat10))
+                    if (gUse.SensorPushBarBType)
                     {
-                        if (!gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
-                        else if (!gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
-                        else if (!gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
-                        else if (!gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
-                        else if (!gIO.I_PushBarSeat5) gErr.ErrorMessage(74);
-                        else if (!gIO.I_PushBarSeat6) gErr.ErrorMessage(75);
-                        else if (!gIO.I_PushBarSeat7) gErr.ErrorMessage(76);
-                        else if (!gIO.I_PushBarSeat8) gErr.ErrorMessage(77);
-                        else if (!gIO.I_PushBarSeat9) gErr.ErrorMessage(78);
-                        else if (!gIO.I_PushBarSeat10) gErr.ErrorMessage(79);
+                        if ((!gIO.I_PushBarSeat1) ||
+                            (!gIO.I_PushBarSeat2) ||
+                            (!gIO.I_PushBarSeat3) ||
+                            (!gIO.I_PushBarSeat4) ||
+                            (!gIO.I_PushBarSeat5) ||
+                            (!gIO.I_PushBarSeat6) ||
+                            (!gIO.I_PushBarSeat7) ||
+                            (!gIO.I_PushBarSeat8) ||
+                            (!gIO.I_PushBarSeat9) ||
+                            (!gIO.I_PushBarSeat10))
+                        {
 
-                        m_nStep = 65;
-                        return;
+                            if (m_Time.ElapsedMilliseconds < 2000) return;
+
+                                 if (!gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                            else if (!gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
+                            else if (!gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
+                            else if (!gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
+                            else if (!gIO.I_PushBarSeat5) gErr.ErrorMessage(74);
+                            else if (!gIO.I_PushBarSeat6) gErr.ErrorMessage(75);
+                            else if (!gIO.I_PushBarSeat7) gErr.ErrorMessage(76);
+                            else if (!gIO.I_PushBarSeat8) gErr.ErrorMessage(77);
+                            else if (!gIO.I_PushBarSeat9) gErr.ErrorMessage(78);
+                            else if (!gIO.I_PushBarSeat10) gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        if ((gIO.I_PushBarSeat1) ||
+                            (gIO.I_PushBarSeat2) ||
+                            (gIO.I_PushBarSeat3) ||
+                            (gIO.I_PushBarSeat4) ||
+                            (gIO.I_PushBarSeat5) ||
+                            (gIO.I_PushBarSeat6) ||
+                            (gIO.I_PushBarSeat7) ||
+                            (gIO.I_PushBarSeat8) ||
+                            (gIO.I_PushBarSeat9) ||
+                            (gIO.I_PushBarSeat10))
+                        {
+
+                            if (m_Time.ElapsedMilliseconds < 2000) return;
+
+                                 if (gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                            else if (gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
+                            else if (gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
+                            else if (gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
+                            else if (gIO.I_PushBarSeat5) gErr.ErrorMessage(74);
+                            else if (gIO.I_PushBarSeat6) gErr.ErrorMessage(75);
+                            else if (gIO.I_PushBarSeat7) gErr.ErrorMessage(76);
+                            else if (gIO.I_PushBarSeat8) gErr.ErrorMessage(77);
+                            else if (gIO.I_PushBarSeat9) gErr.ErrorMessage(78);
+                            else if (gIO.I_PushBarSeat10) gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
                     }
                     
-
-                    if (m_Time.ElapsedMilliseconds < gDelay.PushBarDown) return;
                     break;
 
                 case 64:
                     m_bPushbarAction = false;
 
                     sw.Stop();
-                    gLog.SaveLog($"[Laser] Pushbar Z Down Time  Tack : {sw.ElapsedMilliseconds}");
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Down Pos. Move End", sw.ElapsedMilliseconds);
+                    gData.SaveLog($"[Laser] Pushbar Z Down Time  Tack : {sw.ElapsedMilliseconds}");
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Down Pos. Move End", sw.ElapsedMilliseconds);
 
                     m_nStep = 70;
                     return;
@@ -839,7 +880,7 @@ namespace Macro
                 //  안착 실패 - 누름바 상승
                 // ******************************************************
                 case 65:
-                    gLog.SaveLog(string.Format("[Laser] Pushbar Z Up Start"));
+                    gData.SaveLog(string.Format("[Laser] Pushbar Z Up Start"));
 
                     gIO.O_PushBarDown = false;
                     m_Time.Restart();
@@ -861,16 +902,20 @@ namespace Macro
                     m_nStep = 51;
                     return;
 
+
                 // ******************************************************
                 //  얼라인 검사
                 // ******************************************************
                 case 70:
                     if (m_bDataSet) return;
 
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+
                     gMC.Laser.SendData(LaserCommand.MKSHOW, "0");
 
                     sw.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Vision Align Start", sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Align Start", sw.ElapsedMilliseconds);
 
                     m_Time.Restart();
                     break;
@@ -882,7 +927,7 @@ namespace Macro
                 case 72:
                     if (gSt.Shuttle.On > 1)
                     {
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
                     if (gSt.Shuttle.Unit[m_nDeviceNo].On > 1)
@@ -897,15 +942,15 @@ namespace Macro
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseVisionAlign)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Marking Vision Skip"));
-                        m_nStep = 80;
+                        gData.SaveLog(string.Format("[Laser] Manual Marking Vision Skip"));
+                        m_nStep = 100;
                         return;
                     }
 
                     if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
                         || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
                     {
-                        gLog.SaveLog($"[Laser] Align Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
+                        gData.SaveLog($"[Laser] Align Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
 
                         m_nStep = 51;
                         return;
@@ -929,7 +974,7 @@ namespace Macro
 
                         gErr.ErrorMessage(43);
                         m_bAlwaysRunStop = true;
-                        m_nStep--;
+                        m_nStep = 70;
                         return;
                     }
                     else if (m_VPC.m_AlignResult.Result == 6)
@@ -943,7 +988,7 @@ namespace Macro
                         gData.SaveThreadDeviceInfo();
                         gFrm.Main.UpdateViewStrip();
 
-                        gLog.SaveLog($"[Laser] Module Empty Cheched  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
+                        gData.SaveLog($"[Laser] Module Empty Cheched  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
 
                         m_nStep = 55;
                         return;
@@ -953,7 +998,7 @@ namespace Macro
                         gErr.ErrorMessage(43);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
                         m_bAlwaysRunStop = true;
-                        m_nStep--;
+                        m_nStep = 70;
                         return;
                     }
                     else
@@ -962,7 +1007,7 @@ namespace Macro
                         gSt.Shuttle.Unit[m_nDeviceNo].Align.Y = m_VPC.m_AlignResult.UnitResult.Y;
                         gSt.Shuttle.Unit[m_nDeviceNo].Align.T = m_VPC.m_AlignResult.UnitResult.T;
 
-                        gLog.SaveLog(string.Format("[Laser] Align Result OK  Pocket ID : {0}  Result X : {1:F3}  Y : {2:F3}  T : {3:F3}",
+                        gData.SaveLog(string.Format("[Laser] Align Result OK  Pocket ID : {0}  Result X : {1:F3}  Y : {2:F3}  T : {3:F3}",
                           gSt.Shuttle.Unit[m_nDeviceNo].PocketID,
                           gSt.Shuttle.Unit[m_nDeviceNo].Align.X,
                           gSt.Shuttle.Unit[m_nDeviceNo].Align.Y,
@@ -982,8 +1027,8 @@ namespace Macro
 
                 case 77:
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Vision Align Time  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Vision Align End", sw.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Vision Align Time  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Align End", sw.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "Align");
                     gLogStandard.SaveMSSCLog(LogKeyType.MeasureValue_W, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.None, "", LogCycleIndex.None, string.Format("Result 1 X:{0:F3} Y:{1:F3} T:{2:F3}",
                               gSt.Shuttle.Unit[m_nDeviceNo].Align.X,
@@ -994,38 +1039,144 @@ namespace Macro
                     return;
 
                 // ******************************************************
-                //  Laser Marking
+                //  첫번째 모듈 - 바코드 유무 중복 마킹 검사
                 // ******************************************************
                 case 80:
                     gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
-                    gLog.SaveLog(string.Format("[Laser] Marking Start  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
+                    if (!m_bAlreadyMarkInsp)
+                    {
+                        gData.SaveLog(string.Format("[Laser] First Module Already Mark Insp Skip"));
+                        m_nStep = 100;
+                        return;
+                    }
+
+                    sw.Restart();
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Already Mark Start", sw.ElapsedMilliseconds);
+
+                    m_Time.Restart();
                     break;
 
                 case 81:
+                    if (m_Time.ElapsedMilliseconds < gDelay.CamMove) return;
+                    break;
+
+                case 82:
                     if (gSt.Shuttle.On > 1)
                     {
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
                     if (gSt.Shuttle.Unit[m_nDeviceNo].On > 1)
                     {
-                        m_nStep = 90;
+                        m_nStep = 55;
                         return;
                     }
                     if (gUse.DryRun)
                     {
-                        gLog.SaveLog(string.Format("[Laser] DryRun Skip"));
+                        m_nStep = 85;
+                        return;
+                    }
+                    if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
+                        || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
+                    {
+                        gData.SaveLog($"[Laser] AlreadyMark Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
+
+                        m_nStep = 51;
+                        return;
+                    }
+
+                    m_VPC.m_AlreadyMarkResult = new stAlreadyMarkResult();
+
+                    if (m_VisionAlreadyMark != null && m_VisionAlreadyMark.IsAlive) m_VisionAlreadyMark.Abort();
+
+                    m_VisionAlreadyMark = new Thread(AlreadyMark);
+                    m_VisionAlreadyMark.Start();
+
+                    gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Cycling, "AlreadyMark");
+                    m_Time.Restart();
+                    break;
+
+                case 83:
+                    if (m_VPC.m_AlreadyMarkResult.Result == 0)
+                    {
+                        if (m_Time.ElapsedMilliseconds < 5000) return;
+
+                        gErr.ErrorMessage(42);
+                        m_bAlwaysRunStop = true;
+                        m_nStep = 80;
+                        return;
+                    }
+                    else if (m_VPC.m_AlreadyMarkResult.Result != 1)
+                    {
+                        gErr.ErrorMessage(42);
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                        gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                        gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                        gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
+                        m_bAlwaysRunStop = true;
+                        m_nStep = 80;
+                        return;
+                    }
+                    else
+                    {
+                        m_bAlreadyMarkInsp = false;
+                        gData.SaveLog($"[Laser] AlreadyMark Result OK  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}");
+                    }
+
+                    m_nStep = 87;
+                    return;
+
+                case 85:
+                    m_Time.Restart();
+                    break;
+
+                case 86:
+                    if (m_Time.ElapsedMilliseconds < gDelay.DryRun_VisionAlign) return;
+                    break;
+
+                case 87:
+                    sw.Stop();
+                    gData.SaveLog(string.Format("[Laser] Vision AlreadyMark Time  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision AlreadyMark End", sw.ElapsedMilliseconds);
+                    gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "AlreadyMark");
+                    m_nStep = 100;
+                    return;
+
+                // ******************************************************
+                //  Laser Marking
+                // ******************************************************
+                case 100:
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
+
+                    gData.SaveLog(string.Format("[Laser] Marking Start  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
+                    break;
+
+                case 101:
+                    if (gSt.Shuttle.On > 1)
+                    {
+                        m_nStep = 150;
+                        return;
+                    }
+                    if (gSt.Shuttle.Unit[m_nDeviceNo].On > 1)
+                    {
+                        m_nStep = 130;
+                        return;
+                    }
+                    if (gUse.DryRun)
+                    {
+                        gData.SaveLog(string.Format("[Laser] DryRun Skip"));
                         m_Time.Restart();
-                        m_nStep = 83;
+                        m_nStep = 103;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseLaser)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Marking Skip"));
+                        gData.SaveLog(string.Format("[Laser] Marking Skip"));
                         m_Time.Restart();
-                        m_nStep = 83;
+                        m_nStep = 103;
                         return;
                     }
 
@@ -1044,7 +1195,7 @@ namespace Macro
                     }
 
                     sw.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, string.Format("Module Unit {0} Marking Start", gSt.Shuttle.Unit[m_nDeviceNo].PocketID), sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, string.Format("Module Unit {0} Marking Start", gSt.Shuttle.Unit[m_nDeviceNo].PocketID), sw.ElapsedMilliseconds);
 
                     if (LaserErrorCheck()) return;
 
@@ -1056,7 +1207,7 @@ namespace Macro
                     m_Time.Restart();
                     break;
 
-                case 82:
+                case 102:
                     if (gMC.Laser.m_Status != LaserResponse.MARKINGEND && gMC.Laser.m_Status != LaserResponse.NOERROR)
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
@@ -1068,10 +1219,16 @@ namespace Macro
                         return;
                     }
 
+                    m_Time.Restart();
+                    break;
+
+                case 103:
+                    if (m_Time.ElapsedMilliseconds < gDelay.LaserMove) return;
+
                     if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
                         || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
                     {
-                        gLog.SaveLog($"[Laser] Marking Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
+                        gData.SaveLog($"[Laser] Marking Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
 
                         m_nStep = 51;
                         return;
@@ -1123,14 +1280,14 @@ namespace Macro
 
                     if (!gUse.DryRun && (!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData)))
                     {
-                        gMC.Lot.MarkingCnt++;
+                        gMC.Lot.QtyMarking++;
                         gData.SaveThreadLotInfo();
                     }
                     gLogStandard.SaveMSSCLog(LogKeyType.LaserEmission_L, (int)LogUnitName.LASER, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Cycling, "LaserEmission");
                     m_Time.Restart();
                     break;
 
-                case 83:
+                case 104:
                     if (gUse.DryRun || (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseLaser))
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.DryRun_Marking) return;
@@ -1151,6 +1308,7 @@ namespace Macro
                                 gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
                             else
                             {
+                                gMC.QtyNG++;
                                 gMC.Lot.QtyNG++;
                             }
 
@@ -1158,7 +1316,7 @@ namespace Macro
                             gData.SaveThreadDeviceInfo();
                             gFrm.Main.UpdateViewStrip();
                             m_bAlwaysRunStop = true;
-                            m_nStep--;
+                            m_nStep = 55;
                             return;
                         }
                     }
@@ -1168,66 +1326,58 @@ namespace Macro
 
                     if (gManu.MarkingTest)
                         gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
-                    else
-                    {
-                        gMC.Lot.QtyGood++;
-                    }
 
                     gData.SaveThreadLotInfo();
                     gData.SaveThreadDeviceInfo();
 
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Marking Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, string.Format("Module Unit {0} Marking End", gSt.Shuttle.Unit[m_nDeviceNo].PocketID), sw.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Marking Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, string.Format("Module Unit {0} Marking End", gSt.Shuttle.Unit[m_nDeviceNo].PocketID), sw.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.LaserEmission_L, (int)LogUnitName.LASER, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "LaserEmission");
-                    m_nStep = 90;
+                    m_nStep = 130;
                     return;
 
 
                 // ******************************************************
                 //  Vision Decode And Dimension Inspection
                 // ******************************************************
-                case 90:
-                    gLog.SaveLog(string.Format("[Laser] Decode Start Time  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
+                case 130:
+                    gData.SaveLog(string.Format("[Laser] Decode Start Time  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
+
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
                     sw.Restart();
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension Start", sw.ElapsedMilliseconds);
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension Start", sw.ElapsedMilliseconds);
  
                     m_Time.Restart();
                     break;
 
-                case 91:
+                case 131:
                     if (m_Time.ElapsedMilliseconds < 50) return;
                     break;
 
-                case 92:
+                case 132:
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseVisionDecode)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Decode Vision Skip"));
-                        m_nStep = 97;
+                        gData.SaveLog(string.Format("[Laser] Manual Decode Vision Skip"));
+                        m_nStep = 137;
                         return;
                     }
                     if (gSt.Shuttle.On > 1)
                     {
-                        m_nStep = 100;
+                        m_nStep = 150;
                         return;
                     }
                     if (gUse.DryRun)
                     {
-                        gLog.SaveLog(string.Format("[Laser] DryRun Skip"));
-                        m_nStep = 95;
-                        return;
-                    }
-                    if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseLaser)
-                    {
-                        gLog.SaveLog(string.Format("[Laser] Marking Skip"));
-                        m_Time.Restart();
-                        m_nStep = 95;
+                        gData.SaveLog(string.Format("[Laser] DryRun Skip"));
+                        m_nStep = 135;
                         return;
                     }
                     if (gSt.Shuttle.Unit[m_nDeviceNo].On > 2)
                     {
-                        m_nStep = 97;
+                        m_nStep = 137;
                         return;
                     }
 
@@ -1242,14 +1392,14 @@ namespace Macro
                     m_Time.Restart();
                     break;
 
-                case 93:
+                case 133:
                     if (m_VPC.m_DecodeResult.Result == 0)
                     {
                         if (m_Time.ElapsedMilliseconds < 5000) return;
 
                         gErr.ErrorMessage(44);
                         m_bAlwaysRunStop = true;
-                        m_nStep--;
+                        m_nStep = 130;
                         return;
                     }
                     else if (!gManu.MarkingTest && m_VPC.m_DecodeResult.Result != 1)
@@ -1262,7 +1412,7 @@ namespace Macro
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
 
                         m_bAlwaysRunStop = true;
-                        m_nStep--;
+                        m_nStep = 130;
                         return;
                     }
                     else
@@ -1275,7 +1425,7 @@ namespace Macro
                         gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize = new XY { X = m_VPC.m_DecodeResult.DecodeResult.SizeX, Y = m_VPC.m_DecodeResult.DecodeResult.SizeY };
                         gSt.Shuttle.Unit[m_nDeviceNo].MasterROI = new XY { X = m_VPC.m_DecodeResult.DecodeResult.MasterROIX, Y = m_VPC.m_DecodeResult.DecodeResult.MasterROIY };
 
-                        gLog.SaveLog(string.Format("[Laser] Decode Result  Pocket ID : {0}  Unit 1 {1} Result X : {2:F3}  Y : {3:F3}  T : {4:F3}  X2 : {5:F3}  Y2 : {6:F3}  SizeX : {7:F3}  SizeY : {8:F3}  MasterROIX : {9:F3}  MasterROIY : {10:F3}",
+                        gData.SaveLog(string.Format("[Laser] Decode Result  Pocket ID : {0}  Unit 1 {1} Result X : {2:F3}  Y : {3:F3}  T : {4:F3}  X2 : {5:F3}  Y2 : {6:F3}  SizeX : {7:F3}  SizeY : {8:F3}  MasterROIX : {9:F3}  MasterROIY : {10:F3}",
                         gSt.Shuttle.Unit[m_nDeviceNo].PocketID,
                         gSt.Shuttle.Unit[m_nDeviceNo].Barcode,
                         gSt.Shuttle.Unit[m_nDeviceNo].Dimension.X,
@@ -1295,7 +1445,7 @@ namespace Macro
                                 gErr.ErrorMessage(45);
                                 gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
                                 m_bAlwaysRunStop = true;
-                                m_nStep--;
+                                m_nStep = 130;
                                 return;
                             }
                             else if (gSt.Shuttle.Unit[m_nDeviceNo].Barcode.Length != gDevice.LaserTextLength)
@@ -1304,7 +1454,7 @@ namespace Macro
                                 gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
 
                                 m_bAlwaysRunStop = true;
-                                m_nStep--;
+                                m_nStep = 130;
                                 return;
                             }
                         }
@@ -1316,24 +1466,24 @@ namespace Macro
                     }
 
                     sw.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Vision Decode Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension End", sw.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Vision Decode Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension End", sw.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "Decode");
                     gLogStandard.SaveMSSCLog(LogKeyType.MeasureValue_W, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.None, "", LogCycleIndex.None, string.Format("{0}",
                               gSt.Shuttle.Unit[m_nDeviceNo].Barcode));
 
-                    m_nStep = 97;
+                    m_nStep = 137;
                     return;
 
-                case 95:
+                case 135:
                     m_Time.Restart();
                     break;
 
-                case 96:
+                case 136:
                     if (m_Time.ElapsedMilliseconds < gDelay.DryRun_VisionDecode) return;
                     break;
 
-                case 97:
+                case 137:
                     gSt.Shuttle.Unit[m_nDeviceNo].EndTime = DateTime.Now;
 
                     if (!gManu.MarkingTest)
@@ -1345,27 +1495,27 @@ namespace Macro
                     m_nStep = 55;
                     swUnit.Stop();
 
-                    gLog.SaveLog(string.Format("[Laser] Unit Marking Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, swUnit.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Module Unit Marking End", swUnit.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Unit Marking Finish  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, swUnit.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Module Unit Marking End", swUnit.ElapsedMilliseconds);
                     return;
 
 
                 // ******************************************************
                 //   MES Tray Processing Completed
                 // ******************************************************
-                case 100:
+                case 150:
                     gIO.O_PushBarDown = false;
 
                     if (!gUse.MES)
                     {
-                        gLog.SaveLog(string.Format("[Laser] MES Skip Tray Processing Completed Report"));
-                        m_nStep = 110;
+                        gData.SaveLog(string.Format("[Laser] MES Skip Tray Processing Completed Report"));
+                        m_nStep = 200;
                         return;
                     }
                     if (gManu.MarkingTest)
                     {
-                        gLog.SaveLog(string.Format("[Laser] Manual Tray Processing Completed Skip"));
-                        m_nStep = 110;
+                        gData.SaveLog(string.Format("[Laser] Manual Tray Processing Completed Skip"));
+                        m_nStep = 200;
                         return;
                     }
 
@@ -1375,13 +1525,14 @@ namespace Macro
                     m_Time.Restart();
                     break;
 
-                case 101:
+                case 151:
                     if (TrayAck.Ack == -1)
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.MES) return;
 
                         gErr.ErrorMessage(62);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        m_bAlwaysRunStop = true;
                         m_nStep--;
                         return;
                     }
@@ -1389,31 +1540,32 @@ namespace Macro
                     {
                         gErr.ErrorMessage(62);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        m_bAlwaysRunStop = true;
                         m_nStep--;
                         return;
                     }
                     else
                     {
                         gData.SaveThreadDeviceInfo();
-                        gLog.SaveLog(string.Format("[Laser] MES SetTrayProcessingCompleted Check OK"));
+                        gData.SaveLog(string.Format("[Laser] MES SetTrayProcessingCompleted Check OK"));
                     }
                     break;
 
-                case 102:
-                    m_nStep = 110;
+                case 152:
+                    m_nStep = 200;
                     return;
 
 
                 // ******************************************************
                 //  Finish
                 // ******************************************************
-                case 110:
+                case 200:
                     gIO.O_PushBarDown = false;
 
                     m_Time.Restart();
                     break;
 
-                case 111:
+                case 201:
                     if (!gIO.I_PushBarUp || gIO.I_PushBarDown)
                     {
                         if (m_Time.ElapsedMilliseconds < 3000) return;
@@ -1423,10 +1575,11 @@ namespace Macro
                     }
                     break;
 
-                case 112:
+                case 202:
+                    gFrm.Main.UpdateViewStrip();
                     swTotal.Stop();
-                    gLog.SaveLog(string.Format("[Laser] Tray All Marking Finish  Tack Time : {0}", swTotal.ElapsedMilliseconds));
-                    gLog.SaveSequenceLog(eSequencePart.LASER, "Tray Marking End", swTotal.ElapsedMilliseconds);
+                    gData.SaveLog(string.Format("[Laser] Tray All Marking Finish  Tack Time : {0}", swTotal.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Tray Marking End", swTotal.ElapsedMilliseconds);
                     gLogStandard.SaveMSSCLog(LogKeyType.TackTime_Y, (int)LogUnitName.LASER, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.End, string.Format("All Marking Tack Time : {0}", swTotal.ElapsedMilliseconds));
                     m_bRun = false;
                     return;
@@ -1502,7 +1655,7 @@ namespace Macro
             switch (m_nDataSetStep)
             {
                 case 0:
-                    gLog.SaveLog("[Laser] Data Set Start");
+                    gData.SaveLog("[Laser] Data Set Start");
 
                     if (gUse.DryRun)
                     {
@@ -1536,7 +1689,7 @@ namespace Macro
 
                     if (!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData))
                     {
-                        m_sMarkingData = gMC.Lot.MarkingData[gMC.Lot.MarkingCnt];
+                        m_sMarkingData = gMC.Lot.MarkingData[gMC.Lot.QtyMarking];
                     }
                     else
                     {
@@ -1631,7 +1784,7 @@ namespace Macro
                     break;
 
                 case 10:
-                    gLog.SaveLog(string.Format("[Laser] Data Set Success {0}", m_sMarkingData));
+                    gData.SaveLog(string.Format("[Laser] Data Set Success {0}", m_sMarkingData));
                     m_bDataSet = false;
                     return;
             }
@@ -1657,7 +1810,7 @@ namespace Macro
             switch (m_nJobChangeStep)
             {
                 case 0:
-                    gLog.SaveLog("[Manual] Laser Job Change Start");
+                    gData.SaveLog("[Manual] Laser Job Change Start");
 
                     gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
                     swJobChangeTime.Restart();
@@ -1722,7 +1875,7 @@ namespace Macro
                     break;
 
                 case 10:
-                    gLog.SaveLog("[Manual] Laser Job Change Finish");
+                    gData.SaveLog("[Manual] Laser Job Change Finish");
 
                     m_bJobChangeOK = true;
                     m_bJobChange = false;
@@ -1733,6 +1886,7 @@ namespace Macro
 
         public void SequenceReset()
         {
+            m_bAlreadyMarkInsp = false;
             m_bPushbarAction = false;
             m_bAlwaysRunStop = false;
             m_bDataSet = false;
@@ -1751,7 +1905,7 @@ namespace Macro
                     SequenceReset();
 
                     gMC.Home[2] = false;
-                    gLog.SaveLog("[Laser] Initial Start");
+                    gData.SaveLog("[Laser] Initial Start");
                     break;
 
                 case 1:
@@ -1836,7 +1990,7 @@ namespace Macro
                     return;
 
                 case 100:
-                    gLog.SaveLog("[Laser] Initial Finish");
+                    gData.SaveLog("[Laser] Initial Finish");
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
                     gMC.Home[2] = true;

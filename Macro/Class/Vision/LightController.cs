@@ -97,7 +97,7 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog(string.Format("Light {0} Port Open Fail", nID));
+                        gData.SaveLog(string.Format("Light {0} Port Open Fail", nID));
                         m_bOpened = false;
                         return false;
                     }
@@ -193,7 +193,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
+                gData.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
             }
         }
 
@@ -213,7 +213,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Light {0} Set On Fail. {1}", nID, ex.Message));
+                gData.SaveLog(string.Format("Light {0} Set On Fail. {1}", nID, ex.Message));
             }
         }
 
@@ -269,7 +269,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
+                gData.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
             }
         }
 
@@ -367,7 +367,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
+                gData.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
             }
         }
         public void SetAll(int[] nValue)
@@ -464,7 +464,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gLog.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
+                gData.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
             }
         }
 
@@ -561,7 +561,7 @@ namespace Macro
                     {
                         bSetAll = setValue.bSetAll;
 
-                        gLog.SaveLog(string.Format("[Set Light] Light {0} Set All", nID));
+                        gData.SaveLog(string.Format("[Set Light] Light {0} Set All", nID));
 
                         nRes = 0;
                         bSetLight[nSetCh] = false;
@@ -569,7 +569,7 @@ namespace Macro
                     }
                     else
                     {
-                        gLog.SaveLog(string.Format("[Set Light] Light {0}  Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
+                        gData.SaveLog(string.Format("[Set Light] Light {0}  Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
 
                         nRes = 0;
                         bSetLight[nSetCh] = false;
@@ -587,16 +587,16 @@ namespace Macro
                             if (nSetLightTime.ElapsedMilliseconds < 100) return;
 
                             if (bSetAll)
-                                gLog.SaveLog(string.Format("[Set Light] Light {0} Set All Timeover", nID));
+                                gData.SaveLog(string.Format("[Set Light] Light {0} Set All Timeover", nID));
                             else
-                                gLog.SaveLog(string.Format("[Set Light] Light {0} Timeover Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
+                                gData.SaveLog(string.Format("[Set Light] Light {0} Timeover Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
                         }
                         else if (nRes == 2)
                         {
                             if (bSetAll)
-                                gLog.SaveLog(string.Format("[Set Light] Light {0} Set All Fail", nID));
+                                gData.SaveLog(string.Format("[Set Light] Light {0} Set All Fail", nID));
                             else
-                                gLog.SaveLog(string.Format("[Set Light] Light {0} Fail Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
+                                gData.SaveLog(string.Format("[Set Light] Light {0} Fail Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
                         }
                     }
                     else

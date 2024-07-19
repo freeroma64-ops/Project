@@ -448,7 +448,7 @@ namespace Macro
                     }
                 }
 
-                if (gUse.SaveOriginImage)
+                if (gUse.SaveOriginImage || nResult != 1)
                 {
                     VisionProcessCtrl.Instance.Cognex[nCamID].SaveImage(sSortFilePath + ".bmp");
                 }

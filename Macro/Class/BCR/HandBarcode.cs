@@ -77,7 +77,7 @@ namespace Macro
                     sReadData += serial.ReadExisting();
                 }
 
-				gLog.SaveLog($"[Serial Hand Barcode -> Handler] {sReadData}");
+				gData.SaveLog($"[Serial Hand Barcode -> Handler] {sReadData}");
 
                 try
                 {

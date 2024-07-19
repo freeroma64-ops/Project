@@ -215,7 +215,7 @@ namespace Macro
             //btn_Motion.Visible = gMC.WorkLevel > 0 ? true : false;
 
             SetMapData();
-            gLog.SaveLog("[Window] Teaching Window");
+            gData.SaveLog("[Window] Teaching Window");
         }
 
         public void FormClose()
@@ -531,88 +531,88 @@ namespace Macro
         {
             try
             {
-                if (gDevice.XSize != Convert.ToDouble(txt_XSize.Text)) gLog.SaveParameterChangeLog($"[Teaching] XSize  : {gDevice.XSize} -> {txt_XSize.Text}");
-                if (gDevice.YSize != Convert.ToDouble(txt_YSize.Text)) gLog.SaveParameterChangeLog($"[Teaching] YSize  : {gDevice.YSize} -> {txt_YSize.Text}");
+                if (gDevice.XSize != Convert.ToDouble(txt_XSize.Text)) gData.SaveParameterChangeLog($"[Teaching] XSize  : {gDevice.XSize} -> {txt_XSize.Text}");
+                if (gDevice.YSize != Convert.ToDouble(txt_YSize.Text)) gData.SaveParameterChangeLog($"[Teaching] YSize  : {gDevice.YSize} -> {txt_YSize.Text}");
 
-                if (gDevice.XTray != Convert.ToDouble(txt_XTray.Text)) gLog.SaveParameterChangeLog($"[Teaching] XTray  : {gDevice.XTray} -> {txt_XTray.Text}");
-                if (gDevice.XTrayPitch != Convert.ToDouble(txt_XTrayPitch.Text)) gLog.SaveParameterChangeLog($"[Teaching] XTrayPitch  : {gDevice.XTrayPitch} -> {txt_XTrayPitch.Text}");
-                if (gDevice.YTray != Convert.ToDouble(txt_YTray.Text)) gLog.SaveParameterChangeLog($"[Teaching] YTray  : {gDevice.YTray} -> {txt_YTray.Text}");
-                if (gDevice.YTrayPitch != Convert.ToDouble(txt_YTrayPitch.Text)) gLog.SaveParameterChangeLog($"[Teaching] YTrayPitch  : {gDevice.YTrayPitch} -> {txt_YTrayPitch.Text}");
+                if (gDevice.XTray != Convert.ToDouble(txt_XTray.Text)) gData.SaveParameterChangeLog($"[Teaching] XTray  : {gDevice.XTray} -> {txt_XTray.Text}");
+                if (gDevice.XTrayPitch != Convert.ToDouble(txt_XTrayPitch.Text)) gData.SaveParameterChangeLog($"[Teaching] XTrayPitch  : {gDevice.XTrayPitch} -> {txt_XTrayPitch.Text}");
+                if (gDevice.YTray != Convert.ToDouble(txt_YTray.Text)) gData.SaveParameterChangeLog($"[Teaching] YTray  : {gDevice.YTray} -> {txt_YTray.Text}");
+                if (gDevice.YTrayPitch != Convert.ToDouble(txt_YTrayPitch.Text)) gData.SaveParameterChangeLog($"[Teaching] YTrayPitch  : {gDevice.YTrayPitch} -> {txt_YTrayPitch.Text}");
 
-                if (gDevice.PitchMoveXVel != Convert.ToDouble(txt_PitchMoveXVel.Text)) gLog.SaveParameterChangeLog($"[Teaching] PitchMoveXVel  : {gDevice.PitchMoveXVel} -> {txt_PitchMoveXVel.Text}");
-                if (gDevice.PitchMoveYVel != Convert.ToDouble(txt_PitchMoveYVel.Text)) gLog.SaveParameterChangeLog($"[Teaching] PitchMoveYVel  : {gDevice.PitchMoveYVel} -> {txt_PitchMoveYVel.Text}");
+                if (gDevice.PitchMoveXVel != Convert.ToDouble(txt_PitchMoveXVel.Text)) gData.SaveParameterChangeLog($"[Teaching] PitchMoveXVel  : {gDevice.PitchMoveXVel} -> {txt_PitchMoveXVel.Text}");
+                if (gDevice.PitchMoveYVel != Convert.ToDouble(txt_PitchMoveYVel.Text)) gData.SaveParameterChangeLog($"[Teaching] PitchMoveYVel  : {gDevice.PitchMoveYVel} -> {txt_PitchMoveYVel.Text}");
 
-                if (gDevice.LaserRecipe != txt_Laser_Recipe.Text) gLog.SaveParameterChangeLog($"[Teaching] LaserRecipe  : {gDevice.LaserRecipe} -> {txt_Laser_Recipe.Text}");
+                if (gDevice.LaserRecipe != txt_Laser_Recipe.Text) gData.SaveParameterChangeLog($"[Teaching] LaserRecipe  : {gDevice.LaserRecipe} -> {txt_Laser_Recipe.Text}");
 
-                if (gDevice.LaserTextCnt != cob_LaserTextCnt.SelectedIndex) gLog.SaveParameterChangeLog($"[Teaching] LaserTextCnt  : {gDevice.LaserTextCnt} -> {cob_LaserTextCnt.Text}");
-                if (gDevice.LaserTextLength != Convert.ToInt32(txt_LaserTextLength.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserTextLength  : {gDevice.LaserTextLength} -> {txt_LaserTextLength.Text}");
-                if (gDevice.LaserTextRowLength[0] != Convert.ToInt32(txt_LaserTextLength_0.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[0]   : {gDevice.LaserTextRowLength[0]} -> {txt_LaserTextLength_0.Text}");
-                if (gDevice.LaserTextRowLength[1] != Convert.ToInt32(txt_LaserTextLength_1.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[1]   : {gDevice.LaserTextRowLength[1]} -> {txt_LaserTextLength_1.Text}");
-                if (gDevice.LaserTextRowLength[2] != Convert.ToInt32(txt_LaserTextLength_2.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[2]   : {gDevice.LaserTextRowLength[2]} -> {txt_LaserTextLength_2.Text}");
+                if (gDevice.LaserTextCnt != cob_LaserTextCnt.SelectedIndex) gData.SaveParameterChangeLog($"[Teaching] LaserTextCnt  : {gDevice.LaserTextCnt} -> {cob_LaserTextCnt.Text}");
+                if (gDevice.LaserTextLength != Convert.ToInt32(txt_LaserTextLength.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserTextLength  : {gDevice.LaserTextLength} -> {txt_LaserTextLength.Text}");
+                if (gDevice.LaserTextRowLength[0] != Convert.ToInt32(txt_LaserTextLength_0.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[0]   : {gDevice.LaserTextRowLength[0]} -> {txt_LaserTextLength_0.Text}");
+                if (gDevice.LaserTextRowLength[1] != Convert.ToInt32(txt_LaserTextLength_1.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[1]   : {gDevice.LaserTextRowLength[1]} -> {txt_LaserTextLength_1.Text}");
+                if (gDevice.LaserTextRowLength[2] != Convert.ToInt32(txt_LaserTextLength_2.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserTextRowLength[2]   : {gDevice.LaserTextRowLength[2]} -> {txt_LaserTextLength_2.Text}");
 
-                if (gDevice.LaserBarcodeSelect != txt_LaserBarcodeSelect.Text) gLog.SaveParameterChangeLog($"[Teaching] LaserBarcodeSelect  : {gDevice.LaserBarcodeSelect} -> {txt_LaserBarcodeSelect.Text}");
-                if (gDevice.LaserTextSelect != txt_LaserTextSelect.Text) gLog.SaveParameterChangeLog($"[Teaching] LaserTextSelect  : {gDevice.LaserTextSelect} -> {txt_LaserTextSelect.Text}");
-                if (gDevice.LaserOffset.X != Convert.ToDouble(txt_LaserOffset_X.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserOffset.Y  : {gDevice.LaserOffset.X} -> {txt_LaserOffset_X.Text}");
-                if (gDevice.LaserOffset.Y != Convert.ToDouble(txt_LaserOffset_Y.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserOffset.X  : {gDevice.LaserOffset.Y} -> {txt_LaserOffset_Y.Text}");
-                if (gDevice.LaserOffset.T != Convert.ToDouble(txt_LaserOffset_T.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserOffset.T  : {gDevice.LaserOffset.T} -> {txt_LaserOffset_T.Text}");
+                if (gDevice.LaserBarcodeSelect != txt_LaserBarcodeSelect.Text) gData.SaveParameterChangeLog($"[Teaching] LaserBarcodeSelect  : {gDevice.LaserBarcodeSelect} -> {txt_LaserBarcodeSelect.Text}");
+                if (gDevice.LaserTextSelect != txt_LaserTextSelect.Text) gData.SaveParameterChangeLog($"[Teaching] LaserTextSelect  : {gDevice.LaserTextSelect} -> {txt_LaserTextSelect.Text}");
+                if (gDevice.LaserOffset.X != Convert.ToDouble(txt_LaserOffset_X.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserOffset.Y  : {gDevice.LaserOffset.X} -> {txt_LaserOffset_X.Text}");
+                if (gDevice.LaserOffset.Y != Convert.ToDouble(txt_LaserOffset_Y.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserOffset.X  : {gDevice.LaserOffset.Y} -> {txt_LaserOffset_Y.Text}");
+                if (gDevice.LaserOffset.T != Convert.ToDouble(txt_LaserOffset_T.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserOffset.T  : {gDevice.LaserOffset.T} -> {txt_LaserOffset_T.Text}");
 
-                if (gDevice.ModelCode != txt_ModelCode.Text) gLog.SaveParameterChangeLog($"[Teaching] XLDTray  : {gDevice.ModelCode} -> {txt_ModelCode.Text}");
-                if (gDevice.EEEERCodeStartPos != Convert.ToInt32(txt_EEEERCodeStartPos.Text)) gLog.SaveParameterChangeLog($"[Teaching] EEEERCodeStartPos  : {gDevice.EEEERCodeStartPos} -> {txt_EEEERCodeStartPos.Text}");
-                if (gDevice.EEEERCodeLength != Convert.ToInt32(txt_EEEERCodeLength.Text)) gLog.SaveParameterChangeLog($"[Teaching] EEEERCodeLength  : {gDevice.EEEERCodeLength} -> {txt_EEEERCodeLength.Text}");
-                if (gDevice.CompanyCodeStartPos != Convert.ToInt32(txt_CompanyCodeStartPos.Text)) gLog.SaveParameterChangeLog($"[Teaching] CompanyCodeStartPos  : {gDevice.CompanyCodeStartPos} -> {txt_CompanyCodeStartPos.Text}");
-                if (gDevice.CompanyCodeLength != Convert.ToInt32(txt_CompanyCodeLength.Text)) gLog.SaveParameterChangeLog($"[Teaching] CompanyCodeLength  : {gDevice.CompanyCodeLength} -> {txt_CompanyCodeLength.Text}");
-                if (gDevice.ConfigCodeStartPos != Convert.ToInt32(txt_ConfigCodeStartPos.Text)) gLog.SaveParameterChangeLog($"[Teaching] ConfigCodeStartPos  : {gDevice.ConfigCodeStartPos} -> {txt_ConfigCodeStartPos.Text}");
-                if (gDevice.ConfigCodeLength != Convert.ToInt32(txt_ConfigCodeLength.Text)) gLog.SaveParameterChangeLog($"[Teaching] ConfigCodeLength  : {gDevice.ConfigCodeLength} -> {txt_ConfigCodeLength.Text}");
-                if (gDevice.ModelCodeStartPos != Convert.ToInt32(txt_ModelCodeStartPos.Text)) gLog.SaveParameterChangeLog($"[Teaching] ModelCodeStartPos  : {gDevice.ModelCodeStartPos} -> {txt_ModelCodeStartPos.Text}");
-                if (gDevice.ModelCodeLength != Convert.ToInt32(txt_ModelCodeLength.Text)) gLog.SaveParameterChangeLog($"[Teaching] ModelCodeLength  : {gDevice.ModelCodeLength} -> {txt_ModelCodeLength.Text}");
-
-
-                if (gPos.LDTrayZUp != Convert.ToDouble(txt_Pos_0.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gPos.LDTrayZUp} -> {txt_Pos_0.Text}");
-                if (gPos.LDTrayZSeperate != Convert.ToDouble(txt_Pos_1.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gPos.LDTrayZSeperate} -> {txt_Pos_1.Text}");
-                if (gPos.LDTrayZShuttle != Convert.ToDouble(txt_Pos_2.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gPos.LDTrayZShuttle} -> {txt_Pos_2.Text}");
-                if (gPos.LDTrayZDown != Convert.ToDouble(txt_Pos_3.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gPos.LDTrayZDown} -> {txt_Pos_3.Text}");
-
-                if (gPos.ShuttleXLD != Convert.ToDouble(txt_Pos_5.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gPos.ShuttleXLD} -> {txt_Pos_5.Text}");
-                if (gPos.ShuttleXTrayID != Convert.ToDouble(txt_Pos_6.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gPos.ShuttleXTrayID} -> {txt_Pos_6.Text}");
-                if (gPos.ShuttleXMarking != Convert.ToDouble(txt_Pos_7.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gPos.ShuttleXMarking} -> {txt_Pos_7.Text}");
-                if (gPos.ShuttleXULD != Convert.ToDouble(txt_Pos_8.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gPos.ShuttleXULD} -> {txt_Pos_8.Text}");
-
-                if (gPos.TopCamYFirst != Convert.ToDouble(txt_Pos_10.Text)) gLog.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gPos.TopCamYFirst} -> {txt_Pos_10.Text}");
-
-                if (gPos.LaserYMarking != Convert.ToDouble(txt_Pos_12.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gPos.LaserYMarking} -> {txt_Pos_12.Text}");
-                if (gPos.LaserYTrayID != Convert.ToDouble(txt_Pos_13.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gPos.LaserYTrayID} -> {txt_Pos_13.Text}");
+                if (gDevice.ModelCode != txt_ModelCode.Text) gData.SaveParameterChangeLog($"[Teaching] XLDTray  : {gDevice.ModelCode} -> {txt_ModelCode.Text}");
+                if (gDevice.EEEERCodeStartPos != Convert.ToInt32(txt_EEEERCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] EEEERCodeStartPos  : {gDevice.EEEERCodeStartPos} -> {txt_EEEERCodeStartPos.Text}");
+                if (gDevice.EEEERCodeLength != Convert.ToInt32(txt_EEEERCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] EEEERCodeLength  : {gDevice.EEEERCodeLength} -> {txt_EEEERCodeLength.Text}");
+                if (gDevice.CompanyCodeStartPos != Convert.ToInt32(txt_CompanyCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] CompanyCodeStartPos  : {gDevice.CompanyCodeStartPos} -> {txt_CompanyCodeStartPos.Text}");
+                if (gDevice.CompanyCodeLength != Convert.ToInt32(txt_CompanyCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] CompanyCodeLength  : {gDevice.CompanyCodeLength} -> {txt_CompanyCodeLength.Text}");
+                if (gDevice.ConfigCodeStartPos != Convert.ToInt32(txt_ConfigCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] ConfigCodeStartPos  : {gDevice.ConfigCodeStartPos} -> {txt_ConfigCodeStartPos.Text}");
+                if (gDevice.ConfigCodeLength != Convert.ToInt32(txt_ConfigCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] ConfigCodeLength  : {gDevice.ConfigCodeLength} -> {txt_ConfigCodeLength.Text}");
+                if (gDevice.ModelCodeStartPos != Convert.ToInt32(txt_ModelCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] ModelCodeStartPos  : {gDevice.ModelCodeStartPos} -> {txt_ModelCodeStartPos.Text}");
+                if (gDevice.ModelCodeLength != Convert.ToInt32(txt_ModelCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] ModelCodeLength  : {gDevice.ModelCodeLength} -> {txt_ModelCodeLength.Text}");
 
 
-                if (gVel.LDTrayZUp != Convert.ToDouble(txt_Vel_0.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gVel.LDTrayZUp} -> {txt_Vel_0.Text}");
-                if (gVel.LDTrayZSeperate != Convert.ToDouble(txt_Vel_1.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gVel.LDTrayZSeperate} -> {txt_Vel_1.Text}");
-                if (gVel.LDTrayZShuttle != Convert.ToDouble(txt_Vel_2.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gVel.LDTrayZShuttle} -> {txt_Vel_2.Text}");
-                if (gVel.LDTrayZDown != Convert.ToDouble(txt_Vel_3.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gVel.LDTrayZDown} -> {txt_Vel_3.Text}");
+                if (gPos.LDTrayZUp != Convert.ToDouble(txt_Pos_0.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gPos.LDTrayZUp} -> {txt_Pos_0.Text}");
+                if (gPos.LDTrayZSeperate != Convert.ToDouble(txt_Pos_1.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gPos.LDTrayZSeperate} -> {txt_Pos_1.Text}");
+                if (gPos.LDTrayZShuttle != Convert.ToDouble(txt_Pos_2.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gPos.LDTrayZShuttle} -> {txt_Pos_2.Text}");
+                if (gPos.LDTrayZDown != Convert.ToDouble(txt_Pos_3.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gPos.LDTrayZDown} -> {txt_Pos_3.Text}");
 
-                if (gVel.ShuttleXLD != Convert.ToDouble(txt_Vel_5.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gVel.ShuttleXLD} -> {txt_Vel_5.Text}");
-                if (gVel.ShuttleXTrayID != Convert.ToDouble(txt_Vel_6.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gVel.ShuttleXTrayID} -> {txt_Vel_6.Text}");
-                if (gVel.ShuttleXMarking != Convert.ToDouble(txt_Vel_7.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gVel.ShuttleXMarking} -> {txt_Vel_7.Text}");
-                if (gVel.ShuttleXULD != Convert.ToDouble(txt_Vel_8.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gVel.ShuttleXULD} -> {txt_Vel_8.Text}");
+                if (gPos.ShuttleXLD != Convert.ToDouble(txt_Pos_5.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gPos.ShuttleXLD} -> {txt_Pos_5.Text}");
+                if (gPos.ShuttleXTrayID != Convert.ToDouble(txt_Pos_6.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gPos.ShuttleXTrayID} -> {txt_Pos_6.Text}");
+                if (gPos.ShuttleXMarking != Convert.ToDouble(txt_Pos_7.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gPos.ShuttleXMarking} -> {txt_Pos_7.Text}");
+                if (gPos.ShuttleXULD != Convert.ToDouble(txt_Pos_8.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gPos.ShuttleXULD} -> {txt_Pos_8.Text}");
 
-                if (gVel.TopCamYFirst != Convert.ToDouble(txt_Vel_10.Text)) gLog.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gVel.TopCamYFirst} -> {txt_Vel_10.Text}");
+                if (gPos.TopCamYFirst != Convert.ToDouble(txt_Pos_10.Text)) gData.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gPos.TopCamYFirst} -> {txt_Pos_10.Text}");
 
-                if (gVel.LaserYMarking != Convert.ToDouble(txt_Vel_12.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gVel.LaserYMarking} -> {txt_Vel_12.Text}");
-                if (gVel.LaserYTrayID != Convert.ToDouble(txt_Vel_13.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gVel.LaserYTrayID} -> {txt_Vel_13.Text}");
+                if (gPos.LaserYMarking != Convert.ToDouble(txt_Pos_12.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gPos.LaserYMarking} -> {txt_Pos_12.Text}");
+                if (gPos.LaserYTrayID != Convert.ToDouble(txt_Pos_13.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gPos.LaserYTrayID} -> {txt_Pos_13.Text}");
 
 
-                if (gAcl.LDTrayZUp != Convert.ToDouble(txt_Acl_0.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gAcl.LDTrayZUp} -> {txt_Acl_0.Text}");
-                if (gAcl.LDTrayZSeperate != Convert.ToDouble(txt_Acl_1.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gAcl.LDTrayZSeperate} -> {txt_Acl_1.Text}");
-                if (gAcl.LDTrayZShuttle != Convert.ToDouble(txt_Acl_2.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gAcl.LDTrayZShuttle} -> {txt_Acl_2.Text}");
-                if (gAcl.LDTrayZDown != Convert.ToDouble(txt_Acl_3.Text)) gLog.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gAcl.LDTrayZDown} -> {txt_Acl_3.Text}");
+                if (gVel.LDTrayZUp != Convert.ToDouble(txt_Vel_0.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gVel.LDTrayZUp} -> {txt_Vel_0.Text}");
+                if (gVel.LDTrayZSeperate != Convert.ToDouble(txt_Vel_1.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gVel.LDTrayZSeperate} -> {txt_Vel_1.Text}");
+                if (gVel.LDTrayZShuttle != Convert.ToDouble(txt_Vel_2.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gVel.LDTrayZShuttle} -> {txt_Vel_2.Text}");
+                if (gVel.LDTrayZDown != Convert.ToDouble(txt_Vel_3.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gVel.LDTrayZDown} -> {txt_Vel_3.Text}");
 
-                if (gAcl.ShuttleXLD != Convert.ToDouble(txt_Acl_5.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gAcl.ShuttleXLD} -> {txt_Acl_5.Text}");
-                if (gAcl.ShuttleXTrayID != Convert.ToDouble(txt_Acl_6.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gAcl.ShuttleXTrayID} -> {txt_Acl_6.Text}");
-                if (gAcl.ShuttleXMarking != Convert.ToDouble(txt_Acl_7.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gAcl.ShuttleXMarking} -> {txt_Acl_7.Text}");
-                if (gAcl.ShuttleXULD != Convert.ToDouble(txt_Acl_8.Text)) gLog.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gAcl.ShuttleXULD} -> {txt_Acl_8.Text}");
+                if (gVel.ShuttleXLD != Convert.ToDouble(txt_Vel_5.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gVel.ShuttleXLD} -> {txt_Vel_5.Text}");
+                if (gVel.ShuttleXTrayID != Convert.ToDouble(txt_Vel_6.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gVel.ShuttleXTrayID} -> {txt_Vel_6.Text}");
+                if (gVel.ShuttleXMarking != Convert.ToDouble(txt_Vel_7.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gVel.ShuttleXMarking} -> {txt_Vel_7.Text}");
+                if (gVel.ShuttleXULD != Convert.ToDouble(txt_Vel_8.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gVel.ShuttleXULD} -> {txt_Vel_8.Text}");
 
-                if (gAcl.TopCamYFirst != Convert.ToDouble(txt_Acl_10.Text)) gLog.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gAcl.TopCamYFirst} -> {txt_Acl_10.Text}");
+                if (gVel.TopCamYFirst != Convert.ToDouble(txt_Vel_10.Text)) gData.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gVel.TopCamYFirst} -> {txt_Vel_10.Text}");
 
-                if (gAcl.LaserYMarking != Convert.ToDouble(txt_Acl_12.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gAcl.LaserYMarking} -> {txt_Acl_12.Text}");
-                if (gAcl.LaserYTrayID != Convert.ToDouble(txt_Acl_13.Text)) gLog.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gAcl.LaserYTrayID} -> {txt_Acl_13.Text}");
+                if (gVel.LaserYMarking != Convert.ToDouble(txt_Vel_12.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gVel.LaserYMarking} -> {txt_Vel_12.Text}");
+                if (gVel.LaserYTrayID != Convert.ToDouble(txt_Vel_13.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gVel.LaserYTrayID} -> {txt_Vel_13.Text}");
+
+
+                if (gAcl.LDTrayZUp != Convert.ToDouble(txt_Acl_0.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gAcl.LDTrayZUp} -> {txt_Acl_0.Text}");
+                if (gAcl.LDTrayZSeperate != Convert.ToDouble(txt_Acl_1.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZSeperate  : {gAcl.LDTrayZSeperate} -> {txt_Acl_1.Text}");
+                if (gAcl.LDTrayZShuttle != Convert.ToDouble(txt_Acl_2.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZShuttle  : {gAcl.LDTrayZShuttle} -> {txt_Acl_2.Text}");
+                if (gAcl.LDTrayZDown != Convert.ToDouble(txt_Acl_3.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZDown  : {gAcl.LDTrayZDown} -> {txt_Acl_3.Text}");
+
+                if (gAcl.ShuttleXLD != Convert.ToDouble(txt_Acl_5.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXLD  : {gAcl.ShuttleXLD} -> {txt_Acl_5.Text}");
+                if (gAcl.ShuttleXTrayID != Convert.ToDouble(txt_Acl_6.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXTrayID  : {gAcl.ShuttleXTrayID} -> {txt_Acl_6.Text}");
+                if (gAcl.ShuttleXMarking != Convert.ToDouble(txt_Acl_7.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXMarking  : {gAcl.ShuttleXMarking} -> {txt_Acl_7.Text}");
+                if (gAcl.ShuttleXULD != Convert.ToDouble(txt_Acl_8.Text)) gData.SaveParameterChangeLog($"[Teaching] ShuttleXULD  : {gAcl.ShuttleXULD} -> {txt_Acl_8.Text}");
+
+                if (gAcl.TopCamYFirst != Convert.ToDouble(txt_Acl_10.Text)) gData.SaveParameterChangeLog($"[Teaching] TopCamYFirst  : {gAcl.TopCamYFirst} -> {txt_Acl_10.Text}");
+
+                if (gAcl.LaserYMarking != Convert.ToDouble(txt_Acl_12.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYMarking  : {gAcl.LaserYMarking} -> {txt_Acl_12.Text}");
+                if (gAcl.LaserYTrayID != Convert.ToDouble(txt_Acl_13.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserYTrayID  : {gAcl.LaserYTrayID} -> {txt_Acl_13.Text}");
 
 
             }
@@ -1184,7 +1184,7 @@ namespace Macro
             string sChkBoxName = chksender.Name.ToString();
             int nIndex = Convert.ToInt32(sChkBoxName.Substring(11, sChkBoxName.Length - 11));
 
-            gLog.SaveLog(string.Format("[Teaching] Cylinder Click : {0}", nIndex));
+            gData.SaveLog(string.Format("[Teaching] Cylinder Click : {0}", nIndex));
 
             gIO.OutPort(nIndex, !gIO.GetOutPort(nIndex));
         }
@@ -1450,24 +1450,10 @@ namespace Macro
                             Brush bsh = new LinearGradientBrush(rect, Color.Lime, Color.Lime, LinearGradientMode.Horizontal);
                             Graphics.FillRectangle(bsh, rect);
                         }
-                        else if (sMap.Substring(nIndex, 1) == "3")
-                        {
-                            Brush bsh = new LinearGradientBrush(rect, Color.Orange, Color.Orange, LinearGradientMode.Horizontal);
-                            Graphics.FillRectangle(bsh, rect);
-                        }
-                        else if (sMap.Substring(nIndex, 1) == "4")
+                        else
                         {
                             Brush bsh = new LinearGradientBrush(rect, Color.Red, Color.Red, LinearGradientMode.Horizontal);
                             Graphics.FillRectangle(bsh, rect);
-                        }
-
-
-                        if (gSt.Shuttle.Unit != null)
-                        {
-                            if (gSt.Shuttle.Unit.Length > 0 && string.IsNullOrEmpty(gSt.Shuttle.Unit[nIndex].Barcode) == false)
-                            {
-
-                            }
                         }
 
                         int nSeqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
@@ -1598,7 +1584,7 @@ namespace Macro
                                 gUtil.MsgBox("Loader Tray Detect fail..");
                             return;
                         }
-                        if (gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                         {
                             if (gMC.Language == eLanguage.Korean)
                                 gUtil.MsgBox("셔틀에 트레이가 감지 되었습니다..");
@@ -1646,7 +1632,7 @@ namespace Macro
                         }
                         else
                         {
-                            if (gMC.Lot.Started)
+                            if (gMC.Lot.LotStarted)
                             {
                                 if (gMC.Language == eLanguage.Korean)
                                     gUtil.MsgBox("작업 중이 LOT 가 있습니다.");
@@ -1701,7 +1687,7 @@ namespace Macro
                                 gUtil.MsgBox("There is a tray during operation. ");
                             return;
                         }
-                        if (gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
                         {
                             if (gMC.Language == eLanguage.Korean)
                                 gUtil.MsgBox("셔틀에 트레이가 감지 되었습니다..");
@@ -1709,14 +1695,6 @@ namespace Macro
                                 gUtil.MsgBox("A tray has been detected in the shuttle.");
                             return;
                         }
-                        if (gMC.Lot.Started)
-                        {
-                            if (gMC.Language == eLanguage.Korean)
-                                gUtil.MsgBox("작업 중이 LOT 가 있습니다.");
-                            else
-                                gUtil.MsgBox("There is a LOT operation. ");
-                        }
-
                         if (gMC.Language == eLanguage.Korean)
                             gUtil.MsgBox("로더 트레이 투입?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
                         else
@@ -1749,7 +1727,7 @@ namespace Macro
                                 gUtil.MsgBox("There is a tray during operation. ");
                             return;
                         }
-                        if (!gIO.I_ShuttleTray)
+                        if (gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
                         {
                             if (gMC.Language == eLanguage.Korean)
                                 gUtil.MsgBox("셔틀 트레이 감지 실패.");
@@ -1757,14 +1735,6 @@ namespace Macro
                                 gUtil.MsgBox("Tray Detection fail in shuttle..");
                             return;
                         }
-                        if (gMC.Lot.Started)
-                        {
-                            if (gMC.Language == eLanguage.Korean)
-                                gUtil.MsgBox("작업 중이 LOT 가 있습니다.");
-                            else
-                                gUtil.MsgBox("There is a LOT operation. ");
-                        }
-
                         if (gMC.Language == eLanguage.Korean)
                             gUtil.MsgBox("언로더 트레이 배출?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
                         else

@@ -1,22 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Xml;
-using System.Xml.Linq;
-using System.IO;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-
-namespace Macro
+﻿namespace Macro
 {
     public enum eSF
     {
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
-        S1F0,       
+        S1F0,
         /// <summary>Are You There Request                                 H ↔ E		√               </summary>
-        S1F1,       
+        S1F1,
         /// <summary>Are You There Data                                    H ↔ E		√	             </summary>
         S1F2,
         /// <summary>Selected Equipment Status Request                     H → E		√	             </summary>
@@ -26,93 +15,93 @@ namespace Macro
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S2F0,
         /// <summary>Link Test Request                                     H → E		√	             </summary>
-        S2F3, 
+        S2F3,
         /// <summary>Link Test Response                                    H ← E		√	             </summary>
         S2F4,
         /// <summary>Date Time Request                                    H ← E Optional(설비별)   √	 </summary>
         S2F17,
         /// <summary>Date Time Data                                       H → E Optional(설비별)   √	 </summary>
-        S2F18,   
+        S2F18,
         /// <summary>Trace Initialize Send                                H → E			             </summary>
-        S2F23,  
+        S2F23,
         /// <summary>Trace Initialize Acknowledge                         H ← E			             </summary>
-        S2F24,  
+        S2F24,
         /// <summary>Date and Time Set Request                            H → E		√	             </summary>
-        S2F31,  
+        S2F31,
         /// <summary>Date and Time Set Acknowledge                        H ← E		√	             </summary>
-        S2F32,  
+        S2F32,
         /// <summary>Enhanced Remote Command                              H → E			             </summary>
-        S2F49,    
+        S2F49,
         /// <summary>Enhanced Remote Command Acknowledge                  H ← E			             </summary>
-        S2F50,  
+        S2F50,
         /// <summary>Idle Reason Code Request                             H ← E Optional(설비별)   √	 </summary>
-        S2F61,  
+        S2F61,
         /// <summary>Idle Reason Code Data                                H → E Optional(설비별)   √	 </summary>
         S2F62,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S5F0,
         /// <summary>Alarm Report Send                                     H ← E		√	             </summary>
-        S5F1,   
+        S5F1,
         /// <summary>Alarm Report Acknowledge                              H → E		√	             </summary>
-        S5F2,  
+        S5F2,
         /// <summary>List Alarms Request                                   H → E Optional(설비별)       </summary>
-        S5F5,  
+        S5F5,
         /// <summary>List Alarm Data                                       H ← E Optional(설비별)       </summary>
         S5F6,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S6F0,
         /// <summary>Trace Data Send                                       H ← E			             </summary>
-        S6F1,   
+        S6F1,
         /// <summary>Trace Data Acknowledge                                H → E			             </summary>
-        S6F2,    
+        S6F2,
         /// <summary>Event Report Send                                    H ← E			             </summary>
-        S6F11,   
+        S6F11,
         /// <summary>Event Report Acknowledge                             H → E			             </summary>
         S6F12,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S7F0,
         /// <summary>Current EPPD Request                                 H → E			             </summary>
-        S7F19,    
+        S7F19,
         /// <summary>Current EPPD Data                                    H ← E			             </summary>
-        S7F20,    
+        S7F20,
         /// <summary>Formatted Process Program Send                       H ↔ E		√	             </summary>
-        S7F23,    
+        S7F23,
         /// <summary>Formatted Process Program Acknowledge                H ↔ E		√	             </summary>
-        S7F24,  
+        S7F24,
         /// <summary>Formatted Process Program Request                    H ↔ E			             </summary>
-        S7F25,   
+        S7F25,
         /// <summary>Formatted Process program Data                       H ↔ E			             </summary>
-        S7F26,   
+        S7F26,
         /// <summary>Process Program Verification Send                    H ← E		√	             </summary>
-        S7F27,   
+        S7F27,
         /// <summary>Process Program Verification Acknowledge             H → E		√	             </summary>
         S7F28,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S9F0,
         /// <summary>Unrecognized Stream Type                              H ← E			             </summary>
-        S9F3,    
+        S9F3,
         /// <summary>Unrecognized Function Type                            H ← E			             </summary>
-        S9F5,    
+        S9F5,
         /// <summary>Transaction Timer Timeout                             H ← E			             </summary>
-        S9F9,    
+        S9F9,
         /// <summary>Conversation Timeout                                 H ← E			             </summary>
         S9F13,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S10F0,
         /// <summary>Terminal Request                                     H ← E		√	             </summary>
-        S10F1,   
+        S10F1,
         /// <summary>Terminal Request Acknowledge                         H → E		√	             </summary>
-        S10F2,   
+        S10F2,
         /// <summary>Terminal Display, Single                             H → E		√	             </summary>
-        S10F3,   
+        S10F3,
         /// <summary>Terminal Display, Single Acknowledge                 H ← E		√	             </summary>
-        S10F4,      
+        S10F4,
     }
     public enum eCEID
     {
         ControlStateChange = 10101,       //  Control State Change Report         Control State 변경되면 보고
         EquipmentStateChange = 10102,     //	Equipment State Change Report       Equipment State 변경되면 보고
-        
+
         ProcessProgramChanged = 40101,    //	Process Program Changed Report      Recipe 신규등록 / 삭제 / 변경 시 보고
         PPSelected = 40102,               //	PP-Selected Report	                PP_SELECT 명령 수신 후 설비에서 수행 완료되면 보고
         PPUploadCompleted = 40103,        //	PP Upload Completed Report          PP_UPLOAD_CONFIRM 명령의 단순 응답
@@ -241,4 +230,4 @@ namespace Macro
         public string SystemByte;
         public string Data;
     }
-} 
+}

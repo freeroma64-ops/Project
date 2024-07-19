@@ -75,7 +75,7 @@ namespace Macro
 
                     stData.Stop();
                     //1000000 만개에 약 20 msec
-                    gLog.SaveLog(string.Format("[MarkedData] FindMarkedData Scan Time {0}  Data Count {1}", stData.ElapsedMilliseconds, ListMarkedData.Count));
+                    gData.SaveLog(string.Format("[MarkedData] FindMarkedData Scan Time {0}  Data Count {1}", stData.ElapsedMilliseconds, ListMarkedData.Count));
 
                     if (string.IsNullOrEmpty(Result.Barcode))
                     {
@@ -143,7 +143,7 @@ namespace Macro
             catch (Exception ex)
             {
                 file.Close();
-                gLog.SaveLog("Marked Data Save Fail : " + ex.Message);
+                gData.SaveLog("Marked Data Save Fail : " + ex.Message);
                 return;
 
             }

@@ -21,7 +21,7 @@ namespace Macro
         public static Thread m_Thread = new Thread(new ThreadStart(ThreadProcess));
         public bool bDebug;
         public bool bDisplayAlarmList;
-        Stopwatch nRunTime = new Stopwatch();
+        public Stopwatch nRunTime = new Stopwatch();
         Stopwatch nStopTime = new Stopwatch();
         Stopwatch nErrTime = new Stopwatch();
         CurrModeID LastCurrMode = CurrModeID.ID_LOADING;
@@ -235,8 +235,8 @@ namespace Macro
 
                                 gFrm.Main.lbl_Dgt_UPH_Cycle.Text = gMC.LotUPH = string.Format("{0:F1}", 3600 / (dCycleAvg));
 
-                                gLog.SaveLog(string.Format("[Cycle Time] {0}", gFrm.Main.lbl_Dgt_Cycle.Text));
-                                gLog.SaveSequenceLog(eSequencePart.CYCLE_TIME, "Tray Unloading Cycle", (int)(dCycleAvg * 1000));
+                                gData.SaveLog(string.Format("[Cycle Time] {0}", gFrm.Main.lbl_Dgt_Cycle.Text));
+                                gData.SaveSequenceLog(eSequencePart.CYCLE_TIME, "Tray Unloading Cycle", (int)(dCycleAvg * 1000));
                             }
 
                             gFrm.Main.CycleTimeReset();
@@ -291,7 +291,7 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            double dIntersectPointDist = Math.Sqrt(Math.Pow(gDevice.XSize, 2) + Math.Pow(gDevice.YSize, 2));
+            gFrm.Main.UpdateViewStrip();
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)
@@ -346,14 +346,14 @@ namespace Macro
             tab_Main.DrawMode = TabDrawMode.OwnerDrawFixed;
             tab_Camera.DrawMode = TabDrawMode.OwnerDrawFixed;
 
-            lbl = new Label[] { lbl_0, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
+            lbl = new Label[] { lbl_0, lbl_2, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
                                 lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
                                 lbl_20};
 
             btn = new Button[] {btn_OPStart, btn_OPStop, btn_OPInitial,
                 btn_Config, btn_Teaching, btn_IO, btn_Error, btn_Job, btn_History, btn_User, btn_Exit,
                 btn_Reset_Time, btn_Reset_TotalCnt, btn_ResetAlarmHistory, btn_Reset_LotComplete,
-                btn_Manu_0, btn_Manu_1, btn_Manu_2,btn_Manu_3,
+                btn_Manu_0, btn_Manu_2,btn_Manu_3,
                 btn_IdleReason, btn_HostMsg, btn_LotReceive, btn_LotAbort, btn_LotComplete};
 
             tp = new TabPage[] { tabPage0, tabPage1 };
@@ -913,7 +913,7 @@ namespace Macro
                         dgv_LotInfo.Rows[0].Cells[2].Value = string.IsNullOrEmpty(gMC.Lot.ConfigCode) ? "" : gMC.Lot.ConfigCode;
                         dgv_LotInfo.Rows[0].Cells[3].Value = gMC.Lot.EEEERCode;
                         dgv_LotInfo.Rows[0].Cells[4].Value = gMC.Lot.QtyTotal.ToString();
-                        dgv_LotInfo.Rows[0].Cells[5].Value = gMC.Lot.MarkingCnt.ToString();
+                        dgv_LotInfo.Rows[0].Cells[5].Value = gMC.Lot.QtyMarking.ToString();
                         dgv_LotInfo.Rows[0].Cells[6].Value = gMC.Lot.QtyNG.ToString();
                     }
                     else
@@ -932,17 +932,14 @@ namespace Macro
 
                 }
 
-                lbl_Count_In.Text = gMC.QtyIn.ToString();
                 lbl_Count_Out.Text = gMC.QtyOut.ToString();
-                lbl_Count_Reject.Text = gMC.QtyReject.ToString();
+                lbl_Count_Reject.Text = gMC.QtyNG.ToString();
                 lbl_Count_TrayIn.Text = gMC.QtyTrayIn.ToString();
                 lbl_Count_TrayOut.Text = gMC.QtyTrayOut.ToString();
 
                 lbl_Dgt_UPH.Visible = gMC.WorkLevel > 2 ? true : false;
 
-                lbl_Shuttle.Text = $"Tray ID : {gSt.Shuttle.TrayID}";
-                lbl_ShuttleOn.BackColor = gSt.Shuttle.On > 0 ? Color.Lime : Color.White;
-                lbl_ShuttleOff.BackColor = gSt.Shuttle.On == 0 ? Color.Yellow : Color.White;
+                lbl_Shuttle.Text = $"TRAY ID : {gSt.Shuttle.TrayID}";
 
                 if (gUse.Door)
                     lbl_Use_Door.Text = gMC.Language == eLanguage.Korean ? "DOOR LOCK 설정" : "Use Door Interlock";
@@ -1231,12 +1228,7 @@ namespace Macro
                             Brush bsh = new LinearGradientBrush(rect, Color.Lime, Color.Lime, LinearGradientMode.Horizontal);
                             Graphics.FillRectangle(bsh, rect);
                         }
-                        else if (sMap.Substring(nIndex, 1) == "3")
-                        {
-                            Brush bsh = new LinearGradientBrush(rect, Color.Orange, Color.Orange, LinearGradientMode.Horizontal);
-                            Graphics.FillRectangle(bsh, rect);
-                        }
-                        else if (sMap.Substring(nIndex, 1) == "4")
+                        else
                         {
                             Brush bsh = new LinearGradientBrush(rect, Color.Red, Color.Red, LinearGradientMode.Horizontal);
                             Graphics.FillRectangle(bsh, rect);
@@ -1257,28 +1249,51 @@ namespace Macro
                                 }
                             }
 
-                            if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
+                            if (strip.Unit[nIndex].On == 0)
                             {
-                                string sTemp = strip.Unit[nIndex].Barcode;
-                                string sName = Environment.NewLine;
-                                int nMaxLength = (int)(rect.Width / 7.5);
-                                if (sTemp.Length > nMaxLength)
+                                Graphics.DrawString($"Not Found", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                            }
+                            else if (strip.Unit[nIndex].On == 2)
+                            {
+                                if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
                                 {
-                                    while (sTemp.Length > nMaxLength)
+                                    string sTemp = strip.Unit[nIndex].Barcode;
+                                    string sName = Environment.NewLine;
+                                    int nMaxLength = (int)(rect.Width / 7.5);
+                                    if (sTemp.Length > nMaxLength)
                                     {
-                                        sName += sTemp.Substring(0, nMaxLength) + Environment.NewLine;
-                                        sTemp = sTemp.Substring(nMaxLength, sTemp.Length - nMaxLength);
+                                        while (sTemp.Length > nMaxLength)
+                                        {
+                                            sName += sTemp.Substring(0, nMaxLength) + Environment.NewLine;
+                                            sTemp = sTemp.Substring(nMaxLength, sTemp.Length - nMaxLength);
+                                        }
+                                        sName += sTemp.Substring(0, sTemp.Length);
                                     }
-                                    sName += sTemp.Substring(0, sTemp.Length);
-                                }
-                                else
-                                {
-                                    sName = sTemp;
-                                }
+                                    else
+                                    {
+                                        sName = sTemp;
+                                    }
 
-                                Graphics.DrawString(sName, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1));
+                                    Graphics.DrawString(sName, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1));
 
-                                Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                    Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                }
+                            }
+                            else if (strip.Unit[nIndex].On == 3)
+                            {
+                                Graphics.DrawString($"Align NG", new Font("tahoma", 8.5F), Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                            }
+                            else if (strip.Unit[nIndex].On == 4)
+                            {
+                                Graphics.DrawString($"Decode NG", new Font("tahoma", 8.5F), Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                            }
+                            else if (strip.Unit[nIndex].On == 5)
+                            {
+                                Graphics.DrawString($"Mark Fail", new Font("tahoma", 8.5F), Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                            }
+                            else if (strip.Unit[nIndex].On == 6)
+                            {
+                                Graphics.DrawString($"Already Mark", new Font("tahoma", 8.5F), Brushes.Red, (fXPoint + 16), (fYPoint + 1));
                             }
                         }
 
@@ -1286,9 +1301,9 @@ namespace Macro
 
                         Graphics.DrawString(nSeqUnit.ToString(), new Font("tahoma", 8.5F), Brushes.Magenta, (fXPoint + 1), (fYPoint + 1));
 
-                        if (gManu.Remaining && gManu.RemainingMap.Substring(nIndex, 1) == "0")
+                        if (gManu.Remaining && gManu.RemainingMap.Substring(nIndex, 1) == "1")
                         {
-                            Graphics.DrawRectangle(new Pen(Color.Red, 2), fXPoint - 1, fYPoint - 1, Convert.ToSingle(fUnitWidth + 1), Convert.ToSingle(fUnitHeight + 1));
+                            Graphics.DrawRectangle(new Pen(Color.Red, 3), fXPoint + 2, fYPoint + 2, Convert.ToSingle(fUnitWidth - 4), Convert.ToSingle(fUnitHeight - 4));
                         }
 
                         m_UnitArea[nIndex].x1 = fXPoint;
@@ -1356,9 +1371,9 @@ namespace Macro
                     int nSeqUnit = gData.DirectionPocketID(i, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
 
                     if (nSeqUnit >= nRemainingStartNp)
-                        gManu.RemainingMap += "0";
-                    else
                         gManu.RemainingMap += "1";
+                    else
+                        gManu.RemainingMap += "0";
                 }
             }
             else
@@ -1516,10 +1531,10 @@ namespace Macro
                         arr_Lot[0] = (nIndex + 1).ToString();
                         arr_Lot[1] = Lot.LotID;
                         arr_Lot[2] = Lot.CompanyCode;
-                        arr_Lot[3] = string.IsNullOrEmpty(Lot.ConfigCode) ? "" : " / Config : " + Lot.ConfigCode;
+                        arr_Lot[3] = Lot.ConfigCode;
                         arr_Lot[4] = Lot.EEEERCode;
-                        arr_Lot[5] = gMC.Lot.QtyTotal.ToString();
-                        arr_Lot[6] = Lot.QtyGood.ToString();
+                        arr_Lot[5] = Lot.QtyTotal.ToString();
+                        arr_Lot[6] = Lot.QtyMarking.ToString();
                         arr_Lot[7] = Lot.QtyNG.ToString();
 
                         nIndex++;
@@ -1554,7 +1569,7 @@ namespace Macro
                     EEEERCode = Lot.EEEERCode,
                     ConfigCode = Lot.ConfigCode,
                     QtyTotal = Lot.QtyTotal,
-                    QtyGood = Lot.QtyGood,
+                    QtyMarking = Lot.QtyMarking,
                     QtyNG = Lot.QtyNG,
                     StartTime = Lot.StartTime,
                     EndTime = Lot.EndTime
@@ -1579,7 +1594,7 @@ namespace Macro
 
             gMC.QtyIn = 0;
             gMC.QtyOut = 0;
-            gMC.QtyReject = 0;
+            gMC.QtyNG = 0;
             gMC.QtyTrayIn = 0;
             gMC.QtyTrayOut = 0;
 
@@ -1682,24 +1697,6 @@ namespace Macro
                     gManu.LDStop = !gManu.LDStop;
                     break;
 
-                case 1:
-                    if (gMC.IniRun) return;
-                    if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
-
-                    if (gMC.Language == eLanguage.Korean)
-                        gUtil.MsgBox("트레이 정보를 삭제 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
-                    else
-                        gUtil.MsgBox("Delete the Tray Info?");
-
-                    if (!gMsg.MsgOk) return;
-
-                    gSt.Shuttle = new TrayInfo();
-                    gData.SaveDeviceInfo();
-
-                    gSeq.Shuttle.SequenceReset();
-                    gFrm.Main.UpdateViewStrip();
-                    break;
-
                 case 2:
                     if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
                     if (gSt.Shuttle.On != 0)
@@ -1784,12 +1781,12 @@ namespace Macro
             {
                 string sHandBarcode = string.Empty;
 
-                if (gMC.Lot.QtyTotal > gMC.Lot.MarkingCnt)
+                if (gMC.Lot.QtyTotal > gMC.Lot.QtyMarking)
                 {
                     if (gMC.Language == eLanguage.Korean)
-                        gUtil.MsgBox(string.Format("잔량이 남아 있습니다. [{0}].", gMC.Lot.QtyTotal - gMC.Lot.MarkingCnt));
+                        gUtil.MsgBox(string.Format("잔량이 남아 있습니다. [{0}].", gMC.Lot.QtyTotal - gMC.Lot.QtyMarking));
                     else
-                        gUtil.MsgBox(string.Format("There's still some left. shortfall in quantity.[{0}].", gMC.Lot.QtyTotal - gMC.Lot.MarkingCnt));
+                        gUtil.MsgBox(string.Format("There's still some left. shortfall in quantity.[{0}].", gMC.Lot.QtyTotal - gMC.Lot.QtyMarking));
 
                     return;
                 }
@@ -1930,9 +1927,9 @@ namespace Macro
                     gMC.Lot.CompanyCode = sCompanyCode;
                     gMC.Lot.ConfigCode = sConfigCode;
                     gMC.Lot.EEEERCode = sEEEERCode;
-                    gMC.Lot.MarkingCnt = 0;
+                    gMC.Lot.QtyMarking = 0;
                     gMC.Lot.Tray = new List<TrayInfo>();
-                    gMC.Lot.Started = false;
+                    gMC.Lot.LotStarted = false;
                     gMC.Lot.MarkingData = new List<string>();
 
                     for (int i = 0; i < LotData.Count; i++)
@@ -1943,7 +1940,7 @@ namespace Macro
                     gMC.Lot.Loaded = true;
 
                     gData.SaveThreadLotInfo();
-                    gLog.SaveLog(string.Format($"LOT Receive OK  Lot ID : {gMC.Lot.LotID}  Total Qty : {gMC.Lot.QtyTotal}"));
+                    gData.SaveLog(string.Format($"LOT Receive OK  Lot ID : {gMC.Lot.LotID}  Total Qty : {gMC.Lot.QtyTotal}"));
                 }
             }
             catch
@@ -1965,7 +1962,7 @@ namespace Macro
 
             if (!gMsg.MsgOk) return;
 
-            if (gMC.Lot.Started)
+            if (gMC.Lot.LotStarted)
             {
                 if (gMC.Lot.QtyTrayIn > 0)
                 {
@@ -1983,7 +1980,15 @@ namespace Macro
                     gMES.SetLotProcessingCompleted(gMC.Lot);
 
                 gMC.Lot.EndTime = DateTime.Now;
-                gData.LotSave();
+                gData.SaveLotResult();
+
+                LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
+                Task task = Task.Run(() =>
+                {
+                    gData.MoveLASFile(lot);
+                });
+
+                gFrm.Main.AddLotCompleteInfo(gMC.Lot);
             }
 
             txt_HandBarcode.Text = string.Empty;
@@ -2239,6 +2244,21 @@ namespace Macro
         private void btn_CycleStop_Click(object sender, EventArgs e)
         {
             gManu.CycleStop = !gManu.CycleStop;
+        }
+
+        private void btn_Reset_LotComplete_Click(object sender, EventArgs e)
+        {
+            if (gMC.CurrMode == CurrModeID.ID_AUTO || gMC.CurrMode == CurrModeID.ID_ORIGIN) return;
+
+            if (gMC.Language == eLanguage.Korean)
+                gUtil.MsgBox("작업 완료 LOT 리스트 초기화?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+            else
+                gUtil.MsgBox("Reset LOT Complete List?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+            if (!gMsg.MsgOk) return;
+
+            gMC.CompletedLot = new List<CompletedLotInfo>();
+            DisplayLotCompleteInfo();
         }
     }
 }
