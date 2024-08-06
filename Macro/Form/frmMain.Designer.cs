@@ -94,8 +94,12 @@ namespace Macro
             this.btn_Test_1 = new System.Windows.Forms.Button();
             this.btn_Test_3 = new System.Windows.Forms.Button();
             this.pan_Debug = new System.Windows.Forms.Panel();
+            this.label4 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
+            this.lbl_Dgt_UPH = new System.Windows.Forms.Label();
+            this.lbl_12 = new System.Windows.Forms.Label();
             this.lbl_Error = new System.Windows.Forms.Label();
+            this.lbl_Dgt_UPH_Cycle = new System.Windows.Forms.Label();
             this.label36 = new System.Windows.Forms.Label();
             this.lbl_Idle = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -130,9 +134,6 @@ namespace Macro
             this.lbl_Count_Reject = new System.Windows.Forms.Label();
             this.lbl_Count_Out = new System.Windows.Forms.Label();
             this.lbl_4 = new System.Windows.Forms.Label();
-            this.lbl_Dgt_UPH = new System.Windows.Forms.Label();
-            this.lbl_Dgt_UPH_Cycle = new System.Windows.Forms.Label();
-            this.lbl_12 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.lbl_Dgt_Cycle = new System.Windows.Forms.Label();
             this.lbl_10 = new System.Windows.Forms.Label();
@@ -164,7 +165,6 @@ namespace Macro
             this.tab_Main = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.label4 = new System.Windows.Forms.Label();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
             this.pan_Side.SuspendLayout();
@@ -211,7 +211,7 @@ namespace Macro
             this.pan_Side.Controls.Add(this.progressBar_Ini);
             this.pan_Side.Location = new System.Drawing.Point(932, 6);
             this.pan_Side.Name = "pan_Side";
-            this.pan_Side.Size = new System.Drawing.Size(339, 275);
+            this.pan_Side.Size = new System.Drawing.Size(339, 259);
             this.pan_Side.TabIndex = 356;
             // 
             // btn_CycleStop
@@ -220,7 +220,7 @@ namespace Macro
             this.btn_CycleStop.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_CycleStop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_CycleStop.ForeColor = System.Drawing.Color.Black;
-            this.btn_CycleStop.Location = new System.Drawing.Point(174, 160);
+            this.btn_CycleStop.Location = new System.Drawing.Point(174, 146);
             this.btn_CycleStop.Name = "btn_CycleStop";
             this.btn_CycleStop.Size = new System.Drawing.Size(154, 83);
             this.btn_CycleStop.TabIndex = 1675;
@@ -259,7 +259,7 @@ namespace Macro
             this.btn_OPInitial.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_OPInitial.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_OPInitial.ForeColor = System.Drawing.Color.Black;
-            this.btn_OPInitial.Location = new System.Drawing.Point(15, 160);
+            this.btn_OPInitial.Location = new System.Drawing.Point(15, 146);
             this.btn_OPInitial.Name = "btn_OPInitial";
             this.btn_OPInitial.Size = new System.Drawing.Size(154, 83);
             this.btn_OPInitial.TabIndex = 1327;
@@ -288,7 +288,7 @@ namespace Macro
             this.btn_OPStop.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_OPStop.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_OPStop.ForeColor = System.Drawing.Color.Black;
-            this.btn_OPStop.Location = new System.Drawing.Point(174, 67);
+            this.btn_OPStop.Location = new System.Drawing.Point(174, 53);
             this.btn_OPStop.Name = "btn_OPStop";
             this.btn_OPStop.Size = new System.Drawing.Size(154, 83);
             this.btn_OPStop.TabIndex = 1326;
@@ -303,7 +303,7 @@ namespace Macro
             this.btn_OPStart.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_OPStart.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_OPStart.ForeColor = System.Drawing.Color.Black;
-            this.btn_OPStart.Location = new System.Drawing.Point(15, 67);
+            this.btn_OPStart.Location = new System.Drawing.Point(15, 53);
             this.btn_OPStart.Name = "btn_OPStart";
             this.btn_OPStart.Size = new System.Drawing.Size(154, 83);
             this.btn_OPStart.TabIndex = 1325;
@@ -314,7 +314,7 @@ namespace Macro
             // 
             // progressBar_Ini
             // 
-            this.progressBar_Ini.Location = new System.Drawing.Point(19, 247);
+            this.progressBar_Ini.Location = new System.Drawing.Point(19, 233);
             this.progressBar_Ini.Maximum = 4;
             this.progressBar_Ini.Name = "progressBar_Ini";
             this.progressBar_Ini.Size = new System.Drawing.Size(147, 17);
@@ -592,7 +592,7 @@ namespace Macro
             // 
             this.btn_Reset_Time.BackColor = System.Drawing.Color.White;
             this.btn_Reset_Time.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_Reset_Time.Location = new System.Drawing.Point(244, 176);
+            this.btn_Reset_Time.Location = new System.Drawing.Point(244, 128);
             this.btn_Reset_Time.Name = "btn_Reset_Time";
             this.btn_Reset_Time.Size = new System.Drawing.Size(145, 38);
             this.btn_Reset_Time.TabIndex = 1527;
@@ -608,7 +608,7 @@ namespace Macro
             this.lst_Cycle.ForeColor = System.Drawing.Color.Yellow;
             this.lst_Cycle.FormattingEnabled = true;
             this.lst_Cycle.ItemHeight = 15;
-            this.lst_Cycle.Location = new System.Drawing.Point(390, 176);
+            this.lst_Cycle.Location = new System.Drawing.Point(390, 128);
             this.lst_Cycle.Name = "lst_Cycle";
             this.lst_Cycle.Size = new System.Drawing.Size(111, 94);
             this.lst_Cycle.TabIndex = 1539;
@@ -671,7 +671,7 @@ namespace Macro
             this.btn_Manu_3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_3.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_3.Image")));
             this.btn_Manu_3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_3.Location = new System.Drawing.Point(1160, 285);
+            this.btn_Manu_3.Location = new System.Drawing.Point(1160, 273);
             this.btn_Manu_3.Name = "btn_Manu_3";
             this.btn_Manu_3.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_3.TabIndex = 1674;
@@ -686,7 +686,7 @@ namespace Macro
             this.btn_Manu_0.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_0.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_0.Image")));
             this.btn_Manu_0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_0.Location = new System.Drawing.Point(654, 285);
+            this.btn_Manu_0.Location = new System.Drawing.Point(654, 273);
             this.btn_Manu_0.Name = "btn_Manu_0";
             this.btn_Manu_0.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_0.TabIndex = 1326;
@@ -1019,8 +1019,12 @@ namespace Macro
             // 
             this.pan_Debug.BackColor = System.Drawing.Color.Silver;
             this.pan_Debug.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pan_Debug.Controls.Add(this.label4);
             this.pan_Debug.Controls.Add(this.label28);
+            this.pan_Debug.Controls.Add(this.lbl_Dgt_UPH);
+            this.pan_Debug.Controls.Add(this.lbl_12);
             this.pan_Debug.Controls.Add(this.lbl_Error);
+            this.pan_Debug.Controls.Add(this.lbl_Dgt_UPH_Cycle);
             this.pan_Debug.Controls.Add(this.label36);
             this.pan_Debug.Controls.Add(this.lbl_Idle);
             this.pan_Debug.Controls.Add(this.groupBox1);
@@ -1035,6 +1039,19 @@ namespace Macro
             this.pan_Debug.Size = new System.Drawing.Size(738, 429);
             this.pan_Debug.TabIndex = 367;
             // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.Black;
+            this.label4.Location = new System.Drawing.Point(471, 32);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(144, 23);
+            this.label4.TabIndex = 1818;
+            this.label4.Text = "UPH - RUN";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // label28
             // 
             this.label28.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -1048,6 +1065,32 @@ namespace Macro
             this.label28.Text = "정지 시간";
             this.label28.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lbl_Dgt_UPH
+            // 
+            this.lbl_Dgt_UPH.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Dgt_UPH.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Dgt_UPH.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lbl_Dgt_UPH.ForeColor = System.Drawing.Color.Green;
+            this.lbl_Dgt_UPH.Location = new System.Drawing.Point(616, 32);
+            this.lbl_Dgt_UPH.Name = "lbl_Dgt_UPH";
+            this.lbl_Dgt_UPH.Size = new System.Drawing.Size(111, 23);
+            this.lbl_Dgt_UPH.TabIndex = 1517;
+            this.lbl_Dgt_UPH.Text = "0";
+            this.lbl_Dgt_UPH.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_12
+            // 
+            this.lbl_12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_12.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_12.ForeColor = System.Drawing.Color.Black;
+            this.lbl_12.Location = new System.Drawing.Point(471, 56);
+            this.lbl_12.Name = "lbl_12";
+            this.lbl_12.Size = new System.Drawing.Size(144, 23);
+            this.lbl_12.TabIndex = 61;
+            this.lbl_12.Text = "UPH - CYCLE";
+            this.lbl_12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // lbl_Error
             // 
             this.lbl_Error.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
@@ -1060,6 +1103,19 @@ namespace Macro
             this.lbl_Error.TabIndex = 1340;
             this.lbl_Error.Text = "0";
             this.lbl_Error.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Dgt_UPH_Cycle
+            // 
+            this.lbl_Dgt_UPH_Cycle.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Dgt_UPH_Cycle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Dgt_UPH_Cycle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lbl_Dgt_UPH_Cycle.ForeColor = System.Drawing.Color.Green;
+            this.lbl_Dgt_UPH_Cycle.Location = new System.Drawing.Point(616, 56);
+            this.lbl_Dgt_UPH_Cycle.Name = "lbl_Dgt_UPH_Cycle";
+            this.lbl_Dgt_UPH_Cycle.Size = new System.Drawing.Size(111, 23);
+            this.lbl_Dgt_UPH_Cycle.TabIndex = 62;
+            this.lbl_Dgt_UPH_Cycle.Text = "0";
+            this.lbl_Dgt_UPH_Cycle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label36
             // 
@@ -1457,45 +1513,6 @@ namespace Macro
             this.lbl_4.Text = "모듈 배출";
             this.lbl_4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_Dgt_UPH
-            // 
-            this.lbl_Dgt_UPH.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Dgt_UPH.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_Dgt_UPH.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lbl_Dgt_UPH.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Dgt_UPH.Location = new System.Drawing.Point(390, 104);
-            this.lbl_Dgt_UPH.Name = "lbl_Dgt_UPH";
-            this.lbl_Dgt_UPH.Size = new System.Drawing.Size(111, 23);
-            this.lbl_Dgt_UPH.TabIndex = 1517;
-            this.lbl_Dgt_UPH.Text = "0";
-            this.lbl_Dgt_UPH.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_Dgt_UPH_Cycle
-            // 
-            this.lbl_Dgt_UPH_Cycle.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Dgt_UPH_Cycle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_Dgt_UPH_Cycle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lbl_Dgt_UPH_Cycle.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Dgt_UPH_Cycle.Location = new System.Drawing.Point(390, 128);
-            this.lbl_Dgt_UPH_Cycle.Name = "lbl_Dgt_UPH_Cycle";
-            this.lbl_Dgt_UPH_Cycle.Size = new System.Drawing.Size(111, 23);
-            this.lbl_Dgt_UPH_Cycle.TabIndex = 62;
-            this.lbl_Dgt_UPH_Cycle.Text = "0";
-            this.lbl_Dgt_UPH_Cycle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_12
-            // 
-            this.lbl_12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_12.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_12.ForeColor = System.Drawing.Color.Black;
-            this.lbl_12.Location = new System.Drawing.Point(245, 128);
-            this.lbl_12.Name = "lbl_12";
-            this.lbl_12.Size = new System.Drawing.Size(144, 23);
-            this.lbl_12.TabIndex = 61;
-            this.lbl_12.Text = "UPH - CYCLE";
-            this.lbl_12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // lbl_9
             // 
             this.lbl_9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
@@ -1515,7 +1532,7 @@ namespace Macro
             this.lbl_Dgt_Cycle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Dgt_Cycle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Dgt_Cycle.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Dgt_Cycle.Location = new System.Drawing.Point(390, 152);
+            this.lbl_Dgt_Cycle.Location = new System.Drawing.Point(390, 104);
             this.lbl_Dgt_Cycle.Name = "lbl_Dgt_Cycle";
             this.lbl_Dgt_Cycle.Size = new System.Drawing.Size(111, 23);
             this.lbl_Dgt_Cycle.TabIndex = 29;
@@ -1580,11 +1597,11 @@ namespace Macro
             this.lbl_13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_13.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_13.ForeColor = System.Drawing.Color.Black;
-            this.lbl_13.Location = new System.Drawing.Point(245, 152);
+            this.lbl_13.Location = new System.Drawing.Point(245, 104);
             this.lbl_13.Name = "lbl_13";
             this.lbl_13.Size = new System.Drawing.Size(144, 23);
             this.lbl_13.TabIndex = 25;
-            this.lbl_13.Text = "CYCLE";
+            this.lbl_13.Text = "CYCLE (Sec)";
             this.lbl_13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Total_Run
@@ -1904,7 +1921,6 @@ namespace Macro
             // tabPage2
             // 
             this.tabPage2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            this.tabPage2.Controls.Add(this.label4);
             this.tabPage2.Controls.Add(this.lbl_MarkingData);
             this.tabPage2.Controls.Add(this.lbl_2);
             this.tabPage2.Controls.Add(this.lbl_Cam_0);
@@ -1921,17 +1937,14 @@ namespace Macro
             this.tabPage2.Controls.Add(this.lbl_8);
             this.tabPage2.Controls.Add(this.lbl_Count_Out);
             this.tabPage2.Controls.Add(this.lbl_Total_Run);
-            this.tabPage2.Controls.Add(this.lbl_Dgt_UPH);
             this.tabPage2.Controls.Add(this.lbl_13);
             this.tabPage2.Controls.Add(this.lbl_Count_TrayOut);
             this.tabPage2.Controls.Add(this.lbl_Count_Reject);
             this.tabPage2.Controls.Add(this.lst_Cycle);
             this.tabPage2.Controls.Add(this.lbl_Total_Idle);
-            this.tabPage2.Controls.Add(this.lbl_Dgt_UPH_Cycle);
             this.tabPage2.Controls.Add(this.lbl_5);
             this.tabPage2.Controls.Add(this.lbl_15);
             this.tabPage2.Controls.Add(this.lbl_11);
-            this.tabPage2.Controls.Add(this.lbl_12);
             this.tabPage2.Controls.Add(this.lbl_14);
             this.tabPage2.Controls.Add(this.lbl_7);
             this.tabPage2.Controls.Add(this.lbl_Total_Error);
@@ -1948,19 +1961,6 @@ namespace Macro
             this.tabPage2.Size = new System.Drawing.Size(738, 429);
             this.tabPage2.TabIndex = 6;
             this.tabPage2.Text = "설비 상태";
-            // 
-            // label4
-            // 
-            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(245, 104);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(144, 23);
-            this.label4.TabIndex = 1818;
-            this.label4.Text = "UPH";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_MarkingData
             // 
@@ -1980,7 +1980,7 @@ namespace Macro
             this.btn_Manu_2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_2.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_2.Image")));
             this.btn_Manu_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_2.Location = new System.Drawing.Point(774, 285);
+            this.btn_Manu_2.Location = new System.Drawing.Point(774, 273);
             this.btn_Manu_2.Name = "btn_Manu_2";
             this.btn_Manu_2.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_2.TabIndex = 1818;

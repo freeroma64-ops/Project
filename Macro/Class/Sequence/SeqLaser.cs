@@ -352,6 +352,11 @@ namespace Macro
                         m_nStep = 30;
                         return;
                     }
+                    if (!gVis.UseTrayBarcode)
+                    {
+                        m_nStep = 30;
+                        return;
+                    }
                     if (gManu.MarkingTest)
                     {
                         gData.SaveLog(string.Format("[Laser] Manual Tray Processing Started Skip"));
@@ -582,7 +587,6 @@ namespace Macro
                 case 51:
                     gSt.Shuttle.Unit[m_nDeviceNo].StartTime = DateTime.Now;
 
-                    swUnit.Restart();
                     sw.Restart();
 
                     gData.SaveSequenceLog(eSequencePart.LASER, "Module Unit Marking Start", swUnit.ElapsedMilliseconds);
@@ -675,9 +679,6 @@ namespace Macro
                             if (gManu.MarkingTest)
                                 gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
 
-                            gData.SaveThreadDeviceInfo();
-                            gFrm.Main.UpdateViewStrip();
-
                             gData.SaveLog($"[Laser] Module Count Over   Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
                             m_nWorkCnt++;
                             return;
@@ -686,6 +687,7 @@ namespace Macro
                     break;
 
                 case 56:
+                    swUnit.Restart();
                     sw.Restart();
                     gData.SaveSequenceLog(eSequencePart.LASER, "X Y Pos. Move Start", sw.ElapsedMilliseconds);
 
@@ -986,7 +988,7 @@ namespace Macro
                             gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
 
                         gData.SaveThreadDeviceInfo();
-                        gFrm.Main.UpdateViewStrip();
+                        gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ViewStrip, "" });
 
                         gData.SaveLog($"[Laser] Module Empty Cheched  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Device ID : {m_nDeviceNo}  Map : {gSt.Shuttle.Map}");
 
@@ -998,7 +1000,10 @@ namespace Macro
                         gErr.ErrorMessage(43);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
                         m_bAlwaysRunStop = true;
-                        m_nStep = 70;
+
+                        gIO.O_PushBarDown = false;
+                        m_bPushbarAction = true;
+                        m_nStep = 55;
                         return;
                     }
                     else
@@ -1314,7 +1319,7 @@ namespace Macro
 
                             gData.SaveThreadLotInfo();
                             gData.SaveThreadDeviceInfo();
-                            gFrm.Main.UpdateViewStrip();
+                            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ViewStrip, "" });
                             m_bAlwaysRunStop = true;
                             m_nStep = 55;
                             return;
@@ -1354,7 +1359,7 @@ namespace Macro
                     break;
 
                 case 131:
-                    if (m_Time.ElapsedMilliseconds < 50) return;
+                    if (m_Time.ElapsedMilliseconds < 30) return;
                     break;
 
                 case 132:
@@ -1522,33 +1527,33 @@ namespace Macro
                     TrayAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.TrayProcessingCompleted };
                     TrayAck.SystemByte = gMES.SetTrayProcessingCompleted(gSt.Shuttle);
 
-                    m_Time.Restart();
+                    //m_Time.Restart();
                     break;
 
                 case 151:
-                    if (TrayAck.Ack == -1)
-                    {
-                        if (m_Time.ElapsedMilliseconds < gDelay.MES) return;
+                    //if (TrayAck.Ack == -1)
+                    //{
+                    //    if (m_Time.ElapsedMilliseconds < gDelay.MES) return;
 
-                        gErr.ErrorMessage(62);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
-                        m_bAlwaysRunStop = true;
-                        m_nStep--;
-                        return;
-                    }
-                    else if (TrayAck.Ack > 0)
-                    {
-                        gErr.ErrorMessage(62);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
-                        m_bAlwaysRunStop = true;
-                        m_nStep--;
-                        return;
-                    }
-                    else
-                    {
-                        gData.SaveThreadDeviceInfo();
-                        gData.SaveLog(string.Format("[Laser] MES SetTrayProcessingCompleted Check OK"));
-                    }
+                    //    gErr.ErrorMessage(62);
+                    //    gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                    //    m_bAlwaysRunStop = true;
+                    //    m_nStep--;
+                    //    return;
+                    //}
+                    //else if (TrayAck.Ack > 0)
+                    //{
+                    //    gErr.ErrorMessage(62);
+                    //    gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                    //    m_bAlwaysRunStop = true;
+                    //    m_nStep--;
+                    //    return;
+                    //}
+                    //else
+                    //{
+                    //    gData.SaveThreadDeviceInfo();
+                    //    gData.SaveLog(string.Format("[Laser] MES SetTrayProcessingCompleted Check OK"));
+                    //}
                     break;
 
                 case 152:

@@ -543,7 +543,6 @@ namespace Macro
             chk_Use_LASImage.Checked = gUse.LASImage;
             chk_Use_LASLog.Checked = gUse.LASLog;
             chk_Use_PushBar.Checked = gUse.PushBar;
-            chk_Use_PushBar.Checked = gUse.PushBar;
             chk_Use_SensorShuttleTray.Checked = gUse.SensorShuttleTray;
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
 
@@ -625,7 +624,6 @@ namespace Macro
                 gUse.SaveOriginImage = chk_Use_SaveOriginImage.Checked;
                 gUse.SaveNGImage = rdo_SaveNGImage_0.Checked;
                 gUse.DryRun = chk_Use_DryRun.Checked;
-
                 gUse.MarkedDataCheck = chk_Use_MarkedDataCheck.Checked;
                 gUse.LogStandardization = chk_Use_LogStandardization.Checked;
                 gUse.LASImage = chk_Use_LASImage.Checked;

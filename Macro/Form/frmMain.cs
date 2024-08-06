@@ -218,7 +218,7 @@ namespace Macro
                             if (gFrm.Main.nRunTime.ElapsedMilliseconds != 0 && nUnitUnloadCnt != 0)
                                 gFrm.Main.lbl_Dgt_UPH.Text = gMC.LotUPH_RT = string.Format("{0:f1}", Convert.ToDouble(3600) * Convert.ToDouble(nUnitUnloadCnt) / (gFrm.Main.nRunTime.ElapsedMilliseconds / 1000));
 
-                            if (nTrayCnt > 1)
+                            if (nTrayCnt > 0)
                             {
                                 int nULDDeviceCnt = Convert.ToInt32(nMsg);
                                 double dCycle = ((int)gFrm.Main.nCycleTime.ElapsedMilliseconds / nULDDeviceCnt) / 1000.0;
@@ -229,9 +229,9 @@ namespace Macro
                                 gFrm.Main.ListCycle.Add(dCycle);
 
                                 double dCycleAvg = gFrm.Main.ListCycle.Average();
-                                gFrm.Main.lbl_Dgt_Cycle.Text = (dCycleAvg).ToString("F2");
+                                gFrm.Main.lbl_Dgt_Cycle.Text = ((double)gFrm.Main.nCycleTime.ElapsedMilliseconds / 1000).ToString("F1");
 
-                                gFrm.Main.lst_Cycle.Items.Insert(0, dCycle.ToString("F2"));
+                                gFrm.Main.lst_Cycle.Items.Insert(0, ((double)gFrm.Main.nCycleTime.ElapsedMilliseconds / 1000).ToString("F1"));
 
                                 gFrm.Main.lbl_Dgt_UPH_Cycle.Text = gMC.LotUPH = string.Format("{0:F1}", 3600 / (dCycleAvg));
 
@@ -245,6 +245,13 @@ namespace Macro
                         {
 
                         }
+                        break;
+
+                    case SendMsg.LotStart:
+                        gFrm.Main.ListCycle = new List<double>();
+                        gFrm.Main.TimeReset();
+
+                        gFrm.Main.txt_HandBarcode.Text = "";
                         break;
 
                     case SendMsg.HandBarcode:
@@ -272,6 +279,16 @@ namespace Macro
                         }
                         break;
 
+                    case SendMsg.ViewStrip:
+                        try
+                        {
+                            gFrm.Main.ViewStrip();
+                        }
+                        catch
+                        {
+
+                        }
+                        break;
                 }
             }
             catch
@@ -291,7 +308,9 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            gFrm.Main.UpdateViewStrip();
+            var result = gFrm.IdleReasonNew.ShowDialog();
+
+            if (result == System.Windows.Forms.DialogResult.Abort) return;
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)
@@ -315,8 +334,8 @@ namespace Macro
                     {
                         if (gManu.RemainingMap.Substring(i, 1) == "1")
                         {
-                            gSt.Shuttle.Unit[i].On = 1;
-                            gSt.Shuttle.Map += "1";
+                            gSt.Shuttle.Unit[i].On = 2;
+                            gSt.Shuttle.Map += "2";
                         }
                         else
                         {
@@ -326,8 +345,8 @@ namespace Macro
                     }
                     else
                     {
-                        gSt.Shuttle.Map += "1";
-                        gSt.Shuttle.Unit[i].On = 1;
+                        gSt.Shuttle.Map += "2";
+                        gSt.Shuttle.Unit[i].On = 2;
                     }
                     i++;
                 }
@@ -838,39 +857,39 @@ namespace Macro
                 }
                 else
                 {
-                    if (gMC.CurrMode != CurrModeID.ID_AUTO)
-                    {
-                        if (!bIdleTimeCheck)
-                        {
-                            bIdleTimeCheck = true;
-                            nIdleTimeSet = Environment.TickCount - nIdleTime;
-                            gMC.IdleStart = DateTime.Now;
-                        }
-                        nIdleTime = Environment.TickCount - nIdleTimeSet;
+                    //if (gMC.CurrMode != CurrModeID.ID_AUTO)
+                    //{
+                    //    if (!bIdleTimeCheck)
+                    //    {
+                    //        bIdleTimeCheck = true;
+                    //        nIdleTimeSet = Environment.TickCount - nIdleTime;
+                    //        gMC.IdleStart = DateTime.Now;
+                    //    }
+                    //    nIdleTime = Environment.TickCount - nIdleTimeSet;
 
-                        if (gUse.MES
-                            && gFrm.Msg == null
-                            && !gMC.IdleReported
-                            && gMES.nControlState == eControlState.Online
-                            && gDelay.IdleReasonCase_IdleRun != 0
-                            && gDelay.IdleReasonCase_IdleRun < nIdleTime
-                            && gMC.CurrMode == CurrModeID.ID_MANUAL)
-                        {
-                            if (gFrm.IdleReason != null)
-                            {
-                                gFrm.IdleReason.BringToFront();
-                            }
-                            else
-                            {
-                                gFrm.IdleReason = new frmIdleReason();
-                                gFrm.IdleReason.Show();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        bIdleTimeCheck = false;
-                    }
+                    //    if (gUse.MES
+                    //        && gFrm.Msg == null
+                    //        && !gMC.IdleReported
+                    //        && gMES.nControlState == eControlState.Online
+                    //        && gDelay.IdleReasonCase_IdleRun != 0
+                    //        && gDelay.IdleReasonCase_IdleRun < nIdleTime
+                    //        && gMC.CurrMode == CurrModeID.ID_MANUAL)
+                    //    {
+                    //        if (gFrm.IdleReason != null)
+                    //        {
+                    //            gFrm.IdleReason.BringToFront();
+                    //        }
+                    //        else
+                    //        {
+                    //            gFrm.IdleReason = new frmIdleReason();
+                    //            gFrm.IdleReason.Show();
+                    //        }
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    bIdleTimeCheck = false;
+                    //}
                 }
             }
             catch
@@ -936,8 +955,6 @@ namespace Macro
                 lbl_Count_Reject.Text = gMC.QtyNG.ToString();
                 lbl_Count_TrayIn.Text = gMC.QtyTrayIn.ToString();
                 lbl_Count_TrayOut.Text = gMC.QtyTrayOut.ToString();
-
-                lbl_Dgt_UPH.Visible = gMC.WorkLevel > 2 ? true : false;
 
                 lbl_Shuttle.Text = $"TRAY ID : {gSt.Shuttle.TrayID}";
 
@@ -1251,30 +1268,30 @@ namespace Macro
 
                             if (strip.Unit[nIndex].On == 0)
                             {
-                                Graphics.DrawString($"Not Found", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                Graphics.DrawString($"Empty", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
                             }
                             else if (strip.Unit[nIndex].On == 2)
                             {
                                 if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
                                 {
                                     string sTemp = strip.Unit[nIndex].Barcode;
-                                    string sName = Environment.NewLine;
-                                    int nMaxLength = (int)(rect.Width / 7.5);
-                                    if (sTemp.Length > nMaxLength)
-                                    {
-                                        while (sTemp.Length > nMaxLength)
-                                        {
-                                            sName += sTemp.Substring(0, nMaxLength) + Environment.NewLine;
-                                            sTemp = sTemp.Substring(nMaxLength, sTemp.Length - nMaxLength);
-                                        }
-                                        sName += sTemp.Substring(0, sTemp.Length);
-                                    }
-                                    else
-                                    {
-                                        sName = sTemp;
-                                    }
+                                    //string sName = Environment.NewLine;
+                                    //int nMaxLength = (int)(rect.Width / 7.5);
+                                    //if (sTemp.Length > nMaxLength)
+                                    //{
+                                    //    while (sTemp.Length > nMaxLength)
+                                    //    {
+                                    //        sName += sTemp.Substring(0, nMaxLength) + Environment.NewLine;
+                                    //        sTemp = sTemp.Substring(nMaxLength, sTemp.Length - nMaxLength);
+                                    //    }
+                                    //    sName += sTemp.Substring(0, sTemp.Length);
+                                    //}
+                                    //else
+                                    //{
+                                    //    sName = sTemp;
+                                    //}
 
-                                    Graphics.DrawString(sName, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1));
+                                    Graphics.DrawString(sTemp, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1 + fUnitHeight - 15));
 
                                     Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
                                 }
@@ -1469,9 +1486,9 @@ namespace Macro
                 dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "인쇄 수량" : "Good");
                 dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "불량 수량" : "NG");
 
-                dgv_LotInfo.Columns[0].Width = 130;
+                dgv_LotInfo.Columns[0].Width = 150;
                 dgv_LotInfo.Columns[1].Width = 80;
-                dgv_LotInfo.Columns[2].Width = 80;
+                dgv_LotInfo.Columns[2].Width = 60;
                 dgv_LotInfo.Columns[3].Width = 70;
                 dgv_LotInfo.Columns[4].Width = 70;
                 dgv_LotInfo.Columns[5].Width = 70;
@@ -1499,9 +1516,9 @@ namespace Macro
                     listView_LotComplete.Clear();
 
                     listView_LotComplete.Columns.Add("No.", 50);
-                    listView_LotComplete.Columns.Add("LOT ID", 130);
+                    listView_LotComplete.Columns.Add("LOT ID", 150);
                     listView_LotComplete.Columns.Add("Company", 80);
-                    listView_LotComplete.Columns.Add("Config", 80);
+                    listView_LotComplete.Columns.Add("Config", 60);
                     listView_LotComplete.Columns.Add("EEEER", 70);
                     listView_LotComplete.Columns.Add(gMC.Language == eLanguage.Korean ? "생산 수량" : "Total", 70);
                     listView_LotComplete.Columns.Add(gMC.Language == eLanguage.Korean ? "인쇄 수량" : "Good", 70);
@@ -2075,7 +2092,7 @@ namespace Macro
                 }
 
                 gFrm.IdleReasonNew = new frmIdleReasonNew();
-                gFrm.IdleReasonNew.Show();
+                var result = gFrm.IdleReasonNew.ShowDialog();
             }
             else
             {

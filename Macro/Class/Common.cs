@@ -465,7 +465,15 @@ namespace Macro
         public double LineCompareTSpec;
         public double IntersectPointDistSpec;
         public XYT Dimension;
-        public XYT DimensionSpec;
+        public double DimensionSpecT;
+        public double DimensionSpecX1Min;
+        public double DimensionSpecX1Max;
+        public double DimensionSpecY1Min;
+        public double DimensionSpecY1Max;
+        public double DimensionSpecX2Min;
+        public double DimensionSpecX2Max;
+        public double DimensionSpecY2Min;
+        public double DimensionSpecY2Max;
         public XY BarcodeSize;
         public double BarcodeSizeSpec;
         public XY DimensionResultOffset;
@@ -529,7 +537,7 @@ namespace Macro
         public static bool UseMasterROI;
         public static bool Use4DirDimensionCalc;
         public static bool UseTrayBarcode;
-
+        public static bool UseDisplayResult;
         public static eOriginDir OriginDir;
 
         public static double Get2PAngle(XY xyMarkResult1, XY xyMarkResult2, XY xyOriginPos1, XY xyOriginPos2)

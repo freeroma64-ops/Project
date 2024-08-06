@@ -468,6 +468,7 @@ namespace Macro
 
                 txt_ExposureTime.Text = gVis.TeachInfo[nCamID].ExposureTime.ToString();
 
+                chk_Use_DisplayResult.Checked = gVis.UseDisplayResult;
                 picStrip.Visible = nCamID == (int)eCam.Marking;
                 pan_Pos_Marking.Visible = nCamID == (int)eCam.Marking;
                 pan_Pos_Top.Visible = nCamID != (int)eCam.Marking;
@@ -547,9 +548,15 @@ namespace Macro
                     txt_Dimension_X.Text = gVis.TeachInfo[nCamID].Dimension.X.ToString();
                     txt_Dimension_Y.Text = gVis.TeachInfo[nCamID].Dimension.Y.ToString();
                     txt_Dimension_T.Text = gVis.TeachInfo[nCamID].Dimension.T.ToString();
-                    txt_DimensionSpec_X.Text = gVis.TeachInfo[nCamID].DimensionSpec.X.ToString();
-                    txt_DimensionSpec_Y.Text = gVis.TeachInfo[nCamID].DimensionSpec.Y.ToString();
-                    txt_DimensionSpec_T.Text = gVis.TeachInfo[nCamID].DimensionSpec.T.ToString();
+                    txt_DimensionSpecX1Min.Text = gVis.TeachInfo[nCamID].DimensionSpecX1Min.ToString();
+                    txt_DimensionSpecX1Max.Text = gVis.TeachInfo[nCamID].DimensionSpecX1Max.ToString();
+                    txt_DimensionSpecY1Min.Text = gVis.TeachInfo[nCamID].DimensionSpecY1Min.ToString();
+                    txt_DimensionSpecY1Max.Text = gVis.TeachInfo[nCamID].DimensionSpecY1Max.ToString();
+                    txt_DimensionSpecX2Min.Text = gVis.TeachInfo[nCamID].DimensionSpecX2Min.ToString();
+                    txt_DimensionSpecX2Max.Text = gVis.TeachInfo[nCamID].DimensionSpecX2Max.ToString();
+                    txt_DimensionSpecY2Min.Text = gVis.TeachInfo[nCamID].DimensionSpecY2Min.ToString();
+                    txt_DimensionSpecY2Max.Text = gVis.TeachInfo[nCamID].DimensionSpecY2Max.ToString();
+                    txt_DimensionSpec_T.Text = gVis.TeachInfo[nCamID].DimensionSpecT.ToString();
                     txt_DimensionResultOffset_X.Text = gVis.TeachInfo[nCamID].DimensionResultOffset.X.ToString();
                     txt_DimensionResultOffset_Y.Text = gVis.TeachInfo[nCamID].DimensionResultOffset.Y.ToString();
                     txt_DimensionResultOffset_X2.Text = gVis.TeachInfo[nCamID].DimensionResultOffset2.X.ToString();
@@ -614,6 +621,7 @@ namespace Macro
                 nCamID = tab_Cam.SelectedIndex;
                 PameterChangeLog();
 
+                gVis.UseDisplayResult = chk_Use_DisplayResult.Checked;
                 gVis.TeachInfo[nCamID].ExposureTime = Convert.ToDouble(txt_ExposureTime.Text);
 
                 if (nCamID == (int)eCam.Marking)
@@ -684,9 +692,15 @@ namespace Macro
                     gVis.TeachInfo[nCamID].Dimension.X = Convert.ToDouble(txt_Dimension_X.Text);
                     gVis.TeachInfo[nCamID].Dimension.Y = Convert.ToDouble(txt_Dimension_Y.Text);
                     gVis.TeachInfo[nCamID].Dimension.T = Convert.ToDouble(txt_Dimension_T.Text);
-                    gVis.TeachInfo[nCamID].DimensionSpec.X = Convert.ToDouble(txt_DimensionSpec_X.Text);
-                    gVis.TeachInfo[nCamID].DimensionSpec.Y = Convert.ToDouble(txt_DimensionSpec_Y.Text);
-                    gVis.TeachInfo[nCamID].DimensionSpec.T = Convert.ToDouble(txt_DimensionSpec_T.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecX1Min = Convert.ToDouble(txt_DimensionSpecX1Min.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecX1Max = Convert.ToDouble(txt_DimensionSpecX1Max.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecY1Min = Convert.ToDouble(txt_DimensionSpecY1Min.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecY1Max = Convert.ToDouble(txt_DimensionSpecY1Max.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecX2Min = Convert.ToDouble(txt_DimensionSpecX2Min.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecX2Max = Convert.ToDouble(txt_DimensionSpecX2Max.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecY2Min = Convert.ToDouble(txt_DimensionSpecY2Min.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecY2Max = Convert.ToDouble(txt_DimensionSpecY2Max.Text);
+                    gVis.TeachInfo[nCamID].DimensionSpecT = Convert.ToDouble(txt_DimensionSpec_T.Text);
                     gVis.TeachInfo[nCamID].DimensionResultOffset.X = Convert.ToDouble(txt_DimensionResultOffset_X.Text);
                     gVis.TeachInfo[nCamID].DimensionResultOffset.Y = Convert.ToDouble(txt_DimensionResultOffset_Y.Text);
                     gVis.TeachInfo[nCamID].DimensionResultOffset2.X = Convert.ToDouble(txt_DimensionResultOffset_X2.Text);
@@ -736,6 +750,7 @@ namespace Macro
                 int nLineID = 0;
                 string sCamInfo = $"Cam {nCamID}";
                 if (gVis.TeachInfo[nCamID].ExposureTime != Convert.ToDouble(txt_ExposureTime.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} ExposureTime  : {gVis.Light_Ch[(int)eLight.MarkingTop]} -> {txt_ExposureTime.Text}");
+                if (gVis.UseDisplayResult != chk_Use_DisplayResult.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseDisplayResult  : {gVis.UseDisplayResult} -> {chk_Use_DisplayResult.Checked}");
 
                 if (nCamID == (int)eCam.Marking)
                 {
@@ -805,9 +820,15 @@ namespace Macro
                     if (gVis.TeachInfo[nCamID].Dimension.X != Convert.ToDouble(txt_Dimension_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.X  : {gVis.TeachInfo[nCamID].Dimension.X} -> {txt_Dimension_X.Text}");
                     if (gVis.TeachInfo[nCamID].Dimension.Y != Convert.ToDouble(txt_Dimension_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.Y  : {gVis.TeachInfo[nCamID].Dimension.Y} -> {txt_Dimension_Y.Text}");
                     if (gVis.TeachInfo[nCamID].Dimension.T != Convert.ToDouble(txt_Dimension_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.T  : {gVis.TeachInfo[nCamID].Dimension.T} -> {txt_Dimension_T.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.X != Convert.ToDouble(txt_DimensionSpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.X  : {gVis.TeachInfo[nCamID].DimensionSpec.X} -> {txt_DimensionSpec_X.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.Y != Convert.ToDouble(txt_DimensionSpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.Y  : {gVis.TeachInfo[nCamID].DimensionSpec.Y} -> {txt_DimensionSpec_Y.Text}");
-                    if (gVis.TeachInfo[nCamID].DimensionSpec.T != Convert.ToDouble(txt_DimensionSpec_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpec.T  : {gVis.TeachInfo[nCamID].DimensionSpec.T} -> {txt_DimensionSpec_T.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecX1Min != Convert.ToDouble(txt_DimensionSpecX1Min.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecX1Min  : {gVis.TeachInfo[nCamID].DimensionSpecX1Min} -> {txt_DimensionSpecX1Min.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecX1Max != Convert.ToDouble(txt_DimensionSpecX1Max.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecX1Max  : {gVis.TeachInfo[nCamID].DimensionSpecX1Max} -> {txt_DimensionSpecX1Max.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecY1Min != Convert.ToDouble(txt_DimensionSpecY1Min.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecY1Min  : {gVis.TeachInfo[nCamID].DimensionSpecY1Min} -> {txt_DimensionSpecY1Min.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecY1Max != Convert.ToDouble(txt_DimensionSpecY1Max.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecY1Max  : {gVis.TeachInfo[nCamID].DimensionSpecY1Max} -> {txt_DimensionSpecY1Max.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecX2Min != Convert.ToDouble(txt_DimensionSpecX2Min.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecX2Min  : {gVis.TeachInfo[nCamID].DimensionSpecX2Min} -> {txt_DimensionSpecX2Min.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecX2Max != Convert.ToDouble(txt_DimensionSpecX2Max.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecX2Max  : {gVis.TeachInfo[nCamID].DimensionSpecX2Max} -> {txt_DimensionSpecX2Max.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecY2Min != Convert.ToDouble(txt_DimensionSpecY2Min.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecY2Min  : {gVis.TeachInfo[nCamID].DimensionSpecY2Min} -> {txt_DimensionSpecY2Min.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecY2Max != Convert.ToDouble(txt_DimensionSpecY2Max.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecY2Max  : {gVis.TeachInfo[nCamID].DimensionSpecY2Max} -> {txt_DimensionSpecY2Max.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionSpecT != Convert.ToDouble(txt_DimensionSpec_T.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionSpecT  : {gVis.TeachInfo[nCamID].DimensionSpecT} -> {txt_DimensionSpec_T.Text}");
                     if (gVis.TeachInfo[nCamID].DimensionResultOffset.X != Convert.ToDouble(txt_DimensionResultOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X  : {gVis.TeachInfo[nCamID].DimensionResultOffset.X} -> {txt_DimensionResultOffset_X.Text}");
                     if (gVis.TeachInfo[nCamID].DimensionResultOffset.Y != Convert.ToDouble(txt_DimensionResultOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.Y  : {gVis.TeachInfo[nCamID].DimensionResultOffset.Y} -> {txt_DimensionResultOffset_Y.Text}");
                     if (gVis.TeachInfo[nCamID].DimensionResultOffset2.X != Convert.ToDouble(txt_DimensionResultOffset_X2.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionResultOffset.X2  : {gVis.TeachInfo[nCamID].DimensionResultOffset2.X} -> {txt_DimensionResultOffset_X2.Text}");

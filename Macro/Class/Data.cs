@@ -376,6 +376,9 @@ namespace Macro
                 nLen = GetPrivateProfileString(sSection, string.Format("UseMixing"), "0", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); gVis.UseMixing = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString(sSection, string.Format("UseDisplayResult"), "true", sParamsString, 80, FilePath);
+                sLoadStr = sParamsString.ToString(); gVis.UseDisplayResult = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 for (int i = 0; i < (int)eLight.Count; i++)
                 {
                     nLen = GetPrivateProfileString(sSection, string.Format("Light_Ch {0}", i), "0", sParamsString, 80, FilePath);
@@ -462,17 +465,26 @@ namespace Macro
                         gVis.TeachInfo[nCamID].LineOriginPos.X = Convert.ToSingle(sBufferStr[0]);
                         gVis.TeachInfo[nCamID].LineOriginPos.Y = Convert.ToSingle(sBufferStr[1]);
 
-                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} Decode Dimension", nCamID), "5.56,5.24,0,0.5,0.5,0,1,1,0", sParamsString, 80, FilePath);
+                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} Decode Dimension", nCamID), "5.56,5.24,5,1,1,2", sParamsString, 80, FilePath);
                         sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                         gVis.TeachInfo[nCamID].Dimension.X = Convert.ToDouble(sBufferStr[0]);
                         gVis.TeachInfo[nCamID].Dimension.Y = Convert.ToDouble(sBufferStr[1]);
                         gVis.TeachInfo[nCamID].Dimension.T = Convert.ToDouble(sBufferStr[2]);
-                        gVis.TeachInfo[nCamID].DimensionSpec.X = Convert.ToDouble(sBufferStr[3]);
-                        gVis.TeachInfo[nCamID].DimensionSpec.Y = Convert.ToDouble(sBufferStr[4]);
-                        gVis.TeachInfo[nCamID].DimensionSpec.T = Convert.ToDouble(sBufferStr[5]);
-                        gVis.TeachInfo[nCamID].LineSpec.X = Convert.ToDouble(sBufferStr[6]);
-                        gVis.TeachInfo[nCamID].LineSpec.Y = Convert.ToDouble(sBufferStr[7]);
-                        gVis.TeachInfo[nCamID].LineSpec.T = Convert.ToDouble(sBufferStr[8]);
+                        gVis.TeachInfo[nCamID].LineSpec.X = Convert.ToDouble(sBufferStr[3]);
+                        gVis.TeachInfo[nCamID].LineSpec.Y = Convert.ToDouble(sBufferStr[4]);
+                        gVis.TeachInfo[nCamID].LineSpec.T = Convert.ToDouble(sBufferStr[5]);
+
+                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} Decode DimensionSpec", nCamID), "0,0,0,0,0,0,0,0,5", sParamsString, 80, FilePath);
+                        sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
+                        gVis.TeachInfo[nCamID].DimensionSpecX1Min = Convert.ToDouble(sBufferStr[0]);
+                        gVis.TeachInfo[nCamID].DimensionSpecX1Max = Convert.ToDouble(sBufferStr[1]);
+                        gVis.TeachInfo[nCamID].DimensionSpecY1Min = Convert.ToDouble(sBufferStr[2]);
+                        gVis.TeachInfo[nCamID].DimensionSpecY1Max = Convert.ToDouble(sBufferStr[3]);
+                        gVis.TeachInfo[nCamID].DimensionSpecX2Min = Convert.ToDouble(sBufferStr[4]);
+                        gVis.TeachInfo[nCamID].DimensionSpecX2Max = Convert.ToDouble(sBufferStr[5]);
+                        gVis.TeachInfo[nCamID].DimensionSpecY2Min = Convert.ToDouble(sBufferStr[6]);
+                        gVis.TeachInfo[nCamID].DimensionSpecY2Max = Convert.ToDouble(sBufferStr[7]);
+                        gVis.TeachInfo[nCamID].DimensionSpecT = Convert.ToDouble(sBufferStr[8]);
 
                         nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset", nCamID), "0,0", sParamsString, 80, FilePath);
                         sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
@@ -532,7 +544,7 @@ namespace Macro
                         gVis.TeachInfo[nCamID].TrayID_SearchROI.Width = Convert.ToSingle(sBufferStr[2]);
                         gVis.TeachInfo[nCamID].TrayID_SearchROI.Height = Convert.ToSingle(sBufferStr[3]);
 
-                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} DimensionLineLength", nCamID), "200,200", sParamsString, 80, FilePath);
+                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} DimensionLineLength", nCamID), "150,150", sParamsString, 80, FilePath);
                         sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                         gVis.TeachInfo[nCamID].DimensionLineLength.X = Convert.ToDouble(sBufferStr[0]);
                         gVis.TeachInfo[nCamID].DimensionLineLength.Y = Convert.ToDouble(sBufferStr[1]);
@@ -612,6 +624,9 @@ namespace Macro
                 sParamsString = string.Format("{0}", gVis.UseMixing);
                 WritePrivateProfileString(sSection, string.Format("UseMixing"), sParamsString, FilePath);
 
+                sParamsString = string.Format("{0}", gVis.UseDisplayResult);
+                WritePrivateProfileString(sSection, string.Format("UseDisplayResult"), sParamsString, FilePath);
+
                 for (int i = 0; i < (int)eLight.Count; i++)
                 {
                     sParamsString = string.Format("{0}", gVis.Light_Ch[i]);
@@ -688,17 +703,26 @@ namespace Macro
                         sParamsString = string.Format("{0},{1}", gVis.TeachInfo[nCamID].LineOriginPos.X, gVis.TeachInfo[nCamID].LineOriginPos.Y);
                         WritePrivateProfileString(sSection, string.Format("Cam {0} LineOriginPos", nCamID), sParamsString, FilePath);
 
-                        sParamsString = string.Format("{0},{1},{2},{3},{4},{5},{6},{7},{8}",
+                        sParamsString = string.Format("{0},{1},{2},{3},{4},{5}",
                         gVis.TeachInfo[nCamID].Dimension.X,
                         gVis.TeachInfo[nCamID].Dimension.Y,
                         gVis.TeachInfo[nCamID].Dimension.T,
-                        gVis.TeachInfo[nCamID].DimensionSpec.X,
-                        gVis.TeachInfo[nCamID].DimensionSpec.Y,
-                        gVis.TeachInfo[nCamID].DimensionSpec.T,
                         gVis.TeachInfo[nCamID].LineSpec.X,
                         gVis.TeachInfo[nCamID].LineSpec.Y,
                         gVis.TeachInfo[nCamID].LineSpec.T);
                         WritePrivateProfileString(sSection, string.Format("Cam {0} Decode Dimension", nCamID), sParamsString, FilePath);
+
+                        sParamsString = string.Format("{0},{1},{2},{3},{4},{5},{6},{7},{8}",
+                        gVis.TeachInfo[nCamID].DimensionSpecX1Min,
+                        gVis.TeachInfo[nCamID].DimensionSpecX1Max,
+                        gVis.TeachInfo[nCamID].DimensionSpecY1Min,
+                        gVis.TeachInfo[nCamID].DimensionSpecY1Max,
+                        gVis.TeachInfo[nCamID].DimensionSpecX2Min,
+                        gVis.TeachInfo[nCamID].DimensionSpecX2Max,
+                        gVis.TeachInfo[nCamID].DimensionSpecY2Min,
+                        gVis.TeachInfo[nCamID].DimensionSpecY2Max,
+                        gVis.TeachInfo[nCamID].DimensionSpecT);
+                        WritePrivateProfileString(sSection, string.Format("Cam {0} Decode DimensionSpec", nCamID), sParamsString, FilePath);
 
                         sParamsString = string.Format("{0},{1}", gVis.TeachInfo[nCamID].DimensionResultOffset.X, gVis.TeachInfo[nCamID].DimensionResultOffset.Y);
                         WritePrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset", nCamID), sParamsString, FilePath);

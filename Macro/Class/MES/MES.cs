@@ -860,28 +860,28 @@ namespace Macro
                                                 new XElement("PPARM", new XAttribute("VALUE", gMC.Laser.m_Parameter.Speed))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "X_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.X - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX1Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "X_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.X + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX1Max))), 
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "Y_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.Y - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY1Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "Y_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.Y + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY1Max))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "XR_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gDevice.XSize - gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X - gVis.TeachInfo[(int)eCam.Marking].Dimension.X - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX2Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "XR_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gDevice.XSize - gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X - gVis.TeachInfo[(int)eCam.Marking].Dimension.X + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX2Max))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "YB_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gDevice.YSize - gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y - gVis.TeachInfo[(int)eCam.Marking].Dimension.Y - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY2Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "YB_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gDevice.YSize - gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y - gVis.TeachInfo[(int)eCam.Marking].Dimension.Y + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY2Max))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "X_MASTER_ROI")),
                                                 new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].MasterROISpec.X)))),
@@ -916,16 +916,16 @@ namespace Macro
                                                 new XElement("PPARM", new XAttribute("VALUE", gMC.Laser.m_Parameter.Speed))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "X_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.X - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX1Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "X_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.X + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.X)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecX1Max))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "Y_LOW")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.Y - gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y)))),
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY1Min))),
                                             new XElement("LIST",
                                                 new XElement("CCODE", new XAttribute("VALUE", "Y_HIGH")),
-                                                new XElement("PPARM", new XAttribute("VALUE", (gVis.TeachInfo[(int)eCam.Marking].Dimension.Y + gVis.TeachInfo[(int)eCam.Marking].DimensionSpec.Y))))))
+                                                new XElement("PPARM", new XAttribute("VALUE", gVis.TeachInfo[(int)eCam.Marking].DimensionSpecY1Max)))))
 
                                 )
                             );
@@ -1183,19 +1183,19 @@ namespace Macro
 
                                         if (sCPName == "TIME")
                                         {
-                                            LOT_START.TIME = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                            PP_SELECT.TIME = CP.Element("CPVAL").Attribute("VALUE").Value;
                                         }
                                         else if (sCPName == "LOTID")
                                         {
-                                            LOT_START.LOTID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                            PP_SELECT.LOTID = CP.Element("CPVAL").Attribute("VALUE").Value;
                                         }
                                         else if (sCPName == "RECIPEID")
                                         {
-                                            LOT_START.RECIPEID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                            PP_SELECT.RECIPEID = CP.Element("CPVAL").Attribute("VALUE").Value;
                                         }
                                         else if (sCPName == "OPERATORID")
                                         {
-                                            LOT_START.OPERATORID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                            
                                         }
                                     }
                                 }
@@ -1204,15 +1204,15 @@ namespace Macro
 
                                 foreach (var r in RESULTS)
                                 {
-                                    LOT_START.CODE = r.Element("CODE").Attribute("VALUE").Value;
-                                    LOT_START.TEXT = r.Element("TEXT").Attribute("VALUE").Value;
+                                    PP_SELECT.CODE = r.Element("CODE").Attribute("VALUE").Value;
+                                    PP_SELECT.TEXT = r.Element("TEXT").Attribute("VALUE").Value;
                                 }
                             }
 
-                            if (LOT_START.TEXT != "")
-                                gUtil.ServerMsg(string.Format("[LOT_ID_FAIL] [{0}] {1}", LOT_START.CODE, LOT_START.TEXT), ServerMsgType.LOT_ID_FAIL);
+                            if (PP_SELECT.TEXT != "")
+                                gUtil.ServerMsg(string.Format("[LOT_ID_FAIL] [{0}] {1}", PP_SELECT.CODE, PP_SELECT.TEXT), ServerMsgType.LOT_ID_FAIL);
 
-                            LOT_START.Res = 2;
+                            PP_SELECT.Res = 2;
                         }
                         catch
                         {
@@ -1479,7 +1479,7 @@ namespace Macro
                 nPrevEQPState = nCurrEQPState;
                 nCurrEQPState = nEQPState;
 
-                return AddSendData(eSF.S6F11, "", doc.ToString()); ;
+                return AddSendData(eSF.S6F11, "", doc.ToString());
             }
             catch
             {

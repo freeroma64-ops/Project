@@ -2,6 +2,7 @@
 using System.Text;
 using System.Data.OleDb;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -105,7 +106,7 @@ namespace Macro
                             gFrm.IdleReasonNew = new frmIdleReasonNew();
                             var result = gFrm.IdleReasonNew.ShowDialog();
 
-                            if (result == System.Windows.Forms.DialogResult.Abort) return;
+                            if (result == DialogResult.Abort) return;
 
                             gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
                             gFrm.Main.IdleTimeReset();
@@ -116,7 +117,9 @@ namespace Macro
                         if (!gMC.IdleSelected && !gMC.Lot.LotStarted)
                         {
                             gFrm.IdleReasonNew = new frmIdleReasonNew();
-                            gFrm.IdleReasonNew.ShowDialog();
+                            var result = gFrm.IdleReasonNew.ShowDialog();
+
+                            if (result == DialogResult.Abort) return;
 
                             gMC.IdleStart = gMC.LastLotCompleteTime;
                         }
@@ -524,7 +527,7 @@ namespace Macro
         {
             if (gUse.Door && !gIO.I_DoorClose)
             {
-                gErr.ErrorMessage(18);
+                gErr.ErrorMessage(9);
                 return true;
             }
             return false;

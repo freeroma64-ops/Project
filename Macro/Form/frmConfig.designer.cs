@@ -69,6 +69,8 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
+            this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
             this.chk_Use_PushBar = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_IdleReasonCase_IdleRun = new System.Windows.Forms.CheckBox();
@@ -198,8 +200,6 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
-            this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -729,6 +729,34 @@
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
             // 
+            // chk_Use_SensorPushBarBType
+            // 
+            this.chk_Use_SensorPushBarBType.AutoSize = true;
+            this.chk_Use_SensorPushBarBType.Checked = true;
+            this.chk_Use_SensorPushBarBType.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_SensorPushBarBType.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_SensorPushBarBType.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_SensorPushBarBType.Location = new System.Drawing.Point(230, 83);
+            this.chk_Use_SensorPushBarBType.Name = "chk_Use_SensorPushBarBType";
+            this.chk_Use_SensorPushBarBType.Size = new System.Drawing.Size(198, 21);
+            this.chk_Use_SensorPushBarBType.TabIndex = 1813;
+            this.chk_Use_SensorPushBarBType.Text = "누름바 안착 감지 B 타입 사용";
+            this.chk_Use_SensorPushBarBType.UseVisualStyleBackColor = true;
+            // 
+            // chk_Use_SensorShuttleTray
+            // 
+            this.chk_Use_SensorShuttleTray.AutoSize = true;
+            this.chk_Use_SensorShuttleTray.Checked = true;
+            this.chk_Use_SensorShuttleTray.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_SensorShuttleTray.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_SensorShuttleTray.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_SensorShuttleTray.Location = new System.Drawing.Point(230, 56);
+            this.chk_Use_SensorShuttleTray.Name = "chk_Use_SensorShuttleTray";
+            this.chk_Use_SensorShuttleTray.Size = new System.Drawing.Size(113, 21);
+            this.chk_Use_SensorShuttleTray.TabIndex = 1812;
+            this.chk_Use_SensorShuttleTray.Text = "셔틀 센서 사용";
+            this.chk_Use_SensorShuttleTray.UseVisualStyleBackColor = true;
+            // 
             // chk_Use_PushBar
             // 
             this.chk_Use_PushBar.AutoSize = true;
@@ -1159,7 +1187,7 @@
             this.chk_Use_Door.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_Door.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_Door.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Door.Location = new System.Drawing.Point(230, 164);
+            this.chk_Use_Door.Location = new System.Drawing.Point(230, 137);
             this.chk_Use_Door.Name = "chk_Use_Door";
             this.chk_Use_Door.Size = new System.Drawing.Size(126, 21);
             this.chk_Use_Door.TabIndex = 419;
@@ -2397,34 +2425,6 @@
             this.groupBox1.Size = new System.Drawing.Size(338, 325);
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
-            // 
-            // chk_Use_SensorShuttleTray
-            // 
-            this.chk_Use_SensorShuttleTray.AutoSize = true;
-            this.chk_Use_SensorShuttleTray.Checked = true;
-            this.chk_Use_SensorShuttleTray.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_SensorShuttleTray.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_SensorShuttleTray.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_SensorShuttleTray.Location = new System.Drawing.Point(230, 56);
-            this.chk_Use_SensorShuttleTray.Name = "chk_Use_SensorShuttleTray";
-            this.chk_Use_SensorShuttleTray.Size = new System.Drawing.Size(113, 21);
-            this.chk_Use_SensorShuttleTray.TabIndex = 1812;
-            this.chk_Use_SensorShuttleTray.Text = "셔틀 센서 사용";
-            this.chk_Use_SensorShuttleTray.UseVisualStyleBackColor = true;
-            // 
-            // chk_Use_SensorPushBarBType
-            // 
-            this.chk_Use_SensorPushBarBType.AutoSize = true;
-            this.chk_Use_SensorPushBarBType.Checked = true;
-            this.chk_Use_SensorPushBarBType.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_SensorPushBarBType.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_SensorPushBarBType.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_SensorPushBarBType.Location = new System.Drawing.Point(230, 83);
-            this.chk_Use_SensorPushBarBType.Name = "chk_Use_SensorPushBarBType";
-            this.chk_Use_SensorPushBarBType.Size = new System.Drawing.Size(198, 21);
-            this.chk_Use_SensorPushBarBType.TabIndex = 1813;
-            this.chk_Use_SensorPushBarBType.Text = "누름바 안착 감지 B 타입 사용";
-            this.chk_Use_SensorPushBarBType.UseVisualStyleBackColor = true;
             // 
             // frmConfig
             // 

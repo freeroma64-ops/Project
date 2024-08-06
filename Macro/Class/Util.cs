@@ -141,9 +141,9 @@ namespace Macro
                 gServerMsg.Msg = Msg.ToString();
 
                 if (MsgType == ServerMsgType.TerminalMsg)
-                    gServerMsg.Title = "[ Host Terminal Message ]";
+                    gServerMsg.Title = gMC.Language == eLanguage.English ? "[ Host Terminal Message ]" : "[ MES 로 부터 터미널 메세지를 수신 하였습니다. ]";
                 else
-                    gServerMsg.Title = "[ Host RCMD Fail Message ]";
+                    gServerMsg.Title = gMC.Language == eLanguage.English ? "[ Host RCMD Fail Message ]" : "[ MES 로 부터 FAIL 메세지를 수신 하였습니다. ]";
 
                 gServerMsg.MsgType = MsgType;
 

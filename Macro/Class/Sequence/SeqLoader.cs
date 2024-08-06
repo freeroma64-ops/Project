@@ -605,10 +605,10 @@ namespace Macro
                     }
                     else
                     {
-                        if (gData.LoadData(m_LotStartLot.RecipeID) == false)
+                        if (gMC.LastDevice != gMES.PP_SELECT.RECIPEID + ".dat")
                         {
                             gErr.ErrorMessage(52);
-                            gMES.SetCanceled(m_sLotStartScanData, "R", "O");
+                            gMES.SetCanceled(m_sLotStartScanData);
                             m_bLotStart = false;
                             return;
                         }

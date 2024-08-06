@@ -42,6 +42,7 @@ namespace Macro
         {
             OnceBuzzer();
             AutoLevelDown();
+            AutoDoorInterlock();
 
             if (gMC.CurrMode != CurrModeID.ID_TEST) return;
 

@@ -189,11 +189,9 @@
             this.txt_Dimension_X = new System.Windows.Forms.TextBox();
             this.lbl_70 = new System.Windows.Forms.Label();
             this.txt_DimensionSpec_T = new System.Windows.Forms.TextBox();
-            this.lbl_27 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
             this.txt_MasterROISpec_Y = new System.Windows.Forms.TextBox();
             this.txt_BarcodeSizeSpec = new System.Windows.Forms.TextBox();
-            this.txt_DimensionSpec_Y = new System.Windows.Forms.TextBox();
             this.lbl_26 = new System.Windows.Forms.Label();
             this.btn_Decode_5 = new System.Windows.Forms.Button();
             this.lbl_29 = new System.Windows.Forms.Label();
@@ -201,8 +199,6 @@
             this.txt_BarcodeSize_Y = new System.Windows.Forms.TextBox();
             this.txt_MasterROISpec_X = new System.Windows.Forms.TextBox();
             this.label36 = new System.Windows.Forms.Label();
-            this.txt_DimensionSpec_X = new System.Windows.Forms.TextBox();
-            this.lbl_28 = new System.Windows.Forms.Label();
             this.lbl_69 = new System.Windows.Forms.Label();
             this.txt_BarcodeSize_X = new System.Windows.Forms.TextBox();
             this.lbl_25 = new System.Windows.Forms.Label();
@@ -280,6 +276,21 @@
             this.HScroll_Light_1 = new System.Windows.Forms.HScrollBar();
             this.txt_Light_1 = new System.Windows.Forms.TextBox();
             this.btn_AllOff = new System.Windows.Forms.Button();
+            this.label29 = new System.Windows.Forms.Label();
+            this.label30 = new System.Windows.Forms.Label();
+            this.label31 = new System.Windows.Forms.Label();
+            this.label32 = new System.Windows.Forms.Label();
+            this.label34 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
+            this.txt_DimensionSpecX1Max = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecX1Min = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecY1Min = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecY1Max = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecY2Min = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecY2Max = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecX2Min = new System.Windows.Forms.TextBox();
+            this.txt_DimensionSpecX2Max = new System.Windows.Forms.TextBox();
+            this.chk_Use_DisplayResult = new System.Windows.Forms.CheckBox();
             this.tab_TopInspection.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.GroupBox3.SuspendLayout();
@@ -2036,7 +2047,7 @@
             this.label19.Size = new System.Drawing.Size(168, 17);
             this.label19.TabIndex = 1599;
             this.label19.Tag = "0";
-            this.label19.Text = "얼라인 스펙 Y";
+            this.label19.Text = "보정치 Over 세팅 Y +/-";
             this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lbl_17
@@ -2134,7 +2145,7 @@
             this.lbl_23.Size = new System.Drawing.Size(168, 17);
             this.lbl_23.TabIndex = 1597;
             this.lbl_23.Tag = "0";
-            this.lbl_23.Text = "얼라인 스펙 T";
+            this.lbl_23.Text = "보정치 Over 세팅 T +/-";
             this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txt_FindLine_IgnoreCnt
@@ -2202,7 +2213,7 @@
             this.lbl_22.Size = new System.Drawing.Size(168, 15);
             this.lbl_22.TabIndex = 1488;
             this.lbl_22.Tag = "0";
-            this.lbl_22.Text = "얼라인 스펙 X";
+            this.lbl_22.Text = "보정치 Over 세팅 X +/-";
             this.lbl_22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label1
@@ -2257,17 +2268,30 @@
             // 
             this.tabPage_Marking_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage_Marking_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage_Marking_1.Controls.Add(this.label34);
+            this.tabPage_Marking_1.Controls.Add(this.label38);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecY2Min);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionLineLength_Y);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecX1Max);
             this.tabPage_Marking_1.Controls.Add(this.label16);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecY2Max);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionLineLength_X);
+            this.tabPage_Marking_1.Controls.Add(this.label29);
             this.tabPage_Marking_1.Controls.Add(this.label24);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecX2Min);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionResultOffset_X2);
+            this.tabPage_Marking_1.Controls.Add(this.label30);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionResultOffset_Y2);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecX2Max);
             this.tabPage_Marking_1.Controls.Add(this.label10);
+            this.tabPage_Marking_1.Controls.Add(this.label32);
             this.tabPage_Marking_1.Controls.Add(this.label11);
-            this.tabPage_Marking_1.Controls.Add(this.label21);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecY1Min);
+            this.tabPage_Marking_1.Controls.Add(this.label31);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecY1Max);
             this.tabPage_Marking_1.Controls.Add(this.label17);
             this.tabPage_Marking_1.Controls.Add(this.chk_Use_4DirDimensionCalc);
+            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecX1Min);
             this.tabPage_Marking_1.Controls.Add(this.btn_Decode_2);
             this.tabPage_Marking_1.Controls.Add(this.txt_Dimension_T);
             this.tabPage_Marking_1.Controls.Add(this.btn_Decode_1);
@@ -2276,11 +2300,9 @@
             this.tabPage_Marking_1.Controls.Add(this.txt_Dimension_X);
             this.tabPage_Marking_1.Controls.Add(this.lbl_70);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpec_T);
-            this.tabPage_Marking_1.Controls.Add(this.lbl_27);
             this.tabPage_Marking_1.Controls.Add(this.label33);
             this.tabPage_Marking_1.Controls.Add(this.txt_MasterROISpec_Y);
             this.tabPage_Marking_1.Controls.Add(this.txt_BarcodeSizeSpec);
-            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpec_Y);
             this.tabPage_Marking_1.Controls.Add(this.lbl_26);
             this.tabPage_Marking_1.Controls.Add(this.btn_Decode_5);
             this.tabPage_Marking_1.Controls.Add(this.lbl_29);
@@ -2288,8 +2310,6 @@
             this.tabPage_Marking_1.Controls.Add(this.txt_BarcodeSize_Y);
             this.tabPage_Marking_1.Controls.Add(this.txt_MasterROISpec_X);
             this.tabPage_Marking_1.Controls.Add(this.label36);
-            this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpec_X);
-            this.tabPage_Marking_1.Controls.Add(this.lbl_28);
             this.tabPage_Marking_1.Controls.Add(this.lbl_69);
             this.tabPage_Marking_1.Controls.Add(this.txt_BarcodeSize_X);
             this.tabPage_Marking_1.Controls.Add(this.lbl_25);
@@ -2305,6 +2325,7 @@
             this.tabPage_Marking_1.Controls.Add(this.lbl_24);
             this.tabPage_Marking_1.Controls.Add(this.lbl_30);
             this.tabPage_Marking_1.Controls.Add(this.lbl_31);
+            this.tabPage_Marking_1.Controls.Add(this.label21);
             this.tabPage_Marking_1.ForeColor = System.Drawing.Color.White;
             this.tabPage_Marking_1.Location = new System.Drawing.Point(4, 28);
             this.tabPage_Marking_1.Name = "tabPage_Marking_1";
@@ -2316,7 +2337,7 @@
             // 
             this.txt_DimensionLineLength_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionLineLength_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionLineLength_Y.Location = new System.Drawing.Point(410, 400);
+            this.txt_DimensionLineLength_Y.Location = new System.Drawing.Point(410, 418);
             this.txt_DimensionLineLength_Y.Name = "txt_DimensionLineLength_Y";
             this.txt_DimensionLineLength_Y.Size = new System.Drawing.Size(43, 25);
             this.txt_DimensionLineLength_Y.TabIndex = 1809;
@@ -2330,7 +2351,7 @@
             this.label16.BackColor = System.Drawing.Color.Transparent;
             this.label16.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label16.ForeColor = System.Drawing.Color.White;
-            this.label16.Location = new System.Drawing.Point(389, 403);
+            this.label16.Location = new System.Drawing.Point(389, 421);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(15, 17);
             this.label16.TabIndex = 1808;
@@ -2342,7 +2363,7 @@
             // 
             this.txt_DimensionLineLength_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionLineLength_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionLineLength_X.Location = new System.Drawing.Point(343, 400);
+            this.txt_DimensionLineLength_X.Location = new System.Drawing.Point(343, 418);
             this.txt_DimensionLineLength_X.Name = "txt_DimensionLineLength_X";
             this.txt_DimensionLineLength_X.Size = new System.Drawing.Size(42, 25);
             this.txt_DimensionLineLength_X.TabIndex = 1807;
@@ -2355,7 +2376,7 @@
             this.label24.BackColor = System.Drawing.Color.Transparent;
             this.label24.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label24.ForeColor = System.Drawing.Color.White;
-            this.label24.Location = new System.Drawing.Point(218, 404);
+            this.label24.Location = new System.Drawing.Point(218, 422);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(132, 15);
             this.label24.TabIndex = 1806;
@@ -2367,7 +2388,7 @@
             // 
             this.txt_DimensionResultOffset_X2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionResultOffset_X2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionResultOffset_X2.Location = new System.Drawing.Point(409, 176);
+            this.txt_DimensionResultOffset_X2.Location = new System.Drawing.Point(409, 222);
             this.txt_DimensionResultOffset_X2.Name = "txt_DimensionResultOffset_X2";
             this.txt_DimensionResultOffset_X2.Size = new System.Drawing.Size(43, 25);
             this.txt_DimensionResultOffset_X2.TabIndex = 1804;
@@ -2379,7 +2400,7 @@
             // 
             this.txt_DimensionResultOffset_Y2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionResultOffset_Y2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionResultOffset_Y2.Location = new System.Drawing.Point(409, 204);
+            this.txt_DimensionResultOffset_Y2.Location = new System.Drawing.Point(409, 250);
             this.txt_DimensionResultOffset_Y2.Name = "txt_DimensionResultOffset_Y2";
             this.txt_DimensionResultOffset_Y2.Size = new System.Drawing.Size(43, 25);
             this.txt_DimensionResultOffset_Y2.TabIndex = 1805;
@@ -2393,7 +2414,7 @@
             this.label10.BackColor = System.Drawing.Color.Transparent;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(388, 207);
+            this.label10.Location = new System.Drawing.Point(388, 253);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(22, 17);
             this.label10.TabIndex = 1803;
@@ -2407,7 +2428,7 @@
             this.label11.BackColor = System.Drawing.Color.Transparent;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(388, 179);
+            this.label11.Location = new System.Drawing.Point(388, 225);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(23, 17);
             this.label11.TabIndex = 1802;
@@ -2421,7 +2442,7 @@
             this.label21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label21.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label21.ForeColor = System.Drawing.Color.White;
-            this.label21.Location = new System.Drawing.Point(6, 465);
+            this.label21.Location = new System.Drawing.Point(6, 462);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(447, 26);
             this.label21.TabIndex = 1801;
@@ -2448,7 +2469,7 @@
             this.chk_Use_4DirDimensionCalc.AutoSize = true;
             this.chk_Use_4DirDimensionCalc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.chk_Use_4DirDimensionCalc.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_4DirDimensionCalc.Location = new System.Drawing.Point(243, 435);
+            this.chk_Use_4DirDimensionCalc.Location = new System.Drawing.Point(6, 226);
             this.chk_Use_4DirDimensionCalc.Name = "chk_Use_4DirDimensionCalc";
             this.chk_Use_4DirDimensionCalc.Size = new System.Drawing.Size(197, 21);
             this.chk_Use_4DirDimensionCalc.TabIndex = 1653;
@@ -2476,9 +2497,9 @@
             // 
             this.txt_Dimension_T.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_Dimension_T.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_Dimension_T.Location = new System.Drawing.Point(397, 372);
+            this.txt_Dimension_T.Location = new System.Drawing.Point(394, 390);
             this.txt_Dimension_T.Name = "txt_Dimension_T";
-            this.txt_Dimension_T.Size = new System.Drawing.Size(55, 25);
+            this.txt_Dimension_T.Size = new System.Drawing.Size(59, 25);
             this.txt_Dimension_T.TabIndex = 1606;
             this.txt_Dimension_T.Tag = "1";
             this.txt_Dimension_T.Text = "0";
@@ -2506,7 +2527,7 @@
             this.chk_Use_MasterROI.AutoSize = true;
             this.chk_Use_MasterROI.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.chk_Use_MasterROI.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_MasterROI.Location = new System.Drawing.Point(243, 497);
+            this.chk_Use_MasterROI.Location = new System.Drawing.Point(243, 494);
             this.chk_Use_MasterROI.Name = "chk_Use_MasterROI";
             this.chk_Use_MasterROI.Size = new System.Drawing.Size(121, 21);
             this.chk_Use_MasterROI.TabIndex = 1654;
@@ -2534,9 +2555,9 @@
             // 
             this.txt_Dimension_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_Dimension_X.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_Dimension_X.Location = new System.Drawing.Point(397, 36);
+            this.txt_Dimension_X.Location = new System.Drawing.Point(394, 36);
             this.txt_Dimension_X.Name = "txt_Dimension_X";
-            this.txt_Dimension_X.Size = new System.Drawing.Size(55, 25);
+            this.txt_Dimension_X.Size = new System.Drawing.Size(59, 25);
             this.txt_Dimension_X.TabIndex = 1571;
             this.txt_Dimension_X.Tag = "1";
             this.txt_Dimension_X.Text = "0";
@@ -2547,7 +2568,7 @@
             this.lbl_70.BackColor = System.Drawing.Color.Transparent;
             this.lbl_70.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_70.ForeColor = System.Drawing.Color.White;
-            this.lbl_70.Location = new System.Drawing.Point(259, 553);
+            this.lbl_70.Location = new System.Drawing.Point(259, 550);
             this.lbl_70.Name = "lbl_70";
             this.lbl_70.Size = new System.Drawing.Size(138, 19);
             this.lbl_70.TabIndex = 1796;
@@ -2559,45 +2580,32 @@
             // 
             this.txt_DimensionSpec_T.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionSpec_T.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionSpec_T.Location = new System.Drawing.Point(397, 148);
+            this.txt_DimensionSpec_T.Location = new System.Drawing.Point(394, 92);
             this.txt_DimensionSpec_T.Name = "txt_DimensionSpec_T";
-            this.txt_DimensionSpec_T.Size = new System.Drawing.Size(55, 25);
+            this.txt_DimensionSpec_T.Size = new System.Drawing.Size(59, 25);
             this.txt_DimensionSpec_T.TabIndex = 1604;
             this.txt_DimensionSpec_T.Tag = "2";
             this.txt_DimensionSpec_T.Text = "0";
             this.txt_DimensionSpec_T.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // lbl_27
-            // 
-            this.lbl_27.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_27.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lbl_27.ForeColor = System.Drawing.Color.White;
-            this.lbl_27.Location = new System.Drawing.Point(217, 96);
-            this.lbl_27.Name = "lbl_27";
-            this.lbl_27.Size = new System.Drawing.Size(176, 15);
-            this.lbl_27.TabIndex = 1589;
-            this.lbl_27.Tag = "0";
-            this.lbl_27.Text = "치수 스펙 X +/-";
-            this.lbl_27.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label33
             // 
             this.label33.BackColor = System.Drawing.Color.Transparent;
             this.label33.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.label33.ForeColor = System.Drawing.Color.White;
-            this.label33.Location = new System.Drawing.Point(217, 263);
+            this.label33.Location = new System.Drawing.Point(389, 281);
             this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(176, 19);
+            this.label33.Size = new System.Drawing.Size(16, 19);
             this.label33.TabIndex = 1653;
             this.label33.Tag = "0";
-            this.label33.Text = "바코드 크기 H";
+            this.label33.Text = "H";
             this.label33.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txt_MasterROISpec_Y
             // 
             this.txt_MasterROISpec_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_MasterROISpec_Y.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_MasterROISpec_Y.Location = new System.Drawing.Point(397, 550);
+            this.txt_MasterROISpec_Y.Location = new System.Drawing.Point(397, 547);
             this.txt_MasterROISpec_Y.Name = "txt_MasterROISpec_Y";
             this.txt_MasterROISpec_Y.Size = new System.Drawing.Size(55, 25);
             this.txt_MasterROISpec_Y.TabIndex = 1795;
@@ -2609,32 +2617,20 @@
             // 
             this.txt_BarcodeSizeSpec.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_BarcodeSizeSpec.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_BarcodeSizeSpec.Location = new System.Drawing.Point(397, 288);
+            this.txt_BarcodeSizeSpec.Location = new System.Drawing.Point(394, 306);
             this.txt_BarcodeSizeSpec.Name = "txt_BarcodeSizeSpec";
-            this.txt_BarcodeSizeSpec.Size = new System.Drawing.Size(55, 25);
+            this.txt_BarcodeSizeSpec.Size = new System.Drawing.Size(59, 25);
             this.txt_BarcodeSizeSpec.TabIndex = 1656;
             this.txt_BarcodeSizeSpec.Tag = "1";
             this.txt_BarcodeSizeSpec.Text = "0";
             this.txt_BarcodeSizeSpec.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_DimensionSpec_Y
-            // 
-            this.txt_DimensionSpec_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_DimensionSpec_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionSpec_Y.Location = new System.Drawing.Point(397, 120);
-            this.txt_DimensionSpec_Y.Name = "txt_DimensionSpec_Y";
-            this.txt_DimensionSpec_Y.Size = new System.Drawing.Size(55, 25);
-            this.txt_DimensionSpec_Y.TabIndex = 1593;
-            this.txt_DimensionSpec_Y.Tag = "2";
-            this.txt_DimensionSpec_Y.Text = "0";
-            this.txt_DimensionSpec_Y.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // lbl_26
             // 
             this.lbl_26.BackColor = System.Drawing.Color.Transparent;
             this.lbl_26.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_26.ForeColor = System.Drawing.Color.White;
-            this.lbl_26.Location = new System.Drawing.Point(217, 373);
+            this.lbl_26.Location = new System.Drawing.Point(217, 391);
             this.lbl_26.Name = "lbl_26";
             this.lbl_26.Size = new System.Drawing.Size(176, 22);
             this.lbl_26.TabIndex = 1607;
@@ -2650,7 +2646,7 @@
             this.btn_Decode_5.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_Decode_5.ForeColor = System.Drawing.Color.White;
             this.btn_Decode_5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Decode_5.Location = new System.Drawing.Point(9, 560);
+            this.btn_Decode_5.Location = new System.Drawing.Point(9, 557);
             this.btn_Decode_5.Name = "btn_Decode_5";
             this.btn_Decode_5.Size = new System.Drawing.Size(189, 32);
             this.btn_Decode_5.TabIndex = 1798;
@@ -2664,7 +2660,7 @@
             this.lbl_29.BackColor = System.Drawing.Color.Transparent;
             this.lbl_29.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_29.ForeColor = System.Drawing.Color.White;
-            this.lbl_29.Location = new System.Drawing.Point(217, 150);
+            this.lbl_29.Location = new System.Drawing.Point(218, 94);
             this.lbl_29.Name = "lbl_29";
             this.lbl_29.Size = new System.Drawing.Size(176, 18);
             this.lbl_29.TabIndex = 1605;
@@ -2676,7 +2672,7 @@
             // 
             this.txt_DimensionResultOffset_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionResultOffset_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionResultOffset_X.Location = new System.Drawing.Point(342, 176);
+            this.txt_DimensionResultOffset_X.Location = new System.Drawing.Point(342, 222);
             this.txt_DimensionResultOffset_X.Name = "txt_DimensionResultOffset_X";
             this.txt_DimensionResultOffset_X.Size = new System.Drawing.Size(42, 25);
             this.txt_DimensionResultOffset_X.TabIndex = 1610;
@@ -2688,9 +2684,9 @@
             // 
             this.txt_BarcodeSize_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_BarcodeSize_Y.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_BarcodeSize_Y.Location = new System.Drawing.Point(397, 260);
+            this.txt_BarcodeSize_Y.Location = new System.Drawing.Point(409, 278);
             this.txt_BarcodeSize_Y.Name = "txt_BarcodeSize_Y";
-            this.txt_BarcodeSize_Y.Size = new System.Drawing.Size(55, 25);
+            this.txt_BarcodeSize_Y.Size = new System.Drawing.Size(43, 25);
             this.txt_BarcodeSize_Y.TabIndex = 1652;
             this.txt_BarcodeSize_Y.Tag = "1";
             this.txt_BarcodeSize_Y.Text = "0";
@@ -2700,7 +2696,7 @@
             // 
             this.txt_MasterROISpec_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_MasterROISpec_X.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_MasterROISpec_X.Location = new System.Drawing.Point(397, 522);
+            this.txt_MasterROISpec_X.Location = new System.Drawing.Point(397, 519);
             this.txt_MasterROISpec_X.Name = "txt_MasterROISpec_X";
             this.txt_MasterROISpec_X.Size = new System.Drawing.Size(55, 25);
             this.txt_MasterROISpec_X.TabIndex = 1794;
@@ -2713,7 +2709,7 @@
             this.label36.BackColor = System.Drawing.Color.Transparent;
             this.label36.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label36.ForeColor = System.Drawing.Color.White;
-            this.label36.Location = new System.Drawing.Point(217, 291);
+            this.label36.Location = new System.Drawing.Point(217, 309);
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(176, 19);
             this.label36.TabIndex = 1655;
@@ -2721,37 +2717,12 @@
             this.label36.Text = "바코드 크기 스펙 +/-";
             this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // txt_DimensionSpec_X
-            // 
-            this.txt_DimensionSpec_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_DimensionSpec_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionSpec_X.Location = new System.Drawing.Point(397, 92);
-            this.txt_DimensionSpec_X.Name = "txt_DimensionSpec_X";
-            this.txt_DimensionSpec_X.Size = new System.Drawing.Size(55, 25);
-            this.txt_DimensionSpec_X.TabIndex = 1592;
-            this.txt_DimensionSpec_X.Tag = "1";
-            this.txt_DimensionSpec_X.Text = "0";
-            this.txt_DimensionSpec_X.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // lbl_28
-            // 
-            this.lbl_28.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_28.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lbl_28.ForeColor = System.Drawing.Color.White;
-            this.lbl_28.Location = new System.Drawing.Point(217, 124);
-            this.lbl_28.Name = "lbl_28";
-            this.lbl_28.Size = new System.Drawing.Size(176, 15);
-            this.lbl_28.TabIndex = 1603;
-            this.lbl_28.Tag = "0";
-            this.lbl_28.Text = "치수 스펙 Y +/-";
-            this.lbl_28.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // lbl_69
             // 
             this.lbl_69.BackColor = System.Drawing.Color.Transparent;
             this.lbl_69.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_69.ForeColor = System.Drawing.Color.White;
-            this.lbl_69.Location = new System.Drawing.Point(259, 525);
+            this.lbl_69.Location = new System.Drawing.Point(259, 522);
             this.lbl_69.Name = "lbl_69";
             this.lbl_69.Size = new System.Drawing.Size(138, 19);
             this.lbl_69.TabIndex = 1799;
@@ -2763,9 +2734,9 @@
             // 
             this.txt_BarcodeSize_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_BarcodeSize_X.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_BarcodeSize_X.Location = new System.Drawing.Point(397, 232);
+            this.txt_BarcodeSize_X.Location = new System.Drawing.Point(342, 278);
             this.txt_BarcodeSize_X.Name = "txt_BarcodeSize_X";
-            this.txt_BarcodeSize_X.Size = new System.Drawing.Size(55, 25);
+            this.txt_BarcodeSize_X.Size = new System.Drawing.Size(43, 25);
             this.txt_BarcodeSize_X.TabIndex = 1651;
             this.txt_BarcodeSize_X.Tag = "1";
             this.txt_BarcodeSize_X.Text = "0";
@@ -2789,7 +2760,7 @@
             this.label6.BackColor = System.Drawing.Color.Transparent;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(217, 348);
+            this.label6.Location = new System.Drawing.Point(217, 366);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(176, 17);
             this.label6.TabIndex = 1793;
@@ -2805,7 +2776,7 @@
             this.btn_Decode_4.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.btn_Decode_4.ForeColor = System.Drawing.Color.White;
             this.btn_Decode_4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Decode_4.Location = new System.Drawing.Point(9, 521);
+            this.btn_Decode_4.Location = new System.Drawing.Point(9, 518);
             this.btn_Decode_4.Name = "btn_Decode_4";
             this.btn_Decode_4.Size = new System.Drawing.Size(189, 32);
             this.btn_Decode_4.TabIndex = 1797;
@@ -2819,9 +2790,9 @@
             this.label35.BackColor = System.Drawing.Color.Transparent;
             this.label35.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.label35.ForeColor = System.Drawing.Color.White;
-            this.label35.Location = new System.Drawing.Point(217, 235);
+            this.label35.Location = new System.Drawing.Point(247, 281);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(176, 19);
+            this.label35.Size = new System.Drawing.Size(99, 19);
             this.label35.TabIndex = 1654;
             this.label35.Tag = "0";
             this.label35.Text = "바코드 크기 W";
@@ -2831,7 +2802,7 @@
             // 
             this.txt_DimensionResultOffset_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_DimensionResultOffset_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_DimensionResultOffset_Y.Location = new System.Drawing.Point(342, 204);
+            this.txt_DimensionResultOffset_Y.Location = new System.Drawing.Point(342, 250);
             this.txt_DimensionResultOffset_Y.Name = "txt_DimensionResultOffset_Y";
             this.txt_DimensionResultOffset_Y.Size = new System.Drawing.Size(42, 25);
             this.txt_DimensionResultOffset_Y.TabIndex = 1611;
@@ -2843,9 +2814,9 @@
             // 
             this.txt_BarcodeSizeOffset_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_BarcodeSizeOffset_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_BarcodeSizeOffset_X.Location = new System.Drawing.Point(397, 316);
+            this.txt_BarcodeSizeOffset_X.Location = new System.Drawing.Point(394, 334);
             this.txt_BarcodeSizeOffset_X.Name = "txt_BarcodeSizeOffset_X";
-            this.txt_BarcodeSizeOffset_X.Size = new System.Drawing.Size(55, 25);
+            this.txt_BarcodeSizeOffset_X.Size = new System.Drawing.Size(59, 25);
             this.txt_BarcodeSizeOffset_X.TabIndex = 1791;
             this.txt_BarcodeSizeOffset_X.Tag = "1";
             this.txt_BarcodeSizeOffset_X.Text = "0";
@@ -2872,9 +2843,9 @@
             // 
             this.txt_Dimension_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_Dimension_Y.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.txt_Dimension_Y.Location = new System.Drawing.Point(397, 64);
+            this.txt_Dimension_Y.Location = new System.Drawing.Point(394, 64);
             this.txt_Dimension_Y.Name = "txt_Dimension_Y";
-            this.txt_Dimension_Y.Size = new System.Drawing.Size(55, 25);
+            this.txt_Dimension_Y.Size = new System.Drawing.Size(59, 25);
             this.txt_Dimension_Y.TabIndex = 1572;
             this.txt_Dimension_Y.Tag = "1";
             this.txt_Dimension_Y.Text = "0";
@@ -2884,9 +2855,9 @@
             // 
             this.txt_BarcodeSizeOffset_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_BarcodeSizeOffset_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_BarcodeSizeOffset_Y.Location = new System.Drawing.Point(397, 344);
+            this.txt_BarcodeSizeOffset_Y.Location = new System.Drawing.Point(394, 362);
             this.txt_BarcodeSizeOffset_Y.Name = "txt_BarcodeSizeOffset_Y";
-            this.txt_BarcodeSizeOffset_Y.Size = new System.Drawing.Size(55, 25);
+            this.txt_BarcodeSizeOffset_Y.Size = new System.Drawing.Size(59, 25);
             this.txt_BarcodeSizeOffset_Y.TabIndex = 1792;
             this.txt_BarcodeSizeOffset_Y.Tag = "2";
             this.txt_BarcodeSizeOffset_Y.Text = "0";
@@ -2897,7 +2868,7 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(217, 320);
+            this.label2.Location = new System.Drawing.Point(217, 338);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(176, 17);
             this.label2.TabIndex = 1790;
@@ -2923,7 +2894,7 @@
             this.lbl_30.BackColor = System.Drawing.Color.Transparent;
             this.lbl_30.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_30.ForeColor = System.Drawing.Color.White;
-            this.lbl_30.Location = new System.Drawing.Point(217, 180);
+            this.lbl_30.Location = new System.Drawing.Point(217, 226);
             this.lbl_30.Name = "lbl_30";
             this.lbl_30.Size = new System.Drawing.Size(132, 15);
             this.lbl_30.TabIndex = 1609;
@@ -2936,12 +2907,12 @@
             this.lbl_31.BackColor = System.Drawing.Color.Transparent;
             this.lbl_31.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_31.ForeColor = System.Drawing.Color.White;
-            this.lbl_31.Location = new System.Drawing.Point(217, 208);
+            this.lbl_31.Location = new System.Drawing.Point(217, 254);
             this.lbl_31.Name = "lbl_31";
             this.lbl_31.Size = new System.Drawing.Size(132, 15);
             this.lbl_31.TabIndex = 1612;
             this.lbl_31.Tag = "0";
-            this.lbl_31.Text = "치수 결과 오프셋 Y2";
+            this.lbl_31.Text = "치수 결과 오프셋 Y1";
             this.lbl_31.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tabPage_Marking_3
@@ -3812,11 +3783,200 @@
             this.btn_AllOff.UseVisualStyleBackColor = false;
             this.btn_AllOff.Click += new System.EventHandler(this.btn_AllOff_Click);
             // 
+            // label29
+            // 
+            this.label29.BackColor = System.Drawing.Color.Gray;
+            this.label29.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label29.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label29.ForeColor = System.Drawing.Color.White;
+            this.label29.Location = new System.Drawing.Point(214, 133);
+            this.label29.Name = "label29";
+            this.label29.Size = new System.Drawing.Size(59, 26);
+            this.label29.TabIndex = 1811;
+            this.label29.Text = "X 상한";
+            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label30
+            // 
+            this.label30.BackColor = System.Drawing.Color.Gray;
+            this.label30.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label30.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label30.ForeColor = System.Drawing.Color.White;
+            this.label30.Location = new System.Drawing.Point(274, 133);
+            this.label30.Name = "label30";
+            this.label30.Size = new System.Drawing.Size(59, 26);
+            this.label30.TabIndex = 1812;
+            this.label30.Text = "X 하한";
+            this.label30.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label31
+            // 
+            this.label31.BackColor = System.Drawing.Color.Gray;
+            this.label31.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label31.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label31.ForeColor = System.Drawing.Color.White;
+            this.label31.Location = new System.Drawing.Point(394, 133);
+            this.label31.Name = "label31";
+            this.label31.Size = new System.Drawing.Size(59, 26);
+            this.label31.TabIndex = 1814;
+            this.label31.Text = "Y 하한";
+            this.label31.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label32
+            // 
+            this.label32.BackColor = System.Drawing.Color.Gray;
+            this.label32.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label32.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label32.ForeColor = System.Drawing.Color.White;
+            this.label32.Location = new System.Drawing.Point(334, 133);
+            this.label32.Name = "label32";
+            this.label32.Size = new System.Drawing.Size(59, 26);
+            this.label32.TabIndex = 1813;
+            this.label32.Text = "Y 상한";
+            this.label32.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label34
+            // 
+            this.label34.BackColor = System.Drawing.Color.Gray;
+            this.label34.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label34.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label34.ForeColor = System.Drawing.Color.White;
+            this.label34.Location = new System.Drawing.Point(3, 160);
+            this.label34.Name = "label34";
+            this.label34.Size = new System.Drawing.Size(210, 25);
+            this.label34.TabIndex = 1815;
+            this.label34.Text = "치수 검사 NG 세팅 값 X1,Y1 (LT)";
+            this.label34.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label38
+            // 
+            this.label38.BackColor = System.Drawing.Color.Gray;
+            this.label38.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label38.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label38.ForeColor = System.Drawing.Color.White;
+            this.label38.Location = new System.Drawing.Point(3, 186);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(210, 25);
+            this.label38.TabIndex = 1816;
+            this.label38.Text = "치수 검사 NG 세팅 값 X2,Y2 (RB)";
+            this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // txt_DimensionSpecX1Max
+            // 
+            this.txt_DimensionSpecX1Max.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecX1Max.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecX1Max.Location = new System.Drawing.Point(214, 160);
+            this.txt_DimensionSpecX1Max.Name = "txt_DimensionSpecX1Max";
+            this.txt_DimensionSpecX1Max.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecX1Max.TabIndex = 1817;
+            this.txt_DimensionSpecX1Max.Tag = "1";
+            this.txt_DimensionSpecX1Max.Text = "0";
+            this.txt_DimensionSpecX1Max.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecX1Min
+            // 
+            this.txt_DimensionSpecX1Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecX1Min.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecX1Min.Location = new System.Drawing.Point(274, 160);
+            this.txt_DimensionSpecX1Min.Name = "txt_DimensionSpecX1Min";
+            this.txt_DimensionSpecX1Min.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecX1Min.TabIndex = 1818;
+            this.txt_DimensionSpecX1Min.Tag = "1";
+            this.txt_DimensionSpecX1Min.Text = "0";
+            this.txt_DimensionSpecX1Min.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecY1Min
+            // 
+            this.txt_DimensionSpecY1Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecY1Min.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecY1Min.Location = new System.Drawing.Point(394, 160);
+            this.txt_DimensionSpecY1Min.Name = "txt_DimensionSpecY1Min";
+            this.txt_DimensionSpecY1Min.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecY1Min.TabIndex = 1820;
+            this.txt_DimensionSpecY1Min.Tag = "1";
+            this.txt_DimensionSpecY1Min.Text = "0";
+            this.txt_DimensionSpecY1Min.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecY1Max
+            // 
+            this.txt_DimensionSpecY1Max.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecY1Max.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecY1Max.Location = new System.Drawing.Point(334, 160);
+            this.txt_DimensionSpecY1Max.Name = "txt_DimensionSpecY1Max";
+            this.txt_DimensionSpecY1Max.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecY1Max.TabIndex = 1819;
+            this.txt_DimensionSpecY1Max.Tag = "1";
+            this.txt_DimensionSpecY1Max.Text = "0";
+            this.txt_DimensionSpecY1Max.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecY2Min
+            // 
+            this.txt_DimensionSpecY2Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecY2Min.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecY2Min.Location = new System.Drawing.Point(394, 186);
+            this.txt_DimensionSpecY2Min.Name = "txt_DimensionSpecY2Min";
+            this.txt_DimensionSpecY2Min.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecY2Min.TabIndex = 1824;
+            this.txt_DimensionSpecY2Min.Tag = "1";
+            this.txt_DimensionSpecY2Min.Text = "0";
+            this.txt_DimensionSpecY2Min.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecY2Max
+            // 
+            this.txt_DimensionSpecY2Max.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecY2Max.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecY2Max.Location = new System.Drawing.Point(334, 186);
+            this.txt_DimensionSpecY2Max.Name = "txt_DimensionSpecY2Max";
+            this.txt_DimensionSpecY2Max.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecY2Max.TabIndex = 1823;
+            this.txt_DimensionSpecY2Max.Tag = "1";
+            this.txt_DimensionSpecY2Max.Text = "0";
+            this.txt_DimensionSpecY2Max.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecX2Min
+            // 
+            this.txt_DimensionSpecX2Min.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecX2Min.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecX2Min.Location = new System.Drawing.Point(274, 186);
+            this.txt_DimensionSpecX2Min.Name = "txt_DimensionSpecX2Min";
+            this.txt_DimensionSpecX2Min.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecX2Min.TabIndex = 1822;
+            this.txt_DimensionSpecX2Min.Tag = "1";
+            this.txt_DimensionSpecX2Min.Text = "0";
+            this.txt_DimensionSpecX2Min.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_DimensionSpecX2Max
+            // 
+            this.txt_DimensionSpecX2Max.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_DimensionSpecX2Max.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.txt_DimensionSpecX2Max.Location = new System.Drawing.Point(214, 186);
+            this.txt_DimensionSpecX2Max.Name = "txt_DimensionSpecX2Max";
+            this.txt_DimensionSpecX2Max.Size = new System.Drawing.Size(59, 25);
+            this.txt_DimensionSpecX2Max.TabIndex = 1821;
+            this.txt_DimensionSpecX2Max.Tag = "1";
+            this.txt_DimensionSpecX2Max.Text = "0";
+            this.txt_DimensionSpecX2Max.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // chk_Use_DisplayResult
+            // 
+            this.chk_Use_DisplayResult.AutoSize = true;
+            this.chk_Use_DisplayResult.Checked = true;
+            this.chk_Use_DisplayResult.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_DisplayResult.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_DisplayResult.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_DisplayResult.Location = new System.Drawing.Point(9, 677);
+            this.chk_Use_DisplayResult.Name = "chk_Use_DisplayResult";
+            this.chk_Use_DisplayResult.Size = new System.Drawing.Size(143, 21);
+            this.chk_Use_DisplayResult.TabIndex = 1815;
+            this.chk_Use_DisplayResult.Text = "검사 결과 표시 사용";
+            this.chk_Use_DisplayResult.UseVisualStyleBackColor = true;
+            // 
             // frmCamView
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.ClientSize = new System.Drawing.Size(1274, 876);
+            this.Controls.Add(this.chk_Use_DisplayResult);
             this.Controls.Add(this.btn_AllOff);
             this.Controls.Add(this.btn_SetExposureTime);
             this.Controls.Add(this.label37);
@@ -3988,11 +4148,8 @@
         public System.Windows.Forms.Label label35;
         public System.Windows.Forms.Button btn_Decode_2;
         public System.Windows.Forms.Label lbl_31;
-        public System.Windows.Forms.Label lbl_27;
         public System.Windows.Forms.Button btn_Decode_1;
-        public System.Windows.Forms.TextBox txt_DimensionSpec_Y;
         public System.Windows.Forms.TextBox txt_DimensionResultOffset_X;
-        public System.Windows.Forms.TextBox txt_DimensionSpec_X;
         public System.Windows.Forms.Button btn_Decode_0;
         public System.Windows.Forms.Label lbl_25;
         public System.Windows.Forms.TextBox txt_DimensionResultOffset_Y;
@@ -4002,7 +4159,6 @@
         public System.Windows.Forms.Label lbl_24;
         public System.Windows.Forms.Button btn_Decode_3;
         public System.Windows.Forms.TextBox txt_Dimension_T;
-        public System.Windows.Forms.Label lbl_28;
         public System.Windows.Forms.Label lbl_26;
         public System.Windows.Forms.TextBox txt_DimensionSpec_T;
         public System.Windows.Forms.Label lbl_29;
@@ -4145,5 +4301,20 @@
         public System.Windows.Forms.Label lbl_IntersectPointDist;
         public System.Windows.Forms.Label label25;
         public System.Windows.Forms.Button btn_PosMove_3;
+        public System.Windows.Forms.Label label38;
+        public System.Windows.Forms.Label label34;
+        public System.Windows.Forms.Label label31;
+        public System.Windows.Forms.Label label32;
+        public System.Windows.Forms.Label label30;
+        public System.Windows.Forms.Label label29;
+        public System.Windows.Forms.TextBox txt_DimensionSpecY2Min;
+        public System.Windows.Forms.TextBox txt_DimensionSpecX1Max;
+        public System.Windows.Forms.TextBox txt_DimensionSpecY2Max;
+        public System.Windows.Forms.TextBox txt_DimensionSpecX2Min;
+        public System.Windows.Forms.TextBox txt_DimensionSpecX2Max;
+        public System.Windows.Forms.TextBox txt_DimensionSpecY1Min;
+        public System.Windows.Forms.TextBox txt_DimensionSpecY1Max;
+        public System.Windows.Forms.TextBox txt_DimensionSpecX1Min;
+        internal System.Windows.Forms.CheckBox chk_Use_DisplayResult;
     }
 }

@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Threading;
+using System.Web.UI.Design.WebControls;
 using System.Windows.Forms;
 
 namespace Macro
@@ -593,6 +594,9 @@ namespace Macro
             }
 
         FinishSequence:
+            if (!bWithOutGrab && result.Result == 6 && gMC.Window != WindowID.ID_CAMERA)
+                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+
             m_AlignResult = result;
 
             m_CamView[nCamID].Update();
@@ -603,9 +607,6 @@ namespace Macro
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
             }
-
-            if (!bWithOutGrab && result.Result == 6 && gMC.Window != WindowID.ID_CAMERA)
-                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             swSave.Stop();
 
@@ -837,16 +838,20 @@ namespace Macro
                 // ******************************************************
                 //  검사 OK 디스플레이 - 메인
                 // ******************************************************
-                m_CamView[nCamID].DrawText(sResult, 1, 1, m_nTextSize[nCamID], ColorResultText[0]);
 
-                if (gVis.TeachInfo[nCamID].LineCompareTSpec != 0)
+                if (gVis.UseDisplayResult)
                 {
-                    m_CamView[nCamID].DrawText(sResultLintT, 1, 50, m_nTextSize[nCamID], ColorResultText[1]);
-                    m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
-                }
-                if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
-                {
-                    m_CamView[nCamID].DrawText(sResultSize, 1, 150, m_nTextSize[nCamID], ColorResultText[3]);
+                    m_CamView[nCamID].DrawText(sResult, 1, 1, m_nTextSize[nCamID], ColorResultText[0]);
+
+                    if (gVis.TeachInfo[nCamID].LineCompareTSpec != 0)
+                    {
+                        m_CamView[nCamID].DrawText(sResultLintT, 1, 50, m_nTextSize[nCamID], ColorResultText[1]);
+                        m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
+                    }
+                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
+                    {
+                        m_CamView[nCamID].DrawText(sResultSize, 1, 150, m_nTextSize[nCamID], ColorResultText[3]);
+                    }
                 }
                 return UnitLineResult;
 
@@ -951,7 +956,7 @@ namespace Macro
                 //******************************************************
                 // 결과 디스플레이
                 //******************************************************
-                if (gMC.Window == WindowID.ID_CAMERA)
+                if (gVis.UseDisplayResult && gMC.Window == WindowID.ID_CAMERA)
                 {
                     m_CamView[nCamID].DrawLine(new Pen(Color.Cyan, 2),
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].X - 20,
@@ -1076,7 +1081,9 @@ namespace Macro
                         BlobResult.Result = 4;
 
                     m_CamView[nCamID].DrawPoligon(new Pen(BlobResult.Result == 1 ? Color.Lime : Color.Red), BlobResult.Results[0].PolygonPoints);
-                    m_CamView[nCamID].DrawText(sResult, (float)BlobResult.Results[0].X, (float)BlobResult.Results[0].Y - 150, m_nTextSize[nCamID], BlobResult.Result == 1 ? Color.Lime : Color.Red);
+
+                    if (gVis.UseDisplayResult)
+                        m_CamView[nCamID].DrawText(sResult, (float)BlobResult.Results[0].X, (float)BlobResult.Results[0].Y - 150, m_nTextSize[nCamID], BlobResult.Result == 1 ? Color.Lime : Color.Red);
                 }
                 else
                 {
@@ -1179,7 +1186,11 @@ namespace Macro
                 else
                 {
                     m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.DecodeResult.PolygonPoints);
-                    m_CamView[nCamID].DrawText(string.Format("{0}", result.DecodeResult.Decode), 1, 1, m_nTextSize[nCamID], Color.Lime);
+
+                    if (gVis.UseDisplayResult)
+                    {
+                        m_CamView[nCamID].DrawText(string.Format("{0}", result.DecodeResult.Decode), 1, 1, m_nTextSize[nCamID], Color.Lime);
+                    }
 
                     if (nCamID == (int)eCam.Marking)
                     {
@@ -1204,7 +1215,7 @@ namespace Macro
                         result.DecodeResult.MasterROIX = Math.Abs(dMasterCenterX - result.DecodeResult.CenterX) * gVis.CamInfo[nCamID].ResolutionX;
                         result.DecodeResult.MasterROIY = Math.Abs(dMasterCenterY - result.DecodeResult.CenterY) * gVis.CamInfo[nCamID].ResolutionY;
 
-                        if (result.DecodeResult.T > gVis.TeachInfo[nCamID].DimensionSpec.T)
+                        if (result.DecodeResult.T > gVis.TeachInfo[nCamID].DimensionSpecT)
                         {
                             result.DecodeResult.Result = 3;
                             m_CamView[nCamID].DrawText(string.Format("BCR Size {0} X {1} Y {2} Angle {3}", "Angle Fail", result.DecodeResult.SizeX, result.DecodeResult.SizeY, result.DecodeResult.T), 1, 50, m_nTextSize[nCamID], Color.Red);
@@ -1242,12 +1253,15 @@ namespace Macro
                         }
                         else
                         {
-                            m_CamView[nCamID].DrawText(string.Format("BCR W {0:F2} H {1:F2} Angle {2:F2}", result.DecodeResult.SizeX, result.DecodeResult.SizeY, result.DecodeResult.T), 1, 50, m_nTextSize[nCamID], Color.Lime);
-
-                            if (gVis.UseMasterROI)
+                            if (gVis.UseDisplayResult)
                             {
-                                m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Decode_MasterROI, Color.Yellow);
-                                m_CamView[nCamID].DrawText(string.Format("Master X {0:F2} Y {1:F2}", result.DecodeResult.MasterROIX, result.DecodeResult.MasterROIY), 1, 100, m_nTextSize[nCamID], Color.Lime);
+                                m_CamView[nCamID].DrawText(string.Format("BCR W {0:F2} H {1:F2} Angle {2:F2}", result.DecodeResult.SizeX, result.DecodeResult.SizeY, result.DecodeResult.T), 1, 50, m_nTextSize[nCamID], Color.Lime);
+
+                                if (gVis.UseMasterROI)
+                                {
+                                    m_CamView[nCamID].DrawRect(gVis.TeachInfo[nCamID].Decode_MasterROI, Color.Yellow);
+                                    m_CamView[nCamID].DrawText(string.Format("Master X {0:F2} Y {1:F2}", result.DecodeResult.MasterROIX, result.DecodeResult.MasterROIY), 1, 100, m_nTextSize[nCamID], Color.Lime);
+                                }
                             }
                         }
 
@@ -1262,7 +1276,7 @@ namespace Macro
                             else
                             {
                                 result.Result = 4;
-                                gData.SaveLog(string.Format("Decode Angle Fail   Cam : {0} {1}", nCamID, result.DecodeResult.T));
+                                gData.SaveLog($"Decode Fail  SizeX : {result.DecodeResult.SizeX:F3}  SizeY : {result.DecodeResult.SizeY:F3}  Angle {result.DecodeResult.T:F2} MasterROIX : {result.DecodeResult.MasterROIX:F3}  MasterROIY : {result.DecodeResult.MasterROIY:F3}");
                                 goto FinishSequence;
                             }
                         }
@@ -1284,9 +1298,8 @@ namespace Macro
 
                 if (DimensionResult.Result != 1)
                 {
-                    gData.SaveLog(string.Format("DimensionEdgeToBarcode Fail   Cam : {0}", nCamID));
-
                     result.Result = 3;
+                    gData.SaveLog($"DimensionEdgeToBarcode Fail  Result X : {result.DecodeResult.X:F3}  Y : {result.DecodeResult.Y:F3}  T : {result.DecodeResult.T:F3}  X2 : {result.DecodeResult.X2:F3}  Y2 : {result.DecodeResult.Y2:F3}");
                     goto FinishSequence;
                 }
 
@@ -1301,6 +1314,9 @@ namespace Macro
             }
 
         FinishSequence:
+            if (!bWithOutGrab && result.Result != 2 && gMC.Window != WindowID.ID_CAMERA)
+                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+
             m_DecodeResult = result;
 
             m_CamView[nCamID].Update();
@@ -1311,9 +1327,6 @@ namespace Macro
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Decode, sDeviceNo, result.Result);
             }
-
-            if (!bWithOutGrab && result.Result != 2 && gMC.Window != WindowID.ID_CAMERA)
-                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             swSave.Stop();
 
@@ -1435,11 +1448,9 @@ namespace Macro
 
                         DimensionResult[i].DistanceResult += (i == 0 ? gVis.TeachInfo[nCamID].DimensionResultOffset.X : gVis.TeachInfo[nCamID].DimensionResultOffset.Y);
 
-                        double dSpecMax = i == 0 ? gVis.TeachInfo[nCamID].Dimension.X + gVis.TeachInfo[nCamID].DimensionSpec.X
-                            : gVis.TeachInfo[nCamID].Dimension.Y + gVis.TeachInfo[nCamID].DimensionSpec.Y;
+                        double dSpecMax = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX1Max : gVis.TeachInfo[nCamID].DimensionSpecY1Max;
 
-                        double dSpecMin = i == 0 ? gVis.TeachInfo[nCamID].Dimension.X - gVis.TeachInfo[nCamID].DimensionSpec.X
-                            : gVis.TeachInfo[nCamID].Dimension.Y - gVis.TeachInfo[nCamID].DimensionSpec.Y;
+                        double dSpecMin = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX1Min : gVis.TeachInfo[nCamID].DimensionSpecY1Min;
 
                         UnitDimensionResult.Distance[i] = DimensionResult[i].DistanceResult;
 
@@ -1457,11 +1468,9 @@ namespace Macro
                                 gDevice.XSize - gVis.TeachInfo[nCamID].BarcodeSize.X - DimensionResult[i].DistanceResult + gVis.TeachInfo[nCamID].DimensionResultOffset2.X :
                                 gDevice.YSize - gVis.TeachInfo[nCamID].BarcodeSize.Y - DimensionResult[i].DistanceResult + gVis.TeachInfo[nCamID].DimensionResultOffset2.Y);
 
-                            dSpecMax = i == 0 ? gDevice.XSize - gVis.TeachInfo[nCamID].BarcodeSize.X - gVis.TeachInfo[nCamID].Dimension.X + gVis.TeachInfo[nCamID].DimensionSpec.X
-                                : gDevice.YSize - gVis.TeachInfo[nCamID].BarcodeSize.Y - gVis.TeachInfo[nCamID].Dimension.Y + gVis.TeachInfo[nCamID].DimensionSpec.Y;
+                            dSpecMax = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX2Max : gVis.TeachInfo[nCamID].DimensionSpecY2Max;
 
-                            dSpecMin = i == 0 ? gDevice.XSize - gVis.TeachInfo[nCamID].BarcodeSize.X - gVis.TeachInfo[nCamID].Dimension.X - gVis.TeachInfo[nCamID].DimensionSpec.X
-                                : gDevice.YSize - gVis.TeachInfo[nCamID].BarcodeSize.Y - gVis.TeachInfo[nCamID].Dimension.Y - gVis.TeachInfo[nCamID].DimensionSpec.Y;
+                            dSpecMin = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX2Min : gVis.TeachInfo[nCamID].DimensionSpecY2Min;
 
                             UnitDimensionResult.Distance[i + 2] = DimensionResult[i].DistanceResult2;
 
@@ -1547,42 +1556,43 @@ namespace Macro
                                 new PointF(fStartLine[1].X + fPointOffset, fStartLine[0].Y + (fDimensionLineLength + (fDimensionTriangle + fDimensionTriangle / 2))),
                                 new PointF(fStartLine[1].X + fPointOffset, fStartLine[0].Y + (fDimensionLineLength + (fDimensionTriangle / 2)))};
 
-                                if (fStartLine[0].X != 0 && fStartLine[1].X != 0)
+                                if (gVis.UseDisplayResult)
                                 {
-                                    //치수 선 1
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[0].X, fStartLine[0].Y);
-                                    //치수 선 2
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[1].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[1].X, fStartLine[1].Y);
-                                    //치수 선 1-2 잇는 선
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
-                                        fStartLine[1].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle));
-                                    //치수 1 삼각형
-                                    m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
-                                    //치수 2 삼각형
-                                    m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
-
-                                    if (fDimensionExtensionLine != 0)
+                                    if (fStartLine[0].X != 0 && fStartLine[1].X != 0)
                                     {
-                                        //치수 연장 선
+                                        //치수 선 1
+                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[0].X, fStartLine[0].Y);
+                                        //치수 선 2
+                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[1].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[1].X, fStartLine[1].Y);
+                                        //치수 선 1-2 잇는 선
                                         m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
-                                            fStartLine[1].X + fDimensionExtensionLine, fStartLine[1].Y + (fDimensionLineLength + fDimensionTriangle));
+                                            fStartLine[1].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle));
+                                        //치수 1 삼각형
+                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
+                                        //치수 2 삼각형
+                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
+
+                                        if (fDimensionExtensionLine != 0)
+                                        {
+                                            //치수 연장 선
+                                            m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
+                                                fStartLine[1].X + fDimensionExtensionLine, fStartLine[1].Y + (fDimensionLineLength + fDimensionTriangle));
+                                        }
                                     }
+
+                                    //치수 값
+                                    m_CamView[nCamID].DrawText(string.Format("X {0:F3}", DimensionResult[i].DistanceResult),
+                                          fTextPos.X + fDimensionExtensionLine,
+                                          fTextPos.Y,
+                                          nDimensionTextHeight,
+                                          DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+
+                                    //m_CamView[nCamID].DrawText(string.Format("X2 {0:F3}", DimensionResult[i].DistanceResult2),
+                                    //    fTextPos.X + fDimensionExtensionLine,
+                                    //    fTextPos.Y + nDimensionTextHeight + 10,
+                                    //    nDimensionTextHeight,
+                                    //    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
                                 }
-
-                                //치수 값
-                                m_CamView[nCamID].DrawText(string.Format("X1 {0:F3}", DimensionResult[i].DistanceResult),
-                                    fTextPos.X,
-                                    fTextPos.Y,
-                                    nDimensionTextHeight,
-                                    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
-
-                                if (gVis.Use4DirDimensionCalc)
-                                    m_CamView[nCamID].DrawText(string.Format("X2 {0:F3}", DimensionResult[i].DistanceResult2),
-                                    fTextPos.X,
-                                    fTextPos.Y + nDimensionTextHeight + 10,
-                                    nDimensionTextHeight,
-                                    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
-
                             }
                             else if (gVis.TeachInfo[nCamID].EdgeLine[i].EdgeDir == eEdgeLineDir.Top ||
                                 gVis.TeachInfo[nCamID].EdgeLine[i].EdgeDir == eEdgeLineDir.Bottom)
@@ -1644,41 +1654,43 @@ namespace Macro
                                 new PointF(fStartLine[0].X + (fDimensionLineLength + (fDimensionTriangle + fDimensionTriangle / 2)), fStartLine[1].Y + fPointOffset),
                                 new PointF(fStartLine[0].X + (fDimensionLineLength + (fDimensionTriangle / 2)), fStartLine[1].Y + fPointOffset)};
 
-                                if (fStartLine[0].Y != 0 && fStartLine[1].Y != 0)
+                                if (gVis.UseDisplayResult)
                                 {
-                                    //치수 선 1
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[0].Y, fStartLine[0].X, fStartLine[0].Y);
-                                    //치수 선 2
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[1].Y, fStartLine[1].X, fStartLine[1].Y);
-                                    //치수 선 1-2 잇는 선
-                                    m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
-                                        fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y);
-                                    //치수 1 삼각형
-                                    m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
-                                    //치수 2 삼각형
-                                    m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
-
-                                    if (fDimensionExtensionLine != 0)
+                                    if (fStartLine[0].Y != 0 && fStartLine[1].Y != 0)
                                     {
-                                        //치수 연장 선
+                                        //치수 선 1
+                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[0].Y, fStartLine[0].X, fStartLine[0].Y);
+                                        //치수 선 2
+                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[1].Y, fStartLine[1].X, fStartLine[1].Y);
+                                        //치수 선 1-2 잇는 선
                                         m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
-                                            fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y + fDimensionExtensionLine);
+                                            fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y);
+                                        //치수 1 삼각형
+                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
+                                        //치수 2 삼각형
+                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
+
+                                        if (fDimensionExtensionLine != 0)
+                                        {
+                                            //치수 연장 선
+                                            m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
+                                                fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y + fDimensionExtensionLine);
+                                        }
                                     }
+
+                                    //치수 값
+                                    m_CamView[nCamID].DrawText(string.Format("Y {0:F3}", DimensionResult[i].DistanceResult),
+                                        fTextPos.X,
+                                        fTextPos.Y + fDimensionExtensionLine,
+                                        nDimensionTextHeight,
+                                        DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+
+                                    //m_CamView[nCamID].DrawText(string.Format("Y2 {0:F3}", DimensionResult[i].DistanceResult2),
+                                    //    fTextPos.X,
+                                    //    fTextPos.Y + fDimensionExtensionLine + nDimensionTextHeight + 10,
+                                    //    nDimensionTextHeight,
+                                    //    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
                                 }
-
-                                //치수 값
-                                m_CamView[nCamID].DrawText(string.Format("Y1 {0:F3}", DimensionResult[i].DistanceResult),
-                                    fTextPos.X,
-                                    fTextPos.Y,
-                                    nDimensionTextHeight,
-                                    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
-
-                                if (gVis.Use4DirDimensionCalc)
-                                    m_CamView[nCamID].DrawText(string.Format("Y2 {0:F3}", DimensionResult[i].DistanceResult2),
-                                    fTextPos.X,
-                                    fTextPos.Y + nDimensionTextHeight + 10,
-                                    nDimensionTextHeight,
-                                    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
                             }
                         }
                         catch

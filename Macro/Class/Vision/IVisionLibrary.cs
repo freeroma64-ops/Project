@@ -111,7 +111,7 @@ namespace Macro
         /// </summary>
         public double[] Distance;  
         public double[] Angle;
-        /// <summary> 0 None  1 OK  2 Fail </summary>
+        /// <summary> 0 None  1 OK  2 X1,Y1 Fail  3 X2,Y2 Fail </summary>
         public int Result;
     }
     public struct stIDResult

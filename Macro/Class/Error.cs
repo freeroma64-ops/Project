@@ -61,9 +61,9 @@ namespace Macro
             }
             if (gMC.CurrMode == CurrModeID.ID_AUTO || gMC.CurrMode == CurrModeID.ID_TEST || gMC.CurrMode == CurrModeID.ID_ORIGIN)
             {
-                if (gUse.Door && gIO.I_DoorClose)
+                if (gUse.Door && !gIO.I_DoorClose)
                 {
-                    gErr.ErrorMessage(18);
+                    gErr.ErrorMessage(9);
                     return;
                 }
             }

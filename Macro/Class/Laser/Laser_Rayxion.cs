@@ -74,8 +74,8 @@ namespace Macro
                             LaserParam _Parameter = new LaserParam();
 
                             _Parameter.Power = Convert.ToDouble(sBuffer[0]);
-                            _Parameter.Speed = Convert.ToInt32(sBuffer[1]);
-                            _Parameter.Frequency = Convert.ToInt32(sBuffer[2]);
+                            _Parameter.Speed = Convert.ToDouble(sBuffer[1]);
+                            _Parameter.Frequency = Convert.ToDouble(sBuffer[2]);
 
                             m_Parameter = _Parameter;
                         }
