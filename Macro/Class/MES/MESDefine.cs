@@ -2,6 +2,7 @@
 {
     public enum eSF
     {
+        HEARTBIT,
         /// <summary>Abort Transaction                                     H ↔ E		√               </summary>
         S1F0,
         /// <summary>Are You There Request                                 H ↔ E		√               </summary>

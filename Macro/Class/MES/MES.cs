@@ -310,6 +310,13 @@ namespace Macro
 
                 string sSystemByte = sSortData.Substring(8, 4);
                 string sType = sSortData.Substring(12, 1);
+
+                if (sType == "0") //HEARTBIT
+                {
+                    AddSendData(eSF.HEARTBIT, sSystemByte);
+                    return;
+                }
+
                 sXML = sSortData.Substring(13, sSortData.Length - 13);
 
                 if (sXML == "") return;
@@ -619,6 +626,15 @@ namespace Macro
                 Stopwatch sw = new Stopwatch();
 
                 string sName = string.Empty;
+
+                if (SF == eSF.HEARTBIT)
+                {
+                    string sHeartbitData = Convert.ToChar(2) + "00000000" + sSystemByte + "0" + Convert.ToChar(3);
+
+                    sck_Server.SendData(sHeartbitData);
+                    gData.SaveMESLog(string.Format("[SEND] {0}", sHeartbitData));
+                    return true;
+                }
 
                 if (SF == eSF.S1F0 
                     || SF == eSF.S2F0 
