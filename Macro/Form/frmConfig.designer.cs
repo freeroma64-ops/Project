@@ -47,8 +47,11 @@
             this.txt_Delay_CamMove = new System.Windows.Forms.TextBox();
             this.lbl_19 = new System.Windows.Forms.Label();
             this.Grp_Option = new System.Windows.Forms.GroupBox();
+            this.label19 = new System.Windows.Forms.Label();
+            this.txt_LASSite = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
             this.txt_LASImageDir = new System.Windows.Forms.TextBox();
-            this.label46 = new System.Windows.Forms.Label();
+            this.lbl_10 = new System.Windows.Forms.Label();
             this.btn_OpenLASImageFolder = new System.Windows.Forms.Button();
             this.txt_Retry_MES = new System.Windows.Forms.TextBox();
             this.lbl_6 = new System.Windows.Forms.Label();
@@ -56,7 +59,6 @@
             this.lbl_11 = new System.Windows.Forms.Label();
             this.btn_OpenLASLogFolder = new System.Windows.Forms.Button();
             this.txt_LineID = new System.Windows.Forms.TextBox();
-            this.lbl_10 = new System.Windows.Forms.Label();
             this.txt_ProcessName = new System.Windows.Forms.TextBox();
             this.lbl_8 = new System.Windows.Forms.Label();
             this.txt_PCName = new System.Windows.Forms.TextBox();
@@ -69,6 +71,7 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
             this.chk_Use_PushBar = new System.Windows.Forms.CheckBox();
@@ -110,7 +113,7 @@
             this.lbl_0 = new System.Windows.Forms.Label();
             this.Grp_Tcp = new System.Windows.Forms.GroupBox();
             this.tab_Cam = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabPage_Cam_0 = new System.Windows.Forms.TabPage();
             this.txt_CamHeight_0 = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.txt_CamWidth_0 = new System.Windows.Forms.TextBox();
@@ -123,7 +126,7 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.tabPage_Cam_1 = new System.Windows.Forms.TabPage();
             this.txt_CamHeight_1 = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.txt_CamWidth_1 = new System.Windows.Forms.TextBox();
@@ -206,8 +209,8 @@
             this.panel1.SuspendLayout();
             this.Grp_Tcp.SuspendLayout();
             this.tab_Cam.SuspendLayout();
-            this.tabPage1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
+            this.tabPage_Cam_0.SuspendLayout();
+            this.tabPage_Cam_1.SuspendLayout();
             this.tab_RS232.SuspendLayout();
             this.tabPage_RS232_0.SuspendLayout();
             this.tabPage_RS232_1.SuspendLayout();
@@ -251,17 +254,17 @@
             // 
             this.lbl_21.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_21.ForeColor = System.Drawing.Color.White;
-            this.lbl_21.Location = new System.Drawing.Point(221, 105);
+            this.lbl_21.Location = new System.Drawing.Point(163, 166);
             this.lbl_21.Name = "lbl_21";
-            this.lbl_21.Size = new System.Drawing.Size(167, 20);
+            this.lbl_21.Size = new System.Drawing.Size(224, 20);
             this.lbl_21.TabIndex = 385;
-            this.lbl_21.Text = "도어인터락 자동 설정 (분)";
+            this.lbl_21.Text = "자동 도어 인터락 설정 (분)";
             this.lbl_21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Delay_AutoEnableDoor
             // 
             this.txt_Delay_AutoEnableDoor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(388, 105);
+            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(388, 166);
             this.txt_Delay_AutoEnableDoor.Name = "txt_Delay_AutoEnableDoor";
             this.txt_Delay_AutoEnableDoor.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoEnableDoor.TabIndex = 384;
@@ -356,17 +359,17 @@
             // 
             this.lbl_22.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_22.ForeColor = System.Drawing.Color.White;
-            this.lbl_22.Location = new System.Drawing.Point(234, 135);
+            this.lbl_22.Location = new System.Drawing.Point(163, 140);
             this.lbl_22.Name = "lbl_22";
-            this.lbl_22.Size = new System.Drawing.Size(153, 20);
+            this.lbl_22.Size = new System.Drawing.Size(224, 20);
             this.lbl_22.TabIndex = 354;
-            this.lbl_22.Text = "자동 레벨 다운 시간 (분)";
+            this.lbl_22.Text = "자동 작업 레벨 다운 시간 (분)";
             this.lbl_22.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Delay_AutoLvlDown
             // 
             this.txt_Delay_AutoLvlDown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(388, 133);
+            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(388, 138);
             this.txt_Delay_AutoLvlDown.Name = "txt_Delay_AutoLvlDown";
             this.txt_Delay_AutoLvlDown.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoLvlDown.TabIndex = 353;
@@ -410,8 +413,11 @@
             // 
             // Grp_Option
             // 
+            this.Grp_Option.Controls.Add(this.label19);
+            this.Grp_Option.Controls.Add(this.txt_LASSite);
+            this.Grp_Option.Controls.Add(this.label12);
             this.Grp_Option.Controls.Add(this.txt_LASImageDir);
-            this.Grp_Option.Controls.Add(this.label46);
+            this.Grp_Option.Controls.Add(this.lbl_10);
             this.Grp_Option.Controls.Add(this.btn_OpenLASImageFolder);
             this.Grp_Option.Controls.Add(this.txt_Retry_MES);
             this.Grp_Option.Controls.Add(this.lbl_6);
@@ -419,7 +425,6 @@
             this.Grp_Option.Controls.Add(this.lbl_11);
             this.Grp_Option.Controls.Add(this.btn_OpenLASLogFolder);
             this.Grp_Option.Controls.Add(this.txt_LineID);
-            this.Grp_Option.Controls.Add(this.lbl_10);
             this.Grp_Option.Controls.Add(this.txt_ProcessName);
             this.Grp_Option.Controls.Add(this.lbl_8);
             this.Grp_Option.Controls.Add(this.txt_PCName);
@@ -439,35 +444,69 @@
             this.Grp_Option.TabIndex = 9;
             this.Grp_Option.TabStop = false;
             // 
+            // label19
+            // 
+            this.label19.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.ForeColor = System.Drawing.Color.White;
+            this.label19.Location = new System.Drawing.Point(183, 190);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(69, 23);
+            this.label19.TabIndex = 1924;
+            this.label19.Text = "Line ID";
+            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_LASSite
+            // 
+            this.txt_LASSite.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_LASSite.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txt_LASSite.Location = new System.Drawing.Point(258, 216);
+            this.txt_LASSite.Name = "txt_LASSite";
+            this.txt_LASSite.Size = new System.Drawing.Size(207, 25);
+            this.txt_LASSite.TabIndex = 1923;
+            this.txt_LASSite.Text = "0";
+            this.txt_LASSite.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label12
+            // 
+            this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.ForeColor = System.Drawing.Color.White;
+            this.label12.Location = new System.Drawing.Point(214, 216);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(38, 23);
+            this.label12.TabIndex = 1922;
+            this.label12.Text = "Site";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // txt_LASImageDir
             // 
             this.txt_LASImageDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASImageDir.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_LASImageDir.Location = new System.Drawing.Point(171, 248);
+            this.txt_LASImageDir.Location = new System.Drawing.Point(170, 277);
             this.txt_LASImageDir.Name = "txt_LASImageDir";
             this.txt_LASImageDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASImageDir.TabIndex = 1921;
             this.txt_LASImageDir.Text = "D:\\EVMS\\TP\\LOG";
             this.txt_LASImageDir.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label46
+            // lbl_10
             // 
-            this.label46.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label46.ForeColor = System.Drawing.Color.White;
-            this.label46.Location = new System.Drawing.Point(67, 250);
-            this.label46.Name = "label46";
-            this.label46.Size = new System.Drawing.Size(104, 21);
-            this.label46.TabIndex = 1920;
-            this.label46.Text = "LAS 이미지 폴더";
-            this.label46.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_10.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_10.ForeColor = System.Drawing.Color.White;
+            this.lbl_10.Location = new System.Drawing.Point(19, 279);
+            this.lbl_10.Name = "lbl_10";
+            this.lbl_10.Size = new System.Drawing.Size(148, 21);
+            this.lbl_10.TabIndex = 1920;
+            this.lbl_10.Text = "LAS 이미지 폴더";
+            this.lbl_10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // btn_OpenLASImageFolder
             // 
             this.btn_OpenLASImageFolder.BackColor = System.Drawing.Color.Gray;
             this.btn_OpenLASImageFolder.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_OpenLASImageFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_OpenLASImageFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASImageFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(390, 248);
+            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(390, 277);
             this.btn_OpenLASImageFolder.Name = "btn_OpenLASImageFolder";
             this.btn_OpenLASImageFolder.Size = new System.Drawing.Size(75, 25);
             this.btn_OpenLASImageFolder.TabIndex = 1919;
@@ -501,7 +540,7 @@
             // 
             this.txt_LASLogDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASLogDir.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LASLogDir.Location = new System.Drawing.Point(170, 219);
+            this.txt_LASLogDir.Location = new System.Drawing.Point(170, 248);
             this.txt_LASLogDir.Name = "txt_LASLogDir";
             this.txt_LASLogDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASLogDir.TabIndex = 1912;
@@ -512,9 +551,9 @@
             // 
             this.lbl_11.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_11.ForeColor = System.Drawing.Color.White;
-            this.lbl_11.Location = new System.Drawing.Point(19, 221);
+            this.lbl_11.Location = new System.Drawing.Point(19, 250);
             this.lbl_11.Name = "lbl_11";
-            this.lbl_11.Size = new System.Drawing.Size(145, 21);
+            this.lbl_11.Size = new System.Drawing.Size(148, 21);
             this.lbl_11.TabIndex = 1911;
             this.lbl_11.Text = "LAS 로그 저장 폴더";
             this.lbl_11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -526,11 +565,11 @@
             this.btn_OpenLASLogFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_OpenLASLogFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASLogFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(390, 218);
+            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(390, 247);
             this.btn_OpenLASLogFolder.Name = "btn_OpenLASLogFolder";
             this.btn_OpenLASLogFolder.Size = new System.Drawing.Size(75, 27);
             this.btn_OpenLASLogFolder.TabIndex = 1910;
-            this.btn_OpenLASLogFolder.Text = "폴더";
+            this.btn_OpenLASLogFolder.Text = "폴더 지정";
             this.btn_OpenLASLogFolder.UseVisualStyleBackColor = false;
             this.btn_OpenLASLogFolder.Click += new System.EventHandler(this.btn_OpenLASLogFolder_Click);
             // 
@@ -538,23 +577,12 @@
             // 
             this.txt_LineID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LineID.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LineID.Location = new System.Drawing.Point(355, 188);
+            this.txt_LineID.Location = new System.Drawing.Point(258, 188);
             this.txt_LineID.Name = "txt_LineID";
-            this.txt_LineID.Size = new System.Drawing.Size(110, 25);
+            this.txt_LineID.Size = new System.Drawing.Size(207, 25);
             this.txt_LineID.TabIndex = 1769;
             this.txt_LineID.Text = "0";
             this.txt_LineID.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // lbl_10
-            // 
-            this.lbl_10.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_10.ForeColor = System.Drawing.Color.White;
-            this.lbl_10.Location = new System.Drawing.Point(280, 188);
-            this.lbl_10.Name = "lbl_10";
-            this.lbl_10.Size = new System.Drawing.Size(69, 23);
-            this.lbl_10.TabIndex = 1768;
-            this.lbl_10.Text = "Line ID";
-            this.lbl_10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_ProcessName
             // 
@@ -679,11 +707,13 @@
             this.lbl_9.Name = "lbl_9";
             this.lbl_9.Size = new System.Drawing.Size(67, 23);
             this.lbl_9.TabIndex = 1764;
-            this.lbl_9.Text = "PC Name";
+            this.lbl_9.Text = "PC 명";
             this.lbl_9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
+            this.Grp_Process.Controls.Add(this.chk_Use_LASDoorLog);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
             this.Grp_Process.Controls.Add(this.chk_Use_PushBar);
@@ -728,6 +758,20 @@
             this.Grp_Process.Size = new System.Drawing.Size(450, 534);
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
+            // 
+            // chk_Use_LASDoorLog
+            // 
+            this.chk_Use_LASDoorLog.AutoSize = true;
+            this.chk_Use_LASDoorLog.Checked = true;
+            this.chk_Use_LASDoorLog.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_LASDoorLog.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_LASDoorLog.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_LASDoorLog.Location = new System.Drawing.Point(230, 110);
+            this.chk_Use_LASDoorLog.Name = "chk_Use_LASDoorLog";
+            this.chk_Use_LASDoorLog.Size = new System.Drawing.Size(212, 21);
+            this.chk_Use_LASDoorLog.TabIndex = 1814;
+            this.chk_Use_LASDoorLog.Text = "LAS 도어 인터락 로그 저장 사용";
+            this.chk_Use_LASDoorLog.UseVisualStyleBackColor = true;
             // 
             // chk_Use_SensorPushBarBType
             // 
@@ -1173,7 +1217,7 @@
             this.chk_Use_DryRun.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_DryRun.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_DryRun.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_DryRun.Location = new System.Drawing.Point(230, 269);
+            this.chk_Use_DryRun.Location = new System.Drawing.Point(230, 326);
             this.chk_Use_DryRun.Name = "chk_Use_DryRun";
             this.chk_Use_DryRun.Size = new System.Drawing.Size(143, 21);
             this.chk_Use_DryRun.TabIndex = 435;
@@ -1187,7 +1231,7 @@
             this.chk_Use_Door.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_Door.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_Door.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Door.Location = new System.Drawing.Point(230, 137);
+            this.chk_Use_Door.Location = new System.Drawing.Point(230, 164);
             this.chk_Use_Door.Name = "chk_Use_Door";
             this.chk_Use_Door.Size = new System.Drawing.Size(126, 21);
             this.chk_Use_Door.TabIndex = 419;
@@ -1238,8 +1282,8 @@
             // 
             // tab_Cam
             // 
-            this.tab_Cam.Controls.Add(this.tabPage1);
-            this.tab_Cam.Controls.Add(this.tabPage2);
+            this.tab_Cam.Controls.Add(this.tabPage_Cam_0);
+            this.tab_Cam.Controls.Add(this.tabPage_Cam_1);
             this.tab_Cam.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
             this.tab_Cam.ItemSize = new System.Drawing.Size(120, 25);
             this.tab_Cam.Location = new System.Drawing.Point(8, 187);
@@ -1248,28 +1292,28 @@
             this.tab_Cam.Size = new System.Drawing.Size(324, 155);
             this.tab_Cam.TabIndex = 400;
             // 
-            // tabPage1
+            // tabPage_Cam_0
             // 
-            this.tabPage1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.tabPage1.Controls.Add(this.txt_CamHeight_0);
-            this.tabPage1.Controls.Add(this.label8);
-            this.tabPage1.Controls.Add(this.txt_CamWidth_0);
-            this.tabPage1.Controls.Add(this.label7);
-            this.tabPage1.Controls.Add(this.btn_CamClose_0);
-            this.tabPage1.Controls.Add(this.btn_CamOpen_0);
-            this.tabPage1.Controls.Add(this.txt_CamResY_0);
-            this.tabPage1.Controls.Add(this.txt_CamSerial_0);
-            this.tabPage1.Controls.Add(this.txt_CamResX_0);
-            this.tabPage1.Controls.Add(this.label13);
-            this.tabPage1.Controls.Add(this.label14);
-            this.tabPage1.Controls.Add(this.label15);
-            this.tabPage1.ForeColor = System.Drawing.Color.Black;
-            this.tabPage1.Location = new System.Drawing.Point(4, 29);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(316, 122);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "CAM MARKING";
+            this.tabPage_Cam_0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage_Cam_0.Controls.Add(this.txt_CamHeight_0);
+            this.tabPage_Cam_0.Controls.Add(this.label8);
+            this.tabPage_Cam_0.Controls.Add(this.txt_CamWidth_0);
+            this.tabPage_Cam_0.Controls.Add(this.label7);
+            this.tabPage_Cam_0.Controls.Add(this.btn_CamClose_0);
+            this.tabPage_Cam_0.Controls.Add(this.btn_CamOpen_0);
+            this.tabPage_Cam_0.Controls.Add(this.txt_CamResY_0);
+            this.tabPage_Cam_0.Controls.Add(this.txt_CamSerial_0);
+            this.tabPage_Cam_0.Controls.Add(this.txt_CamResX_0);
+            this.tabPage_Cam_0.Controls.Add(this.label13);
+            this.tabPage_Cam_0.Controls.Add(this.label14);
+            this.tabPage_Cam_0.Controls.Add(this.label15);
+            this.tabPage_Cam_0.ForeColor = System.Drawing.Color.Black;
+            this.tabPage_Cam_0.Location = new System.Drawing.Point(4, 29);
+            this.tabPage_Cam_0.Name = "tabPage_Cam_0";
+            this.tabPage_Cam_0.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage_Cam_0.Size = new System.Drawing.Size(316, 122);
+            this.tabPage_Cam_0.TabIndex = 0;
+            this.tabPage_Cam_0.Text = "CAM MARKING";
             // 
             // txt_CamHeight_0
             // 
@@ -1409,26 +1453,26 @@
             this.label15.Text = "Resolution X";
             this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // tabPage2
+            // tabPage_Cam_1
             // 
-            this.tabPage2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.tabPage2.Controls.Add(this.txt_CamHeight_1);
-            this.tabPage2.Controls.Add(this.label10);
-            this.tabPage2.Controls.Add(this.txt_CamWidth_1);
-            this.tabPage2.Controls.Add(this.label11);
-            this.tabPage2.Controls.Add(this.btn_CamClose_1);
-            this.tabPage2.Controls.Add(this.btn_CamOpen_1);
-            this.tabPage2.Controls.Add(this.txt_CamResY_1);
-            this.tabPage2.Controls.Add(this.txt_CamSerial_1);
-            this.tabPage2.Controls.Add(this.txt_CamResX_1);
-            this.tabPage2.Controls.Add(this.label16);
-            this.tabPage2.Controls.Add(this.label17);
-            this.tabPage2.Controls.Add(this.label18);
-            this.tabPage2.Location = new System.Drawing.Point(4, 29);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Size = new System.Drawing.Size(316, 122);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "CAM TOP";
+            this.tabPage_Cam_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage_Cam_1.Controls.Add(this.txt_CamHeight_1);
+            this.tabPage_Cam_1.Controls.Add(this.label10);
+            this.tabPage_Cam_1.Controls.Add(this.txt_CamWidth_1);
+            this.tabPage_Cam_1.Controls.Add(this.label11);
+            this.tabPage_Cam_1.Controls.Add(this.btn_CamClose_1);
+            this.tabPage_Cam_1.Controls.Add(this.btn_CamOpen_1);
+            this.tabPage_Cam_1.Controls.Add(this.txt_CamResY_1);
+            this.tabPage_Cam_1.Controls.Add(this.txt_CamSerial_1);
+            this.tabPage_Cam_1.Controls.Add(this.txt_CamResX_1);
+            this.tabPage_Cam_1.Controls.Add(this.label16);
+            this.tabPage_Cam_1.Controls.Add(this.label17);
+            this.tabPage_Cam_1.Controls.Add(this.label18);
+            this.tabPage_Cam_1.Location = new System.Drawing.Point(4, 29);
+            this.tabPage_Cam_1.Name = "tabPage_Cam_1";
+            this.tabPage_Cam_1.Size = new System.Drawing.Size(316, 122);
+            this.tabPage_Cam_1.TabIndex = 1;
+            this.tabPage_Cam_1.Text = "CAM TOP";
             // 
             // txt_CamHeight_1
             // 
@@ -1584,7 +1628,6 @@
             // tabPage_RS232_0
             // 
             this.tabPage_RS232_0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.tabPage_RS232_0.Controls.Add(this.chk_Use_NewLightController);
             this.tabPage_RS232_0.Controls.Add(this.txt_SerialBaudrate_0);
             this.tabPage_RS232_0.Controls.Add(this.label34);
             this.tabPage_RS232_0.Controls.Add(this.btn_RS232PortClose_0);
@@ -1604,7 +1647,7 @@
             this.chk_Use_NewLightController.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_NewLightController.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_NewLightController.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NewLightController.Location = new System.Drawing.Point(8, 69);
+            this.chk_Use_NewLightController.Location = new System.Drawing.Point(230, 353);
             this.chk_Use_NewLightController.Name = "chk_Use_NewLightController";
             this.chk_Use_NewLightController.Size = new System.Drawing.Size(140, 21);
             this.chk_Use_NewLightController.TabIndex = 443;
@@ -2455,10 +2498,10 @@
             this.panel1.PerformLayout();
             this.Grp_Tcp.ResumeLayout(false);
             this.tab_Cam.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage1.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
+            this.tabPage_Cam_0.ResumeLayout(false);
+            this.tabPage_Cam_0.PerformLayout();
+            this.tabPage_Cam_1.ResumeLayout(false);
+            this.tabPage_Cam_1.PerformLayout();
             this.tab_RS232.ResumeLayout(false);
             this.tabPage_RS232_0.ResumeLayout(false);
             this.tabPage_RS232_0.PerformLayout();
@@ -2528,7 +2571,7 @@
         internal System.Windows.Forms.TextBox txt_Delay_MES;
         internal System.Windows.Forms.Label lbl_16;
         private System.Windows.Forms.TabControl tab_Cam;
-        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabPage_Cam_0;
         public System.Windows.Forms.Button btn_CamClose_0;
         public System.Windows.Forms.Button btn_CamOpen_0;
         public System.Windows.Forms.TextBox txt_CamResY_0;
@@ -2537,7 +2580,7 @@
         public System.Windows.Forms.Label label13;
         public System.Windows.Forms.Label label14;
         public System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabPage tabPage_Cam_1;
         public System.Windows.Forms.Button btn_CamClose_1;
         public System.Windows.Forms.Button btn_CamOpen_1;
         public System.Windows.Forms.TextBox txt_CamResY_1;
@@ -2584,7 +2627,6 @@
         internal System.Windows.Forms.Label label3;
         internal System.Windows.Forms.ComboBox cob_Language;
         internal System.Windows.Forms.TextBox txt_LineID;
-        internal System.Windows.Forms.Label lbl_10;
         internal System.Windows.Forms.TextBox txt_ProcessName;
         internal System.Windows.Forms.Label lbl_8;
         internal System.Windows.Forms.TextBox txt_PCName;
@@ -2632,7 +2674,7 @@
         internal System.Windows.Forms.TextBox txt_Delay_AutoEnableDoor;
         internal System.Windows.Forms.CheckBox chk_Use_LASLog;
         internal System.Windows.Forms.TextBox txt_LASImageDir;
-        internal System.Windows.Forms.Label label46;
+        internal System.Windows.Forms.Label lbl_10;
         public System.Windows.Forms.Button btn_OpenLASImageFolder;
         private System.Windows.Forms.TabPage tabPage_RS232_1;
         public System.Windows.Forms.TextBox txt_SerialBaudrate_1;
@@ -2652,5 +2694,9 @@
         public System.Windows.Forms.Label label11;
         internal System.Windows.Forms.CheckBox chk_Use_SensorPushBarBType;
         internal System.Windows.Forms.CheckBox chk_Use_SensorShuttleTray;
+        internal System.Windows.Forms.TextBox txt_LASSite;
+        internal System.Windows.Forms.Label label12;
+        internal System.Windows.Forms.CheckBox chk_Use_LASDoorLog;
+        internal System.Windows.Forms.Label label19;
     }
 }

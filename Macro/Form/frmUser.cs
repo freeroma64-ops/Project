@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Windows.Forms;
-using System.Runtime.InteropServices;
-using System.Text;
 using System.Drawing;
-using System.IO;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -31,6 +28,24 @@ namespace Macro
                 this.Top = gMC.AppHeight / 2 - (this.Height / 2);
             }
 
+            if (gMC.Language == eLanguage.English)
+            {
+                lbl_1.Text = "Set Level";
+                lbl_2.Text = "Config";
+                lbl_3.Text = "Teaching";
+                lbl_5.Text = "Model";
+                lbl_6.Text = "History";
+                lbl_7.Text = "Exit";
+
+                btn_Operator.Text = "OPERATOR";
+                btn_Engineer.Text = "ENGINEER";
+                btn_LvlSet.Text = "LEVEL";
+                btn_passwordchange.Text = "PASSWORD";
+                btn_Save.Text = "SAVE";
+                btn_Enter.Text = "LOG-IN";
+                btn_Return.Text = "RETURN";
+            }
+
             txt_OPID.Text = gMC.OPID;
             pan_LevelSet.Visible = false;
             pan_User.Visible = true;
@@ -40,8 +55,6 @@ namespace Macro
             pan_LevelSelect.BringToFront();
             txt_password.Visible = false;
 
-            btn_LvlSet.Visible = gMC.WorkLevel > 0;
-            btn_passwordchange.Visible = gMC.WorkLevel > 0;
             btn_Operator.BackColor = Color.GreenYellow;
             btn_Engineer.BackColor = Color.White;
 
@@ -113,11 +126,11 @@ namespace Macro
             {
 
             }
-            
+
         }
 
         private void btn_Return_Click(object sender, EventArgs e)
-        { 
+        {
             if (pan_User.Visible)
             {
                 this.Close();
@@ -130,7 +143,7 @@ namespace Macro
                 pan_User.Visible = true;
                 pan_LevelSet.Visible = false;
                 btn_LvlSet.Visible = gMC.WorkLevel >= gLvl.UserLvl ? true : false;
-                
+
                 LevelChange(gMC.WorkLevel);
             }
         }
@@ -141,38 +154,38 @@ namespace Macro
             pan_LevelSet.Visible = true;
             btn_Save.Visible = true;
             Com_LevelSet.Items.Clear();
-            Com_LevelSet.Items.Add("작업자");
-            Com_LevelSet.Items.Add("엔지니어");
+            Com_LevelSet.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_LevelSet.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_LevelSet.SelectedIndex = gLvl.UserLvl;
             Com_Main_History.Items.Clear();
-            Com_Main_History.Items.Add("작업자");
-            Com_Main_History.Items.Add("엔지니어");
+            Com_Main_History.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_History.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_History.SelectedIndex = gLvl.MainHistory;
             Com_Main_Setup.Items.Clear();
-            Com_Main_Setup.Items.Add("작업자");
-            Com_Main_Setup.Items.Add("엔지니어");
+            Com_Main_Setup.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_Setup.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_Setup.SelectedIndex = gLvl.MainSetUp;
             Com_Main_Teach.Items.Clear();
-            Com_Main_Teach.Items.Add("작업자");
-            Com_Main_Teach.Items.Add("엔지니어");
+            Com_Main_Teach.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_Teach.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_Teach.SelectedIndex = gLvl.MainTeach;
             Com_Main_IO.Items.Clear();
-            Com_Main_IO.Items.Add("작업자");
-            Com_Main_IO.Items.Add("엔지니어");
+            Com_Main_IO.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_IO.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_IO.SelectedIndex = gLvl.MainIO;
             Com_Main_Job.Items.Clear();
-            Com_Main_Job.Items.Add("작업자");
-            Com_Main_Job.Items.Add("엔지니어");
+            Com_Main_Job.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_Job.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_Job.SelectedIndex = gLvl.MainJob;
             Com_Main_Exit.Items.Clear();
-            Com_Main_Exit.Items.Add("작업자");
-            Com_Main_Exit.Items.Add("엔지니어");
+            Com_Main_Exit.Items.Add(gMC.Language == eLanguage.Korean ? "작업자" : "Operator");
+            Com_Main_Exit.Items.Add(gMC.Language == eLanguage.Korean ? "엔지니어" : "Engineer");
 
             Com_Main_Exit.SelectedIndex = gLvl.MainExit;
         }
@@ -190,18 +203,25 @@ namespace Macro
                             {
                                 txt_password.UseSystemPasswordChar = false;
 
+                                if (gMC.Language == eLanguage.Korean)
                                     txt_password.Text = "패스워드 불일치";
+                                else
+                                    txt_password.Text = "Mismatch password";
                                 return;
                             }
                             gMC.EngineerPassword = txt_password.Text;
                             break;
                     }
-                    
+
                     pan_LevelSelect.Visible = true;
                     txt_Current.Visible = false;
                     txt_password.Text = "";
 
+                    if (gMC.Language == eLanguage.Korean)
                         btn_Enter.Text = "로그인";
+                    else
+                        btn_Enter.Text = "LOG-IN";
+
                     gData.SaveConfigData();
                 }
                 else
@@ -230,8 +250,10 @@ namespace Macro
                             else
                             {
                                 txt_password.UseSystemPasswordChar = false;
-          
+                                if (gMC.Language == eLanguage.Korean)
                                     txt_password.Text = "패스워드 불일치";
+                                else
+                                    txt_password.Text = "Mismatch password";
                             }
                             break;
                     }
@@ -255,12 +277,18 @@ namespace Macro
             pan_LevelSelect.Visible = false;
             txt_Current.UseSystemPasswordChar = false;
 
-
-            
+            if (gMC.Language == eLanguage.Korean)
+            {
                 txt_Current.Text = "현재 패스워드";
                 txt_password.Text = "새로운 패스워드";
                 btn_Enter.Text = "변경";
-
+            }
+            else
+            {
+                txt_Current.Text = "Current Password";
+                txt_password.Text = "New Password";
+                btn_Enter.Text = "Change";
+            }
         }
 
         private void txt_password_KeyDown(object sender, KeyEventArgs e)
@@ -361,7 +389,6 @@ namespace Macro
         private void frmUser_FormClosed(object sender, FormClosedEventArgs e)
         {
             gFrm.Main.KeyPreview = true;
-            gFrm.User = null;
         }
 
         private void btn_Operator_Click(object sender, EventArgs e)

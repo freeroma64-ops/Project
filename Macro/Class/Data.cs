@@ -11,6 +11,8 @@ using System.Xml.Serialization;
 using System.Threading.Tasks;
 using static System.Windows.Forms.AxHost;
 using System.Data.SqlClient;
+using System.Reflection;
+using System.Xml.Linq;
 
 namespace Macro
 {
@@ -830,6 +832,10 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("System Params", "Operator ID", "NONE", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gMC.OPID = sLoadStr.Substring(0, nLen);
+
+                nLen = GetPrivateProfileString("System Params", "Language", "0", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gMC.Language = (eLanguage)Convert.ToInt32(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    Password
                 // ************************************************************************************************************************
@@ -910,6 +916,9 @@ namespace Macro
                 
                 nLen = GetPrivateProfileString("Use Params", "Use LAS Log", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.LASLog = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use LAS Door Log", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.LASDoorLog = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use PushBar", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.PushBar = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -992,8 +1001,11 @@ namespace Macro
                 nLen = GetPrivateProfileString("Option Params", "PCName", "PCName", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSet.PCName = sLoadStr.Substring(0, nLen);
 
-                nLen = GetPrivateProfileString("Option Params", "LineID", "1", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gSet.LineID = Convert.ToInt32(sLoadStr.Substring(0, nLen));
+                nLen = GetPrivateProfileString("Option Params", "Line ID", "Campus 1 FOL", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gSet.LineID = sLoadStr.Substring(0, nLen);
+
+                nLen = GetPrivateProfileString("Option Params", "LASSite", "Gumi Campus 1 Area", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gSet.LASSite = sLoadStr.Substring(0, nLen);
 
                 nLen = GetPrivateProfileString("Option Params", "LAS Image Folder", @"D:\EVMS\TP\LOGT", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDir.LASImage = sLoadStr.Substring(0, nLen);
@@ -1056,6 +1068,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gMC.OPID);
                 WritePrivateProfileString("System Params", "Operator ID", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(Convert.ToInt32(gMC.Language));
+                WritePrivateProfileString("System Params", "Language", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    Password
@@ -1138,6 +1153,9 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.LASLog);
                 WritePrivateProfileString("Use Params", "Use LAS Log", sParamsString, gDir.Setting + "\\System.cfg");
 
+                sParamsString = Convert.ToString(gUse.LASDoorLog);
+                WritePrivateProfileString("Use Params", "Use LAS Door Log", sParamsString, gDir.Setting + "\\System.cfg");
+
                 sParamsString = Convert.ToString(gUse.PushBar);
                 WritePrivateProfileString("Use Params", "Use PushBar", sParamsString, gDir.Setting + "\\System.cfg");
 
@@ -1218,7 +1236,10 @@ namespace Macro
                 WritePrivateProfileString("Option Params", "PCName", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gSet.LineID);
-                WritePrivateProfileString("Option Params", "LineID", sParamsString, gDir.Setting + "\\System.cfg");
+                WritePrivateProfileString("Option Params", "Line ID", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gSet.LASSite);
+                WritePrivateProfileString("Option Params", "LASSite", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gDir.LASLOG);
                 WritePrivateProfileString("Option Params", "LAS Log Folder", sParamsString, gDir.Setting + "\\System.cfg");
@@ -1816,7 +1837,7 @@ namespace Macro
                 CompletedLotSaveInfo CompletedLotSave = new CompletedLotSaveInfo();
 
                 CompletedLotSave.CompletedLot = gMC.CompletedLot;
-
+                
                 writer.Serialize(file, CompletedLotSave);
                 file.Close();
 
@@ -1837,7 +1858,7 @@ namespace Macro
                 OleDbDataReader mydata;
                 OleDbCommand adoError;
 
-                string sql = ("SELECT * FROM IO_Input" + " ORDER BY ID");
+                string sql = gMC.Language == eLanguage.Korean ? ("SELECT * FROM IO_Input ORDER BY ID") : ("SELECT * FROM IO_Input_Eng ORDER BY ID");
 
                 adoError = new OleDbCommand(sql);
                 adoError.Connection = gMC.adoConn;
@@ -1853,7 +1874,7 @@ namespace Macro
                     nReadCnt++;
                 }
 
-                sql = ("SELECT * FROM IO_Output" + " ORDER BY ID");
+                sql = gMC.Language == eLanguage.Korean ? ("SELECT * FROM IO_Output ORDER BY ID") : ("SELECT * FROM IO_Output_Eng ORDER BY ID");
 
                 adoError = new OleDbCommand(sql);
                 adoError.Connection = gMC.adoConn;
@@ -2256,6 +2277,95 @@ namespace Macro
             }
         }
 
+        /// <summary>
+        /// 도어 인터락 LAS 로그
+        /// </summary>
+        /// <param name="nMode">0 = 1시간 주기 로그, 1 = 도어락 설정 로그, 2 = 도어락 해제 로그 </param>
+        /// <returns></returns>
+        public static bool SaveLASDoorLOG(int nMode = 0)
+        {
+            StreamWriter swFile;
+
+            try
+            {
+                if (!gUse.LASDoorLog) return false;
+                if (!Directory.Exists(gDir.LASLOG)) Directory.CreateDirectory(gDir.LASLOG);
+
+                string sWriteData = "";
+                string strSaveDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+                string sFilePath = gDir.LASLOG;
+                sFilePath = sFilePath + "\\" + string.Format("GSY827ADOOR1_{0}_InterlockResult", DateTime.Now.ToString("yyyyMMddHH")) + ".csv";
+
+                if (File.Exists(sFilePath))
+                    swFile = File.AppendText(sFilePath);
+                else
+                {
+                    swFile = File.CreateText(sFilePath);
+
+                    sWriteData = "time,station,lotNum,barcode,SWversion,State,site,Line,Machine,operator,result,Interlock,Interlock off Time,Interlock Coverage,Door I/L 1";
+                    swFile.WriteLine(sWriteData);
+                }
+
+                string sLotID = string.IsNullOrEmpty(gMC.Lot.LotID) ? string.Empty : gMC.Lot.LotID;
+                string sInterlock = gUse.Door ? "OK" : "NG";
+                string sResultCode = "";
+                string sInterlockOffTime = "";
+                string sInterlockCoverage = "";
+                string sDoorOpenClose = gIO.I_DoorClose ? "Close" : "Open";
+
+                switch (nMode)
+                {
+                    case 0: //주기
+                        TimeSpan timeSpan = new TimeSpan();
+
+                        timeSpan = gMC.LASDoorOpenTime.Elapsed;
+
+                        sResultCode = "A1";
+                        sInterlockOffTime = string.Format("{0:F2}", timeSpan.TotalMinutes);
+
+                        float fInterlockCoverage = (3600.0f - (float)timeSpan.TotalSeconds) / 3600.0f * 100.0f;
+
+                        if (fInterlockCoverage > 100) fInterlockCoverage = 100;
+                        if (fInterlockCoverage < 0) fInterlockCoverage = 0;
+
+                        sInterlockCoverage = string.Format("{0:F2}", fInterlockCoverage);
+                        break;
+
+                    case 1: //설정
+                        sResultCode = "A2";
+                        break;
+                    case 2: //해제
+                        sResultCode = "F";
+                        break;
+                }
+
+                sWriteData =
+                    strSaveDate + "," //Time
+                    + gSet.LASStation + "," //Station
+                    + sLotID + ","//lotNum
+                    + "," //barcode
+                    + gMC.Version.ToString() + ","//SWversion
+                    + "MP,"//State
+                    + gSet.LASSite + "," //site
+                    + gSet.LineID + "," //Line
+                    + gMC.EQPName + "," //Machine
+                    + gMC.OPID + "," //operator
+                    + sResultCode + "," //Result
+                    + sInterlock + "," //Interlock
+                    + sInterlockOffTime + ","//Interlock off Time
+                    + sInterlockCoverage + ","//Interlock Coverage
+                    + sDoorOpenClose;//Door I/L 1
+
+                swFile.WriteLine(sWriteData);
+                swFile.Close();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
         public static void MoveLASFile(LotInfo Lot)
         {
             string targetDir = string.Empty;
@@ -2330,6 +2440,8 @@ namespace Macro
             try
             {
                 Directory.Delete(gDir.Setting + "\\TRAY\\", true);
+
+                gVis.UnitView = new Bitmap[200];
             }
             catch
             {

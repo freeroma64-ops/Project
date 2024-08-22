@@ -3,6 +3,7 @@ using System.Data.OleDb;
 using System.Runtime.InteropServices;
 using System.Drawing;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace Macro
 {
@@ -299,9 +300,9 @@ namespace Macro
         public static OleDbConnection adoConn = new OleDbConnection();
         public static LaserControl Laser;
         public static HandBarcode HandBarcode;
-        public static bool UseManualInputData;
-        public static string ManualInputData;
+        public static bool UseUnitBitmap;
         public static DateTime LastLotCompleteTime;
+        public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
     }
@@ -540,6 +541,8 @@ namespace Macro
         public static bool UseDisplayResult;
         public static eOriginDir OriginDir;
 
+        public static Bitmap[] UnitView = new Bitmap[200];
+
         public static double Get2PAngle(XY xyMarkResult1, XY xyMarkResult2, XY xyOriginPos1, XY xyOriginPos2)
         {
             double dDefaultAngle = Math.Atan((xyOriginPos2.Y - xyOriginPos1.Y) / (xyOriginPos2.X - xyOriginPos1.X)) * RtoD;
@@ -729,6 +732,7 @@ namespace Macro
         public static bool DryRun;
         public static bool LASImage;
         public static bool LASLog;
+        public static bool LASDoorLog;
         public static bool PushBar;
         public static bool SensorShuttleTray;
         public static bool SensorPushBarBType;
@@ -751,8 +755,9 @@ namespace Macro
         public static int MarkedDataStorageCnt;
         public static string ProcessName;
         public static string PCName;
-        public static int LineID;
+        public static string LineID;
         public static string LASStation;
+        public static string LASSite;
     }
 
     public class gDelay

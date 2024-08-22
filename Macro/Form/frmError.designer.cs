@@ -90,6 +90,7 @@
             this.lbl_ErrorPos_60 = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.pan_Error = new System.Windows.Forms.Panel();
+            this.lbl_ErrorPos_0 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_80 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_27 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_59 = new System.Windows.Forms.Label();
@@ -131,7 +132,6 @@
             this.lbl_ErrorPos_7 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_6 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_5 = new System.Windows.Forms.Label();
-            this.lbl_ErrorPos_0 = new System.Windows.Forms.Label();
             this.tab_Error.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -146,7 +146,7 @@
             this.btn_Edit.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Edit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Edit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Edit.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Edit.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Edit.ForeColor = System.Drawing.Color.White;
             this.btn_Edit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Edit.Image")));
             this.btn_Edit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -166,7 +166,7 @@
             this.btn_Buzzer.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Buzzer.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Buzzer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Buzzer.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Buzzer.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Buzzer.ForeColor = System.Drawing.Color.White;
             this.btn_Buzzer.Image = ((System.Drawing.Image)(resources.GetObject("btn_Buzzer.Image")));
             this.btn_Buzzer.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -186,7 +186,7 @@
             this.btn_Return.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Return.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Return.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Return.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Return.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Return.ForeColor = System.Drawing.Color.White;
             this.btn_Return.Image = ((System.Drawing.Image)(resources.GetObject("btn_Return.Image")));
             this.btn_Return.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -990,6 +990,19 @@
             this.pan_Error.TabIndex = 1183;
             this.pan_Error.Visible = false;
             // 
+            // lbl_ErrorPos_0
+            // 
+            this.lbl_ErrorPos_0.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_ErrorPos_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_ErrorPos_0.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_ErrorPos_0.ForeColor = System.Drawing.Color.Red;
+            this.lbl_ErrorPos_0.Location = new System.Drawing.Point(151, 268);
+            this.lbl_ErrorPos_0.Name = "lbl_ErrorPos_0";
+            this.lbl_ErrorPos_0.Size = new System.Drawing.Size(53, 47);
+            this.lbl_ErrorPos_0.TabIndex = 184;
+            this.lbl_ErrorPos_0.Text = "0";
+            this.lbl_ErrorPos_0.Visible = false;
+            // 
             // lbl_ErrorPos_80
             // 
             this.lbl_ErrorPos_80.BackColor = System.Drawing.Color.Transparent;
@@ -1522,19 +1535,6 @@
             this.lbl_ErrorPos_5.TabIndex = 108;
             this.lbl_ErrorPos_5.Text = "5";
             this.lbl_ErrorPos_5.Visible = false;
-            // 
-            // lbl_ErrorPos_0
-            // 
-            this.lbl_ErrorPos_0.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_ErrorPos_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_ErrorPos_0.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_ErrorPos_0.ForeColor = System.Drawing.Color.Red;
-            this.lbl_ErrorPos_0.Location = new System.Drawing.Point(151, 268);
-            this.lbl_ErrorPos_0.Name = "lbl_ErrorPos_0";
-            this.lbl_ErrorPos_0.Size = new System.Drawing.Size(53, 47);
-            this.lbl_ErrorPos_0.TabIndex = 184;
-            this.lbl_ErrorPos_0.Text = "0";
-            this.lbl_ErrorPos_0.Visible = false;
             // 
             // frmError
             // 

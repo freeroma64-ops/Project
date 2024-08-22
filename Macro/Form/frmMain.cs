@@ -308,9 +308,6 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            var result = gFrm.IdleReasonNew.ShowDialog();
-
-            if (result == System.Windows.Forms.DialogResult.Abort) return;
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)
@@ -365,17 +362,16 @@ namespace Macro
             tab_Main.DrawMode = TabDrawMode.OwnerDrawFixed;
             tab_Camera.DrawMode = TabDrawMode.OwnerDrawFixed;
 
-            lbl = new Label[] { lbl_0, lbl_2, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
-                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
-                                lbl_20};
+            lbl = new Label[] { lbl_0, lbl_1, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
+                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18 };
 
-            btn = new Button[] {btn_OPStart, btn_OPStop, btn_OPInitial,
+            btn = new Button[] {btn_OPStart, btn_OPStop, btn_OPInitial, btn_CycleStop,
                 btn_Config, btn_Teaching, btn_IO, btn_Error, btn_Job, btn_History, btn_User, btn_Exit,
                 btn_Reset_Time, btn_Reset_TotalCnt, btn_ResetAlarmHistory, btn_Reset_LotComplete,
-                btn_Manu_0, btn_Manu_2,btn_Manu_3,
+                btn_Manu_0, btn_Manu_1, btn_Manu_2,
                 btn_IdleReason, btn_HostMsg, btn_LotReceive, btn_LotAbort, btn_LotComplete};
 
-            tp = new TabPage[] { tabPage0, tabPage1 };
+            tp = new TabPage[] { tabPage0, tabPage1, tabPage2, tabPage3 };
         }
 
         private void frmMain_Load(object sender, EventArgs e)
@@ -459,7 +455,10 @@ namespace Macro
         {
             if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
 
-            gUtil.MsgBox("전체 원점 복귀 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            if (gMC.Language == eLanguage.Korean)
+                gUtil.MsgBox("전체 원점 복귀 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+            else
+                gUtil.MsgBox("Do you want to Origin?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
             if (gMsg.MsgOk)
             {
@@ -586,7 +585,10 @@ namespace Macro
             if (gMC.CurrMode == CurrModeID.ID_AUTO || gMC.CurrMode == CurrModeID.ID_ORIGIN) return;
             if (gMC.IniRun) return;
 
-            gUtil.MsgBox("종료 하시겠습니까?", 1, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            if (gMC.Language == eLanguage.Korean)
+                gUtil.MsgBox("종료 하시겠습니까?", 1, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+            else
+                gUtil.MsgBox("Do you want to exit program?", 1, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 
@@ -602,6 +604,7 @@ namespace Macro
             catch { }
 
             gIO.O_LampOn = false;
+
             if (gVis.LightCtrl[0].m_bOpened)
                 gVis.LightCtrl[0].SetAllOff();
             if (gVis.LightCtrl[1].m_bOpened)
@@ -731,6 +734,10 @@ namespace Macro
                 lbl_Total_Error.Text = gMC.LotErrorTime = $"{timeSpan.Hours:D3}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
                 timeSpan = nStopTime.Elapsed;
                 lbl_Total_Idle.Text = gMC.LotStopTime = $"{timeSpan.Hours:D3}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+
+                timeSpan = gMC.LASDoorOpenTime.Elapsed;
+                lbl_DoorOpen.Text = $"{timeSpan.Hours:D3}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+
 
                 if (gUse.DryRun && nStopTimer > 0 && gMC.CurrMode == CurrModeID.ID_AUTO)
                 {
@@ -921,7 +928,7 @@ namespace Macro
 
                 btn_Manu_0.BackColor = gManu.LDStop ? Color.Yellow : Color.White;
                 btn_Manu_2.BackColor = gManu.Remaining ? Color.Yellow : Color.White;
-                btn_Manu_3.BackColor = gManu.TrayOut ? Color.Yellow : Color.White;
+                btn_Manu_1.BackColor = gManu.TrayOut ? Color.Yellow : Color.White;
 
                 try
                 {
@@ -1253,16 +1260,24 @@ namespace Macro
 
                         if (strip.Unit != null)
                         {
-                            if (File.Exists(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg"))
+                            if (gMC.UseUnitBitmap)
                             {
-                                var DrawingImage = new Bitmap(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg");
-
-                                if (DrawingImage != null)
+                                if (gVis.UnitView[nIndex] != null)
+                                    Graphics.DrawImage(gVis.UnitView[nIndex], fXPoint, fYPoint);
+                            }
+                            else
+                            {
+                                if (File.Exists(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg"))
                                 {
-                                    Bitmap zoom = new Bitmap(DrawingImage, (int)fUnitWidth, (int)fUnitHeight);
+                                    var DrawingImage = new Bitmap(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg");
 
-                                    if (zoom != null)
-                                        Graphics.DrawImage(zoom, fXPoint, fYPoint);
+                                    if (DrawingImage != null)
+                                    {
+                                        Bitmap zoom = new Bitmap(DrawingImage, (int)fUnitWidth, (int)fUnitHeight);
+
+                                        if (zoom != null)
+                                            Graphics.DrawImage(zoom, fXPoint, fYPoint);
+                                    }
                                 }
                             }
 
@@ -1482,7 +1497,7 @@ namespace Macro
                 dgv_LotInfo.Columns.Add("", "Company");
                 dgv_LotInfo.Columns.Add("", "Config");
                 dgv_LotInfo.Columns.Add("", "EEEER");
-                dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "생산 수량" : "Total");
+                dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "생산 수량" : "Total Count");
                 dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "인쇄 수량" : "Good");
                 dgv_LotInfo.Columns.Add("", gMC.Language == eLanguage.Korean ? "불량 수량" : "NG");
 
@@ -1605,7 +1620,7 @@ namespace Macro
         {
             if (gMC.CurrMode == CurrModeID.ID_AUTO || gMC.CurrMode == CurrModeID.ID_ORIGIN) return;
 
-            gUtil.MsgBox("Count Reset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            gUtil.MsgBox("Count Reset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 
@@ -1623,7 +1638,7 @@ namespace Macro
         {
             if (gMC.CurrMode == CurrModeID.ID_AUTO || gMC.CurrMode == CurrModeID.ID_ORIGIN) return;
 
-            gUtil.MsgBox("Time Reset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            gUtil.MsgBox("Time Reset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 
@@ -1714,23 +1729,7 @@ namespace Macro
                     gManu.LDStop = !gManu.LDStop;
                     break;
 
-                case 2:
-                    if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
-                    if (gSt.Shuttle.On != 0)
-                    {
-                        if (gMC.Language == eLanguage.Korean)
-                            gUtil.MsgBox("작업 중이 트레이 가 있습니다.");
-                        else
-                            gUtil.MsgBox("There is a tray during operation. ");
-                        return;
-                    }
-
-                    gManu.Remaining = !gManu.Remaining;
-                    gManu.RemainingMap = string.Empty;
-                    gFrm.Main.UpdateViewStrip();
-                    break;
-
-                case 3:
+                case 1:
                     if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
                     if (!gMC.HomeFinish)
                     {
@@ -1764,6 +1763,23 @@ namespace Macro
                         gManu.TrayOut = false;
 
                     break;
+
+                case 2:
+                    if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
+                    if (gSt.Shuttle.On != 0)
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox("작업 중이 트레이 가 있습니다.");
+                        else
+                            gUtil.MsgBox("There is a tray during operation. ");
+                        return;
+                    }
+
+                    gManu.Remaining = !gManu.Remaining;
+                    gManu.RemainingMap = string.Empty;
+                    gFrm.Main.UpdateViewStrip();
+                    break;
+
             }
         }
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
@@ -2031,7 +2047,7 @@ namespace Macro
             if (gMC.Language == eLanguage.Korean)
                 gUtil.MsgBox(string.Format("LOT 취소 하시겠습니까?"), 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
             else
-                gUtil.MsgBox(string.Format("LOT Abort?"), 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+                gUtil.MsgBox(string.Format("LOT Cancel?"), 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 
@@ -2276,6 +2292,11 @@ namespace Macro
 
             gMC.CompletedLot = new List<CompletedLotInfo>();
             DisplayLotCompleteInfo();
+        }
+
+        private void chk_Unitbitmap_CheckedChanged(object sender, EventArgs e)
+        {
+            gMC.UseUnitBitmap = chk_Unitbitmap.Checked;
         }
     }
 }

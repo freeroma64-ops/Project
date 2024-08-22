@@ -70,7 +70,6 @@ namespace Macro
                     else if (gSeq.ULD.m_bSemiHome) gSeq.ULD.Home();
                 }
             }
-
         }
 
         private static void Initial()

@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Drawing;
-using System.Windows.Forms;
-using System.Runtime.InteropServices;
-using System.Text;
 using System.Drawing.Drawing2D;
+using System.Text;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -24,25 +23,32 @@ namespace Macro
                                 lbl_20, lbl_21, lbl_22};
 
             btn = new Button[] { btn_Save, btn_Return, btn_Delete_MarkedDataStorage,
-                                btn_RS232PortOpen_0, btn_RS232PortOpen_2,
-                                btn_RS232PortClose_0, btn_RS232PortClose_2,
+                                btn_RS232PortOpen_0, btn_RS232PortOpen_1, btn_RS232PortOpen_2,
+                                btn_RS232PortClose_0, btn_RS232PortClose_1, btn_RS232PortClose_2,
                                 btn_CamOpen_0, btn_CamOpen_1,
                                 btn_CamClose_0, btn_CamClose_1,
-                                btn_OpenLASLogFolder};
+                                btn_OpenLASLogFolder, btn_OpenLASImageFolder};
 
-            rdo = new RadioButton[] { rdo_SaveNGImage_0, rdo_SaveNGImage_1};
+            rdo = new RadioButton[] { rdo_SaveNGImage_0, rdo_SaveNGImage_1 };
 
-            tp = new TabPage[] { tabPage_RS232_0, tabPage_RS232_2,
+            tp = new TabPage[] { tabPage_Run, tabPage_Stop, tabPage_Error, tabPage_Initial, tabPage_LotEnd,
                                 tabPage_TCP_0, tabPage_TCP_1,
-                                tabPage_Run, tabPage_Stop, tabPage_Error, tabPage_Initial, tabPage_LotEnd};
+                                tabPage_Cam_0, tabPage_Cam_1,
+                                tabPage_RS232_0, tabPage_RS232_1, tabPage_RS232_2};
 
             chk = new CheckBox[] {chk_Use_LogStandardization,
                                 chk_Use_LASImage,
+                                chk_Use_LASLog,
+                                chk_Use_LASDoorLog,
+                                chk_Use_PushBar,
+                                chk_Use_SensorShuttleTray,
+                                chk_Use_SensorPushBarBType,
                                 chk_Use_SaveImage,
                                 chk_Use_SaveOriginImage,
                                 chk_Use_MarkedDataCheck,
                                 chk_Use_Door,
                                 chk_Use_DryRun,
+                                chk_Use_NewLightController,
                                 chk_Use_IdleReasonNew,
                                 chk_Use_IdleReasonCase_ErrorRun,
                                 chk_Use_IdleReasonCase_IdleRun,
@@ -58,7 +64,6 @@ namespace Macro
         private void frmConfig_Load(object sender, EventArgs e)
         {
             FormInitialize();
-
             LoadLanguage(gMC.Language);
         }
 
@@ -95,7 +100,7 @@ namespace Macro
             }
             if (gMC.WorkLevel != 0 && e.Alt && e.KeyCode == Keys.L && gMC.CurrMode == CurrModeID.ID_MANUAL)
             {
-                gUtil.MsgBox("Load Language?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("Load Language?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
                 if (gMsg.MsgOk)
                 {
@@ -118,9 +123,9 @@ namespace Macro
         private void btn_Save_Click(object sender, EventArgs e)
         {
             if (gMC.Language == eLanguage.Korean)
-                gUtil.MsgBox("[환경설정] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("[환경설정] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
             else
-                gUtil.MsgBox("[Config] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("[Config] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 
@@ -523,7 +528,7 @@ namespace Macro
             txt_TcpPort_0.Text = gTCPIP.ServerPort;
             rad_TcpMode_Server_0.Checked = (gTCPIP.ServerMode == 0) ? true : false;
             rad_TcpMode_Client_0.Checked = (gTCPIP.ServerMode == 1) ? true : false;
-            
+
             txt_TcpAdd_1.Text = gTCPIP.LaserAdd[0];
 
             cobSerialPort_0.Text = gSerial.Light_Port[0].ToString();
@@ -542,6 +547,7 @@ namespace Macro
             chk_Use_LogStandardization.Checked = gUse.LogStandardization;
             chk_Use_LASImage.Checked = gUse.LASImage;
             chk_Use_LASLog.Checked = gUse.LASLog;
+            chk_Use_LASDoorLog.Checked = gUse.LASDoorLog;
             chk_Use_PushBar.Checked = gUse.PushBar;
             chk_Use_SensorShuttleTray.Checked = gUse.SensorShuttleTray;
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
@@ -574,7 +580,8 @@ namespace Macro
 
             txt_ProcessName.Text = gSet.ProcessName;
             txt_PCName.Text = gSet.PCName;
-            txt_LineID.Text = gSet.LineID.ToString();
+            txt_LineID.Text = gSet.LineID;
+            txt_LASSite.Text = gSet.LASSite;
 
             txt_LASLogDir.Text = gDir.LASLOG;
             txt_LASImageDir.Text = gDir.LASImage;
@@ -606,6 +613,10 @@ namespace Macro
                         gUtil.MsgBox("Duplicate marking Count over  Max : 100000");
                     return;
                 }
+                if (chk_Use_LASDoorLog.Checked && gUse.Door && !chk_Use_Door.Checked)
+                {
+                    gData.SaveLASDoorLOG(2);
+                }
 
                 gTCPIP.ServerAdd = txt_TcpAdd_0.Text;
                 gTCPIP.ServerPort = txt_TcpPort_0.Text;
@@ -627,7 +638,8 @@ namespace Macro
                 gUse.MarkedDataCheck = chk_Use_MarkedDataCheck.Checked;
                 gUse.LogStandardization = chk_Use_LogStandardization.Checked;
                 gUse.LASImage = chk_Use_LASImage.Checked;
-                gUse.LASLog = chk_Use_LASImage.Checked;
+                gUse.LASLog = chk_Use_LASLog.Checked;
+                gUse.LASDoorLog = chk_Use_LASDoorLog.Checked;
                 gUse.PushBar = chk_Use_PushBar.Checked;
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
                 gUse.SensorShuttleTray = chk_Use_SensorShuttleTray.Checked;
@@ -658,7 +670,8 @@ namespace Macro
 
                 gSet.ProcessName = txt_ProcessName.Text;
                 gSet.PCName = txt_PCName.Text;
-                gSet.LineID = Convert.ToInt32(txt_LineID.Text);
+                gSet.LineID = txt_LineID.Text;
+                gSet.LASSite = txt_LASSite.Text;
 
                 gDir.LASLOG = txt_LASLogDir.Text;
                 gDir.LASImage = txt_LASImageDir.Text;
@@ -690,7 +703,7 @@ namespace Macro
                         if (gFrm.CamView != null)
                             gFrm.CamView.LoadLanguage();
 
-                        
+
                         gErr.DataLoad();
                     }
                     else
@@ -796,7 +809,7 @@ namespace Macro
                     break;
             }
         }
-        
+
         private void btn_CamOpen_0_Click(object sender, EventArgs e)
         {
             Button btnSender = (Button)sender;
@@ -818,9 +831,9 @@ namespace Macro
         private void btn_Delete_MarkedDataStorage_Click(object sender, EventArgs e)
         {
             if (gMC.Language == eLanguage.Korean)
-                gUtil.MsgBox("중복 마킹 데이터를 삭제 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("중복 마킹 데이터를 삭제 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
             else
-                gUtil.MsgBox("Do you want to delete duplicate marking data?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("Do you want to delete duplicate marking data?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 

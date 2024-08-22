@@ -247,7 +247,7 @@ namespace Macro
         {
             Revision revision = new Revision();
             Form n = new Form();
-            n.Size = new Size(730, 505);
+            n.Size = new Size(730, 700);
             n.Text = revision.GetTitle();
 
             RichTextBox  richTextBox1 = new RichTextBox();

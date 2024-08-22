@@ -1,18 +1,12 @@
-﻿using System;
+﻿using DrawDisplayLib;
+using System;
+using System.Collections.Generic;
 using System.Drawing;
-using System.Windows.Forms;
-using System.Data.OleDb;
-using System.Runtime.InteropServices;
+using System.Drawing.Drawing2D;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Drawing.Drawing2D;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Threading.Tasks;
-using DrawDisplayLib;
-using System.Threading;
+using System.Windows.Forms;
 namespace Macro
 {
     public partial class frmTeach : Form
@@ -90,26 +84,27 @@ namespace Macro
                 btn_Move[i].Click += new System.EventHandler(btn_Move_Click);
             }
 
-            lbl = new Label[] { lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17,
-                                lbl_18, lbl_19, lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25, lbl_26, lbl_27,
-                                lbl_28, lbl_29, lbl_30, lbl_31, lbl_32, lbl_33, lbl_34, lbl_35, lbl_36, lbl_37,
-                                lbl_38, lbl_39, lbl_40, lbl_41, lbl_42, lbl_43, lbl_44, lbl_45, lbl_46, lbl_47, lbl_48};
+            lbl = new Label[] { lbl_0, lbl_1, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
+                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
+                                lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25, lbl_26, lbl_27, lbl_28, lbl_29,
+                                lbl_30, lbl_31, lbl_32, lbl_33, lbl_34, lbl_35, lbl_36, lbl_37, lbl_38, lbl_39,
+                                lbl_40, lbl_41, lbl_42, lbl_43, lbl_44, lbl_45, lbl_46, lbl_47, lbl_48, lbl_49,
+                                lbl_50, lbl_51, lbl_52, lbl_53, lbl_54, lbl_55, lbl_56, lbl_57, lbl_58, lbl_59,
+                                lbl_60, lbl_61, lbl_62, lbl_63, lbl_64, lbl_65, lbl_66, lbl_67 };
 
-            btn = new Button[] { btn_Save, btn_Return, btn_CamView, btn_OPStop,btn_AllStop,
-                                 btn_Home_0, btn_Home_1, btn_Home_2,btn_Home_3, btn_Manu_0, btn_Manu_1, btn_Manu_2, btn_Manu_3,
-                                 btn_Set_0, btn_Set_1, btn_Set_2, btn_Set_3, btn_Set_4, btn_Set_5, btn_Set_6, btn_Set_7, btn_Set_8, btn_Set_9,
-                                 btn_Move_0, btn_Move_1, btn_Move_2, btn_Move_3, btn_Move_4, btn_Move_5, btn_Move_6, btn_Move_7, btn_Move_8, btn_Move_9 };
+            btn = new Button[] { btn_Save, btn_Return, btn_CamView, btn_OPStop, btn_AllStop,
+                                btn_Home_0, btn_Home_1, btn_Home_2, btn_Home_3, 
+                                btn_Manu_0, btn_Manu_1, btn_Manu_2, btn_Manu_3, btn_Manu_10};
 
-            rdo = new RadioButton[] { rdo_Jog_0};
+            rdo = new RadioButton[] { rdo_Jog_0, rdo_Jog_4, rdo_Jog_5 };
 
-            tp = new TabPage[] { tabPage3,tabPage2,tabPage1,  };
+            tp = new TabPage[] { tabPage1, tabPage2, tabPage3, tabPage4, tabPage5, tabPage6, tabPage7 };
 
-            chk = new CheckBox[] { chk_MarkingTest_UseVisionAlign };
+            chk = new CheckBox[] { chk_MarkingTest_UseTrayBarcode, chk_MarkingTest_UseTopVision, chk_MarkingTest_UseVisionAlign, chk_MarkingTest_UseLaser, chk_MarkingTest_UseVisionDecode, chk_MarkingTest_UseLotMarkingData };
 
+            grp = new GroupBox[] { groupBox1 };
 
-            grp = new GroupBox[] { groupBox23 };
-
-
+            tm = new ToolStripMenuItem[] { Menu_SelectAll, Menu_SelectRow, Menu_SelectColumn };
         }
 
         Func<string, string, int> extractNumber = (string input, string prefix) =>
@@ -139,9 +134,9 @@ namespace Macro
         private void btn_Save_Click(object sender, EventArgs e)
         {
             if (gMC.Language == eLanguage.Korean)
-                gUtil.MsgBox("[티칭] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("[티칭] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
             else
-                gUtil.MsgBox("[Teaching] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo, "", "", "");
+                gUtil.MsgBox("[Teaching] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
             SaveData();
@@ -261,6 +256,9 @@ namespace Macro
             {
                 string[] sTemp = gMC.InputName[i].Split('-');
 
+                if (gMC.Language == eLanguage.English)
+                    sTemp = gMC.InputName[i].Split('-');
+
                 if (sTemp.Length > 0)
                     lbl_Input[i].Text = "    " + sTemp[1];
 
@@ -325,9 +323,9 @@ namespace Macro
 
                 txt_PitchMoveXVel.Text = gDevice.PitchMoveXVel.ToString();
                 txt_PitchMoveYVel.Text = gDevice.PitchMoveYVel.ToString();
-                
+
                 txt_Laser_Recipe.Text = gDevice.LaserRecipe;
-                
+
                 cob_LaserTextCnt.SelectedIndex = gDevice.LaserTextCnt;
                 txt_LaserTextLength.Text = gDevice.LaserTextLength.ToString();
                 txt_LaserTextLength_0.Text = gDevice.LaserTextRowLength[0].ToString();
@@ -442,9 +440,9 @@ namespace Macro
 
                 gDevice.PitchMoveXVel = Convert.ToDouble(txt_PitchMoveXVel.Text);
                 gDevice.PitchMoveYVel = Convert.ToDouble(txt_PitchMoveYVel.Text);
-               
+
                 gDevice.LaserRecipe = txt_Laser_Recipe.Text;
-                
+
                 gDevice.LaserTextCnt = cob_LaserTextCnt.SelectedIndex;
                 gDevice.LaserTextLength = Convert.ToInt32(txt_LaserTextLength.Text);
                 gDevice.LaserTextRowLength[0] = Convert.ToInt32(txt_LaserTextLength_0.Text);
@@ -1757,7 +1755,7 @@ namespace Macro
                     if (gMC.Language == eLanguage.Korean)
                         gUtil.MsgBox("마킹 오프셋 적용 ?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
                     else
-                        gUtil.MsgBox("Set Marking Offset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        gUtil.MsgBox("Apply Marking Offset?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
                     if (!gMsg.MsgOk) return;
 

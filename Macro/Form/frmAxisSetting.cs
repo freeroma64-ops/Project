@@ -559,7 +559,7 @@ namespace Macro
 
         private void btn_LoadDefault_Click(object sender, EventArgs e)
         {
-            gUtil.MsgBox(string.Format("Reset default parameters to {0}? ", cob_MotionBoardType.Text), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            gUtil.MsgBox(string.Format("Reset default parameters to {0}? ", cob_MotionBoardType.Text), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
 

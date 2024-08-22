@@ -68,7 +68,7 @@ namespace Macro
             this.pan_Main = new System.Windows.Forms.Panel();
             this.pic_Tray = new System.Windows.Forms.PictureBox();
             this.lbl_Shuttle = new System.Windows.Forms.Label();
-            this.btn_Manu_3 = new System.Windows.Forms.Button();
+            this.btn_Manu_1 = new System.Windows.Forms.Button();
             this.btn_Manu_0 = new System.Windows.Forms.Button();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -159,14 +159,17 @@ namespace Macro
             this.lbl_15 = new System.Windows.Forms.Label();
             this.lbl_2 = new System.Windows.Forms.Label();
             this.lbl_8 = new System.Windows.Forms.Label();
-            this.lbl_19 = new System.Windows.Forms.Label();
+            this.lbl_3 = new System.Windows.Forms.Label();
             this.lbl_Serial_HandBarcode = new System.Windows.Forms.Label();
-            this.lbl_20 = new System.Windows.Forms.Label();
+            this.lbl_1 = new System.Windows.Forms.Label();
             this.tab_Main = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
+            this.chk_Unitbitmap = new System.Windows.Forms.CheckBox();
+            this.lbl_DoorOpen = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.pan_Side.SuspendLayout();
             this.pan_Bottom.SuspendLayout();
             this.pan_Main.SuspendLayout();
@@ -665,20 +668,20 @@ namespace Macro
             this.lbl_Shuttle.Text = "TRAY ID : ";
             this.lbl_Shuttle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btn_Manu_3
+            // btn_Manu_1
             // 
-            this.btn_Manu_3.BackColor = System.Drawing.Color.White;
-            this.btn_Manu_3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_Manu_3.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_3.Image")));
-            this.btn_Manu_3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_3.Location = new System.Drawing.Point(1160, 273);
-            this.btn_Manu_3.Name = "btn_Manu_3";
-            this.btn_Manu_3.Size = new System.Drawing.Size(103, 50);
-            this.btn_Manu_3.TabIndex = 1674;
-            this.btn_Manu_3.Text = "트레이\r\n배출";
-            this.btn_Manu_3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btn_Manu_3.UseVisualStyleBackColor = false;
-            this.btn_Manu_3.Click += new System.EventHandler(this.btn_Manu_0_Click);
+            this.btn_Manu_1.BackColor = System.Drawing.Color.White;
+            this.btn_Manu_1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Manu_1.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_1.Image")));
+            this.btn_Manu_1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Manu_1.Location = new System.Drawing.Point(1160, 273);
+            this.btn_Manu_1.Name = "btn_Manu_1";
+            this.btn_Manu_1.Size = new System.Drawing.Size(103, 50);
+            this.btn_Manu_1.TabIndex = 1674;
+            this.btn_Manu_1.Text = "트레이\r\n배출";
+            this.btn_Manu_1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btn_Manu_1.UseVisualStyleBackColor = false;
+            this.btn_Manu_1.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
             // btn_Manu_0
             // 
@@ -1019,6 +1022,9 @@ namespace Macro
             // 
             this.pan_Debug.BackColor = System.Drawing.Color.Silver;
             this.pan_Debug.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pan_Debug.Controls.Add(this.lbl_DoorOpen);
+            this.pan_Debug.Controls.Add(this.label9);
+            this.pan_Debug.Controls.Add(this.chk_Unitbitmap);
             this.pan_Debug.Controls.Add(this.label4);
             this.pan_Debug.Controls.Add(this.label28);
             this.pan_Debug.Controls.Add(this.lbl_Dgt_UPH);
@@ -1058,7 +1064,7 @@ namespace Macro
             this.label28.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label28.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.Location = new System.Drawing.Point(279, 161);
+            this.label28.Location = new System.Drawing.Point(279, 155);
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(75, 22);
             this.label28.TabIndex = 1337;
@@ -1097,7 +1103,7 @@ namespace Macro
             this.lbl_Error.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Error.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_Error.ForeColor = System.Drawing.Color.Red;
-            this.lbl_Error.Location = new System.Drawing.Point(355, 184);
+            this.lbl_Error.Location = new System.Drawing.Point(355, 178);
             this.lbl_Error.Name = "lbl_Error";
             this.lbl_Error.Size = new System.Drawing.Size(132, 22);
             this.lbl_Error.TabIndex = 1340;
@@ -1123,7 +1129,7 @@ namespace Macro
             this.label36.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label36.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label36.ForeColor = System.Drawing.Color.Black;
-            this.label36.Location = new System.Drawing.Point(279, 184);
+            this.label36.Location = new System.Drawing.Point(279, 178);
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(75, 22);
             this.label36.TabIndex = 1338;
@@ -1136,7 +1142,7 @@ namespace Macro
             this.lbl_Idle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Idle.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_Idle.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Idle.Location = new System.Drawing.Point(355, 161);
+            this.lbl_Idle.Location = new System.Drawing.Point(355, 155);
             this.lbl_Idle.Name = "lbl_Idle";
             this.lbl_Idle.Size = new System.Drawing.Size(132, 22);
             this.lbl_Idle.TabIndex = 1339;
@@ -1855,18 +1861,18 @@ namespace Macro
             this.lbl_8.Text = "시간";
             this.lbl_8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_19
+            // lbl_3
             // 
-            this.lbl_19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_19.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_19.ForeColor = System.Drawing.Color.Black;
-            this.lbl_19.Location = new System.Drawing.Point(506, 104);
-            this.lbl_19.Name = "lbl_19";
-            this.lbl_19.Size = new System.Drawing.Size(136, 23);
-            this.lbl_19.TabIndex = 1814;
-            this.lbl_19.Text = "MES TCP";
-            this.lbl_19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_3.ForeColor = System.Drawing.Color.Black;
+            this.lbl_3.Location = new System.Drawing.Point(506, 104);
+            this.lbl_3.Name = "lbl_3";
+            this.lbl_3.Size = new System.Drawing.Size(136, 23);
+            this.lbl_3.TabIndex = 1814;
+            this.lbl_3.Text = "MES TCP";
+            this.lbl_3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Serial_HandBarcode
             // 
@@ -1880,18 +1886,18 @@ namespace Macro
             this.lbl_Serial_HandBarcode.TabIndex = 1815;
             this.lbl_Serial_HandBarcode.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_20
+            // lbl_1
             // 
-            this.lbl_20.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_20.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_20.ForeColor = System.Drawing.Color.Black;
-            this.lbl_20.Location = new System.Drawing.Point(506, 128);
-            this.lbl_20.Name = "lbl_20";
-            this.lbl_20.Size = new System.Drawing.Size(136, 23);
-            this.lbl_20.TabIndex = 1816;
-            this.lbl_20.Text = "핸드 BCR";
-            this.lbl_20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_1.Location = new System.Drawing.Point(506, 128);
+            this.lbl_1.Name = "lbl_1";
+            this.lbl_1.Size = new System.Drawing.Size(136, 23);
+            this.lbl_1.TabIndex = 1816;
+            this.lbl_1.Text = "핸드 BCR";
+            this.lbl_1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tab_Main
             // 
@@ -1926,11 +1932,11 @@ namespace Macro
             this.tabPage2.Controls.Add(this.lbl_Cam_0);
             this.tabPage2.Controls.Add(this.lbl_Serial_Light);
             this.tabPage2.Controls.Add(this.lbl_17);
-            this.tabPage2.Controls.Add(this.lbl_20);
+            this.tabPage2.Controls.Add(this.lbl_1);
             this.tabPage2.Controls.Add(this.btn_Reset_TotalCnt);
             this.tabPage2.Controls.Add(this.lbl_18);
             this.tabPage2.Controls.Add(this.lbl_Serial_HandBarcode);
-            this.tabPage2.Controls.Add(this.lbl_19);
+            this.tabPage2.Controls.Add(this.lbl_3);
             this.tabPage2.Controls.Add(this.lbl_4);
             this.tabPage2.Controls.Add(this.lbl_Tcp_Server);
             this.tabPage2.Controls.Add(this.lbl_Cam_1);
@@ -1989,6 +1995,43 @@ namespace Macro
             this.btn_Manu_2.UseVisualStyleBackColor = false;
             this.btn_Manu_2.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
+            // chk_Unitbitmap
+            // 
+            this.chk_Unitbitmap.AutoSize = true;
+            this.chk_Unitbitmap.Location = new System.Drawing.Point(370, 125);
+            this.chk_Unitbitmap.Name = "chk_Unitbitmap";
+            this.chk_Unitbitmap.Size = new System.Drawing.Size(100, 21);
+            this.chk_Unitbitmap.TabIndex = 1819;
+            this.chk_Unitbitmap.Text = "unit bitmap";
+            this.chk_Unitbitmap.UseVisualStyleBackColor = true;
+            this.chk_Unitbitmap.CheckedChanged += new System.EventHandler(this.chk_Unitbitmap_CheckedChanged);
+            // 
+            // lbl_DoorOpen
+            // 
+            this.lbl_DoorOpen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.lbl_DoorOpen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_DoorOpen.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_DoorOpen.ForeColor = System.Drawing.Color.Black;
+            this.lbl_DoorOpen.Location = new System.Drawing.Point(355, 201);
+            this.lbl_DoorOpen.Name = "lbl_DoorOpen";
+            this.lbl_DoorOpen.Size = new System.Drawing.Size(132, 22);
+            this.lbl_DoorOpen.TabIndex = 1821;
+            this.lbl_DoorOpen.Text = "0";
+            this.lbl_DoorOpen.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.label9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.Location = new System.Drawing.Point(279, 201);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(75, 22);
+            this.label9.TabIndex = 1820;
+            this.label9.Text = "도어 시간";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // frmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1998,7 +2041,7 @@ namespace Macro
             this.Controls.Add(this.lbl_Shuttle);
             this.Controls.Add(this.btn_Manu_2);
             this.Controls.Add(this.pan_IdleSummary);
-            this.Controls.Add(this.btn_Manu_3);
+            this.Controls.Add(this.btn_Manu_1);
             this.Controls.Add(this.btn_Manu_0);
             this.Controls.Add(this.btn_Reset_LotComplete);
             this.Controls.Add(this.listView_LotComplete);
@@ -2147,7 +2190,7 @@ namespace Macro
         public Label lbl_Total_Idle;
         public Label lbl_13;
         public Label lbl_Total_Run;
-        private Button btn_Manu_3;
+        private Button btn_Manu_1;
         private Button btn_HostMsg;
         private Button btn_Reset_LotComplete;
         private ListView listView_LotComplete;
@@ -2156,9 +2199,9 @@ namespace Macro
         public Label lbl_15;
         public Label lbl_2;
         public Label lbl_8;
-        public Label lbl_19;
+        public Label lbl_3;
         public Label lbl_Serial_HandBarcode;
-        public Label lbl_20;
+        public Label lbl_1;
         public Label label1;
         public Label lbl_HomeStep_3;
         public Label lbl_ProcessStep_3;
@@ -2181,5 +2224,8 @@ namespace Macro
         public Label lbl_MarkingData;
         public Label label4;
         public Button btn_CycleStop;
+        private CheckBox chk_Unitbitmap;
+        public Label lbl_DoorOpen;
+        public Label label9;
     }
 }

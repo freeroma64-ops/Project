@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Threading;
+using System.Diagnostics;
 
 namespace Macro
 {
     public class gScan
     {
+        static DateTime LastLASDoorLogSaveTime;
         public static Thread m_Thread = new Thread(new ThreadStart(Process));
         static void Process()
         {
@@ -12,6 +14,7 @@ namespace Macro
             {
                 SwitchControl();
                 AxisLimitCheck();
+                DoorInterlockLASLogCheck();
 
                 Thread.Sleep(1);
             }
@@ -33,12 +36,12 @@ namespace Macro
 
             gData.SaveLog($"SetLotCompleteTime {gMC.LastLotCompleteTime}");
         }
-        public static void SwitchControl()
+        static void SwitchControl()
         {
             ///Switch Lamp Control
             //if (gMC.CurrMode != CurrModeID.ID_MANUAL) return;
         }
-        public static void AxisLimitCheck()
+        static void AxisLimitCheck()
         {
             if (gMC.CurrMode == CurrModeID.ID_AUTO)
             {
@@ -50,6 +53,41 @@ namespace Macro
                         break;
                     }
                 }
+            }
+        }
+        static void DoorInterlockLASLogCheck()
+        {
+            try
+            {
+                if (!gUse.LASDoorLog)
+                {
+                    if (gMC.LASDoorOpenTime.IsRunning)
+                        gMC.LASDoorOpenTime = new Stopwatch();
+                    return;
+                }
+
+                if (gIO.I_DoorClose)
+                {
+                    if (gMC.LASDoorOpenTime.IsRunning)
+                        gMC.LASDoorOpenTime.Stop();
+                }
+                else
+                {
+                    if (!gMC.LASDoorOpenTime.IsRunning)
+                        gMC.LASDoorOpenTime.Start();
+                }
+
+                if (LastLASDoorLogSaveTime.Hour == DateTime.Now.Hour) return;
+                if (DateTime.Now.Minute > 0) return;
+
+                gData.SaveLASDoorLOG(0);
+
+                gMC.LASDoorOpenTime.Restart();
+                LastLASDoorLogSaveTime = DateTime.Now;
+            }
+            catch
+            {
+                gMC.LASDoorOpenTime = new Stopwatch();
             }
         }
     }

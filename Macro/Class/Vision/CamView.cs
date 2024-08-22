@@ -468,24 +468,32 @@ namespace Macro
         {
             try
             {
-                string FilePath;
-                string sSortFilePath = "";
-
-                if (!Directory.Exists(gDir.Setting)) Directory.CreateDirectory(gDir.Setting);
-
-                FilePath = gDir.Setting + "\\TRAY";
-                if (!Directory.Exists(FilePath)) Directory.CreateDirectory(FilePath);
-
                 string[] sBuffer = sDevice.Split('_');
 
                 if (sBuffer.Length < 4) return false;
 
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);
 
-                sSortFilePath = $"{FilePath}\\{nDeviceNo}";
-                sSortFilePath += ".jpg";
+                if (gMC.UseUnitBitmap)
+                {
+                    Bitmap croppedBitmap = gFrm.Main.m_CamView[nCamID].BitmapImage.Clone(new RectangleF(roi.X, roi.Y, roi.Width, roi.Height), System.Drawing.Imaging.PixelFormat.DontCare);
+                    gVis.UnitView[nDeviceNo] = new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight);
+                }
+                else
+                {
+                    string FilePath;
+                    string sSortFilePath = "";
 
-                gFrm.Main.m_CamView[nCamID].SaveDrawCropImage(new string[] { sSortFilePath }, 1, new RectangleF[] { roi }, true, gFrm.Main.fUnitWidth, gFrm.Main.fUnitHeight);
+                    if (!Directory.Exists(gDir.Setting)) Directory.CreateDirectory(gDir.Setting);
+
+                    FilePath = gDir.Setting + "\\TRAY";
+                    if (!Directory.Exists(FilePath)) Directory.CreateDirectory(FilePath);
+
+                    sSortFilePath = $"{FilePath}\\{nDeviceNo}";
+                    sSortFilePath += ".jpg";
+
+                    gFrm.Main.m_CamView[nCamID].SaveDrawCropImage(new string[] { sSortFilePath }, 1, new RectangleF[] { roi }, true, gFrm.Main.fUnitWidth, gFrm.Main.fUnitHeight);
+                }
                 return true;
             }
             catch

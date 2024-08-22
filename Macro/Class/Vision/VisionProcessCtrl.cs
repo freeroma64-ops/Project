@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
-using System.Threading;
-using System.Web.UI.Design.WebControls;
-using System.Windows.Forms;
 
 namespace Macro
 {
@@ -421,7 +418,7 @@ namespace Macro
                     m_CamView[nCamID].DrawText(string.Format("Already Marked {0}", result.DecodeResult.Decode), 1, 1, m_nTextSize[nCamID], Color.Red);
                     result.Result = 3;
                 }
-                
+
                 swInspection.Stop();
             }
             catch
@@ -760,7 +757,7 @@ namespace Macro
                     float fResultXMax = (float)Math.Max(UnitLineResult.X, UnitLineResult.X2);
                     float fResultYMin = (float)Math.Min(UnitLineResult.Y, UnitLineResult.Y2);
                     float fResultYMax = (float)Math.Max(UnitLineResult.Y, UnitLineResult.Y2);
-                  
+
                     sResult = string.Format("X {0:F3} Y {1:F3} T {2:F3}",
                             (gVis.TeachInfo[nCamID].LineOriginPos.X - UnitLineResult.X) * gVis.CamInfo[nCamID].ResolutionX * -1,
                             (gVis.TeachInfo[nCamID].LineOriginPos.Y - UnitLineResult.Y) * gVis.CamInfo[nCamID].ResolutionY,
@@ -1385,7 +1382,7 @@ namespace Macro
                             nBarcodeLineResult[i].LineEndX = IDResult.PolygonPoints[0].X;
                             nBarcodeLineResult[i].LineEndY = IDResult.PolygonPoints[0].Y;
                         }
-                        else if(gVis.OriginDir == eOriginDir.RightTop)
+                        else if (gVis.OriginDir == eOriginDir.RightTop)
                         {
                             nBarcodeLineResult[i].LineStartX = IDResult.PolygonPoints[3].X;
                             nBarcodeLineResult[i].LineStartY = IDResult.PolygonPoints[3].Y;
@@ -1409,7 +1406,7 @@ namespace Macro
                             nBarcodeLineResult[i].LineEndX = IDResult.PolygonPoints[3].X;
                             nBarcodeLineResult[i].LineEndY = IDResult.PolygonPoints[3].Y;
                         }
-                        else if ( gVis.OriginDir == eOriginDir.RightTop)
+                        else if (gVis.OriginDir == eOriginDir.RightTop)
                         {
                             nBarcodeLineResult[i].LineStartX = IDResult.PolygonPoints[3].X;
                             nBarcodeLineResult[i].LineStartY = IDResult.PolygonPoints[3].Y;
@@ -1641,7 +1638,7 @@ namespace Macro
                                 }
 
                                 fTextPos.Y = (fStartLine[0].Y > fStartLine[1].Y ? fStartLine[1].Y : fStartLine[0].Y) - 10;
-                                
+
                                 fPointOffset = (float)((fStartLine[0].Y > fStartLine[1].Y ? -(Math.Abs(fDimensionTriangle) / 2) : (Math.Abs(fDimensionTriangle) / 2)));
 
                                 fDimensionTriangle1 = new PointF[] { new PointF(fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y ),

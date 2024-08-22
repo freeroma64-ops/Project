@@ -199,7 +199,7 @@ namespace Macro
 
         private void btn_PDelete_Click(object sender, EventArgs e)
         {
-            gUtil.MsgBox("Do you want to Delete Production Data?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            gUtil.MsgBox("Do you want to Delete Production Data?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
             if (gMsg.MsgCancle)
             {
                 return;
@@ -274,7 +274,7 @@ namespace Macro
 
         private void btn_EDDelete_Click(object sender, EventArgs e)
         {
-            gUtil.MsgBox("Do you want to Delete Error Data?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo, "", "", "");
+            gUtil.MsgBox("Do you want to Delete Error Data?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
             if (!gMsg.MsgOk) return;
 
             string mSaveData = DateTime.Today.ToString();

@@ -128,17 +128,17 @@
   </data>
   <data name="btn_Manu_0.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAACxEAAAsRAX9kX5EAAAAcdEVYdFNvZnR3YXJlAEFkb2JlIEZpcmV3b3JrcyBDUzQG
-        stOgAAAB3klEQVRYR8WXy3HDMAxEXYJLcAkuIUcdXYJLSQkuwSVkUoFLcAE5uITMpABmV0N6QHD5kTWJ
-        Du8gYAGBFAFJuxDCpkhjjWmaTuAC7iAIaKf/pOIV0uhBwjN4AHXTGtSfVT6LNCaQ4ABuMeGrMP6g8hNp
-        JAg6gu+YZC3Mc1T3KQyEYhPcgqtLKL+nKCK7IBBx21srvwK5GtqjX8UR5s0eR5aAQNBbTfdgQcNCap1y
-        s1ofyNOugjwXG6eAZg9qi3kuwgctabWrjVVAwyLUTjySxoo5ZLywx0gRtQM9Dysr5ATzoi9h84wUoQ7m
-        /BitSG1V71Qn+Kz3KZcHPrULd/qsyAtgfvpGDicX0CqiiKG9JcjaBderioC96AjarSBzgqyAqOFW9saz
-        LAK29QVEHYvotSv92bTE9eICZoECvlp/W7IXkPPN0G6Tyi5Ifg98LOLDaBVzERHvK7pAzYFXe9zCIj6d
-        jRRzoDYJq7uQgObdxYyQT8KYSB2uZn8noBl9kZHyXdBJ0px0CWjeQK9NiX4bEjiLdolwJ0YeBw/cT4xR
-        1L8HCATbfhERiFTbKLhbCeX3FIVnFxaKwcjzHIF55K4VBguCtvsvsCABu2PJ5xqhft2fkQcJt/k3/Euk
-        8f8Iu184MicfWi0+1wAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DwAACw8BkvkDpQAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTNAay06AAAAHeSURBVFhH
+        xZfLccMwDERdgktwCS4hRx1dgktJCS7BJWRSgUtwATm4hMykAGZXQ3pAcPmRNYkO7yBgAYEUAUm7EMKm
+        SGONaZpO4ALuIAhop/+k4hXS6EHCM3gAddMa1J9VPos0JpDgAG4x4asw/qDyE2kkCDqC75hkLcxzVPcp
+        DIRiE9yCq0sov6coIrsgEHHbWyu/Arka2qNfxRHmzR5HloBA0FtN92BBw0JqnXKzWh/I066CPBcbp4Bm
+        D2qLeS7CBy1ptauNVUDDItROPJLGijlkvLDHSBG1Az0PKyvkBPOiL2HzjBShDub8GK1IbVXvVCf4rPcp
+        lwc+tQt3+qzIC2B++kYOJxfQKqKIob0lyNoF16uKgL3oCNqtIHOCrICo4Vb2xrMsArb1BUQdi+i1K/3Z
+        tMT14gJmgQK+Wn9bsheQ883QbpPKLkh+D3ws4sNoFXMREe8rukDNgVd73MIiPp2NFHOgNgmru5CA5t3F
+        jJBPwphIHa5mfyegGX2RkfJd0EnSnHQJaN5Ar02JfhsSOIt2iXAnRh4HD9xPjFHUvwcIBNt+ERGIVNso
+        uFsJ5fcUhWcXForByPMcgXnkrhUGC4K2+y+wIAG7Y8nnGqF+3Z+RBwm3+Tf8S6Tx/wi7XzgyJx9aLT7X
+        AAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="btn_Home_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

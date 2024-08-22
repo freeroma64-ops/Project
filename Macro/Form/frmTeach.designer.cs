@@ -50,15 +50,15 @@ namespace Macro
             this.txt_Dummy = new System.Windows.Forms.TextBox();
             this.chk_Dummy = new System.Windows.Forms.CheckBox();
             this.TabTeach = new System.Windows.Forms.TabControl();
-            this.tabPage21 = new System.Windows.Forms.TabPage();
+            this.tabPage4 = new System.Windows.Forms.TabPage();
             this.tab_Camera = new System.Windows.Forms.TabControl();
-            this.tabPage_Cam_0 = new System.Windows.Forms.TabPage();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
             this.pan_Cam_0 = new System.Windows.Forms.Panel();
-            this.tabPage_Cam_1 = new System.Windows.Forms.TabPage();
+            this.tabPage7 = new System.Windows.Forms.TabPage();
             this.pan_Cam_1 = new System.Windows.Forms.Panel();
             this.tab_Device = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.lbl_21 = new System.Windows.Forms.Label();
+            this.lbl_67 = new System.Windows.Forms.Label();
             this.txt_YSize = new System.Windows.Forms.TextBox();
             this.label47 = new System.Windows.Forms.Label();
             this.txt_LaserOffset_Y = new System.Windows.Forms.TextBox();
@@ -121,14 +121,14 @@ namespace Macro
             this.lbl_9 = new System.Windows.Forms.Label();
             this.label42 = new System.Windows.Forms.Label();
             this.lbl_5 = new System.Windows.Forms.Label();
-            this.btn_Manu_0 = new System.Windows.Forms.Button();
             this.tab_Manual = new System.Windows.Forms.TabControl();
-            this.tabPage25 = new System.Windows.Forms.TabPage();
+            this.tabPage5 = new System.Windows.Forms.TabPage();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
             this.btn_Manu_3 = new System.Windows.Forms.Button();
+            this.btn_Manu_0 = new System.Windows.Forms.Button();
             this.chk_MarkingTest_UseTopVision = new System.Windows.Forms.CheckBox();
             this.chk_MarkingTest_UseTrayBarcode = new System.Windows.Forms.CheckBox();
-            this.groupBox23 = new System.Windows.Forms.GroupBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label46 = new System.Windows.Forms.Label();
             this.lbl_MarkResult_T = new System.Windows.Forms.Label();
             this.lbl_MarkResult_Y = new System.Windows.Forms.Label();
@@ -143,18 +143,18 @@ namespace Macro
             this.btn_Manu_1 = new System.Windows.Forms.Button();
             this.picStrip = new System.Windows.Forms.PictureBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.label49 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label32 = new System.Windows.Forms.Label();
-            this.label33 = new System.Windows.Forms.Label();
+            this.lbl_61 = new System.Windows.Forms.Label();
+            this.lbl_59 = new System.Windows.Forms.Label();
+            this.lbl_65 = new System.Windows.Forms.Label();
+            this.lbl_64 = new System.Windows.Forms.Label();
             this.lbl_47 = new System.Windows.Forms.Label();
             this.lbl_43 = new System.Windows.Forms.Label();
             this.lbl_39 = new System.Windows.Forms.Label();
             this.lbl_35 = new System.Windows.Forms.Label();
             this.lbl_31 = new System.Windows.Forms.Label();
             this.lbl_27 = new System.Windows.Forms.Label();
-            this.lbl_24 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
+            this.lbl_23 = new System.Windows.Forms.Label();
+            this.lbl_66 = new System.Windows.Forms.Label();
             this.lbl_48 = new System.Windows.Forms.Label();
             this.lbl_44 = new System.Windows.Forms.Label();
             this.lbl_40 = new System.Windows.Forms.Label();
@@ -170,13 +170,13 @@ namespace Macro
             this.txt_Acl_8 = new System.Windows.Forms.TextBox();
             this.lbl_28 = new System.Windows.Forms.Label();
             this.btn_Set_8 = new System.Windows.Forms.Button();
-            this.label31 = new System.Windows.Forms.Label();
+            this.lbl_24 = new System.Windows.Forms.Label();
             this.btn_Move_8 = new System.Windows.Forms.Button();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label21 = new System.Windows.Forms.Label();
+            this.lbl_63 = new System.Windows.Forms.Label();
+            this.lbl_62 = new System.Windows.Forms.Label();
             this.txt_Pos_10 = new System.Windows.Forms.TextBox();
             this.btn_Set_12 = new System.Windows.Forms.Button();
-            this.label22 = new System.Windows.Forms.Label();
+            this.lbl_60 = new System.Windows.Forms.Label();
             this.btn_Move_12 = new System.Windows.Forms.Button();
             this.txt_Acl_12 = new System.Windows.Forms.TextBox();
             this.txt_Vel_10 = new System.Windows.Forms.TextBox();
@@ -197,13 +197,13 @@ namespace Macro
             this.txt_Acl_13 = new System.Windows.Forms.TextBox();
             this.btn_Set_10 = new System.Windows.Forms.Button();
             this.txt_Acl_5 = new System.Windows.Forms.TextBox();
-            this.lbl_23 = new System.Windows.Forms.Label();
+            this.lbl_22 = new System.Windows.Forms.Label();
             this.txt_Vel_5 = new System.Windows.Forms.TextBox();
-            this.label78 = new System.Windows.Forms.Label();
+            this.lbl_58 = new System.Windows.Forms.Label();
             this.txt_Pos_5 = new System.Windows.Forms.TextBox();
-            this.label77 = new System.Windows.Forms.Label();
-            this.label75 = new System.Windows.Forms.Label();
-            this.label76 = new System.Windows.Forms.Label();
+            this.lbl_57 = new System.Windows.Forms.Label();
+            this.lbl_56 = new System.Windows.Forms.Label();
+            this.lbl_55 = new System.Windows.Forms.Label();
             this.lbl_45 = new System.Windows.Forms.Label();
             this.lbl_41 = new System.Windows.Forms.Label();
             this.lbl_37 = new System.Windows.Forms.Label();
@@ -216,23 +216,23 @@ namespace Macro
             this.txt_Vel_6 = new System.Windows.Forms.TextBox();
             this.txt_Vel_2 = new System.Windows.Forms.TextBox();
             this.txt_Pos_6 = new System.Windows.Forms.TextBox();
-            this.lbl_22 = new System.Windows.Forms.Label();
+            this.lbl_21 = new System.Windows.Forms.Label();
             this.txt_Pos_7 = new System.Windows.Forms.TextBox();
             this.btn_Set_0 = new System.Windows.Forms.Button();
             this.txt_Vel_7 = new System.Windows.Forms.TextBox();
             this.tab_Jog = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.btn_Home_3 = new System.Windows.Forms.Button();
-            this.label19 = new System.Windows.Forms.Label();
+            this.lbl_53 = new System.Windows.Forms.Label();
             this.btn_Home_2 = new System.Windows.Forms.Button();
             this.btn_Home_1 = new System.Windows.Forms.Button();
             this.btn_Home_0 = new System.Windows.Forms.Button();
             this.lbl_APos_1 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
+            this.lbl_52 = new System.Windows.Forms.Label();
             this.btn_LASER_Y_Jog_0 = new System.Windows.Forms.Button();
             this.btn_LASER_Y_Jog_1 = new System.Windows.Forms.Button();
             this.lbl_APos_2 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.lbl_51 = new System.Windows.Forms.Label();
             this.btn_CAM_Y_Jog_1 = new System.Windows.Forms.Button();
             this.btn_CAM_Y_Jog_0 = new System.Windows.Forms.Button();
             this.btn_SHUTTLE_X_Jog_0 = new System.Windows.Forms.Button();
@@ -241,8 +241,8 @@ namespace Macro
             this.lbl_APos_0 = new System.Windows.Forms.Label();
             this.btn_LD_TRAY_Z_Jog_0 = new System.Windows.Forms.Button();
             this.btn_LD_TRAY_Z_Jog_1 = new System.Windows.Forms.Button();
-            this.lbl_413 = new System.Windows.Forms.Label();
-            this.lbl_419 = new System.Windows.Forms.Label();
+            this.lbl_50 = new System.Windows.Forms.Label();
+            this.lbl_54 = new System.Windows.Forms.Label();
             this.rdo_Jog_5 = new System.Windows.Forms.RadioButton();
             this.txt_JogVel = new System.Windows.Forms.TextBox();
             this.txt_JogDistance = new System.Windows.Forms.TextBox();
@@ -251,7 +251,7 @@ namespace Macro
             this.rdo_Jog_2 = new System.Windows.Forms.RadioButton();
             this.rdo_Jog_1 = new System.Windows.Forms.RadioButton();
             this.rdo_Jog_0 = new System.Windows.Forms.RadioButton();
-            this.lbl_87 = new System.Windows.Forms.Label();
+            this.lbl_49 = new System.Windows.Forms.Label();
             this.txt_Acl_7 = new System.Windows.Forms.TextBox();
             this.txt_Pos_2 = new System.Windows.Forms.TextBox();
             this.btn_Set_7 = new System.Windows.Forms.Button();
@@ -410,16 +410,16 @@ namespace Macro
             this.txt_Vel_16 = new System.Windows.Forms.TextBox();
             this.GroupBox3.SuspendLayout();
             this.TabTeach.SuspendLayout();
-            this.tabPage21.SuspendLayout();
+            this.tabPage4.SuspendLayout();
             this.tab_Camera.SuspendLayout();
-            this.tabPage_Cam_0.SuspendLayout();
-            this.tabPage_Cam_1.SuspendLayout();
+            this.tabPage6.SuspendLayout();
+            this.tabPage7.SuspendLayout();
             this.tab_Device.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.tab_Manual.SuspendLayout();
-            this.tabPage25.SuspendLayout();
-            this.groupBox23.SuspendLayout();
+            this.tabPage5.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picStrip)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tab_Jog.SuspendLayout();
@@ -444,7 +444,7 @@ namespace Macro
             this.GroupBox3.Controls.Add(this.chk_Dummy);
             this.GroupBox3.Location = new System.Drawing.Point(465, 15);
             this.GroupBox3.Name = "GroupBox3";
-            this.GroupBox3.Size = new System.Drawing.Size(102, 44);
+            this.GroupBox3.Size = new System.Drawing.Size(181, 44);
             this.GroupBox3.TabIndex = 24;
             this.GroupBox3.TabStop = false;
             this.GroupBox3.Text = "배열 더미";
@@ -495,7 +495,7 @@ namespace Macro
             // 
             // TabTeach
             // 
-            this.TabTeach.Controls.Add(this.tabPage21);
+            this.TabTeach.Controls.Add(this.tabPage4);
             this.TabTeach.Controls.Add(this.tabPage2);
             this.TabTeach.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TabTeach.ItemSize = new System.Drawing.Size(310, 30);
@@ -509,25 +509,25 @@ namespace Macro
             this.TabTeach.TabIndex = 15;
             this.TabTeach.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.TabControl_DrawItem);
             // 
-            // tabPage21
+            // tabPage4
             // 
-            this.tabPage21.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.tabPage21.Controls.Add(this.tab_Camera);
-            this.tabPage21.Controls.Add(this.tab_Device);
-            this.tabPage21.Controls.Add(this.tab_Manual);
-            this.tabPage21.Controls.Add(this.picStrip);
-            this.tabPage21.ForeColor = System.Drawing.Color.White;
-            this.tabPage21.Location = new System.Drawing.Point(4, 34);
-            this.tabPage21.Name = "tabPage21";
-            this.tabPage21.Size = new System.Drawing.Size(1261, 758);
-            this.tabPage21.TabIndex = 22;
-            this.tabPage21.Text = "모델 설정 및 수동 동작";
+            this.tabPage4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage4.Controls.Add(this.tab_Camera);
+            this.tabPage4.Controls.Add(this.tab_Device);
+            this.tabPage4.Controls.Add(this.tab_Manual);
+            this.tabPage4.Controls.Add(this.picStrip);
+            this.tabPage4.ForeColor = System.Drawing.Color.White;
+            this.tabPage4.Location = new System.Drawing.Point(4, 34);
+            this.tabPage4.Name = "tabPage4";
+            this.tabPage4.Size = new System.Drawing.Size(1261, 758);
+            this.tabPage4.TabIndex = 22;
+            this.tabPage4.Text = "모델 설정 및 수동 동작";
             // 
             // tab_Camera
             // 
-            this.tab_Camera.Controls.Add(this.tabPage_Cam_0);
-            this.tab_Camera.Controls.Add(this.tabPage_Cam_1);
-            this.tab_Camera.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.tab_Camera.Controls.Add(this.tabPage6);
+            this.tab_Camera.Controls.Add(this.tabPage7);
+            this.tab_Camera.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             this.tab_Camera.ItemSize = new System.Drawing.Size(200, 25);
             this.tab_Camera.Location = new System.Drawing.Point(8, 384);
             this.tab_Camera.Margin = new System.Windows.Forms.Padding(1);
@@ -538,17 +538,17 @@ namespace Macro
             this.tab_Camera.TabIndex = 1805;
             this.tab_Camera.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.TabControl_DrawItem);
             // 
-            // tabPage_Cam_0
+            // tabPage6
             // 
-            this.tabPage_Cam_0.BackColor = System.Drawing.Color.Black;
-            this.tabPage_Cam_0.Controls.Add(this.pan_Cam_0);
-            this.tabPage_Cam_0.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.tabPage_Cam_0.ForeColor = System.Drawing.Color.White;
-            this.tabPage_Cam_0.Location = new System.Drawing.Point(4, 29);
-            this.tabPage_Cam_0.Name = "tabPage_Cam_0";
-            this.tabPage_Cam_0.Size = new System.Drawing.Size(467, 334);
-            this.tabPage_Cam_0.TabIndex = 4;
-            this.tabPage_Cam_0.Text = "마킹 카메라";
+            this.tabPage6.BackColor = System.Drawing.Color.Black;
+            this.tabPage6.Controls.Add(this.pan_Cam_0);
+            this.tabPage6.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.tabPage6.ForeColor = System.Drawing.Color.White;
+            this.tabPage6.Location = new System.Drawing.Point(4, 29);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Size = new System.Drawing.Size(467, 334);
+            this.tabPage6.TabIndex = 4;
+            this.tabPage6.Text = "마킹 카메라";
             // 
             // pan_Cam_0
             // 
@@ -559,15 +559,15 @@ namespace Macro
             this.pan_Cam_0.Size = new System.Drawing.Size(460, 326);
             this.pan_Cam_0.TabIndex = 1321;
             // 
-            // tabPage_Cam_1
+            // tabPage7
             // 
-            this.tabPage_Cam_1.BackColor = System.Drawing.Color.Black;
-            this.tabPage_Cam_1.Controls.Add(this.pan_Cam_1);
-            this.tabPage_Cam_1.Location = new System.Drawing.Point(4, 29);
-            this.tabPage_Cam_1.Name = "tabPage_Cam_1";
-            this.tabPage_Cam_1.Size = new System.Drawing.Size(467, 334);
-            this.tabPage_Cam_1.TabIndex = 5;
-            this.tabPage_Cam_1.Text = "상부 카메라";
+            this.tabPage7.BackColor = System.Drawing.Color.Black;
+            this.tabPage7.Controls.Add(this.pan_Cam_1);
+            this.tabPage7.Location = new System.Drawing.Point(4, 29);
+            this.tabPage7.Name = "tabPage7";
+            this.tabPage7.Size = new System.Drawing.Size(467, 334);
+            this.tabPage7.TabIndex = 5;
+            this.tabPage7.Text = "상부 카메라";
             // 
             // pan_Cam_1
             // 
@@ -581,7 +581,7 @@ namespace Macro
             // tab_Device
             // 
             this.tab_Device.Controls.Add(this.tabPage1);
-            this.tab_Device.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+            this.tab_Device.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             this.tab_Device.ItemSize = new System.Drawing.Size(150, 25);
             this.tab_Device.Location = new System.Drawing.Point(492, 4);
             this.tab_Device.Margin = new System.Windows.Forms.Padding(1);
@@ -596,7 +596,7 @@ namespace Macro
             // 
             this.tabPage1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tabPage1.Controls.Add(this.lbl_21);
+            this.tabPage1.Controls.Add(this.lbl_67);
             this.tabPage1.Controls.Add(this.txt_YSize);
             this.tabPage1.Controls.Add(this.label47);
             this.tabPage1.Controls.Add(this.txt_LaserOffset_Y);
@@ -663,18 +663,18 @@ namespace Macro
             this.tabPage1.TabIndex = 4;
             this.tabPage1.Text = "모델 설정";
             // 
-            // lbl_21
+            // lbl_67
             // 
-            this.lbl_21.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_21.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lbl_21.ForeColor = System.Drawing.Color.White;
-            this.lbl_21.Location = new System.Drawing.Point(553, 240);
-            this.lbl_21.Name = "lbl_21";
-            this.lbl_21.Size = new System.Drawing.Size(127, 20);
-            this.lbl_21.TabIndex = 1745;
-            this.lbl_21.Tag = "0";
-            this.lbl_21.Text = "마킹 오프셋 X";
-            this.lbl_21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_67.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_67.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_67.ForeColor = System.Drawing.Color.White;
+            this.lbl_67.Location = new System.Drawing.Point(420, 240);
+            this.lbl_67.Name = "lbl_67";
+            this.lbl_67.Size = new System.Drawing.Size(177, 20);
+            this.lbl_67.TabIndex = 1745;
+            this.lbl_67.Tag = "0";
+            this.lbl_67.Text = "마킹 오프셋 X";
+            this.lbl_67.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_YSize
             // 
@@ -706,7 +706,7 @@ namespace Macro
             // 
             this.txt_LaserOffset_Y.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LaserOffset_Y.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LaserOffset_Y.Location = new System.Drawing.Point(685, 266);
+            this.txt_LaserOffset_Y.Location = new System.Drawing.Point(602, 266);
             this.txt_LaserOffset_Y.Name = "txt_LaserOffset_Y";
             this.txt_LaserOffset_Y.Size = new System.Drawing.Size(65, 25);
             this.txt_LaserOffset_Y.TabIndex = 1742;
@@ -743,7 +743,7 @@ namespace Macro
             // 
             this.txt_LaserOffset_T.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LaserOffset_T.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LaserOffset_T.Location = new System.Drawing.Point(685, 294);
+            this.txt_LaserOffset_T.Location = new System.Drawing.Point(602, 294);
             this.txt_LaserOffset_T.Name = "txt_LaserOffset_T";
             this.txt_LaserOffset_T.Size = new System.Drawing.Size(65, 25);
             this.txt_LaserOffset_T.TabIndex = 1743;
@@ -779,7 +779,7 @@ namespace Macro
             // 
             this.txt_LaserOffset_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LaserOffset_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LaserOffset_X.Location = new System.Drawing.Point(685, 238);
+            this.txt_LaserOffset_X.Location = new System.Drawing.Point(602, 238);
             this.txt_LaserOffset_X.Name = "txt_LaserOffset_X";
             this.txt_LaserOffset_X.Size = new System.Drawing.Size(65, 25);
             this.txt_LaserOffset_X.TabIndex = 1739;
@@ -817,7 +817,7 @@ namespace Macro
             this.label51.BackColor = System.Drawing.Color.Transparent;
             this.label51.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label51.ForeColor = System.Drawing.Color.White;
-            this.label51.Location = new System.Drawing.Point(623, 294);
+            this.label51.Location = new System.Drawing.Point(540, 294);
             this.label51.Name = "label51";
             this.label51.Size = new System.Drawing.Size(56, 20);
             this.label51.TabIndex = 1741;
@@ -842,7 +842,7 @@ namespace Macro
             this.label50.BackColor = System.Drawing.Color.Transparent;
             this.label50.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label50.ForeColor = System.Drawing.Color.White;
-            this.label50.Location = new System.Drawing.Point(623, 267);
+            this.label50.Location = new System.Drawing.Point(540, 267);
             this.label50.Name = "label50";
             this.label50.Size = new System.Drawing.Size(56, 20);
             this.label50.TabIndex = 1740;
@@ -884,7 +884,7 @@ namespace Macro
             this.panel4.Controls.Add(this.label113);
             this.panel4.Controls.Add(this.label124);
             this.panel4.Controls.Add(this.label129);
-            this.panel4.Location = new System.Drawing.Point(471, 248);
+            this.panel4.Location = new System.Drawing.Point(671, 241);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(78, 76);
             this.panel4.TabIndex = 1744;
@@ -909,7 +909,7 @@ namespace Macro
             this.label113.BackColor = System.Drawing.Color.Transparent;
             this.label113.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label113.ForeColor = System.Drawing.Color.White;
-            this.label113.Location = new System.Drawing.Point(-3, 20);
+            this.label113.Location = new System.Drawing.Point(-1, 20);
             this.label113.Name = "label113";
             this.label113.Size = new System.Drawing.Size(21, 17);
             this.label113.TabIndex = 1636;
@@ -988,9 +988,9 @@ namespace Macro
             this.lbl_14.BackColor = System.Drawing.Color.Transparent;
             this.lbl_14.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_14.ForeColor = System.Drawing.Color.White;
-            this.lbl_14.Location = new System.Drawing.Point(532, 47);
+            this.lbl_14.Location = new System.Drawing.Point(467, 47);
             this.lbl_14.Name = "lbl_14";
-            this.lbl_14.Size = new System.Drawing.Size(150, 17);
+            this.lbl_14.Size = new System.Drawing.Size(215, 17);
             this.lbl_14.TabIndex = 1738;
             this.lbl_14.Tag = "0";
             this.lbl_14.Text = "마킹 문자 길이";
@@ -1025,7 +1025,7 @@ namespace Macro
             this.lbl_7.BackColor = System.Drawing.Color.Transparent;
             this.lbl_7.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_7.ForeColor = System.Drawing.Color.White;
-            this.lbl_7.Location = new System.Drawing.Point(19, 264);
+            this.lbl_7.Location = new System.Drawing.Point(15, 264);
             this.lbl_7.Name = "lbl_7";
             this.lbl_7.Size = new System.Drawing.Size(189, 20);
             this.lbl_7.TabIndex = 1862;
@@ -1091,7 +1091,7 @@ namespace Macro
             this.lbl_13.ForeColor = System.Drawing.Color.White;
             this.lbl_13.Location = new System.Drawing.Point(396, 19);
             this.lbl_13.Name = "lbl_13";
-            this.lbl_13.Size = new System.Drawing.Size(128, 20);
+            this.lbl_13.Size = new System.Drawing.Size(132, 20);
             this.lbl_13.TabIndex = 1732;
             this.lbl_13.Tag = "0";
             this.lbl_13.Text = "레이저 레시피 명";
@@ -1167,9 +1167,9 @@ namespace Macro
             this.lbl_15.BackColor = System.Drawing.Color.Transparent;
             this.lbl_15.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_15.ForeColor = System.Drawing.Color.White;
-            this.lbl_15.Location = new System.Drawing.Point(534, 72);
+            this.lbl_15.Location = new System.Drawing.Point(470, 72);
             this.lbl_15.Name = "lbl_15";
-            this.lbl_15.Size = new System.Drawing.Size(131, 20);
+            this.lbl_15.Size = new System.Drawing.Size(195, 20);
             this.lbl_15.TabIndex = 1734;
             this.lbl_15.Tag = "0";
             this.lbl_15.Text = "텍스트 마킹";
@@ -1206,7 +1206,7 @@ namespace Macro
             this.lbl_8.BackColor = System.Drawing.Color.Transparent;
             this.lbl_8.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_8.ForeColor = System.Drawing.Color.White;
-            this.lbl_8.Location = new System.Drawing.Point(19, 292);
+            this.lbl_8.Location = new System.Drawing.Point(15, 292);
             this.lbl_8.Name = "lbl_8";
             this.lbl_8.Size = new System.Drawing.Size(189, 20);
             this.lbl_8.TabIndex = 1858;
@@ -1242,15 +1242,15 @@ namespace Macro
             // 
             this.cob_LaserTextCnt.FormattingEnabled = true;
             this.cob_LaserTextCnt.Items.AddRange(new object[] {
-            "사용 안함",
-            "1열",
-            "2열",
-            "3열"});
+            "SKIP",
+            "1 LINE",
+            "2 LINES",
+            "3 LINES"});
             this.cob_LaserTextCnt.Location = new System.Drawing.Point(667, 70);
             this.cob_LaserTextCnt.Name = "cob_LaserTextCnt";
             this.cob_LaserTextCnt.Size = new System.Drawing.Size(83, 25);
             this.cob_LaserTextCnt.TabIndex = 1727;
-            this.cob_LaserTextCnt.Text = "사용 안함";
+            this.cob_LaserTextCnt.Text = "SKIP";
             // 
             // txt_CompanyCodeLength
             // 
@@ -1368,7 +1368,7 @@ namespace Macro
             this.lbl_6.BackColor = System.Drawing.Color.Transparent;
             this.lbl_6.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_6.ForeColor = System.Drawing.Color.White;
-            this.lbl_6.Location = new System.Drawing.Point(19, 236);
+            this.lbl_6.Location = new System.Drawing.Point(15, 236);
             this.lbl_6.Name = "lbl_6";
             this.lbl_6.Size = new System.Drawing.Size(189, 20);
             this.lbl_6.TabIndex = 1854;
@@ -1457,7 +1457,7 @@ namespace Macro
             this.lbl_5.BackColor = System.Drawing.Color.Transparent;
             this.lbl_5.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_5.ForeColor = System.Drawing.Color.White;
-            this.lbl_5.Location = new System.Drawing.Point(19, 208);
+            this.lbl_5.Location = new System.Drawing.Point(15, 208);
             this.lbl_5.Name = "lbl_5";
             this.lbl_5.Size = new System.Drawing.Size(189, 20);
             this.lbl_5.TabIndex = 1850;
@@ -1465,27 +1465,10 @@ namespace Macro
             this.lbl_5.Text = "EEEER Code 시작위치";
             this.lbl_5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // btn_Manu_0
-            // 
-            this.btn_Manu_0.BackColor = System.Drawing.Color.Gray;
-            this.btn_Manu_0.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
-            this.btn_Manu_0.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Manu_0.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.btn_Manu_0.ForeColor = System.Drawing.Color.White;
-            this.btn_Manu_0.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_0.Image")));
-            this.btn_Manu_0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_0.Location = new System.Drawing.Point(556, 273);
-            this.btn_Manu_0.Name = "btn_Manu_0";
-            this.btn_Manu_0.Size = new System.Drawing.Size(194, 44);
-            this.btn_Manu_0.TabIndex = 1458;
-            this.btn_Manu_0.Text = "수동 테스트 중단";
-            this.btn_Manu_0.UseVisualStyleBackColor = false;
-            this.btn_Manu_0.Click += new System.EventHandler(this.btn_Manu_0_Click);
-            // 
             // tab_Manual
             // 
-            this.tab_Manual.Controls.Add(this.tabPage25);
-            this.tab_Manual.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+            this.tab_Manual.Controls.Add(this.tabPage5);
+            this.tab_Manual.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             this.tab_Manual.ItemSize = new System.Drawing.Size(150, 25);
             this.tab_Manual.Location = new System.Drawing.Point(492, 394);
             this.tab_Manual.Margin = new System.Windows.Forms.Padding(1);
@@ -1496,28 +1479,28 @@ namespace Macro
             this.tab_Manual.TabIndex = 1506;
             this.tab_Manual.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.TabControl_DrawItem);
             // 
-            // tabPage25
+            // tabPage5
             // 
-            this.tabPage25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.tabPage25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tabPage25.Controls.Add(this.btn_Manu_2);
-            this.tabPage25.Controls.Add(this.btn_Manu_3);
-            this.tabPage25.Controls.Add(this.btn_Manu_0);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseTopVision);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseTrayBarcode);
-            this.tabPage25.Controls.Add(this.groupBox23);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseLotMarkingData);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseVisionDecode);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseLaser);
-            this.tabPage25.Controls.Add(this.chk_MarkingTest_UseVisionAlign);
-            this.tabPage25.Controls.Add(this.btn_Manu_1);
-            this.tabPage25.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
-            this.tabPage25.ForeColor = System.Drawing.Color.White;
-            this.tabPage25.Location = new System.Drawing.Point(4, 29);
-            this.tabPage25.Name = "tabPage25";
-            this.tabPage25.Size = new System.Drawing.Size(757, 324);
-            this.tabPage25.TabIndex = 4;
-            this.tabPage25.Text = "수동 테스트";
+            this.tabPage5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage5.Controls.Add(this.btn_Manu_2);
+            this.tabPage5.Controls.Add(this.btn_Manu_3);
+            this.tabPage5.Controls.Add(this.btn_Manu_0);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseTopVision);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseTrayBarcode);
+            this.tabPage5.Controls.Add(this.groupBox1);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseLotMarkingData);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseVisionDecode);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseLaser);
+            this.tabPage5.Controls.Add(this.chk_MarkingTest_UseVisionAlign);
+            this.tabPage5.Controls.Add(this.btn_Manu_1);
+            this.tabPage5.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.tabPage5.ForeColor = System.Drawing.Color.White;
+            this.tabPage5.Location = new System.Drawing.Point(4, 29);
+            this.tabPage5.Name = "tabPage5";
+            this.tabPage5.Size = new System.Drawing.Size(757, 324);
+            this.tabPage5.TabIndex = 4;
+            this.tabPage5.Text = "수동 테스트";
             // 
             // btn_Manu_2
             // 
@@ -1553,6 +1536,23 @@ namespace Macro
             this.btn_Manu_3.UseVisualStyleBackColor = false;
             this.btn_Manu_3.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
+            // btn_Manu_0
+            // 
+            this.btn_Manu_0.BackColor = System.Drawing.Color.Gray;
+            this.btn_Manu_0.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_Manu_0.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Manu_0.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.btn_Manu_0.ForeColor = System.Drawing.Color.White;
+            this.btn_Manu_0.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_0.Image")));
+            this.btn_Manu_0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Manu_0.Location = new System.Drawing.Point(556, 273);
+            this.btn_Manu_0.Name = "btn_Manu_0";
+            this.btn_Manu_0.Size = new System.Drawing.Size(194, 44);
+            this.btn_Manu_0.TabIndex = 1458;
+            this.btn_Manu_0.Text = "수동 테스트 중단";
+            this.btn_Manu_0.UseVisualStyleBackColor = false;
+            this.btn_Manu_0.Click += new System.EventHandler(this.btn_Manu_0_Click);
+            // 
             // chk_MarkingTest_UseTopVision
             // 
             this.chk_MarkingTest_UseTopVision.AutoSize = true;
@@ -1573,24 +1573,24 @@ namespace Macro
             this.chk_MarkingTest_UseTrayBarcode.Text = "트레이 바코드 리딩 사용";
             this.chk_MarkingTest_UseTrayBarcode.UseVisualStyleBackColor = true;
             // 
-            // groupBox23
+            // groupBox1
             // 
-            this.groupBox23.BackColor = System.Drawing.Color.Transparent;
-            this.groupBox23.Controls.Add(this.label46);
-            this.groupBox23.Controls.Add(this.lbl_MarkResult_T);
-            this.groupBox23.Controls.Add(this.lbl_MarkResult_Y);
-            this.groupBox23.Controls.Add(this.btn_Manu_10);
-            this.groupBox23.Controls.Add(this.label529);
-            this.groupBox23.Controls.Add(this.label530);
-            this.groupBox23.Controls.Add(this.lbl_MarkResult_X);
-            this.groupBox23.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox23.ForeColor = System.Drawing.Color.White;
-            this.groupBox23.Location = new System.Drawing.Point(556, 78);
-            this.groupBox23.Name = "groupBox23";
-            this.groupBox23.Size = new System.Drawing.Size(142, 165);
-            this.groupBox23.TabIndex = 1680;
-            this.groupBox23.TabStop = false;
-            this.groupBox23.Text = "마킹 측정 결과";
+            this.groupBox1.BackColor = System.Drawing.Color.Transparent;
+            this.groupBox1.Controls.Add(this.label46);
+            this.groupBox1.Controls.Add(this.lbl_MarkResult_T);
+            this.groupBox1.Controls.Add(this.lbl_MarkResult_Y);
+            this.groupBox1.Controls.Add(this.btn_Manu_10);
+            this.groupBox1.Controls.Add(this.label529);
+            this.groupBox1.Controls.Add(this.label530);
+            this.groupBox1.Controls.Add(this.lbl_MarkResult_X);
+            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.ForeColor = System.Drawing.Color.White;
+            this.groupBox1.Location = new System.Drawing.Point(556, 78);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(142, 165);
+            this.groupBox1.TabIndex = 1680;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "마킹 측정 결과";
             // 
             // label46
             // 
@@ -1770,18 +1770,18 @@ namespace Macro
             // 
             this.tabPage2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tabPage2.Controls.Add(this.label49);
-            this.tabPage2.Controls.Add(this.label16);
-            this.tabPage2.Controls.Add(this.label32);
-            this.tabPage2.Controls.Add(this.label33);
+            this.tabPage2.Controls.Add(this.lbl_61);
+            this.tabPage2.Controls.Add(this.lbl_59);
+            this.tabPage2.Controls.Add(this.lbl_65);
+            this.tabPage2.Controls.Add(this.lbl_64);
             this.tabPage2.Controls.Add(this.lbl_47);
             this.tabPage2.Controls.Add(this.lbl_43);
             this.tabPage2.Controls.Add(this.lbl_39);
             this.tabPage2.Controls.Add(this.lbl_35);
             this.tabPage2.Controls.Add(this.lbl_31);
             this.tabPage2.Controls.Add(this.lbl_27);
-            this.tabPage2.Controls.Add(this.lbl_24);
-            this.tabPage2.Controls.Add(this.label24);
+            this.tabPage2.Controls.Add(this.lbl_23);
+            this.tabPage2.Controls.Add(this.lbl_66);
             this.tabPage2.Controls.Add(this.lbl_48);
             this.tabPage2.Controls.Add(this.lbl_44);
             this.tabPage2.Controls.Add(this.lbl_40);
@@ -1797,13 +1797,13 @@ namespace Macro
             this.tabPage2.Controls.Add(this.txt_Acl_8);
             this.tabPage2.Controls.Add(this.lbl_28);
             this.tabPage2.Controls.Add(this.btn_Set_8);
-            this.tabPage2.Controls.Add(this.label31);
+            this.tabPage2.Controls.Add(this.lbl_24);
             this.tabPage2.Controls.Add(this.btn_Move_8);
-            this.tabPage2.Controls.Add(this.label9);
-            this.tabPage2.Controls.Add(this.label21);
+            this.tabPage2.Controls.Add(this.lbl_63);
+            this.tabPage2.Controls.Add(this.lbl_62);
             this.tabPage2.Controls.Add(this.txt_Pos_10);
             this.tabPage2.Controls.Add(this.btn_Set_12);
-            this.tabPage2.Controls.Add(this.label22);
+            this.tabPage2.Controls.Add(this.lbl_60);
             this.tabPage2.Controls.Add(this.btn_Move_12);
             this.tabPage2.Controls.Add(this.txt_Acl_12);
             this.tabPage2.Controls.Add(this.txt_Vel_10);
@@ -1824,13 +1824,13 @@ namespace Macro
             this.tabPage2.Controls.Add(this.txt_Acl_13);
             this.tabPage2.Controls.Add(this.btn_Set_10);
             this.tabPage2.Controls.Add(this.txt_Acl_5);
-            this.tabPage2.Controls.Add(this.lbl_23);
+            this.tabPage2.Controls.Add(this.lbl_22);
             this.tabPage2.Controls.Add(this.txt_Vel_5);
-            this.tabPage2.Controls.Add(this.label78);
+            this.tabPage2.Controls.Add(this.lbl_58);
             this.tabPage2.Controls.Add(this.txt_Pos_5);
-            this.tabPage2.Controls.Add(this.label77);
-            this.tabPage2.Controls.Add(this.label75);
-            this.tabPage2.Controls.Add(this.label76);
+            this.tabPage2.Controls.Add(this.lbl_57);
+            this.tabPage2.Controls.Add(this.lbl_56);
+            this.tabPage2.Controls.Add(this.lbl_55);
             this.tabPage2.Controls.Add(this.lbl_45);
             this.tabPage2.Controls.Add(this.lbl_41);
             this.tabPage2.Controls.Add(this.lbl_37);
@@ -1843,7 +1843,7 @@ namespace Macro
             this.tabPage2.Controls.Add(this.txt_Vel_6);
             this.tabPage2.Controls.Add(this.txt_Vel_2);
             this.tabPage2.Controls.Add(this.txt_Pos_6);
-            this.tabPage2.Controls.Add(this.lbl_22);
+            this.tabPage2.Controls.Add(this.lbl_21);
             this.tabPage2.Controls.Add(this.txt_Pos_7);
             this.tabPage2.Controls.Add(this.btn_Set_0);
             this.tabPage2.Controls.Add(this.txt_Vel_7);
@@ -1879,49 +1879,49 @@ namespace Macro
             this.tabPage2.TabIndex = 16;
             this.tabPage2.Text = "축 위치 설정";
             // 
-            // label49
+            // lbl_61
             // 
-            this.label49.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label49.ForeColor = System.Drawing.Color.White;
-            this.label49.Location = new System.Drawing.Point(14, 293);
-            this.label49.Name = "label49";
-            this.label49.Size = new System.Drawing.Size(188, 20);
-            this.label49.TabIndex = 1754;
-            this.label49.Text = "상부 카메라 검사";
-            this.label49.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_61.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_61.ForeColor = System.Drawing.Color.White;
+            this.lbl_61.Location = new System.Drawing.Point(14, 293);
+            this.lbl_61.Name = "lbl_61";
+            this.lbl_61.Size = new System.Drawing.Size(188, 20);
+            this.lbl_61.TabIndex = 1754;
+            this.lbl_61.Text = "상부 카메라 검사";
+            this.lbl_61.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label16
+            // lbl_59
             // 
-            this.label16.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label16.ForeColor = System.Drawing.Color.White;
-            this.label16.Location = new System.Drawing.Point(14, 236);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(188, 20);
-            this.label16.TabIndex = 1753;
-            this.label16.Text = "로더 트레이";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_59.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_59.ForeColor = System.Drawing.Color.White;
+            this.lbl_59.Location = new System.Drawing.Point(14, 236);
+            this.lbl_59.Name = "lbl_59";
+            this.lbl_59.Size = new System.Drawing.Size(188, 20);
+            this.lbl_59.TabIndex = 1753;
+            this.lbl_59.Text = "로더 트레이";
+            this.lbl_59.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label32
+            // lbl_65
             // 
-            this.label32.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label32.ForeColor = System.Drawing.Color.White;
-            this.label32.Location = new System.Drawing.Point(14, 470);
-            this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(188, 20);
-            this.label32.TabIndex = 1751;
-            this.label32.Text = "1번 모듈 마킹";
-            this.label32.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_65.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_65.ForeColor = System.Drawing.Color.White;
+            this.lbl_65.Location = new System.Drawing.Point(14, 470);
+            this.lbl_65.Name = "lbl_65";
+            this.lbl_65.Size = new System.Drawing.Size(188, 20);
+            this.lbl_65.TabIndex = 1751;
+            this.lbl_65.Text = "1번 모듈 마킹";
+            this.lbl_65.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label33
+            // lbl_64
             // 
-            this.label33.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label33.ForeColor = System.Drawing.Color.White;
-            this.label33.Location = new System.Drawing.Point(14, 442);
-            this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(188, 20);
-            this.label33.TabIndex = 1752;
-            this.label33.Text = "트레이 바코드 리딩";
-            this.label33.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_64.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_64.ForeColor = System.Drawing.Color.White;
+            this.lbl_64.Location = new System.Drawing.Point(14, 442);
+            this.lbl_64.Name = "lbl_64";
+            this.lbl_64.Size = new System.Drawing.Size(188, 20);
+            this.lbl_64.TabIndex = 1752;
+            this.lbl_64.Text = "트레이 바코드 리딩";
+            this.lbl_64.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_47
             // 
@@ -2001,30 +2001,30 @@ namespace Macro
             this.lbl_27.Text = "위치명";
             this.lbl_27.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_24
+            // lbl_23
             // 
-            this.lbl_24.BackColor = System.Drawing.Color.Gray;
-            this.lbl_24.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_24.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_24.ForeColor = System.Drawing.Color.White;
-            this.lbl_24.Location = new System.Drawing.Point(10, 389);
-            this.lbl_24.Name = "lbl_24";
-            this.lbl_24.Size = new System.Drawing.Size(523, 26);
-            this.lbl_24.TabIndex = 1744;
-            this.lbl_24.Text = "레이저 Y 축";
-            this.lbl_24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_24.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
+            this.lbl_23.BackColor = System.Drawing.Color.Gray;
+            this.lbl_23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_23.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_23.ForeColor = System.Drawing.Color.White;
+            this.lbl_23.Location = new System.Drawing.Point(10, 389);
+            this.lbl_23.Name = "lbl_23";
+            this.lbl_23.Size = new System.Drawing.Size(523, 26);
+            this.lbl_23.TabIndex = 1744;
+            this.lbl_23.Text = "레이저 Y 축";
+            this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_23.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
             // 
-            // label24
+            // lbl_66
             // 
-            this.label24.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label24.ForeColor = System.Drawing.Color.White;
-            this.label24.Location = new System.Drawing.Point(15, 565);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(188, 20);
-            this.label24.TabIndex = 1743;
-            this.label24.Text = "검사";
-            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_66.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_66.ForeColor = System.Drawing.Color.White;
+            this.lbl_66.Location = new System.Drawing.Point(15, 565);
+            this.lbl_66.Name = "lbl_66";
+            this.lbl_66.Size = new System.Drawing.Size(188, 20);
+            this.lbl_66.TabIndex = 1743;
+            this.lbl_66.Text = "검사";
+            this.lbl_66.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_48
             // 
@@ -2212,19 +2212,19 @@ namespace Macro
             this.btn_Set_8.Text = "설정";
             this.btn_Set_8.UseVisualStyleBackColor = false;
             // 
-            // label31
+            // lbl_24
             // 
-            this.label31.BackColor = System.Drawing.Color.Gray;
-            this.label31.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label31.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label31.ForeColor = System.Drawing.Color.White;
-            this.label31.Location = new System.Drawing.Point(11, 512);
-            this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(523, 26);
-            this.label31.TabIndex = 1736;
-            this.label31.Text = "상부 카메라 Y 축";
-            this.label31.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.label31.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
+            this.lbl_24.BackColor = System.Drawing.Color.Gray;
+            this.lbl_24.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_24.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_24.ForeColor = System.Drawing.Color.White;
+            this.lbl_24.Location = new System.Drawing.Point(11, 512);
+            this.lbl_24.Name = "lbl_24";
+            this.lbl_24.Size = new System.Drawing.Size(523, 26);
+            this.lbl_24.TabIndex = 1736;
+            this.lbl_24.Text = "상부 카메라 Y 축";
+            this.lbl_24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_24.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
             // 
             // btn_Move_8
             // 
@@ -2240,27 +2240,27 @@ namespace Macro
             this.btn_Move_8.Text = "이동";
             this.btn_Move_8.UseVisualStyleBackColor = false;
             // 
-            // label9
+            // lbl_63
             // 
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label9.ForeColor = System.Drawing.Color.White;
-            this.label9.Location = new System.Drawing.Point(15, 349);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(188, 20);
-            this.label9.TabIndex = 1735;
-            this.label9.Text = "언로더 트레이";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_63.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_63.ForeColor = System.Drawing.Color.White;
+            this.lbl_63.Location = new System.Drawing.Point(15, 349);
+            this.lbl_63.Name = "lbl_63";
+            this.lbl_63.Size = new System.Drawing.Size(188, 20);
+            this.lbl_63.TabIndex = 1735;
+            this.lbl_63.Text = "언로더 트레이";
+            this.lbl_63.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label21
+            // lbl_62
             // 
-            this.label21.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label21.ForeColor = System.Drawing.Color.White;
-            this.label21.Location = new System.Drawing.Point(15, 320);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(188, 20);
-            this.label21.TabIndex = 1734;
-            this.label21.Text = "1번 모듈 마킹";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_62.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_62.ForeColor = System.Drawing.Color.White;
+            this.lbl_62.Location = new System.Drawing.Point(15, 320);
+            this.lbl_62.Name = "lbl_62";
+            this.lbl_62.Size = new System.Drawing.Size(188, 20);
+            this.lbl_62.TabIndex = 1734;
+            this.lbl_62.Text = "1번 모듈 마킹";
+            this.lbl_62.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Pos_10
             // 
@@ -2287,16 +2287,16 @@ namespace Macro
             this.btn_Set_12.Text = "설정";
             this.btn_Set_12.UseVisualStyleBackColor = false;
             // 
-            // label22
+            // lbl_60
             // 
-            this.label22.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label22.ForeColor = System.Drawing.Color.White;
-            this.label22.Location = new System.Drawing.Point(15, 264);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(188, 20);
-            this.label22.TabIndex = 1732;
-            this.label22.Text = "트레이 바코드 리딩";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_60.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_60.ForeColor = System.Drawing.Color.White;
+            this.lbl_60.Location = new System.Drawing.Point(15, 264);
+            this.lbl_60.Name = "lbl_60";
+            this.lbl_60.Size = new System.Drawing.Size(188, 20);
+            this.lbl_60.TabIndex = 1732;
+            this.lbl_60.Text = "트레이 바코드 리딩";
+            this.lbl_60.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // btn_Move_12
             // 
@@ -2545,19 +2545,19 @@ namespace Macro
             this.txt_Acl_5.Text = "0";
             this.txt_Acl_5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // lbl_23
+            // lbl_22
             // 
-            this.lbl_23.BackColor = System.Drawing.Color.Gray;
-            this.lbl_23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_23.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_23.ForeColor = System.Drawing.Color.White;
-            this.lbl_23.Location = new System.Drawing.Point(11, 183);
-            this.lbl_23.Name = "lbl_23";
-            this.lbl_23.Size = new System.Drawing.Size(523, 26);
-            this.lbl_23.TabIndex = 1725;
-            this.lbl_23.Text = "셔틀 X 축";
-            this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_23.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
+            this.lbl_22.BackColor = System.Drawing.Color.Gray;
+            this.lbl_22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_22.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_22.ForeColor = System.Drawing.Color.White;
+            this.lbl_22.Location = new System.Drawing.Point(11, 183);
+            this.lbl_22.Name = "lbl_22";
+            this.lbl_22.Size = new System.Drawing.Size(523, 26);
+            this.lbl_22.TabIndex = 1725;
+            this.lbl_22.Text = "셔틀 X 축";
+            this.lbl_22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_22.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
             // 
             // txt_Vel_5
             // 
@@ -2570,16 +2570,16 @@ namespace Macro
             this.txt_Vel_5.Text = "0";
             this.txt_Vel_5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label78
+            // lbl_58
             // 
-            this.label78.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label78.ForeColor = System.Drawing.Color.White;
-            this.label78.Location = new System.Drawing.Point(15, 141);
-            this.label78.Name = "label78";
-            this.label78.Size = new System.Drawing.Size(188, 20);
-            this.label78.TabIndex = 1724;
-            this.label78.Text = "하강";
-            this.label78.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_58.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_58.ForeColor = System.Drawing.Color.White;
+            this.lbl_58.Location = new System.Drawing.Point(15, 141);
+            this.lbl_58.Name = "lbl_58";
+            this.lbl_58.Size = new System.Drawing.Size(188, 20);
+            this.lbl_58.TabIndex = 1724;
+            this.lbl_58.Text = "하강";
+            this.lbl_58.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Pos_5
             // 
@@ -2592,38 +2592,38 @@ namespace Macro
             this.txt_Pos_5.Text = "0";
             this.txt_Pos_5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label77
+            // lbl_57
             // 
-            this.label77.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label77.ForeColor = System.Drawing.Color.White;
-            this.label77.Location = new System.Drawing.Point(15, 113);
-            this.label77.Name = "label77";
-            this.label77.Size = new System.Drawing.Size(188, 20);
-            this.label77.TabIndex = 1723;
-            this.label77.Text = "셔틀 안착 하강";
-            this.label77.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_57.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_57.ForeColor = System.Drawing.Color.White;
+            this.lbl_57.Location = new System.Drawing.Point(15, 113);
+            this.lbl_57.Name = "lbl_57";
+            this.lbl_57.Size = new System.Drawing.Size(188, 20);
+            this.lbl_57.TabIndex = 1723;
+            this.lbl_57.Text = "셔틀 안착 하강";
+            this.lbl_57.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label75
+            // lbl_56
             // 
-            this.label75.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label75.ForeColor = System.Drawing.Color.White;
-            this.label75.Location = new System.Drawing.Point(15, 85);
-            this.label75.Name = "label75";
-            this.label75.Size = new System.Drawing.Size(188, 20);
-            this.label75.TabIndex = 1721;
-            this.label75.Text = "단분리";
-            this.label75.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_56.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_56.ForeColor = System.Drawing.Color.White;
+            this.lbl_56.Location = new System.Drawing.Point(15, 85);
+            this.lbl_56.Name = "lbl_56";
+            this.lbl_56.Size = new System.Drawing.Size(188, 20);
+            this.lbl_56.TabIndex = 1721;
+            this.lbl_56.Text = "단분리";
+            this.lbl_56.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label76
+            // lbl_55
             // 
-            this.label76.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label76.ForeColor = System.Drawing.Color.White;
-            this.label76.Location = new System.Drawing.Point(15, 57);
-            this.label76.Name = "label76";
-            this.label76.Size = new System.Drawing.Size(188, 20);
-            this.label76.TabIndex = 1722;
-            this.label76.Text = "상승";
-            this.label76.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_55.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_55.ForeColor = System.Drawing.Color.White;
+            this.lbl_55.Location = new System.Drawing.Point(15, 57);
+            this.lbl_55.Name = "lbl_55";
+            this.lbl_55.Size = new System.Drawing.Size(188, 20);
+            this.lbl_55.TabIndex = 1722;
+            this.lbl_55.Text = "상승";
+            this.lbl_55.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_45
             // 
@@ -2769,19 +2769,19 @@ namespace Macro
             this.txt_Pos_6.Text = "0";
             this.txt_Pos_6.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // lbl_22
+            // lbl_21
             // 
-            this.lbl_22.BackColor = System.Drawing.Color.Gray;
-            this.lbl_22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_22.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_22.ForeColor = System.Drawing.Color.White;
-            this.lbl_22.Location = new System.Drawing.Point(11, 4);
-            this.lbl_22.Name = "lbl_22";
-            this.lbl_22.Size = new System.Drawing.Size(523, 26);
-            this.lbl_22.TabIndex = 1689;
-            this.lbl_22.Text = "로더 트레이 Z 축";
-            this.lbl_22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_22.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
+            this.lbl_21.BackColor = System.Drawing.Color.Gray;
+            this.lbl_21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_21.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_21.ForeColor = System.Drawing.Color.White;
+            this.lbl_21.Location = new System.Drawing.Point(11, 4);
+            this.lbl_21.Name = "lbl_21";
+            this.lbl_21.Size = new System.Drawing.Size(523, 26);
+            this.lbl_21.TabIndex = 1689;
+            this.lbl_21.Text = "로더 트레이 Z 축";
+            this.lbl_21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_21.Paint += new System.Windows.Forms.PaintEventHandler(this.Label_Paint);
             // 
             // txt_Pos_7
             // 
@@ -2822,7 +2822,7 @@ namespace Macro
             // tab_Jog
             // 
             this.tab_Jog.Controls.Add(this.tabPage3);
-            this.tab_Jog.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.tab_Jog.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             this.tab_Jog.ItemSize = new System.Drawing.Size(230, 22);
             this.tab_Jog.Location = new System.Drawing.Point(547, 3);
             this.tab_Jog.Margin = new System.Windows.Forms.Padding(1);
@@ -2838,16 +2838,16 @@ namespace Macro
             this.tabPage3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tabPage3.Controls.Add(this.btn_Home_3);
-            this.tabPage3.Controls.Add(this.label19);
+            this.tabPage3.Controls.Add(this.lbl_53);
             this.tabPage3.Controls.Add(this.btn_Home_2);
             this.tabPage3.Controls.Add(this.btn_Home_1);
             this.tabPage3.Controls.Add(this.btn_Home_0);
             this.tabPage3.Controls.Add(this.lbl_APos_1);
-            this.tabPage3.Controls.Add(this.label18);
+            this.tabPage3.Controls.Add(this.lbl_52);
             this.tabPage3.Controls.Add(this.btn_LASER_Y_Jog_0);
             this.tabPage3.Controls.Add(this.btn_LASER_Y_Jog_1);
             this.tabPage3.Controls.Add(this.lbl_APos_2);
-            this.tabPage3.Controls.Add(this.label12);
+            this.tabPage3.Controls.Add(this.lbl_51);
             this.tabPage3.Controls.Add(this.btn_CAM_Y_Jog_1);
             this.tabPage3.Controls.Add(this.btn_CAM_Y_Jog_0);
             this.tabPage3.Controls.Add(this.btn_SHUTTLE_X_Jog_0);
@@ -2856,8 +2856,8 @@ namespace Macro
             this.tabPage3.Controls.Add(this.lbl_APos_0);
             this.tabPage3.Controls.Add(this.btn_LD_TRAY_Z_Jog_0);
             this.tabPage3.Controls.Add(this.btn_LD_TRAY_Z_Jog_1);
-            this.tabPage3.Controls.Add(this.lbl_413);
-            this.tabPage3.Controls.Add(this.lbl_419);
+            this.tabPage3.Controls.Add(this.lbl_50);
+            this.tabPage3.Controls.Add(this.lbl_54);
             this.tabPage3.Controls.Add(this.rdo_Jog_5);
             this.tabPage3.Controls.Add(this.txt_JogVel);
             this.tabPage3.Controls.Add(this.txt_JogDistance);
@@ -2866,7 +2866,7 @@ namespace Macro
             this.tabPage3.Controls.Add(this.rdo_Jog_2);
             this.tabPage3.Controls.Add(this.rdo_Jog_1);
             this.tabPage3.Controls.Add(this.rdo_Jog_0);
-            this.tabPage3.Controls.Add(this.lbl_87);
+            this.tabPage3.Controls.Add(this.lbl_49);
             this.tabPage3.ForeColor = System.Drawing.Color.Black;
             this.tabPage3.Location = new System.Drawing.Point(4, 26);
             this.tabPage3.Name = "tabPage3";
@@ -2884,22 +2884,22 @@ namespace Macro
             this.btn_Home_3.Name = "btn_Home_3";
             this.btn_Home_3.Size = new System.Drawing.Size(83, 59);
             this.btn_Home_3.TabIndex = 1695;
-            this.btn_Home_3.Text = "HOME";
+            this.btn_Home_3.Text = "원점";
             this.btn_Home_3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_Home_3.UseVisualStyleBackColor = false;
             this.btn_Home_3.Click += new System.EventHandler(this.btn_Home_Click);
             // 
-            // label19
+            // lbl_53
             // 
-            this.label19.AutoSize = true;
-            this.label19.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label19.ForeColor = System.Drawing.Color.White;
-            this.label19.Location = new System.Drawing.Point(582, 157);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(47, 17);
-            this.label19.TabIndex = 1694;
-            this.label19.Text = "언로더";
-            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_53.AutoSize = true;
+            this.lbl_53.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_53.ForeColor = System.Drawing.Color.White;
+            this.lbl_53.Location = new System.Drawing.Point(582, 157);
+            this.lbl_53.Name = "lbl_53";
+            this.lbl_53.Size = new System.Drawing.Size(47, 17);
+            this.lbl_53.TabIndex = 1694;
+            this.lbl_53.Text = "언로더";
+            this.lbl_53.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btn_Home_2
             // 
@@ -2911,7 +2911,7 @@ namespace Macro
             this.btn_Home_2.Name = "btn_Home_2";
             this.btn_Home_2.Size = new System.Drawing.Size(83, 59);
             this.btn_Home_2.TabIndex = 1693;
-            this.btn_Home_2.Text = "HOME";
+            this.btn_Home_2.Text = "원점";
             this.btn_Home_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_Home_2.UseVisualStyleBackColor = false;
             this.btn_Home_2.Click += new System.EventHandler(this.btn_Home_Click);
@@ -2926,7 +2926,7 @@ namespace Macro
             this.btn_Home_1.Name = "btn_Home_1";
             this.btn_Home_1.Size = new System.Drawing.Size(83, 59);
             this.btn_Home_1.TabIndex = 1692;
-            this.btn_Home_1.Text = "HOME";
+            this.btn_Home_1.Text = "원점";
             this.btn_Home_1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_Home_1.UseVisualStyleBackColor = false;
             this.btn_Home_1.Click += new System.EventHandler(this.btn_Home_Click);
@@ -2941,7 +2941,7 @@ namespace Macro
             this.btn_Home_0.Name = "btn_Home_0";
             this.btn_Home_0.Size = new System.Drawing.Size(83, 59);
             this.btn_Home_0.TabIndex = 1691;
-            this.btn_Home_0.Text = "HOME";
+            this.btn_Home_0.Text = "원점";
             this.btn_Home_0.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btn_Home_0.UseVisualStyleBackColor = false;
             this.btn_Home_0.Click += new System.EventHandler(this.btn_Home_Click);
@@ -2957,17 +2957,17 @@ namespace Macro
             this.lbl_APos_1.Text = "0000.00";
             this.lbl_APos_1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label18
+            // lbl_52
             // 
-            this.label18.AutoSize = true;
-            this.label18.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label18.ForeColor = System.Drawing.Color.White;
-            this.label18.Location = new System.Drawing.Point(376, 328);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(58, 17);
-            this.label18.TabIndex = 1689;
-            this.label18.Text = "레이저 Y";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_52.AutoSize = true;
+            this.lbl_52.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_52.ForeColor = System.Drawing.Color.White;
+            this.lbl_52.Location = new System.Drawing.Point(376, 328);
+            this.lbl_52.Name = "lbl_52";
+            this.lbl_52.Size = new System.Drawing.Size(58, 17);
+            this.lbl_52.TabIndex = 1689;
+            this.lbl_52.Text = "레이저 Y";
+            this.lbl_52.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btn_LASER_Y_Jog_0
             // 
@@ -3012,17 +3012,17 @@ namespace Macro
             this.lbl_APos_2.Text = "0000.00";
             this.lbl_APos_2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label12
+            // lbl_51
             // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(54, 69);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(45, 17);
-            this.label12.TabIndex = 1685;
-            this.label12.Text = "로더 Z";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_51.AutoSize = true;
+            this.lbl_51.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_51.ForeColor = System.Drawing.Color.White;
+            this.lbl_51.Location = new System.Drawing.Point(54, 69);
+            this.lbl_51.Name = "lbl_51";
+            this.lbl_51.Size = new System.Drawing.Size(45, 17);
+            this.lbl_51.TabIndex = 1685;
+            this.lbl_51.Text = "로더 Z";
+            this.lbl_51.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btn_CAM_Y_Jog_1
             // 
@@ -3138,29 +3138,29 @@ namespace Macro
             this.btn_LD_TRAY_Z_Jog_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_LD_TRAY_Z_Jog_MouseDown);
             this.btn_LD_TRAY_Z_Jog_1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_LD_TRAY_Z_Jog_MouseUp);
             // 
-            // lbl_413
+            // lbl_50
             // 
-            this.lbl_413.AutoSize = true;
-            this.lbl_413.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lbl_413.ForeColor = System.Drawing.Color.White;
-            this.lbl_413.Location = new System.Drawing.Point(365, 65);
-            this.lbl_413.Name = "lbl_413";
-            this.lbl_413.Size = new System.Drawing.Size(88, 17);
-            this.lbl_413.TabIndex = 1676;
-            this.lbl_413.Text = "상부 카메라 Y";
-            this.lbl_413.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_50.AutoSize = true;
+            this.lbl_50.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_50.ForeColor = System.Drawing.Color.White;
+            this.lbl_50.Location = new System.Drawing.Point(365, 65);
+            this.lbl_50.Name = "lbl_50";
+            this.lbl_50.Size = new System.Drawing.Size(88, 17);
+            this.lbl_50.TabIndex = 1676;
+            this.lbl_50.Text = "상부 카메라 Y";
+            this.lbl_50.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lbl_419
+            // lbl_54
             // 
-            this.lbl_419.AutoSize = true;
-            this.lbl_419.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.lbl_419.ForeColor = System.Drawing.Color.White;
-            this.lbl_419.Location = new System.Drawing.Point(411, 196);
-            this.lbl_419.Name = "lbl_419";
-            this.lbl_419.Size = new System.Drawing.Size(46, 17);
-            this.lbl_419.TabIndex = 1675;
-            this.lbl_419.Text = "셔틀 X";
-            this.lbl_419.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_54.AutoSize = true;
+            this.lbl_54.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lbl_54.ForeColor = System.Drawing.Color.White;
+            this.lbl_54.Location = new System.Drawing.Point(407, 196);
+            this.lbl_54.Name = "lbl_54";
+            this.lbl_54.Size = new System.Drawing.Size(46, 17);
+            this.lbl_54.TabIndex = 1675;
+            this.lbl_54.Text = "셔틀 X";
+            this.lbl_54.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // rdo_Jog_5
             // 
@@ -3169,9 +3169,9 @@ namespace Macro
             this.rdo_Jog_5.ForeColor = System.Drawing.Color.White;
             this.rdo_Jog_5.Location = new System.Drawing.Point(316, 7);
             this.rdo_Jog_5.Name = "rdo_Jog_5";
-            this.rdo_Jog_5.Size = new System.Drawing.Size(59, 24);
+            this.rdo_Jog_5.Size = new System.Drawing.Size(57, 24);
             this.rdo_Jog_5.TabIndex = 1211;
-            this.rdo_Jog_5.Text = "Pitch";
+            this.rdo_Jog_5.Text = "피치";
             this.rdo_Jog_5.UseVisualStyleBackColor = true;
             // 
             // txt_JogVel
@@ -3258,16 +3258,16 @@ namespace Macro
             this.rdo_Jog_0.Text = "JOG 이동";
             this.rdo_Jog_0.UseVisualStyleBackColor = true;
             // 
-            // lbl_87
+            // lbl_49
             // 
-            this.lbl_87.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lbl_87.ForeColor = System.Drawing.Color.White;
-            this.lbl_87.Location = new System.Drawing.Point(513, 9);
-            this.lbl_87.Name = "lbl_87";
-            this.lbl_87.Size = new System.Drawing.Size(69, 20);
-            this.lbl_87.TabIndex = 1192;
-            this.lbl_87.Text = "속도";
-            this.lbl_87.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_49.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lbl_49.ForeColor = System.Drawing.Color.White;
+            this.lbl_49.Location = new System.Drawing.Point(513, 9);
+            this.lbl_49.Name = "lbl_49";
+            this.lbl_49.Size = new System.Drawing.Size(69, 20);
+            this.lbl_49.TabIndex = 1192;
+            this.lbl_49.Text = "속도";
+            this.lbl_49.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Acl_7
             // 
@@ -4028,7 +4028,7 @@ namespace Macro
             this.btn_CamView.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_CamView.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_CamView.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_CamView.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btn_CamView.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_CamView.ForeColor = System.Drawing.Color.White;
             this.btn_CamView.Image = ((System.Drawing.Image)(resources.GetObject("btn_CamView.Image")));
             this.btn_CamView.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -4048,7 +4048,7 @@ namespace Macro
             this.btn_OPStop.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_OPStop.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_OPStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_OPStop.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_OPStop.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_OPStop.ForeColor = System.Drawing.Color.White;
             this.btn_OPStop.Image = ((System.Drawing.Image)(resources.GetObject("btn_OPStop.Image")));
             this.btn_OPStop.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -4068,7 +4068,7 @@ namespace Macro
             this.btn_Motion.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Motion.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Motion.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Motion.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Motion.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Motion.ForeColor = System.Drawing.Color.White;
             this.btn_Motion.Image = ((System.Drawing.Image)(resources.GetObject("btn_Motion.Image")));
             this.btn_Motion.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -4089,7 +4089,7 @@ namespace Macro
             this.btn_Return.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Return.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Return.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Return.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Return.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Return.ForeColor = System.Drawing.Color.White;
             this.btn_Return.Image = ((System.Drawing.Image)(resources.GetObject("btn_Return.Image")));
             this.btn_Return.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -4110,7 +4110,7 @@ namespace Macro
             this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
             this.btn_Save.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
             this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Save.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Save.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.btn_Save.ForeColor = System.Drawing.Color.White;
             this.btn_Save.Image = ((System.Drawing.Image)(resources.GetObject("btn_Save.Image")));
             this.btn_Save.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -5284,20 +5284,20 @@ namespace Macro
             this.GroupBox3.ResumeLayout(false);
             this.GroupBox3.PerformLayout();
             this.TabTeach.ResumeLayout(false);
-            this.tabPage21.ResumeLayout(false);
+            this.tabPage4.ResumeLayout(false);
             this.tab_Camera.ResumeLayout(false);
-            this.tabPage_Cam_0.ResumeLayout(false);
-            this.tabPage_Cam_1.ResumeLayout(false);
+            this.tabPage6.ResumeLayout(false);
+            this.tabPage7.ResumeLayout(false);
             this.tab_Device.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.tab_Manual.ResumeLayout(false);
-            this.tabPage25.ResumeLayout(false);
-            this.tabPage25.PerformLayout();
-            this.groupBox23.ResumeLayout(false);
-            this.groupBox23.PerformLayout();
+            this.tabPage5.ResumeLayout(false);
+            this.tabPage5.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picStrip)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
@@ -5338,7 +5338,7 @@ namespace Macro
         public Button btn_Save;
         public Button btn_CamView;
         public TabControl tab_Manual;
-        public TabPage tabPage25;
+        public TabPage tabPage5;
         internal PictureBox picStrip;
         internal ContextMenuStrip ContextMenuUnit;
         internal ToolStripMenuItem Menu_SelectAll;
@@ -5357,15 +5357,15 @@ namespace Macro
         internal RadioButton rdo_Jog_2;
         internal RadioButton rdo_Jog_1;
         internal RadioButton rdo_Jog_0;
-        public Label lbl_87;
-        private TabPage tabPage21;
+        public Label lbl_49;
+        private TabPage tabPage4;
         public Label lbl_45;
         public Label lbl_41;
         public Label lbl_37;
         public Label lbl_33;
         public Label lbl_29;
         public Label lbl_25;
-        public Label lbl_22;
+        public Label lbl_21;
         private TabPage tabPage46;
         public Button btn_AllStop;
         public Button btn_Manu_0;
@@ -5394,7 +5394,7 @@ namespace Macro
         private Panel panel1;
         public TabControl tabControl2;
         internal Label lbl_APos_2;
-        public Label label12;
+        public Label lbl_51;
         internal Button btn_CAM_Y_Jog_1;
         internal Button btn_CAM_Y_Jog_0;
         internal Button btn_SHUTTLE_X_Jog_0;
@@ -5403,8 +5403,8 @@ namespace Macro
         internal Label lbl_APos_0;
         internal Button btn_LD_TRAY_Z_Jog_0;
         internal Button btn_LD_TRAY_Z_Jog_1;
-        public Label lbl_413;
-        public Label lbl_419;
+        public Label lbl_50;
+        public Label lbl_54;
         public TabPage tabPage31;
         public Label lbl_Pos_9;
         public Label lbl_Pos_8;
@@ -5528,33 +5528,33 @@ namespace Macro
         public TextBox txt_Acl_16;
         public TextBox txt_Vel_16;
         internal Label lbl_APos_1;
-        public Label label18;
+        public Label lbl_52;
         internal Button btn_LASER_Y_Jog_0;
         internal Button btn_LASER_Y_Jog_1;
-        public Label label19;
+        public Label lbl_53;
         internal Button btn_Home_2;
         internal Button btn_Home_1;
         internal Button btn_Home_0;
-        public Label label32;
-        public Label label33;
+        public Label lbl_65;
+        public Label lbl_64;
         public Label lbl_47;
         public Label lbl_43;
         public Label lbl_39;
         public Label lbl_35;
         public Label lbl_31;
         public Label lbl_27;
-        public Label lbl_24;
-        public Label label24;
+        public Label lbl_23;
+        public Label lbl_66;
         public Label lbl_48;
         public Label lbl_44;
         public Label lbl_40;
         public Label lbl_36;
         public Label lbl_32;
         public Label lbl_28;
-        public Label label31;
-        public Label label9;
-        public Label label21;
-        public Label label22;
+        public Label lbl_24;
+        public Label lbl_63;
+        public Label lbl_62;
+        public Label lbl_60;
         public Label label23;
         public Label lbl_46;
         public Label lbl_42;
@@ -5562,11 +5562,11 @@ namespace Macro
         public Label lbl_34;
         public Label lbl_30;
         public Label lbl_26;
-        public Label lbl_23;
-        public Label label78;
-        public Label label77;
-        public Label label75;
-        public Label label76;
+        public Label lbl_22;
+        public Label lbl_58;
+        public Label lbl_57;
+        public Label lbl_56;
+        public Label lbl_55;
         public TextBox txt_PitchMoveXVel;
         public Label lbl_4;
         public TextBox txt_XTray;
@@ -5579,7 +5579,7 @@ namespace Macro
         public Label label127;
         public Button btn_Manu_3;
         public Button btn_Manu_2;
-        public Label label16;
+        public Label lbl_59;
         public TabControl tab_Device;
         public TabPage tabPage1;
         public Label lbl_Input_31;
@@ -5615,9 +5615,9 @@ namespace Macro
         public Label lbl_Input_1;
         public Label lbl_Input_0;
         public TabControl tab_Camera;
-        public TabPage tabPage_Cam_0;
+        public TabPage tabPage6;
         private Panel pan_Cam_0;
-        private TabPage tabPage_Cam_1;
+        private TabPage tabPage7;
         private Panel pan_Cam_1;
         public TextBox txt_ModelCodeStartPos;
         public TextBox txt_ConfigCodeLength;
@@ -5637,7 +5637,7 @@ namespace Macro
         public TextBox txt_EEEERCodeStartPos;
         public Label lbl_9;
         public Label lbl_5;
-        public Label lbl_21;
+        public Label lbl_67;
         public TextBox txt_LaserOffset_Y;
         public TextBox txt_LaserOffset_T;
         public TextBox txt_LaserOffset_X;
@@ -5668,7 +5668,7 @@ namespace Macro
         public TextBox txt_LaserTextLength;
         public TextBox txt_PitchMoveYVel;
         public Label label42;
-        public GroupBox groupBox23;
+        public GroupBox groupBox1;
         public Label label46;
         public Label lbl_MarkResult_T;
         public Label lbl_MarkResult_Y;
@@ -5684,7 +5684,7 @@ namespace Macro
         public Label label47;
         public Label lbl_3;
         public TextBox txt_XSize;
-        public Label label49;
+        public Label lbl_61;
         private CheckBox chk_MarkingTest_UseTopVision;
         private CheckBox chk_MarkingTest_UseTrayBarcode;
         internal Button btn_Home_3;

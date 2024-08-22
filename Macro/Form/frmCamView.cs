@@ -37,8 +37,8 @@ namespace Macro
         Label[] lbl;
         Button[] btn;
         RadioButton[] rdo;
+        CheckBox[] chk;
         TabPage[] tp;
-        GroupBox[] gb;
         public frmCamView()
         {
             InitializeComponent();
@@ -53,17 +53,40 @@ namespace Macro
             tab_Jog.DrawMode = TabDrawMode.OwnerDrawFixed;
             tab_Manual.DrawMode = TabDrawMode.OwnerDrawFixed;
 
-            lbl = new Label[] { lbl_13, lbl_14, lbl_15, lbl_16, lbl_18, lbl_19,
-                                    lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25 };
+            lbl = new Label[] { lbl_0, lbl_1, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
+                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
+                                lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25, lbl_26, lbl_27, lbl_28, lbl_29,
+                                lbl_30, lbl_31, lbl_32, lbl_33, lbl_34, lbl_35, lbl_36, lbl_37, lbl_38, lbl_39,
+                                lbl_40, lbl_41, lbl_42, lbl_43, lbl_44, lbl_45, lbl_46, lbl_47, lbl_48, lbl_49,
+                                lbl_50, lbl_51, lbl_52, lbl_53, lbl_54, lbl_55, lbl_56, lbl_57, lbl_58, lbl_59 };
 
-            btn = new Button[] {btn_Blob_0, btn_Blob_1, btn_Blob_2, btn_Calibration, btn_Decode_0, btn_Decode_1, btn_Decode_2,
-                                btn_Matching_0, btn_Matching_1, btn_Matching_2, btn_Matching_3, btn_Matching_4,btn_MKSTART, btn_MKSTOP,
-                                btn_Return, btn_Save, btn_SetExposureTime};
+            btn = new Button[] {btn_Save, btn_Return,
+                                btn_Mixing_0, btn_Mixing_1, btn_Mixing_2,
+                                btn_Blob_0, btn_Blob_1, btn_Blob_2, btn_Blob_3, btn_Blob_4,
+                                btn_Matching_0, btn_Matching_1, btn_Matching_2, btn_Matching_3, btn_Matching_4,
+                                btn_LineFind_0, btn_LineFind_1, btn_LineFind_2, btn_LineFind_3, btn_LineFind_4, btn_LineFind_5, btn_LineFind_6,
+                                btn_Decode_0, btn_Decode_1, btn_Decode_2, btn_Decode_3, btn_Decode_4, btn_Decode_5,
+                                btn_TrayDecode_0, btn_TrayDecode_1, btn_TrayDecode_2,
+                                btn_PosMove_0, btn_PosMove_1, btn_PosMove_2, btn_PosMove_3,
+                                btn_PosSet_0, btn_PosSet_1, btn_PosSet_2,
+                                btn_MKSELECT, btn_MKSTART, btn_MKSTOP, btn_MKOPEN,
+                                btn_AllOff, btn_SetExposureTime};
 
-            rdo = new RadioButton[] { rdo_Jog_0, rdo_Jog_4 };
+            rdo = new RadioButton[] { rdo_Jog_0, rdo_Jog_4,
+                                rdo_RefModel_0, rdo_RefModel_1,
+                                rdo_Line_0, rdo_Line_1, rdo_Line_2, rdo_Line_3};
 
-            tp = new TabPage[] { tabPage_Cam_0, tabPage1, tabPage4, tabPage2, tabPage7, tabPage3, tabPage6, tabPage5 };
-            gb = new GroupBox[] { groupBox4 };
+            chk = new CheckBox[] { chk_Use_4DirDimensionCalc, 
+                                chk_Use_DisplayResult, 
+                                chk_Use_MasterROI, 
+                                chk_Use_ModuleExist, 
+                                chk_Use_RefMatching, 
+                                chk_Use_TrayBarcode,
+                                chk_Use_XY2LineResult};
+
+            tp = new TabPage[] { tabPage_Teach_0, tabPage_Teach_1,
+                                tabPage_Marking_0, tabPage_Marking_1, tabPage_Marking_2,
+                                tabPage1, tabPage2, tabPage3, tabPage4, tabPage5, tabPage6, tabPage7, tabPage8 };
         }
         protected override bool ProcessCmdKey(ref Message message, Keys keys)
         {
@@ -109,6 +132,46 @@ namespace Macro
             this.Size = new Size(1274, 875);
 
             gMC.Window = WindowID.ID_CAMERA;
+
+
+            if (gMC.Language == eLanguage.English)
+            {
+                cob_OriginDir.Items.Clear();
+                cob_OriginDir.Items.Add("Left Top");
+                cob_OriginDir.Items.Add("Right Top");
+                cob_OriginDir.Items.Add("Left Bottom");
+                cob_OriginDir.Items.Add("Right Bottom");
+                cob_OriginDir.SelectedIndex = 0;
+
+                cob_BlobPolarity.Items.Clear();
+                cob_BlobPolarity.Items.Add("Dark");
+                cob_BlobPolarity.Items.Add("Light");
+                cob_BlobPolarity.SelectedIndex = 0;
+
+                cob_FindLine_Polarity.Items.Clear();
+                cob_FindLine_Polarity.Items.Add("Dark > Light");
+                cob_FindLine_Polarity.Items.Add("Light > Dark");
+                cob_FindLine_Polarity.SelectedIndex = 0;
+
+                cob_FindLine_Dir.Items.Clear();
+                cob_FindLine_Dir.Items.Add("Left");
+                cob_FindLine_Dir.Items.Add("Right");
+                cob_FindLine_Dir.Items.Add("Top");
+                cob_FindLine_Dir.Items.Add("Bottom");
+                cob_FindLine_Dir.SelectedIndex = 0;
+
+                cob_Use_Mixing.Items.Clear();
+                cob_Use_Mixing.Items.Add("Skip");
+                cob_Use_Mixing.Items.Add("1 LOT 1EA");
+                cob_Use_Mixing.Items.Add("1 TRAY 1EA");
+                cob_Use_Mixing.SelectedIndex = 0;
+
+                cob_Mixing_Polarity.Items.Clear();
+                cob_Mixing_Polarity.Items.Add("Dark");
+                cob_Mixing_Polarity.Items.Add("Light");
+                cob_Mixing_Polarity.SelectedIndex = 0;
+            }
+
 
             m_bImageLoad = false;
             bDataLoading = true;
@@ -258,7 +321,11 @@ namespace Macro
         }
         private void btn_Save_Click(object sender, EventArgs e)
         {
-            gUtil.MsgBox("[Camera] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+            if (gMC.Language == eLanguage.Korean)
+                gUtil.MsgBox("[카메라] 저장 하시겠습니까?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+            else
+                gUtil.MsgBox("[Camera] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
+
             if (!gMsg.MsgOk) return;
 
             SaveData();
@@ -2033,7 +2100,7 @@ namespace Macro
                     if (gMC.Language == eLanguage.Korean)
                         gUtil.MsgBox(string.Format("제품 캡쳐 영역 설정 하시겠습니까?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
                     else
-                        gUtil.MsgBox(string.Format("Set Module ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                        gUtil.MsgBox(string.Format("Set Product Capture ROI?"), 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
                     if (!gMsg.MsgOk) return;
 
@@ -2686,6 +2753,18 @@ namespace Macro
             }
             try
             {
+                for (int i = 0; i < chk.Length; i++)
+                {
+                    int nLen = gData.GetPrivateProfileString("Language File", chk[i].Name.ToString(), chk[i].Text, sParamsString, 80, FilePath);
+                    chk[i].Text = sParamsString.ToString();
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
                 for (int i = 0; i < tp.Length; i++)
                 {
                     int nLen = gData.GetPrivateProfileString("Language File", tp[i].Name.ToString(), tp[i].Text, sParamsString, 80, FilePath);
@@ -2696,23 +2775,11 @@ namespace Macro
             {
 
             }
-            try
-            {
-                for (int i = 0; i < gb.Length; i++)
-                {
-                    int nLen = gData.GetPrivateProfileString("Language File", gb[i].Name.ToString(), "", sParamsString, 80, FilePath);
-                    gb[i].Text = sParamsString.ToString();
-                }
-            }
-            catch
-            {
-
-            }
         }
 
         public void SaveLanguage(eLanguage nLanguage = 0)
         {
-            string FilePath = gDir.Language + "CamView";
+            string FilePath = gDir.Language + @"\CamView";
 
             if (gMC.Language == eLanguage.English)
                 FilePath += "_Eng.dat";
@@ -2744,6 +2811,17 @@ namespace Macro
                 for (int i = 0; i < rdo.Length; i++)
                 {
                     gData.WritePrivateProfileString("Language File", rdo[i].Name.ToString(), rdo[i].Text, FilePath);
+                }
+            }
+            catch
+            {
+
+            }
+            try
+            {
+                for (int i = 0; i < chk.Length; i++)
+                {
+                    gData.WritePrivateProfileString("Language File", chk[i].Name.ToString(), chk[i].Text, FilePath);
                 }
             }
             catch

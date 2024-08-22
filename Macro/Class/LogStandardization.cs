@@ -271,7 +271,7 @@ namespace LogStandardization
         /// <summary>
         /// 호기번호
         /// </summary>
-        public int? LineID { get; set; }
+        public string LineID { get; set; }
         /// <summary>
         /// PC 이름
         /// </summary>
@@ -335,7 +335,7 @@ namespace LogStandardization
                 _info.DelPeriod = 0;
                 _info.LotID = "Empty";
                 _info.ProcessName = "Empty";
-                _info.LineID = 0;
+                _info.LineID = "Empty";
                 _info.PcName = "Empty";
                 _info.ModelType = LGLogModelType.None;
 
@@ -603,9 +603,9 @@ namespace LogStandardization
                     modelName = _info.LotID.Substring(2, 5);
 
                 if (type == LGLogType.MCSC || type == LGLogType.All)
-                    _file[(int)LGLogType.MCSC] = string.Format($"{_info.LotID}_{DateTime.Now.ToString("yyyyMMddHH")}_{_info.ProcessName}_Normal_#{_info.LineID.GetValueOrDefault():D4}_{_info.PcName}_{modelName}_{_fileIdx[(int)LGLogType.MCSC]:D4}.csv");
+                    _file[(int)LGLogType.MCSC] = string.Format($"{_info.LotID}_{DateTime.Now.ToString("yyyyMMddHH")}_{_info.ProcessName}_Normal_#{_info.LineID}_{_info.PcName}_{modelName}_{_fileIdx[(int)LGLogType.MCSC]:D4}.csv");
                 if (type == LGLogType.Efficiency || type == LGLogType.All)
-                    _file[(int)LGLogType.Efficiency] = string.Format($"{_info.LotID}_{DateTime.Now.ToString("yyyyMMddHH")}_{_info.ProcessName}_Efficiency_#{_info.LineID.GetValueOrDefault():D4}_{_info.PcName}_{modelName}_{_fileIdx[(int)LGLogType.Efficiency]:D4}.csv");
+                    _file[(int)LGLogType.Efficiency] = string.Format($"{_info.LotID}_{DateTime.Now.ToString("yyyyMMddHH")}_{_info.ProcessName}_Efficiency_#{_info.LineID}_{_info.PcName}_{modelName}_{_fileIdx[(int)LGLogType.Efficiency]:D4}.csv");
 
                 for (int i = (int)LGLogType.begin; i < (int)LGLogType.End; i++)
                 {
