@@ -120,4 +120,50 @@
   <metadata name="timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btn_Exit.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        RK5CYII=
+</value>
+  </data>
 </root>

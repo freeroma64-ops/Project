@@ -1,9 +1,8 @@
 ﻿using System;
-using System.Data.OleDb;
-using System.Runtime.InteropServices;
-using System.Drawing;
 using System.Collections.Generic;
+using System.Data.OleDb;
 using System.Diagnostics;
+using System.Drawing;
 
 namespace Macro
 {
@@ -235,7 +234,7 @@ namespace Macro
     {
         public static bool Exit;
         public static bool IniRun;
-        
+
         public static CurrModeID CurrMode;
         public static WindowID Window;
         public static eLanguage Language;
@@ -244,10 +243,10 @@ namespace Macro
         public static bool ErrType;
         public static bool HomeFinish;
         public static bool IgnoreBuzzer;
-        
+
         public static int ErrorCode;
         public static int WorkLevel;
-        
+
         public static bool FormLeft = true;
         public static int AppWidth = 1280;
         public static int AppHeight = 1024;
@@ -340,12 +339,12 @@ namespace Macro
     public class AXIS
     {
         public const int CARDNO = 0;
-        
+
         public const int SHUTTLE_X = 0;
         public const int LASER_Y = 1;
         public const int TOPCAM_Y = 2;
         public const int LD_TRAY_Z = 3;
-        
+
     }
 
     public class gPos
@@ -662,7 +661,7 @@ namespace Macro
         public int DeviceNo;
         public int PocketID;
         public DateTime StartTime;
-        public DateTime EndTime; 
+        public DateTime EndTime;
     }
     public struct TrayInfo
     {
@@ -741,7 +740,7 @@ namespace Macro
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
 
-        public static bool IdleReasonNew;
+        public static bool IdleReason;
         public static bool IdleReasonCase_ErrorRun;
         public static bool IdleReasonCase_ErrorIdleRun;
         public static bool IdleReasonCase_IdleErrorRun;
@@ -860,6 +859,5 @@ namespace Macro
         public static frmManualInput ManualInput;
         public static frmServerMsg ServerMsg;
         public static frmIdleReason IdleReason;
-        public static frmIdleReasonNew IdleReasonNew;
     }
 }

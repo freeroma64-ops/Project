@@ -664,10 +664,26 @@ namespace Macro
 
             try
             {
-                double a = (source.LineEndY - source.LineStartY) / (source.LineEndX - source.LineStartX);
-                double r = source.LineStartY - a * source.LineStartX;
+                double a, r;
+                double distance;
 
-                double distance = /*Math.Abs*/(a * Dest.X - Dest.Y + r) / Math.Sqrt(a * a + 1);
+                // 직선이 수평인지 확인
+                if (source.LineEndX == source.LineStartX)
+                {
+                    if (eDir == eEdgeLineDir.Left || eDir == eEdgeLineDir.Right)
+                        distance = Math.Abs(Dest.X - source.LineStartX);
+                    else
+                        distance = Math.Abs(Dest.Y - source.LineStartY);
+                }
+                else
+                {
+                    // 일반 직선의 경우
+                    a = (source.LineEndY - source.LineStartY) / (source.LineEndX - source.LineStartX);
+                    r = source.LineStartY - a * source.LineStartX;
+
+                    // 거리 계산
+                    distance = Math.Abs(a * Dest.X - Dest.Y + r) / Math.Sqrt(a * a + 1);
+                }
 
                 if (eDir == eEdgeLineDir.Left)
                     DimensionResult.DistanceResult = Math.Abs(distance * gVis.CamInfo[nCamID].ResolutionX);

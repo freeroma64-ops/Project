@@ -153,9 +153,9 @@ namespace Macro
                         {
                             gFrm.IdleReason.BringToFront();
                         }
-                        if (gFrm.IdleReasonNew != null)
+                        if (gFrm.IdleReason != null)
                         {
-                            gFrm.IdleReasonNew.BringToFront();
+                            gFrm.IdleReason.BringToFront();
                         }
                         if (gFrm.ManualInput != null)
                         {
@@ -790,7 +790,7 @@ namespace Macro
         {
             try
             {
-                if (gUse.IdleReasonNew)
+                if (gUse.IdleReason)
                 {
                     if (gMC.CurrMode == CurrModeID.ID_ORIGIN) return;
 
@@ -861,42 +861,6 @@ namespace Macro
 
                     lbl_Error.Text = string.Format("{0:D3}:{1:D2}:{2:D2}", nErrIdleTime / 1000 / 3600, (nErrIdleTime / 1000 % 3600) / 60, (nErrIdleTime / 1000 % 3600) % 60);
                     lbl_Idle.Text = string.Format("{0:D3}:{1:D2}:{2:D2}", nIdleTime / 1000 / 3600, (nIdleTime / 1000 % 3600) / 60, (nIdleTime / 1000 % 3600) % 60);
-                }
-                else
-                {
-                    //if (gMC.CurrMode != CurrModeID.ID_AUTO)
-                    //{
-                    //    if (!bIdleTimeCheck)
-                    //    {
-                    //        bIdleTimeCheck = true;
-                    //        nIdleTimeSet = Environment.TickCount - nIdleTime;
-                    //        gMC.IdleStart = DateTime.Now;
-                    //    }
-                    //    nIdleTime = Environment.TickCount - nIdleTimeSet;
-
-                    //    if (gUse.MES
-                    //        && gFrm.Msg == null
-                    //        && !gMC.IdleReported
-                    //        && gMES.nControlState == eControlState.Online
-                    //        && gDelay.IdleReasonCase_IdleRun != 0
-                    //        && gDelay.IdleReasonCase_IdleRun < nIdleTime
-                    //        && gMC.CurrMode == CurrModeID.ID_MANUAL)
-                    //    {
-                    //        if (gFrm.IdleReason != null)
-                    //        {
-                    //            gFrm.IdleReason.BringToFront();
-                    //        }
-                    //        else
-                    //        {
-                    //            gFrm.IdleReason = new frmIdleReason();
-                    //            gFrm.IdleReason.Show();
-                    //        }
-                    //    }
-                    //}
-                    //else
-                    //{
-                    //    bIdleTimeCheck = false;
-                    //}
                 }
             }
             catch
@@ -1032,7 +996,7 @@ namespace Macro
                         break;
                 }
 
-                pan_IdleSummary.Visible = gUse.IdleReasonNew && gMC.IdleSelected && gUse.MES && gMES.nControlState == eControlState.Online;
+                pan_IdleSummary.Visible = gUse.IdleReason && gMC.IdleSelected && gUse.MES && gMES.nControlState == eControlState.Online;
 
                 if (pan_IdleSummary.Visible)
                 {
@@ -2099,28 +2063,14 @@ namespace Macro
                 return;
             }
 
-            if (gUse.IdleReasonNew)
+            if (gFrm.IdleReason != null)
             {
-                if (gFrm.IdleReasonNew != null)
-                {
-                    gFrm.IdleReasonNew.BringToFront();
-                    return;
-                }
-
-                gFrm.IdleReasonNew = new frmIdleReasonNew();
-                var result = gFrm.IdleReasonNew.ShowDialog();
+                gFrm.IdleReason.BringToFront();
+                return;
             }
-            else
-            {
-                if (gFrm.IdleReason != null)
-                {
-                    gFrm.IdleReason.BringToFront();
-                    return;
-                }
 
-                gFrm.IdleReason = new frmIdleReason();
-                gFrm.IdleReason.Show();
-            }
+            gFrm.IdleReason = new frmIdleReason();
+            var result = gFrm.IdleReason.ShowDialog();
         }
 
 
@@ -2270,7 +2220,9 @@ namespace Macro
 
             if (!gMsg.MsgOk) return;
 
-            gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            //gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
+            gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
+            gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
             gFrm.Main.IdleTimeReset();
         }
 

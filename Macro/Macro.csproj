@@ -241,12 +241,6 @@
     <Compile Include="Form\frmIdleReason.designer.cs">
       <DependentUpon>frmIdleReason.cs</DependentUpon>
     </Compile>
-    <Compile Include="Form\frmIdleReasonNew.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form\frmIdleReasonNew.designer.cs">
-      <DependentUpon>frmIdleReasonNew.cs</DependentUpon>
-    </Compile>
     <Compile Include="Form\frmJob.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -389,9 +383,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form\frmIdleReason.resx">
       <DependentUpon>frmIdleReason.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Form\frmIdleReasonNew.resx">
-      <DependentUpon>frmIdleReasonNew.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form\frmIO.resx">
       <DependentUpon>frmIO.cs</DependentUpon>

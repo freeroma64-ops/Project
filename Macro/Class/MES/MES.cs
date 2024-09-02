@@ -1483,8 +1483,8 @@ namespace Macro
                             new XElement("RPTID", new XAttribute("NAME", "RPTID"), new XAttribute("VALUE", (int)eCEID.EquipmentStateChange)),
                             new XElement("DVLIST", new XAttribute("COUNT", "7"),
                                 new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", DateTime.Now.ToString("yyyyMMddHHmms"))),
-                                new XElement("DV", new XAttribute("NAME", "PREVEQPSTATE"), new XAttribute("VALUE", nPrevEQPState)),
-                                new XElement("DV", new XAttribute("NAME", "CONTROLSTATE"), new XAttribute("VALUE", nEQPState)),
+                                new XElement("DV", new XAttribute("NAME", "PREVEQPSTATE"), new XAttribute("VALUE", (int)nPrevEQPState)),
+                                new XElement("DV", new XAttribute("NAME", "CONTROLSTATE"), new XAttribute("VALUE", (int)nEQPState)),
                                 new XElement("DV", new XAttribute("NAME", "ALARMID"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorCode.ToString() : ""))),
                                 new XElement("DV", new XAttribute("NAME", "ALARMCODE"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorLevel[gMC.ErrorCode].ToString() : ""))),
                                 new XElement("DV", new XAttribute("NAME", "ALARMTEXT"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorName_Eng[gMC.ErrorCode] : ""))),
@@ -1895,7 +1895,7 @@ namespace Macro
         }
 
         /// <summary>
-        /// IdleReasonSet = 50101,	Idle Reason Report    비가동 사유
+        /// IdleReasonSet = 50101,	Idle Reason Report    비가동 사유,  트레이 마킹기는 미사용
         /// </summary>
         /// <param name="sReasonCode"></param>
         /// <param name="sStartTime">yyyyMMddHHmmss</param>
@@ -1936,7 +1936,7 @@ namespace Macro
         /// <summary>
         /// IdleReasonSet = 50102,	Idle Reason Set Report    설비에 설정된 시간을 초과하는 경우 보고 (설비 비가동 시작시간 / 종료시간 / 사유)
         /// </summary>
-        public static int SetIdleReasonSet(string sReasonCode)
+        public static int SetIdleReasonSet(string sReasonCode, string sStartTime)
         {
             try
             {
@@ -1951,7 +1951,7 @@ namespace Macro
                             new XElement("CEID", new XAttribute("NAME", "CEID"), new XAttribute("VALUE", (int)eCEID.IdleReasonSet)),
                             new XElement("RPTID", new XAttribute("NAME", "RPTID"), new XAttribute("VALUE", (int)eCEID.IdleReasonSet)),
                             new XElement("DVLIST", new XAttribute("COUNT", "3"),
-                                new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", DateTime.Now.ToString("yyyyMMddHHmms"))),
+                                new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", sStartTime)),
                                 new XElement("DV", new XAttribute("NAME", "REASONCODE"), new XAttribute("VALUE", sReasonCode)),
                                 new XElement("DV", new XAttribute("NAME", "OPERATORID"), new XAttribute("VALUE", gMC.OPID))))
                     )

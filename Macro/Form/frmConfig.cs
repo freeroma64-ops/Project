@@ -49,7 +49,7 @@ namespace Macro
                                 chk_Use_Door,
                                 chk_Use_DryRun,
                                 chk_Use_NewLightController,
-                                chk_Use_IdleReasonNew,
+                                chk_Use_IdleReason,
                                 chk_Use_IdleReasonCase_ErrorRun,
                                 chk_Use_IdleReasonCase_IdleRun,
                                 chk_Use_IdleReasonCase_IdleErrorRun,
@@ -553,7 +553,7 @@ namespace Macro
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
 
             chk_Use_NewLightController.Checked = gUse.NewLightController;
-            chk_Use_IdleReasonNew.Checked = gUse.IdleReasonNew;
+            chk_Use_IdleReason.Checked = gUse.IdleReason;
             chk_Use_IdleReasonCase_ErrorRun.Checked = gUse.IdleReasonCase_ErrorRun;
             chk_Use_IdleReasonCase_ErrorIdleRun.Checked = gUse.IdleReasonCase_ErrorIdleRun;
             chk_Use_IdleReasonCase_IdleErrorRun.Checked = gUse.IdleReasonCase_IdleErrorRun;
@@ -644,7 +644,7 @@ namespace Macro
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
                 gUse.SensorShuttleTray = chk_Use_SensorShuttleTray.Checked;
                 gUse.SensorPushBarBType = chk_Use_SensorPushBarBType.Checked;
-                gUse.IdleReasonNew = chk_Use_IdleReasonNew.Checked;
+                gUse.IdleReason = chk_Use_IdleReason.Checked;
                 gUse.IdleReasonCase_ErrorRun = chk_Use_IdleReasonCase_ErrorRun.Checked;
                 gUse.IdleReasonCase_ErrorIdleRun = chk_Use_IdleReasonCase_ErrorIdleRun.Checked;
                 gUse.IdleReasonCase_IdleErrorRun = chk_Use_IdleReasonCase_IdleErrorRun.Checked;

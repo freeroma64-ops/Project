@@ -96,7 +96,7 @@
             this.label63 = new System.Windows.Forms.Label();
             this.lbl_14 = new System.Windows.Forms.Label();
             this.lbl_13 = new System.Windows.Forms.Label();
-            this.chk_Use_IdleReasonNew = new System.Windows.Forms.CheckBox();
+            this.chk_Use_IdleReason = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASImage = new System.Windows.Forms.CheckBox();
             this.chk_Use_LogStandardization = new System.Windows.Forms.CheckBox();
             this.btn_Delete_MarkedDataStorage = new System.Windows.Forms.Button();
@@ -738,7 +738,7 @@
             this.Grp_Process.Controls.Add(this.label63);
             this.Grp_Process.Controls.Add(this.lbl_14);
             this.Grp_Process.Controls.Add(this.lbl_13);
-            this.Grp_Process.Controls.Add(this.chk_Use_IdleReasonNew);
+            this.Grp_Process.Controls.Add(this.chk_Use_IdleReason);
             this.Grp_Process.Controls.Add(this.chk_Use_LASImage);
             this.Grp_Process.Controls.Add(this.chk_Use_LogStandardization);
             this.Grp_Process.Controls.Add(this.btn_Delete_MarkedDataStorage);
@@ -1069,19 +1069,19 @@
             this.lbl_13.Text = "구분";
             this.lbl_13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // chk_Use_IdleReasonNew
+            // chk_Use_IdleReason
             // 
-            this.chk_Use_IdleReasonNew.AutoSize = true;
-            this.chk_Use_IdleReasonNew.Checked = true;
-            this.chk_Use_IdleReasonNew.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_IdleReasonNew.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_IdleReasonNew.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_IdleReasonNew.Location = new System.Drawing.Point(12, 388);
-            this.chk_Use_IdleReasonNew.Name = "chk_Use_IdleReasonNew";
-            this.chk_Use_IdleReasonNew.Size = new System.Drawing.Size(220, 21);
-            this.chk_Use_IdleReasonNew.TabIndex = 1789;
-            this.chk_Use_IdleReasonNew.Text = "NEW 비가동 사유 보고 형식 사용";
-            this.chk_Use_IdleReasonNew.UseVisualStyleBackColor = true;
+            this.chk_Use_IdleReason.AutoSize = true;
+            this.chk_Use_IdleReason.Checked = true;
+            this.chk_Use_IdleReason.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_IdleReason.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_IdleReason.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_IdleReason.Location = new System.Drawing.Point(12, 388);
+            this.chk_Use_IdleReason.Name = "chk_Use_IdleReason";
+            this.chk_Use_IdleReason.Size = new System.Drawing.Size(220, 21);
+            this.chk_Use_IdleReason.TabIndex = 1789;
+            this.chk_Use_IdleReason.Text = "NEW 비가동 사유 보고 형식 사용";
+            this.chk_Use_IdleReason.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASImage
             // 
@@ -2657,7 +2657,7 @@
         public System.Windows.Forms.Label label63;
         public System.Windows.Forms.Label lbl_14;
         public System.Windows.Forms.Label lbl_13;
-        internal System.Windows.Forms.CheckBox chk_Use_IdleReasonNew;
+        internal System.Windows.Forms.CheckBox chk_Use_IdleReason;
         internal System.Windows.Forms.TextBox txt_Delay_LaserMove;
         internal System.Windows.Forms.Label lbl_18;
         internal System.Windows.Forms.TextBox txt_Retry_MES;

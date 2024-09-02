@@ -29,398 +29,352 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.lbl_IdleTime = new System.Windows.Forms.Label();
-            this.lbl_0 = new System.Windows.Forms.Label();
-            this.btn_Exit = new System.Windows.Forms.Button();
-            this.lbl_1 = new System.Windows.Forms.Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmIdleReason));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label284 = new System.Windows.Forms.Label();
             this.btn_ReasonCode_3 = new System.Windows.Forms.Button();
             this.btn_ReasonCode_2 = new System.Windows.Forms.Button();
             this.btn_ReasonCode_1 = new System.Windows.Forms.Button();
             this.btn_ReasonCode_0 = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.btn_ReasonCode_19 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_18 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_17 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_16 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_15 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_14 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_13 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_12 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_11 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_10 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_9 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_8 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_7 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_6 = new System.Windows.Forms.Button();
-            this.btn_ReasonCode_5 = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
             this.btn_ReasonCode_4 = new System.Windows.Forms.Button();
-            this.lbl_2 = new System.Windows.Forms.Label();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.btn_ReasonCode_5 = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.lbl_IdleStartTime = new System.Windows.Forms.Label();
+            this.lbl_IdleEndTime = new System.Windows.Forms.Label();
+            this.lbl_IdleElapseTime = new System.Windows.Forms.Label();
+            this.btn_OPID = new System.Windows.Forms.Button();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // lbl_IdleTime
-            // 
-            this.lbl_IdleTime.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_IdleTime.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_IdleTime.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-            this.lbl_IdleTime.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IdleTime.Location = new System.Drawing.Point(175, 7);
-            this.lbl_IdleTime.Name = "lbl_IdleTime";
-            this.lbl_IdleTime.Size = new System.Drawing.Size(438, 48);
-            this.lbl_IdleTime.TabIndex = 1514;
-            this.lbl_IdleTime.Text = "0 시간 : 00 분 : 00 초";
-            this.lbl_IdleTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_0
-            // 
-            this.lbl_0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_0.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lbl_0.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lbl_0.ForeColor = System.Drawing.Color.Black;
-            this.lbl_0.Location = new System.Drawing.Point(4, 7);
-            this.lbl_0.Name = "lbl_0";
-            this.lbl_0.Size = new System.Drawing.Size(165, 48);
-            this.lbl_0.TabIndex = 1513;
-            this.lbl_0.Text = "무가동시간";
-            this.lbl_0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_Exit
-            // 
-            this.btn_Exit.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_Exit.Location = new System.Drawing.Point(619, 7);
-            this.btn_Exit.Name = "btn_Exit";
-            this.btn_Exit.Size = new System.Drawing.Size(101, 48);
-            this.btn_Exit.TabIndex = 1621;
-            this.btn_Exit.Text = "닫기";
-            this.btn_Exit.UseVisualStyleBackColor = true;
-            this.btn_Exit.Visible = false;
-            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
-            // 
-            // lbl_1
-            // 
-            this.lbl_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lbl_1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lbl_1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_1.Location = new System.Drawing.Point(7, 81);
-            this.lbl_1.Name = "lbl_1";
-            this.lbl_1.Size = new System.Drawing.Size(108, 38);
-            this.lbl_1.TabIndex = 1622;
-            this.lbl_1.Text = "계획 정지";
-            this.lbl_1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // groupBox1
             // 
+            this.groupBox1.BackColor = System.Drawing.Color.Yellow;
+            this.groupBox1.Controls.Add(this.label284);
             this.groupBox1.Controls.Add(this.btn_ReasonCode_3);
             this.groupBox1.Controls.Add(this.btn_ReasonCode_2);
             this.groupBox1.Controls.Add(this.btn_ReasonCode_1);
             this.groupBox1.Controls.Add(this.btn_ReasonCode_0);
-            this.groupBox1.Location = new System.Drawing.Point(5, 120);
+            this.groupBox1.Location = new System.Drawing.Point(8, 156);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(723, 72);
-            this.groupBox1.TabIndex = 1623;
+            this.groupBox1.Size = new System.Drawing.Size(664, 127);
+            this.groupBox1.TabIndex = 1627;
             this.groupBox1.TabStop = false;
+            // 
+            // label284
+            // 
+            this.label284.BackColor = System.Drawing.Color.Transparent;
+            this.label284.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label284.ForeColor = System.Drawing.Color.Black;
+            this.label284.Location = new System.Drawing.Point(255, 12);
+            this.label284.Name = "label284";
+            this.label284.Size = new System.Drawing.Size(156, 24);
+            this.label284.TabIndex = 1717;
+            this.label284.Tag = "0";
+            this.label284.Text = "Planned Down Time";
+            this.label284.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_ReasonCode_3
             // 
+            this.btn_ReasonCode_3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btn_ReasonCode_3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_3.Location = new System.Drawing.Point(546, 16);
+            this.btn_ReasonCode_3.Location = new System.Drawing.Point(501, 47);
             this.btn_ReasonCode_3.Name = "btn_ReasonCode_3";
-            this.btn_ReasonCode_3.Size = new System.Drawing.Size(166, 48);
+            this.btn_ReasonCode_3.Size = new System.Drawing.Size(149, 70);
             this.btn_ReasonCode_3.TabIndex = 1625;
-            this.btn_ReasonCode_3.UseVisualStyleBackColor = true;
+            this.btn_ReasonCode_3.UseVisualStyleBackColor = false;
             this.btn_ReasonCode_3.Click += new System.EventHandler(this.btn_ReasonCode_Click);
             // 
             // btn_ReasonCode_2
             // 
+            this.btn_ReasonCode_2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btn_ReasonCode_2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_2.Location = new System.Drawing.Point(367, 16);
+            this.btn_ReasonCode_2.Location = new System.Drawing.Point(338, 47);
             this.btn_ReasonCode_2.Name = "btn_ReasonCode_2";
-            this.btn_ReasonCode_2.Size = new System.Drawing.Size(166, 48);
+            this.btn_ReasonCode_2.Size = new System.Drawing.Size(149, 70);
             this.btn_ReasonCode_2.TabIndex = 1624;
-            this.btn_ReasonCode_2.UseVisualStyleBackColor = true;
+            this.btn_ReasonCode_2.UseVisualStyleBackColor = false;
             this.btn_ReasonCode_2.Click += new System.EventHandler(this.btn_ReasonCode_Click);
             // 
             // btn_ReasonCode_1
             // 
+            this.btn_ReasonCode_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btn_ReasonCode_1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_1.Location = new System.Drawing.Point(186, 16);
+            this.btn_ReasonCode_1.Location = new System.Drawing.Point(176, 47);
             this.btn_ReasonCode_1.Name = "btn_ReasonCode_1";
-            this.btn_ReasonCode_1.Size = new System.Drawing.Size(166, 48);
+            this.btn_ReasonCode_1.Size = new System.Drawing.Size(149, 70);
             this.btn_ReasonCode_1.TabIndex = 1623;
-            this.btn_ReasonCode_1.UseVisualStyleBackColor = true;
+            this.btn_ReasonCode_1.UseVisualStyleBackColor = false;
             this.btn_ReasonCode_1.Click += new System.EventHandler(this.btn_ReasonCode_Click);
             // 
             // btn_ReasonCode_0
             // 
+            this.btn_ReasonCode_0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btn_ReasonCode_0.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_0.Location = new System.Drawing.Point(7, 16);
+            this.btn_ReasonCode_0.Location = new System.Drawing.Point(13, 47);
             this.btn_ReasonCode_0.Name = "btn_ReasonCode_0";
-            this.btn_ReasonCode_0.Size = new System.Drawing.Size(166, 48);
+            this.btn_ReasonCode_0.Size = new System.Drawing.Size(149, 70);
             this.btn_ReasonCode_0.TabIndex = 1622;
-            this.btn_ReasonCode_0.UseVisualStyleBackColor = true;
+            this.btn_ReasonCode_0.UseVisualStyleBackColor = false;
             this.btn_ReasonCode_0.Click += new System.EventHandler(this.btn_ReasonCode_Click);
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(0, 1);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(683, 48);
+            this.label1.TabIndex = 1628;
+            this.label1.Text = "Downtime Report";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_19);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_18);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_17);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_16);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_15);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_14);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_13);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_12);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_11);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_10);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_9);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_8);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_7);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_6);
-            this.groupBox2.Controls.Add(this.btn_ReasonCode_5);
+            this.groupBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.btn_ReasonCode_4);
-            this.groupBox2.Location = new System.Drawing.Point(5, 234);
+            this.groupBox2.Location = new System.Drawing.Point(8, 289);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(723, 242);
-            this.groupBox2.TabIndex = 1625;
+            this.groupBox2.Size = new System.Drawing.Size(664, 127);
+            this.groupBox2.TabIndex = 1629;
             this.groupBox2.TabStop = false;
             // 
-            // btn_ReasonCode_19
+            // label2
             // 
-            this.btn_ReasonCode_19.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_19.Location = new System.Drawing.Point(546, 187);
-            this.btn_ReasonCode_19.Name = "btn_ReasonCode_19";
-            this.btn_ReasonCode_19.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_19.TabIndex = 1637;
-            this.btn_ReasonCode_19.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_19.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_18
-            // 
-            this.btn_ReasonCode_18.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_18.Location = new System.Drawing.Point(367, 187);
-            this.btn_ReasonCode_18.Name = "btn_ReasonCode_18";
-            this.btn_ReasonCode_18.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_18.TabIndex = 1636;
-            this.btn_ReasonCode_18.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_18.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_17
-            // 
-            this.btn_ReasonCode_17.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_17.Location = new System.Drawing.Point(186, 187);
-            this.btn_ReasonCode_17.Name = "btn_ReasonCode_17";
-            this.btn_ReasonCode_17.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_17.TabIndex = 1635;
-            this.btn_ReasonCode_17.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_17.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_16
-            // 
-            this.btn_ReasonCode_16.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_16.Location = new System.Drawing.Point(7, 187);
-            this.btn_ReasonCode_16.Name = "btn_ReasonCode_16";
-            this.btn_ReasonCode_16.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_16.TabIndex = 1634;
-            this.btn_ReasonCode_16.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_16.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_15
-            // 
-            this.btn_ReasonCode_15.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_15.Location = new System.Drawing.Point(546, 129);
-            this.btn_ReasonCode_15.Name = "btn_ReasonCode_15";
-            this.btn_ReasonCode_15.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_15.TabIndex = 1633;
-            this.btn_ReasonCode_15.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_15.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_14
-            // 
-            this.btn_ReasonCode_14.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_14.Location = new System.Drawing.Point(367, 129);
-            this.btn_ReasonCode_14.Name = "btn_ReasonCode_14";
-            this.btn_ReasonCode_14.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_14.TabIndex = 1632;
-            this.btn_ReasonCode_14.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_14.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_13
-            // 
-            this.btn_ReasonCode_13.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_13.Location = new System.Drawing.Point(186, 129);
-            this.btn_ReasonCode_13.Name = "btn_ReasonCode_13";
-            this.btn_ReasonCode_13.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_13.TabIndex = 1631;
-            this.btn_ReasonCode_13.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_13.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_12
-            // 
-            this.btn_ReasonCode_12.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_12.Location = new System.Drawing.Point(7, 129);
-            this.btn_ReasonCode_12.Name = "btn_ReasonCode_12";
-            this.btn_ReasonCode_12.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_12.TabIndex = 1630;
-            this.btn_ReasonCode_12.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_12.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_11
-            // 
-            this.btn_ReasonCode_11.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_11.Location = new System.Drawing.Point(546, 72);
-            this.btn_ReasonCode_11.Name = "btn_ReasonCode_11";
-            this.btn_ReasonCode_11.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_11.TabIndex = 1629;
-            this.btn_ReasonCode_11.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_11.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_10
-            // 
-            this.btn_ReasonCode_10.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_10.Location = new System.Drawing.Point(367, 72);
-            this.btn_ReasonCode_10.Name = "btn_ReasonCode_10";
-            this.btn_ReasonCode_10.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_10.TabIndex = 1628;
-            this.btn_ReasonCode_10.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_10.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_9
-            // 
-            this.btn_ReasonCode_9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_9.Location = new System.Drawing.Point(186, 72);
-            this.btn_ReasonCode_9.Name = "btn_ReasonCode_9";
-            this.btn_ReasonCode_9.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_9.TabIndex = 1627;
-            this.btn_ReasonCode_9.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_9.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_8
-            // 
-            this.btn_ReasonCode_8.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_8.Location = new System.Drawing.Point(7, 72);
-            this.btn_ReasonCode_8.Name = "btn_ReasonCode_8";
-            this.btn_ReasonCode_8.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_8.TabIndex = 1626;
-            this.btn_ReasonCode_8.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_8.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_7
-            // 
-            this.btn_ReasonCode_7.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_7.Location = new System.Drawing.Point(546, 16);
-            this.btn_ReasonCode_7.Name = "btn_ReasonCode_7";
-            this.btn_ReasonCode_7.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_7.TabIndex = 1625;
-            this.btn_ReasonCode_7.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_7.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_6
-            // 
-            this.btn_ReasonCode_6.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_6.Location = new System.Drawing.Point(367, 16);
-            this.btn_ReasonCode_6.Name = "btn_ReasonCode_6";
-            this.btn_ReasonCode_6.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_6.TabIndex = 1624;
-            this.btn_ReasonCode_6.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_6.Click += new System.EventHandler(this.btn_ReasonCode_Click);
-            // 
-            // btn_ReasonCode_5
-            // 
-            this.btn_ReasonCode_5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_5.Location = new System.Drawing.Point(186, 16);
-            this.btn_ReasonCode_5.Name = "btn_ReasonCode_5";
-            this.btn_ReasonCode_5.Size = new System.Drawing.Size(166, 48);
-            this.btn_ReasonCode_5.TabIndex = 1623;
-            this.btn_ReasonCode_5.UseVisualStyleBackColor = true;
-            this.btn_ReasonCode_5.Click += new System.EventHandler(this.btn_ReasonCode_Click);
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(242, 15);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(182, 24);
+            this.label2.TabIndex = 1718;
+            this.label2.Tag = "0";
+            this.label2.Text = "UnPlanned Down Time";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_ReasonCode_4
             // 
+            this.btn_ReasonCode_4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btn_ReasonCode_4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.btn_ReasonCode_4.Location = new System.Drawing.Point(7, 16);
+            this.btn_ReasonCode_4.Location = new System.Drawing.Point(264, 46);
             this.btn_ReasonCode_4.Name = "btn_ReasonCode_4";
-            this.btn_ReasonCode_4.Size = new System.Drawing.Size(166, 48);
+            this.btn_ReasonCode_4.Size = new System.Drawing.Size(138, 70);
             this.btn_ReasonCode_4.TabIndex = 1622;
-            this.btn_ReasonCode_4.UseVisualStyleBackColor = true;
+            this.btn_ReasonCode_4.UseVisualStyleBackColor = false;
             this.btn_ReasonCode_4.Click += new System.EventHandler(this.btn_ReasonCode_Click);
             // 
-            // lbl_2
+            // groupBox3
             // 
-            this.lbl_2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
-            this.lbl_2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lbl_2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lbl_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_2.Location = new System.Drawing.Point(7, 195);
-            this.lbl_2.Name = "lbl_2";
-            this.lbl_2.Size = new System.Drawing.Size(108, 38);
-            this.lbl_2.TabIndex = 1624;
-            this.lbl_2.Text = "정지 LOSS";
-            this.lbl_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.groupBox3.BackColor = System.Drawing.Color.YellowGreen;
+            this.groupBox3.Controls.Add(this.label3);
+            this.groupBox3.Controls.Add(this.btn_ReasonCode_5);
+            this.groupBox3.Location = new System.Drawing.Point(8, 421);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(664, 127);
+            this.groupBox3.TabIndex = 1630;
+            this.groupBox3.TabStop = false;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.Location = new System.Drawing.Point(254, 17);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(156, 24);
+            this.label3.TabIndex = 1718;
+            this.label3.Tag = "0";
+            this.label3.Text = "Schedule Loss";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // btn_ReasonCode_5
+            // 
+            this.btn_ReasonCode_5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.btn_ReasonCode_5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btn_ReasonCode_5.Location = new System.Drawing.Point(264, 44);
+            this.btn_ReasonCode_5.Name = "btn_ReasonCode_5";
+            this.btn_ReasonCode_5.Size = new System.Drawing.Size(138, 70);
+            this.btn_ReasonCode_5.TabIndex = 1622;
+            this.btn_ReasonCode_5.UseVisualStyleBackColor = false;
+            this.btn_ReasonCode_5.Click += new System.EventHandler(this.btn_ReasonCode_Click);
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label4.ForeColor = System.Drawing.Color.Black;
+            this.label4.Location = new System.Drawing.Point(17, 59);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(130, 24);
+            this.label4.TabIndex = 1719;
+            this.label4.Tag = "0";
+            this.label4.Text = "Start Time :";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.Location = new System.Drawing.Point(17, 91);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(130, 24);
+            this.label5.TabIndex = 1720;
+            this.label5.Tag = "0";
+            this.label5.Text = "End Time :";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label6
+            // 
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(17, 123);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(130, 24);
+            this.label6.TabIndex = 1721;
+            this.label6.Tag = "0";
+            this.label6.Text = "Elapse Time :";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_IdleStartTime
+            // 
+            this.lbl_IdleStartTime.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_IdleStartTime.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lbl_IdleStartTime.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IdleStartTime.Location = new System.Drawing.Point(153, 59);
+            this.lbl_IdleStartTime.Name = "lbl_IdleStartTime";
+            this.lbl_IdleStartTime.Size = new System.Drawing.Size(174, 24);
+            this.lbl_IdleStartTime.TabIndex = 1722;
+            this.lbl_IdleStartTime.Tag = "0";
+            this.lbl_IdleStartTime.Text = "2023-02-20 09:00:00";
+            this.lbl_IdleStartTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_IdleEndTime
+            // 
+            this.lbl_IdleEndTime.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_IdleEndTime.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lbl_IdleEndTime.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IdleEndTime.Location = new System.Drawing.Point(153, 91);
+            this.lbl_IdleEndTime.Name = "lbl_IdleEndTime";
+            this.lbl_IdleEndTime.Size = new System.Drawing.Size(174, 24);
+            this.lbl_IdleEndTime.TabIndex = 1723;
+            this.lbl_IdleEndTime.Tag = "0";
+            this.lbl_IdleEndTime.Text = "2023-02-20 09:00:00";
+            this.lbl_IdleEndTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_IdleElapseTime
+            // 
+            this.lbl_IdleElapseTime.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_IdleElapseTime.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lbl_IdleElapseTime.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IdleElapseTime.Location = new System.Drawing.Point(153, 123);
+            this.lbl_IdleElapseTime.Name = "lbl_IdleElapseTime";
+            this.lbl_IdleElapseTime.Size = new System.Drawing.Size(174, 24);
+            this.lbl_IdleElapseTime.TabIndex = 1724;
+            this.lbl_IdleElapseTime.Tag = "0";
+            this.lbl_IdleElapseTime.Text = "09:00:00";
+            this.lbl_IdleElapseTime.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // btn_OPID
+            // 
+            this.btn_OPID.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.btn_OPID.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btn_OPID.Location = new System.Drawing.Point(555, 6);
+            this.btn_OPID.Name = "btn_OPID";
+            this.btn_OPID.Size = new System.Drawing.Size(106, 37);
+            this.btn_OPID.TabIndex = 1725;
+            this.btn_OPID.Text = "Operator No";
+            this.btn_OPID.UseVisualStyleBackColor = false;
+            this.btn_OPID.Click += new System.EventHandler(this.btn_OPID_Click);
             // 
             // timer1
             // 
             this.timer1.Enabled = true;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
+            // btn_Exit
+            // 
+            this.btn_Exit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.btn_Exit.DialogResult = System.Windows.Forms.DialogResult.Abort;
+            this.btn_Exit.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.btn_Exit.Image = ((System.Drawing.Image)(resources.GetObject("btn_Exit.Image")));
+            this.btn_Exit.Location = new System.Drawing.Point(2, 2);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(49, 46);
+            this.btn_Exit.TabIndex = 1726;
+            this.btn_Exit.UseVisualStyleBackColor = false;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
+            // 
             // frmIdleReason
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(732, 476);
+            this.BackColor = System.Drawing.Color.Orange;
+            this.ClientSize = new System.Drawing.Size(683, 551);
             this.ControlBox = false;
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.lbl_2);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.lbl_1);
             this.Controls.Add(this.btn_Exit);
-            this.Controls.Add(this.lbl_IdleTime);
-            this.Controls.Add(this.lbl_0);
+            this.Controls.Add(this.btn_OPID);
+            this.Controls.Add(this.lbl_IdleElapseTime);
+            this.Controls.Add(this.lbl_IdleEndTime);
+            this.Controls.Add(this.lbl_IdleStartTime);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.groupBox3);
+            this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.groupBox1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmIdleReason";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "무가동입력";
+            this.Text = "Idle Resson";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmIdleReason_FormClosed);
             this.Load += new System.EventHandler(this.frmIdleReason_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
+            this.groupBox3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        public System.Windows.Forms.Label lbl_IdleTime;
-        internal System.Windows.Forms.Label lbl_0;
-        private System.Windows.Forms.Button btn_Exit;
-        internal System.Windows.Forms.Label lbl_1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button btn_ReasonCode_3;
         private System.Windows.Forms.Button btn_ReasonCode_2;
         private System.Windows.Forms.Button btn_ReasonCode_1;
         private System.Windows.Forms.Button btn_ReasonCode_0;
+        public System.Windows.Forms.Label label1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Button btn_ReasonCode_15;
-        private System.Windows.Forms.Button btn_ReasonCode_14;
-        private System.Windows.Forms.Button btn_ReasonCode_13;
-        private System.Windows.Forms.Button btn_ReasonCode_12;
-        private System.Windows.Forms.Button btn_ReasonCode_11;
-        private System.Windows.Forms.Button btn_ReasonCode_10;
-        private System.Windows.Forms.Button btn_ReasonCode_9;
-        private System.Windows.Forms.Button btn_ReasonCode_8;
-        private System.Windows.Forms.Button btn_ReasonCode_7;
-        private System.Windows.Forms.Button btn_ReasonCode_6;
-        private System.Windows.Forms.Button btn_ReasonCode_5;
         private System.Windows.Forms.Button btn_ReasonCode_4;
-        internal System.Windows.Forms.Label lbl_2;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.Button btn_ReasonCode_5;
+        public System.Windows.Forms.Label label284;
+        public System.Windows.Forms.Label label2;
+        public System.Windows.Forms.Label label3;
+        public System.Windows.Forms.Label label4;
+        public System.Windows.Forms.Label label5;
+        public System.Windows.Forms.Label label6;
+        public System.Windows.Forms.Label lbl_IdleStartTime;
+        public System.Windows.Forms.Label lbl_IdleEndTime;
+        public System.Windows.Forms.Label lbl_IdleElapseTime;
+        private System.Windows.Forms.Button btn_OPID;
         private System.Windows.Forms.Timer timer1;
-        private System.Windows.Forms.Button btn_ReasonCode_19;
-        private System.Windows.Forms.Button btn_ReasonCode_18;
-        private System.Windows.Forms.Button btn_ReasonCode_17;
-        private System.Windows.Forms.Button btn_ReasonCode_16;
+        private System.Windows.Forms.Button btn_Exit;
     }
 }

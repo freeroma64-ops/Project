@@ -932,8 +932,8 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use New Light Controller", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Use Params", "Use Idle Reason New", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.IdleReasonNew = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+                nLen = GetPrivateProfileString("Use Params", "Use Idle Reason", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.IdleReason = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use IdleReasonCase_ErrorRun", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReasonCase_ErrorRun = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -1168,8 +1168,8 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.NewLightController);
                 WritePrivateProfileString("Use Params", "Use New Light Controller", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gUse.IdleReasonNew);
-                WritePrivateProfileString("Use Params", "Use Idle Reason New", sParamsString, gDir.Setting + "\\System.cfg");
+                sParamsString = Convert.ToString(gUse.IdleReason);
+                WritePrivateProfileString("Use Params", "Use Idle Reason", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.IdleReasonCase_ErrorRun);
                 WritePrivateProfileString("Use Params", "Use IdleReasonCase_ErrorRun", sParamsString, gDir.Setting + "\\System.cfg");
@@ -1382,7 +1382,7 @@ namespace Macro
             string[] sBufferStr = new string[20];
             string FilePath;
 
-            FilePath = gDir.Setting + (gUse.IdleReasonNew ? "\\LossList_New.cfg" : "\\LossList.cfg");
+            FilePath = gDir.Setting + "\\LossList.cfg";
 
             try
             {
@@ -1419,61 +1419,22 @@ namespace Macro
                 string FilePath;
 
 
-                FilePath = gDir.Setting + (gUse.IdleReasonNew ? "\\LossList_New.cfg" : "\\LossList.cfg");
+                FilePath = gDir.Setting + "\\LossList.cfg";
                 StreamWriter output = new StreamWriter(FilePath, false, Encoding.Default);
 
-                if (gUse.IdleReasonNew)
-                {
-                    output.WriteLine("6");
-                    output.WriteLine("0");
-                    output.WriteLine("L00008;예방정비;Preventive maintenance");
-                    output.WriteLine("1");
-                    output.WriteLine("L00005;원부자재 및 LOT 교체;Chemical/Consumable Change/Lot Change");
-                    output.WriteLine("2");
-                    output.WriteLine("L00003;품질 확인/CTQ;Periodic Setup/Measurement");
-                    output.WriteLine("3");
-                    output.WriteLine("L00011;설비 청소 및 기타;Cleaning");
-                    output.WriteLine("4");
-                    output.WriteLine("L00100;설비 알람 및 비계획 정지;uDT");
-                    output.WriteLine("5");
-                    output.WriteLine("N00001;비가동 점검;Engineering");
-                }
-                else
-                {
-                    output.WriteLine("16");
-                    output.WriteLine("0");
-                    output.WriteLine("N00001;생산계획;Production plan");
-                    output.WriteLine("1");
-                    output.WriteLine("N00002;식사 / 휴식;a meal/ rest");
-                    output.WriteLine("2");
-                    output.WriteLine("N00003;재공부족;Short supply");
-                    output.WriteLine("3");
-                    output.WriteLine("N00004;;");
-                    output.WriteLine("4");
-                    output.WriteLine("L00001;Lot 교체;Lot Replacement");
-                    output.WriteLine("5");
-                    output.WriteLine("L00002;Epoxy 교체;Epoxy Replacement");
-                    output.WriteLine("6");
-                    output.WriteLine("L00003;CTQ;CTQ");
-                    output.WriteLine("7");
-                    output.WriteLine("L00004;Spare Part 교체;Spare Part Replacement");
-                    output.WriteLine("8");
-                    output.WriteLine("L00005;자재교체;Material Replacement");
-                    output.WriteLine("9");
-                    output.WriteLine("L00006;품질대응;quality response");
-                    output.WriteLine("10");
-                    output.WriteLine("L00007;자주검사;Self - inspection");
-                    output.WriteLine("11");
-                    output.WriteLine("L00008;Para 정지;Para Stop");
-                    output.WriteLine("12");
-                    output.WriteLine("L00009;설비 Error;facility error");
-                    output.WriteLine("13");
-                    output.WriteLine("L00010;모델 체인지;Model Change");
-                    output.WriteLine("14");
-                    output.WriteLine("L00011;;");
-                    output.WriteLine("15");
-                    output.WriteLine("L00012;;");
-                }
+                output.WriteLine("6");
+                output.WriteLine("0");
+                output.WriteLine("PDT01;예방정비;Preventive maintenance");
+                output.WriteLine("1");
+                output.WriteLine("PDT02;원부자재 및 LOT 교체;Chemical/Consumable Change/Lot Change");
+                output.WriteLine("2");
+                output.WriteLine("PDT03;품질 확인/CTQ;Periodic Setup/Measurement");
+                output.WriteLine("3");
+                output.WriteLine("PDT04;설비 청소 및 기타;Cleaning");
+                output.WriteLine("4");
+                output.WriteLine("UPDT;설비 알람 및 비계획 정지;BM");
+                output.WriteLine("5");
+                output.WriteLine("SCL;비가동 점검;Engineering");
 
                 output.Close();
             }
