@@ -2278,6 +2278,7 @@ namespace Macro
                     break;
             }
         }
+
         private void btn_MKSELECT_Click(object sender, EventArgs e)
         {
             gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
@@ -2847,29 +2848,41 @@ namespace Macro
             {
                 lbl_L.Text = "X1";
                 lbl_T.Text = "Y1";
+                lbl_L.ForeColor = lbl_T.ForeColor = Color.Yellow;
+
                 lbl_R.Text = "X2";
                 lbl_B.Text = "Y2";
+                lbl_R.ForeColor = lbl_B.ForeColor = Color.Orange;
             }
             else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightTop)
             {
-                lbl_L.Text = "X2";
-                lbl_T.Text = "Y1";
                 lbl_R.Text = "X1";
+                lbl_T.Text = "Y1";
+                lbl_R.ForeColor = lbl_T.ForeColor = Color.Yellow;
+
+                lbl_L.Text = "X2";
                 lbl_B.Text = "Y2";
+                lbl_L.ForeColor = lbl_B.ForeColor = Color.Orange;
             }
             else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.LeftBottom)
             {
                 lbl_L.Text = "X1";
-                lbl_T.Text = "Y2";
-                lbl_R.Text = "X2";
                 lbl_B.Text = "Y1";
+                lbl_L.ForeColor = lbl_B.ForeColor = Color.Yellow;
+
+                lbl_R.Text = "X2";
+                lbl_T.Text = "Y2";
+                lbl_R.ForeColor = lbl_T.ForeColor = Color.Orange;
             }
             else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightBottom)
             {
-                lbl_L.Text = "X2";
-                lbl_T.Text = "Y2";
                 lbl_R.Text = "X1";
                 lbl_B.Text = "Y1";
+                lbl_R.ForeColor = lbl_B.ForeColor = Color.Yellow;
+
+                lbl_L.Text = "X2";
+                lbl_T.Text = "Y2";
+                lbl_L.ForeColor = lbl_T.ForeColor = Color.Orange;
             }
         }
 

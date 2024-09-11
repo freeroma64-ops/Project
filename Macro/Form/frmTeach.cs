@@ -207,7 +207,7 @@ namespace Macro
             }
 
             Timer_Scan.Enabled = true;
-            //btn_Motion.Visible = gMC.WorkLevel > 0 ? true : false;
+            btn_Motion.Visible = gMC.WorkLevel > 0;
 
             SetMapData();
             gData.SaveLog("[Window] Teaching Window");
@@ -554,7 +554,7 @@ namespace Macro
                 if (gDevice.LaserOffset.Y != Convert.ToDouble(txt_LaserOffset_Y.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserOffset.X  : {gDevice.LaserOffset.Y} -> {txt_LaserOffset_Y.Text}");
                 if (gDevice.LaserOffset.T != Convert.ToDouble(txt_LaserOffset_T.Text)) gData.SaveParameterChangeLog($"[Teaching] LaserOffset.T  : {gDevice.LaserOffset.T} -> {txt_LaserOffset_T.Text}");
 
-                if (gDevice.ModelCode != txt_ModelCode.Text) gData.SaveParameterChangeLog($"[Teaching] XLDTray  : {gDevice.ModelCode} -> {txt_ModelCode.Text}");
+                if (gDevice.ModelCode != txt_ModelCode.Text) gData.SaveParameterChangeLog($"[Teaching] ModelCode  : {gDevice.ModelCode} -> {txt_ModelCode.Text}");
                 if (gDevice.EEEERCodeStartPos != Convert.ToInt32(txt_EEEERCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] EEEERCodeStartPos  : {gDevice.EEEERCodeStartPos} -> {txt_EEEERCodeStartPos.Text}");
                 if (gDevice.EEEERCodeLength != Convert.ToInt32(txt_EEEERCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] EEEERCodeLength  : {gDevice.EEEERCodeLength} -> {txt_EEEERCodeLength.Text}");
                 if (gDevice.CompanyCodeStartPos != Convert.ToInt32(txt_CompanyCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] CompanyCodeStartPos  : {gDevice.CompanyCodeStartPos} -> {txt_CompanyCodeStartPos.Text}");

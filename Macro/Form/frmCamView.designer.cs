@@ -1373,6 +1373,7 @@
             // rdo_RefModel_1
             // 
             this.rdo_RefModel_1.AutoSize = true;
+            this.rdo_RefModel_1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.rdo_RefModel_1.Location = new System.Drawing.Point(225, 18);
             this.rdo_RefModel_1.Name = "rdo_RefModel_1";
             this.rdo_RefModel_1.Size = new System.Drawing.Size(99, 21);
@@ -1385,6 +1386,7 @@
             // 
             this.rdo_RefModel_0.AutoSize = true;
             this.rdo_RefModel_0.Checked = true;
+            this.rdo_RefModel_0.ForeColor = System.Drawing.Color.Yellow;
             this.rdo_RefModel_0.Location = new System.Drawing.Point(10, 18);
             this.rdo_RefModel_0.Name = "rdo_RefModel_0";
             this.rdo_RefModel_0.Size = new System.Drawing.Size(95, 21);
@@ -1764,6 +1766,7 @@
             // rdo_Line_3
             // 
             this.rdo_Line_3.AutoSize = true;
+            this.rdo_Line_3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.rdo_Line_3.Location = new System.Drawing.Point(335, 18);
             this.rdo_Line_3.Name = "rdo_Line_3";
             this.rdo_Line_3.Size = new System.Drawing.Size(71, 21);
@@ -1775,6 +1778,7 @@
             // rdo_Line_2
             // 
             this.rdo_Line_2.AutoSize = true;
+            this.rdo_Line_2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.rdo_Line_2.Location = new System.Drawing.Point(225, 18);
             this.rdo_Line_2.Name = "rdo_Line_2";
             this.rdo_Line_2.Size = new System.Drawing.Size(71, 21);
@@ -1786,6 +1790,7 @@
             // rdo_Line_1
             // 
             this.rdo_Line_1.AutoSize = true;
+            this.rdo_Line_1.ForeColor = System.Drawing.Color.Yellow;
             this.rdo_Line_1.Location = new System.Drawing.Point(116, 18);
             this.rdo_Line_1.Name = "rdo_Line_1";
             this.rdo_Line_1.Size = new System.Drawing.Size(69, 21);
@@ -1798,6 +1803,7 @@
             // 
             this.rdo_Line_0.AutoSize = true;
             this.rdo_Line_0.Checked = true;
+            this.rdo_Line_0.ForeColor = System.Drawing.Color.Yellow;
             this.rdo_Line_0.Location = new System.Drawing.Point(10, 18);
             this.rdo_Line_0.Name = "rdo_Line_0";
             this.rdo_Line_0.Size = new System.Drawing.Size(69, 21);

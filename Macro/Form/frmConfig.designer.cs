@@ -71,6 +71,7 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
@@ -141,7 +142,6 @@
             this.label18 = new System.Windows.Forms.Label();
             this.tab_RS232 = new System.Windows.Forms.TabControl();
             this.tabPage_RS232_0 = new System.Windows.Forms.TabPage();
-            this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
             this.txt_SerialBaudrate_0 = new System.Windows.Forms.TextBox();
             this.label34 = new System.Windows.Forms.Label();
             this.btn_RS232PortClose_0 = new System.Windows.Forms.Button();
@@ -759,6 +759,20 @@
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
             // 
+            // chk_Use_NewLightController
+            // 
+            this.chk_Use_NewLightController.AutoSize = true;
+            this.chk_Use_NewLightController.Checked = true;
+            this.chk_Use_NewLightController.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_NewLightController.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_NewLightController.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_NewLightController.Location = new System.Drawing.Point(230, 353);
+            this.chk_Use_NewLightController.Name = "chk_Use_NewLightController";
+            this.chk_Use_NewLightController.Size = new System.Drawing.Size(170, 21);
+            this.chk_Use_NewLightController.TabIndex = 443;
+            this.chk_Use_NewLightController.Text = "New 조명 컨트롤러 사용";
+            this.chk_Use_NewLightController.UseVisualStyleBackColor = true;
+            // 
             // chk_Use_LASDoorLog
             // 
             this.chk_Use_LASDoorLog.AutoSize = true;
@@ -772,6 +786,7 @@
             this.chk_Use_LASDoorLog.TabIndex = 1814;
             this.chk_Use_LASDoorLog.Text = "LAS 도어 인터락 로그 저장 사용";
             this.chk_Use_LASDoorLog.UseVisualStyleBackColor = true;
+            this.chk_Use_LASDoorLog.Visible = false;
             // 
             // chk_Use_SensorPushBarBType
             // 
@@ -1639,20 +1654,6 @@
             this.tabPage_RS232_0.Size = new System.Drawing.Size(317, 92);
             this.tabPage_RS232_0.TabIndex = 5;
             this.tabPage_RS232_0.Text = "조명 1";
-            // 
-            // chk_Use_NewLightController
-            // 
-            this.chk_Use_NewLightController.AutoSize = true;
-            this.chk_Use_NewLightController.Checked = true;
-            this.chk_Use_NewLightController.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_NewLightController.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_NewLightController.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NewLightController.Location = new System.Drawing.Point(230, 353);
-            this.chk_Use_NewLightController.Name = "chk_Use_NewLightController";
-            this.chk_Use_NewLightController.Size = new System.Drawing.Size(140, 21);
-            this.chk_Use_NewLightController.TabIndex = 443;
-            this.chk_Use_NewLightController.Text = "New 조명 컨트롤러";
-            this.chk_Use_NewLightController.UseVisualStyleBackColor = true;
             // 
             // txt_SerialBaudrate_0
             // 

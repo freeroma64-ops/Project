@@ -62,11 +62,9 @@ namespace Macro
             if (!gUse.DryRun && !gSeq.Laser.m_bJobChangeOK)
             {
                 if (gMC.Language == eLanguage.Korean)
-                    gUtil.MsgBox("레이저 레시피 확인 실패");
+                    gUtil.MsgBox("레이저 레시피 확인 실패", 3, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
                 else
-                    gUtil.MsgBox("Laser Recipe check fail");
-
-                gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 3, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
+                    gUtil.MsgBox("Laser Recipe check fail", 3, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
                 return;
             }
             if (gUse.MES)
