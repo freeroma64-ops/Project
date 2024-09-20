@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO.Ports;
-using System.Threading;
 using System.Diagnostics;
+using System.IO.Ports;
+using System.Text;
+using System.Threading;
 
 namespace Macro
 {
     public class LightController
     {
         public enum Type
-        { ALT_2RSD, ALT_4RSDL, ALT_8RSDF, ALT_E4RS, ALT_E8RS, DAEGON_SPC150_2CH, DAEGON_SPC150_4CH, DAEGON_SPC150_8CH };
+        { ALT_2RSD, ALT_4RSDL, ALT_8RSDF, ALT_E4RS, ALT_E8RS, DAEGON_SPC150_2CH, DAEGON_SPC150_4CH, DAEGON_SPC150_8CH, NOATECH_2CH };
 
         struct stValue
         {
@@ -151,8 +149,11 @@ namespace Macro
                 {
                     string sWriteData = Convert.ToChar(2) + nCh.ToString() + 'w' + nValue.ToString("D4") + Convert.ToChar(3);
 
-                    if (!gUse.NewLightController)
-                        sWriteData = Convert.ToChar(2) + "WCH" + nCh + 1.ToString() + nValue.ToString("D3") + Convert.ToChar(3);
+                    serial.Write(sWriteData);
+                }
+                else if (nType == Type.NOATECH_2CH)
+                {
+                    string sWriteData = Convert.ToChar(2) + "WCH" + nCh + 1.ToString() + nValue.ToString("D3") + Convert.ToChar(3);
 
                     serial.Write(sWriteData);
                 }
@@ -204,10 +205,16 @@ namespace Macro
                 if (!serial.IsOpen) return;
                 if (nType != Type.DAEGON_SPC150_2CH && nType != Type.DAEGON_SPC150_4CH && nType != Type.DAEGON_SPC150_8CH) return;
 
-                string sWriteData = Convert.ToChar(2) + nCh.ToString() + 'o' + Convert.ToChar(3);
+                string sWriteData = string.Empty;
 
-                if (!gUse.NewLightController)
+                if (nType == Type.NOATECH_2CH)
+                {
                     sWriteData = Convert.ToChar(2) + "CCH" + nCh + 1.ToString() + "1" + Convert.ToChar(3);
+                }
+                else
+                {
+                    sWriteData = Convert.ToChar(2) + nCh.ToString() + 'o' + Convert.ToChar(3);
+                }
 
                 serial.Write(sWriteData);
             }
@@ -227,8 +234,11 @@ namespace Macro
                 {
                     string sWriteData = Convert.ToChar(2) + nCh.ToString() + 'f' + Convert.ToChar(3);
 
-                    if (!gUse.NewLightController)
-                        sWriteData = Convert.ToChar(2) + "CCH" + nCh + 1.ToString() + "0" + Convert.ToChar(3);
+                    serial.Write(sWriteData);
+                }
+                else if (nType == Type.NOATECH_2CH)
+                {
+                    string sWriteData = Convert.ToChar(2) + "CCH" + nCh + 1.ToString() + "0" + Convert.ToChar(3);
 
                     serial.Write(sWriteData);
                 }
@@ -480,14 +490,7 @@ namespace Macro
             if (nValue < 0) nValue = 0;
             if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH)
             {
-                if (!gUse.NewLightController)
-                {
-                    if (nValue > 1023) nValue = 1023;
-                }
-                else
-                {
-                    if (nValue > 255) nValue = 255;
-                }
+                if (nValue > 1023) nValue = 1023;
             }
             else
             {
@@ -515,14 +518,7 @@ namespace Macro
 
                 if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH)
                 {
-                    if (!gUse.NewLightController)
-                    {
-                        if (nValue[i] > 1023) nValue[i] = 1023;
-                    }
-                    else
-                    {
-                        if (nValue[i] > 255) nValue[i] = 255;
-                    }
+                    if (nValue[i] > 1023) nValue[i] = 1023;
                 }
                 else
                 {
