@@ -71,16 +71,13 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_Inline = new System.Windows.Forms.CheckBox();
             this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
             this.chk_Use_PushBar = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASLog = new System.Windows.Forms.CheckBox();
-            this.chk_Use_IdleReasonCase_IdleRun = new System.Windows.Forms.CheckBox();
-            this.txt_Delay_IdleReasonCase_IdleRun = new System.Windows.Forms.TextBox();
-            this.label68 = new System.Windows.Forms.Label();
-            this.label69 = new System.Windows.Forms.Label();
             this.chk_Use_IdleReasonCase_IdleErrorRun = new System.Windows.Forms.CheckBox();
             this.txt_Delay_IdleReasonCase_IdleErrorRun = new System.Windows.Forms.TextBox();
             this.label70 = new System.Windows.Forms.Label();
@@ -162,6 +159,13 @@
             this.btn_RS232PortOpen_2 = new System.Windows.Forms.Button();
             this.label9 = new System.Windows.Forms.Label();
             this.cobSerialPort_2 = new System.Windows.Forms.ComboBox();
+            this.tabPage_RS232_3 = new System.Windows.Forms.TabPage();
+            this.txt_SerialBaudrate_3 = new System.Windows.Forms.TextBox();
+            this.label20 = new System.Windows.Forms.Label();
+            this.btn_RS232PortClose_3 = new System.Windows.Forms.Button();
+            this.btn_RS232PortOpen_3 = new System.Windows.Forms.Button();
+            this.label21 = new System.Windows.Forms.Label();
+            this.cobSerialPort_3 = new System.Windows.Forms.ComboBox();
             this.tab_TCPIP = new System.Windows.Forms.TabControl();
             this.tabPage_TCP_0 = new System.Windows.Forms.TabPage();
             this.label30 = new System.Windows.Forms.Label();
@@ -215,6 +219,7 @@
             this.tabPage_RS232_0.SuspendLayout();
             this.tabPage_RS232_1.SuspendLayout();
             this.tabPage_RS232_2.SuspendLayout();
+            this.tabPage_RS232_3.SuspendLayout();
             this.tab_TCPIP.SuspendLayout();
             this.tabPage_TCP_0.SuspendLayout();
             this.tabPage_TCP_1.SuspendLayout();
@@ -712,16 +717,13 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_Inline);
             this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
             this.Grp_Process.Controls.Add(this.chk_Use_LASDoorLog);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
             this.Grp_Process.Controls.Add(this.chk_Use_PushBar);
             this.Grp_Process.Controls.Add(this.chk_Use_LASLog);
-            this.Grp_Process.Controls.Add(this.chk_Use_IdleReasonCase_IdleRun);
-            this.Grp_Process.Controls.Add(this.txt_Delay_IdleReasonCase_IdleRun);
-            this.Grp_Process.Controls.Add(this.label68);
-            this.Grp_Process.Controls.Add(this.label69);
             this.Grp_Process.Controls.Add(this.chk_Use_IdleReasonCase_IdleErrorRun);
             this.Grp_Process.Controls.Add(this.txt_Delay_IdleReasonCase_IdleErrorRun);
             this.Grp_Process.Controls.Add(this.label70);
@@ -758,6 +760,20 @@
             this.Grp_Process.Size = new System.Drawing.Size(450, 534);
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
+            // 
+            // chk_Use_Inline
+            // 
+            this.chk_Use_Inline.AutoSize = true;
+            this.chk_Use_Inline.Checked = true;
+            this.chk_Use_Inline.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_Inline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_Inline.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_Inline.Location = new System.Drawing.Point(230, 242);
+            this.chk_Use_Inline.Name = "chk_Use_Inline";
+            this.chk_Use_Inline.Size = new System.Drawing.Size(120, 21);
+            this.chk_Use_Inline.TabIndex = 1815;
+            this.chk_Use_Inline.Text = "Inline 모드 사용";
+            this.chk_Use_Inline.UseVisualStyleBackColor = true;
             // 
             // chk_Use_NewLightController
             // 
@@ -843,54 +859,6 @@
             this.chk_Use_LASLog.TabIndex = 1810;
             this.chk_Use_LASLog.Text = "LAS 로그 저장 사용";
             this.chk_Use_LASLog.UseVisualStyleBackColor = true;
-            // 
-            // chk_Use_IdleReasonCase_IdleRun
-            // 
-            this.chk_Use_IdleReasonCase_IdleRun.AutoSize = true;
-            this.chk_Use_IdleReasonCase_IdleRun.Checked = true;
-            this.chk_Use_IdleReasonCase_IdleRun.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_IdleReasonCase_IdleRun.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_IdleReasonCase_IdleRun.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_IdleReasonCase_IdleRun.Location = new System.Drawing.Point(387, 505);
-            this.chk_Use_IdleReasonCase_IdleRun.Name = "chk_Use_IdleReasonCase_IdleRun";
-            this.chk_Use_IdleReasonCase_IdleRun.Size = new System.Drawing.Size(53, 21);
-            this.chk_Use_IdleReasonCase_IdleRun.TabIndex = 1809;
-            this.chk_Use_IdleReasonCase_IdleRun.Text = "사용";
-            this.chk_Use_IdleReasonCase_IdleRun.UseVisualStyleBackColor = true;
-            // 
-            // txt_Delay_IdleReasonCase_IdleRun
-            // 
-            this.txt_Delay_IdleReasonCase_IdleRun.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_IdleReasonCase_IdleRun.Location = new System.Drawing.Point(230, 502);
-            this.txt_Delay_IdleReasonCase_IdleRun.Name = "txt_Delay_IdleReasonCase_IdleRun";
-            this.txt_Delay_IdleReasonCase_IdleRun.Size = new System.Drawing.Size(154, 25);
-            this.txt_Delay_IdleReasonCase_IdleRun.TabIndex = 1808;
-            this.txt_Delay_IdleReasonCase_IdleRun.Text = "0";
-            this.txt_Delay_IdleReasonCase_IdleRun.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label68
-            // 
-            this.label68.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label68.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label68.ForeColor = System.Drawing.Color.White;
-            this.label68.Location = new System.Drawing.Point(89, 502);
-            this.label68.Name = "label68";
-            this.label68.Size = new System.Drawing.Size(142, 23);
-            this.label68.TabIndex = 1807;
-            this.label68.Text = "Idle - > Run";
-            this.label68.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label69
-            // 
-            this.label69.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label69.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.label69.ForeColor = System.Drawing.Color.White;
-            this.label69.Location = new System.Drawing.Point(4, 502);
-            this.label69.Name = "label69";
-            this.label69.Size = new System.Drawing.Size(85, 23);
-            this.label69.TabIndex = 1806;
-            this.label69.Text = "Case 4";
-            this.label69.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // chk_Use_IdleReasonCase_IdleErrorRun
             // 
@@ -1093,9 +1061,9 @@
             this.chk_Use_IdleReason.ForeColor = System.Drawing.Color.White;
             this.chk_Use_IdleReason.Location = new System.Drawing.Point(12, 388);
             this.chk_Use_IdleReason.Name = "chk_Use_IdleReason";
-            this.chk_Use_IdleReason.Size = new System.Drawing.Size(220, 21);
+            this.chk_Use_IdleReason.Size = new System.Drawing.Size(156, 21);
             this.chk_Use_IdleReason.TabIndex = 1789;
-            this.chk_Use_IdleReason.Text = "NEW 비가동 사유 보고 형식 사용";
+            this.chk_Use_IdleReason.Text = "비가동 사유 보고 사용";
             this.chk_Use_IdleReason.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASImage
@@ -1632,6 +1600,7 @@
             this.tab_RS232.Controls.Add(this.tabPage_RS232_0);
             this.tab_RS232.Controls.Add(this.tabPage_RS232_1);
             this.tab_RS232.Controls.Add(this.tabPage_RS232_2);
+            this.tab_RS232.Controls.Add(this.tabPage_RS232_3);
             this.tab_RS232.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold);
             this.tab_RS232.ItemSize = new System.Drawing.Size(95, 25);
             this.tab_RS232.Location = new System.Drawing.Point(7, 348);
@@ -1962,6 +1931,115 @@
             this.cobSerialPort_2.Size = new System.Drawing.Size(89, 25);
             this.cobSerialPort_2.TabIndex = 32;
             this.cobSerialPort_2.Text = "COM1";
+            // 
+            // tabPage_RS232_3
+            // 
+            this.tabPage_RS232_3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage_RS232_3.Controls.Add(this.txt_SerialBaudrate_3);
+            this.tabPage_RS232_3.Controls.Add(this.label20);
+            this.tabPage_RS232_3.Controls.Add(this.btn_RS232PortClose_3);
+            this.tabPage_RS232_3.Controls.Add(this.btn_RS232PortOpen_3);
+            this.tabPage_RS232_3.Controls.Add(this.label21);
+            this.tabPage_RS232_3.Controls.Add(this.cobSerialPort_3);
+            this.tabPage_RS232_3.Location = new System.Drawing.Point(4, 29);
+            this.tabPage_RS232_3.Name = "tabPage_RS232_3";
+            this.tabPage_RS232_3.Size = new System.Drawing.Size(317, 92);
+            this.tabPage_RS232_3.TabIndex = 9;
+            this.tabPage_RS232_3.Text = "인라인 Neck";
+            // 
+            // txt_SerialBaudrate_3
+            // 
+            this.txt_SerialBaudrate_3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_SerialBaudrate_3.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_SerialBaudrate_3.Location = new System.Drawing.Point(101, 41);
+            this.txt_SerialBaudrate_3.Name = "txt_SerialBaudrate_3";
+            this.txt_SerialBaudrate_3.Size = new System.Drawing.Size(89, 25);
+            this.txt_SerialBaudrate_3.TabIndex = 30;
+            this.txt_SerialBaudrate_3.Text = "19200";
+            this.txt_SerialBaudrate_3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_SerialBaudrate_3.Visible = false;
+            // 
+            // label20
+            // 
+            this.label20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label20.ForeColor = System.Drawing.Color.White;
+            this.label20.Location = new System.Drawing.Point(7, 40);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(88, 23);
+            this.label20.TabIndex = 29;
+            this.label20.Text = "Baudrate";
+            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label20.Visible = false;
+            // 
+            // btn_RS232PortClose_3
+            // 
+            this.btn_RS232PortClose_3.BackColor = System.Drawing.Color.Gray;
+            this.btn_RS232PortClose_3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_RS232PortClose_3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_RS232PortClose_3.ForeColor = System.Drawing.Color.White;
+            this.btn_RS232PortClose_3.Location = new System.Drawing.Point(208, 39);
+            this.btn_RS232PortClose_3.Name = "btn_RS232PortClose_3";
+            this.btn_RS232PortClose_3.Size = new System.Drawing.Size(75, 25);
+            this.btn_RS232PortClose_3.TabIndex = 34;
+            this.btn_RS232PortClose_3.Text = "닫기";
+            this.btn_RS232PortClose_3.UseVisualStyleBackColor = false;
+            this.btn_RS232PortClose_3.Click += new System.EventHandler(this.btn_RS232PortClose_0_Click);
+            // 
+            // btn_RS232PortOpen_3
+            // 
+            this.btn_RS232PortOpen_3.BackColor = System.Drawing.Color.Gray;
+            this.btn_RS232PortOpen_3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_RS232PortOpen_3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_RS232PortOpen_3.ForeColor = System.Drawing.Color.White;
+            this.btn_RS232PortOpen_3.Location = new System.Drawing.Point(208, 9);
+            this.btn_RS232PortOpen_3.Name = "btn_RS232PortOpen_3";
+            this.btn_RS232PortOpen_3.Size = new System.Drawing.Size(75, 25);
+            this.btn_RS232PortOpen_3.TabIndex = 33;
+            this.btn_RS232PortOpen_3.Text = "열기";
+            this.btn_RS232PortOpen_3.UseVisualStyleBackColor = false;
+            this.btn_RS232PortOpen_3.Click += new System.EventHandler(this.btn_RS232PortOpen_0_Click);
+            // 
+            // label21
+            // 
+            this.label21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label21.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.ForeColor = System.Drawing.Color.White;
+            this.label21.Location = new System.Drawing.Point(7, 13);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(88, 23);
+            this.label21.TabIndex = 31;
+            this.label21.Text = "Port";
+            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // cobSerialPort_3
+            // 
+            this.cobSerialPort_3.ForeColor = System.Drawing.Color.Black;
+            this.cobSerialPort_3.FormattingEnabled = true;
+            this.cobSerialPort_3.Items.AddRange(new object[] {
+            "COM1",
+            "COM2",
+            "COM3",
+            "COM4",
+            "COM5",
+            "COM6",
+            "COM7",
+            "COM8",
+            "COM9",
+            "COM10",
+            "COM11",
+            "COM12",
+            "COM13",
+            "COM14",
+            "COM15",
+            "COM16",
+            "COM17",
+            "COM18",
+            "COM19"});
+            this.cobSerialPort_3.Location = new System.Drawing.Point(101, 12);
+            this.cobSerialPort_3.Name = "cobSerialPort_3";
+            this.cobSerialPort_3.Size = new System.Drawing.Size(89, 25);
+            this.cobSerialPort_3.TabIndex = 32;
+            this.cobSerialPort_3.Text = "COM1";
             // 
             // tab_TCPIP
             // 
@@ -2510,6 +2588,8 @@
             this.tabPage_RS232_1.PerformLayout();
             this.tabPage_RS232_2.ResumeLayout(false);
             this.tabPage_RS232_2.PerformLayout();
+            this.tabPage_RS232_3.ResumeLayout(false);
+            this.tabPage_RS232_3.PerformLayout();
             this.tab_TCPIP.ResumeLayout(false);
             this.tabPage_TCP_0.ResumeLayout(false);
             this.tabPage_TCP_0.PerformLayout();
@@ -2591,13 +2671,6 @@
         public System.Windows.Forms.Label label17;
         public System.Windows.Forms.Label label18;
         private System.Windows.Forms.TabControl tab_RS232;
-        private System.Windows.Forms.TabPage tabPage_RS232_0;
-        public System.Windows.Forms.TextBox txt_SerialBaudrate_0;
-        public System.Windows.Forms.Label label34;
-        public System.Windows.Forms.Button btn_RS232PortClose_0;
-        public System.Windows.Forms.Button btn_RS232PortOpen_0;
-        public System.Windows.Forms.Label label35;
-        internal System.Windows.Forms.ComboBox cobSerialPort_0;
         private System.Windows.Forms.TabControl tab_TCPIP;
         private System.Windows.Forms.TabPage tabPage_TCP_0;
         public System.Windows.Forms.Label label30;
@@ -2638,10 +2711,6 @@
         internal System.Windows.Forms.Label lbl_11;
         public System.Windows.Forms.Button btn_OpenLASLogFolder;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
-        internal System.Windows.Forms.CheckBox chk_Use_IdleReasonCase_IdleRun;
-        internal System.Windows.Forms.TextBox txt_Delay_IdleReasonCase_IdleRun;
-        public System.Windows.Forms.Label label68;
-        public System.Windows.Forms.Label label69;
         internal System.Windows.Forms.CheckBox chk_Use_IdleReasonCase_IdleErrorRun;
         internal System.Windows.Forms.TextBox txt_Delay_IdleReasonCase_IdleErrorRun;
         public System.Windows.Forms.Label label70;
@@ -2699,5 +2768,20 @@
         internal System.Windows.Forms.Label label12;
         internal System.Windows.Forms.CheckBox chk_Use_LASDoorLog;
         internal System.Windows.Forms.Label label19;
+        internal System.Windows.Forms.CheckBox chk_Use_Inline;
+        private System.Windows.Forms.TabPage tabPage_RS232_0;
+        public System.Windows.Forms.TextBox txt_SerialBaudrate_0;
+        public System.Windows.Forms.Label label34;
+        public System.Windows.Forms.Button btn_RS232PortClose_0;
+        public System.Windows.Forms.Button btn_RS232PortOpen_0;
+        public System.Windows.Forms.Label label35;
+        internal System.Windows.Forms.ComboBox cobSerialPort_0;
+        private System.Windows.Forms.TabPage tabPage_RS232_3;
+        public System.Windows.Forms.TextBox txt_SerialBaudrate_3;
+        public System.Windows.Forms.Label label20;
+        public System.Windows.Forms.Button btn_RS232PortClose_3;
+        public System.Windows.Forms.Button btn_RS232PortOpen_3;
+        public System.Windows.Forms.Label label21;
+        internal System.Windows.Forms.ComboBox cobSerialPort_3;
     }
 }

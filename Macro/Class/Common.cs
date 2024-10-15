@@ -299,8 +299,6 @@ namespace Macro
         public static OleDbConnection adoConn = new OleDbConnection();
         public static LaserControl Laser;
         public static HandBarcode HandBarcode;
-        public static bool UseUnitBitmap;
-        public static DateTime LastLotCompleteTime;
         public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
@@ -720,6 +718,9 @@ namespace Macro
 
         public static string HandBarcode_Port = "COM2";
         public static int HandBarcode_Baudrate = 9600;
+
+        public static string InlineNeck_Port = "COM3";
+        public static int InlineNeck_Baudrate = 9600;
     }
     public class gUse
     {
@@ -735,7 +736,7 @@ namespace Macro
         public static bool PushBar;
         public static bool SensorShuttleTray;
         public static bool SensorPushBarBType;
-
+        public static bool Inline;
         public static bool NewLightController;
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
@@ -744,7 +745,6 @@ namespace Macro
         public static bool IdleReasonCase_ErrorRun;
         public static bool IdleReasonCase_ErrorIdleRun;
         public static bool IdleReasonCase_IdleErrorRun;
-        public static bool IdleReasonCase_IdleRun;
     }
 
     public class gSet
@@ -775,7 +775,6 @@ namespace Macro
         public static long IdleReasonCase_ErrorRun;
         public static long IdleReasonCase_ErrorIdleRun;
         public static long IdleReasonCase_IdleErrorRun;
-        public static long IdleReasonCase_IdleRun;
         public static long AutoEnableDoor;
     }
     public class gManu

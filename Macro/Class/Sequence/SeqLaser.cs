@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Threading;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Macro
 {
@@ -128,6 +126,9 @@ namespace Macro
                 case 10:
                     if (!gVis.UseTrayBarcode)
                     {
+                        if (!gManu.MarkingTest)
+                            gSt.Shuttle.TrayID = gMC.Lot.QtyTrayIn.ToString();
+
                         gData.SaveLog(string.Format("[Laser] Tray BCR Skip"));
                         m_nStep = 25;
                         return;
@@ -250,6 +251,12 @@ namespace Macro
                     else
                     {
                         gSt.Shuttle.TrayID = m_VPC.m_TrayIDResult.Decode;
+
+                        for (int i = 0; i < gDevice.XTray * gDevice.YTray; i++)
+                        {
+                            gSt.Shuttle.Unit[i].TrayID = m_VPC.m_TrayIDResult.Decode;
+                        }
+
                         gData.SaveLog(string.Format($"[Laser] Tray ID Decode  Result : {gSt.Shuttle.TrayID}  Lot ID : {gSt.Shuttle.LotID}"));
                     }
 
@@ -819,7 +826,7 @@ namespace Macro
 
                             if (m_Time.ElapsedMilliseconds < 2000) return;
 
-                                 if (!gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                            if (!gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
                             else if (!gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
                             else if (!gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
                             else if (!gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
@@ -850,7 +857,7 @@ namespace Macro
 
                             if (m_Time.ElapsedMilliseconds < 2000) return;
 
-                                 if (gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                            if (gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
                             else if (gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
                             else if (gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
                             else if (gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
@@ -865,7 +872,7 @@ namespace Macro
                             return;
                         }
                     }
-                    
+
                     break;
 
                 case 64:
@@ -1354,7 +1361,7 @@ namespace Macro
 
                     sw.Restart();
                     gData.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension Start", sw.ElapsedMilliseconds);
- 
+
                     m_Time.Restart();
                     break;
 
@@ -1430,18 +1437,18 @@ namespace Macro
                         gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize = new XY { X = m_VPC.m_DecodeResult.DecodeResult.SizeX, Y = m_VPC.m_DecodeResult.DecodeResult.SizeY };
                         gSt.Shuttle.Unit[m_nDeviceNo].MasterROI = new XY { X = m_VPC.m_DecodeResult.DecodeResult.MasterROIX, Y = m_VPC.m_DecodeResult.DecodeResult.MasterROIY };
 
-                        gData.SaveLog(string.Format("[Laser] Decode Result  Pocket ID : {0}  Unit 1 {1} Result X : {2:F3}  Y : {3:F3}  T : {4:F3}  X2 : {5:F3}  Y2 : {6:F3}  SizeX : {7:F3}  SizeY : {8:F3}  MasterROIX : {9:F3}  MasterROIY : {10:F3}",
-                        gSt.Shuttle.Unit[m_nDeviceNo].PocketID,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Barcode,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Dimension.X,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Dimension.Y,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Dimension.T,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Dimension2.X,
-                        gSt.Shuttle.Unit[m_nDeviceNo].Dimension2.Y,
-                        gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize.X,
-                        gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize.Y,
-                        gSt.Shuttle.Unit[m_nDeviceNo].MasterROI.X,
-                        gSt.Shuttle.Unit[m_nDeviceNo].MasterROI.Y));
+                        gData.SaveLog($"[Laser] Decode Result OK " +
+                            $"Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID} " +
+                            $"Unit 1 {gSt.Shuttle.Unit[m_nDeviceNo].Barcode} " +
+                            $"Result X : {gSt.Shuttle.Unit[m_nDeviceNo].Dimension.X:F3} " +
+                            $"Y : {gSt.Shuttle.Unit[m_nDeviceNo].Dimension.Y:F3} " +
+                            $"T : {gSt.Shuttle.Unit[m_nDeviceNo].Dimension.T:F3} " +
+                            $"X2 : {gSt.Shuttle.Unit[m_nDeviceNo].Dimension2.X:F3} " +
+                            $"Y2 : {gSt.Shuttle.Unit[m_nDeviceNo].Dimension2.Y:F3} " +
+                            $"SizeX : {gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize.X:F3} " +
+                            $"SizeY : {gSt.Shuttle.Unit[m_nDeviceNo].BarcodeSize.Y:F3} " +
+                            $"MasterROIX : {gSt.Shuttle.Unit[m_nDeviceNo].MasterROI.X:F3} " +
+                            $"MasterROIY : {gSt.Shuttle.Unit[m_nDeviceNo].MasterROI.Y:F3}");
 
                         if (!gManu.MarkingTest)
                         {
@@ -1494,6 +1501,7 @@ namespace Macro
                     if (!gManu.MarkingTest)
                         gData.SaveMarkingResult(gSt.Shuttle.Unit[m_nDeviceNo]);
 
+                    gData.SaveThreadDeviceInfo();
                     gFrm.Main.UpdateViewStrip();
 
                     m_nWorkCnt++;

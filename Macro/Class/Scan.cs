@@ -29,13 +29,7 @@ namespace Macro
         {
             gMC.ProductStart = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         }
-        public static void SetLotCompleteTime()
-        {
-            gMC.LastLotCompleteTime = DateTime.Now;
-            gMC.IdleSelected = false;
 
-            gData.SaveLog($"SetLotCompleteTime {gMC.LastLotCompleteTime}");
-        }
         static void SwitchControl()
         {
             ///Switch Lamp Control

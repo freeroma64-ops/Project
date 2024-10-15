@@ -1,10 +1,4 @@
-﻿using System;
-using System.Runtime.InteropServices;
-using System.Threading.Tasks;
-using System.Threading;
-using System.Diagnostics;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Diagnostics;
 
 namespace Macro
 {
@@ -253,7 +247,7 @@ namespace Macro
             }
             m_OnceBuzzerStep++;
         }
-    
+
         public void AutoLevelDown(bool nRun)
         {
             if (nRun)
@@ -274,7 +268,7 @@ namespace Macro
                     {
                         return;
                     }
-                        
+
                     m_nAutoLevelDownTime.Restart();
                     break;
 

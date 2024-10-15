@@ -190,6 +190,7 @@
     <Compile Include="Class\Common.cs" />
     <Compile Include="Class\Error.cs" />
     <Compile Include="Class\AxisIO\IO.cs" />
+    <Compile Include="Class\InlineNeck.cs" />
     <Compile Include="Class\LogManager.cs" />
     <Compile Include="Class\LogStandardization.cs" />
     <Compile Include="Class\MarkedData.cs" />

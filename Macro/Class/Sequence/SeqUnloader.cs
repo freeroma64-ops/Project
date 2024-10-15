@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Threading.Tasks;
 
 namespace Macro
 {
@@ -252,9 +249,6 @@ namespace Macro
 
                     gMES.SetLotProcessingCompleted(gMC.Lot);
                     gMC.Lot = new LotInfo();
-
-                    if (gUse.MES)
-                        gScan.SetLotCompleteTime();
 
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();

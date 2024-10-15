@@ -23,8 +23,8 @@ namespace Macro
                                 lbl_20, lbl_21, lbl_22};
 
             btn = new Button[] { btn_Save, btn_Return, btn_Delete_MarkedDataStorage,
-                                btn_RS232PortOpen_0, btn_RS232PortOpen_1, btn_RS232PortOpen_2,
-                                btn_RS232PortClose_0, btn_RS232PortClose_1, btn_RS232PortClose_2,
+                                btn_RS232PortOpen_0, btn_RS232PortOpen_1, btn_RS232PortOpen_2, btn_RS232PortOpen_3,
+                                btn_RS232PortClose_0, btn_RS232PortClose_1, btn_RS232PortClose_2, btn_RS232PortClose_3,
                                 btn_CamOpen_0, btn_CamOpen_1,
                                 btn_CamClose_0, btn_CamClose_1,
                                 btn_OpenLASLogFolder, btn_OpenLASImageFolder};
@@ -34,7 +34,7 @@ namespace Macro
             tp = new TabPage[] { tabPage_Run, tabPage_Stop, tabPage_Error, tabPage_Initial, tabPage_LotEnd,
                                 tabPage_TCP_0, tabPage_TCP_1,
                                 tabPage_Cam_0, tabPage_Cam_1,
-                                tabPage_RS232_0, tabPage_RS232_1, tabPage_RS232_2};
+                                tabPage_RS232_0, tabPage_RS232_1, tabPage_RS232_2, tabPage_RS232_3};
 
             chk = new CheckBox[] {chk_Use_LogStandardization,
                                 chk_Use_LASImage,
@@ -48,10 +48,10 @@ namespace Macro
                                 chk_Use_MarkedDataCheck,
                                 chk_Use_Door,
                                 chk_Use_DryRun,
+                                chk_Use_Inline,
                                 chk_Use_NewLightController,
                                 chk_Use_IdleReason,
                                 chk_Use_IdleReasonCase_ErrorRun,
-                                chk_Use_IdleReasonCase_IdleRun,
                                 chk_Use_IdleReasonCase_IdleErrorRun,
                                 chk_Use_IdleReasonCase_ErrorIdleRun};
         }
@@ -557,7 +557,6 @@ namespace Macro
             chk_Use_IdleReasonCase_ErrorRun.Checked = gUse.IdleReasonCase_ErrorRun;
             chk_Use_IdleReasonCase_ErrorIdleRun.Checked = gUse.IdleReasonCase_ErrorIdleRun;
             chk_Use_IdleReasonCase_IdleErrorRun.Checked = gUse.IdleReasonCase_IdleErrorRun;
-            chk_Use_IdleReasonCase_IdleRun.Checked = gUse.IdleReasonCase_IdleRun;
 
             txt_Delay_Laser.Text = gDelay.Laser.ToString();
             txt_Delay_MES.Text = gDelay.MES.ToString();
@@ -568,7 +567,6 @@ namespace Macro
             txt_Delay_IdleReasonCase_ErrorRun.Text = (gDelay.IdleReasonCase_ErrorRun / 1000).ToString();
             txt_Delay_IdleReasonCase_ErrorIdleRun.Text = (gDelay.IdleReasonCase_ErrorIdleRun / 1000).ToString();
             txt_Delay_IdleReasonCase_IdleErrorRun.Text = (gDelay.IdleReasonCase_IdleErrorRun / 1000).ToString();
-            txt_Delay_IdleReasonCase_IdleRun.Text = (gDelay.IdleReasonCase_IdleRun / 1000).ToString();
             txt_Delay_AutoEnableDoor.Text = gDelay.AutoEnableDoor.ToString();
 
             txt_EQPID.Text = gMC.EQPID;
@@ -648,7 +646,6 @@ namespace Macro
                 gUse.IdleReasonCase_ErrorRun = chk_Use_IdleReasonCase_ErrorRun.Checked;
                 gUse.IdleReasonCase_ErrorIdleRun = chk_Use_IdleReasonCase_ErrorIdleRun.Checked;
                 gUse.IdleReasonCase_IdleErrorRun = chk_Use_IdleReasonCase_IdleErrorRun.Checked;
-                gUse.IdleReasonCase_IdleRun = chk_Use_IdleReasonCase_IdleRun.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);
                 gDelay.MES = Convert.ToInt64(txt_Delay_MES.Text);
@@ -659,7 +656,6 @@ namespace Macro
                 gDelay.IdleReasonCase_ErrorRun = Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorRun.Text) * 1000;
                 gDelay.IdleReasonCase_ErrorIdleRun = Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorIdleRun.Text) * 1000;
                 gDelay.IdleReasonCase_IdleErrorRun = Convert.ToInt64(txt_Delay_IdleReasonCase_IdleErrorRun.Text) * 1000;
-                gDelay.IdleReasonCase_IdleRun = Convert.ToInt64(txt_Delay_IdleReasonCase_IdleRun.Text) * 1000;
                 gDelay.AutoEnableDoor = Convert.ToInt64(txt_Delay_AutoEnableDoor.Text);
 
                 gMC.EQPID = txt_EQPID.Text;

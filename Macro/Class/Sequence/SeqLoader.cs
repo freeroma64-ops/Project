@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
-using System.Reflection;
-using System.Security.Cryptography;
 
 namespace Macro
 {
@@ -250,15 +247,6 @@ namespace Macro
                     gMC.Lot.LotStarted = true;
                     gMC.Lot.StartTime = DateTime.Now;
 
-                    if (gUse.MES && gUse.IdleReason)
-                    {
-                        //gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.LastLotCompleteTime.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
-                        gFrm.Main.IdleTimeReset();
-                        gData.SaveLog($"MES Idle Reason Report Code {gMC.IdleReasonCode[gMC.IdleReasonCodeNo]} Start {gMC.LastLotCompleteTime} End {DateTime.Now}");
-                    }
-
                     gData.SaveThreadLotInfo();
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.LotStart, "" });
                     gData.SaveLog($"[Loader] LotProcessingStarted Report  Lot ID : {gMC.Lot.LotID}");
@@ -485,7 +473,7 @@ namespace Macro
                                     gSt.Shuttle.Map += "1";
                                     gSt.Shuttle.Unit[i].On = 1;
                                 }
-   
+
                                 i++;
                             }
                         }

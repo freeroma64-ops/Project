@@ -438,7 +438,7 @@ namespace Macro
             if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
-                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+                SetModuleImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
             }
 
             swSave.Stop();
@@ -592,7 +592,7 @@ namespace Macro
 
         FinishSequence:
             if (!bWithOutGrab && result.Result == 6 && gMC.Window != WindowID.ID_CAMERA)
-                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+                SetModuleImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             m_AlignResult = result;
 
@@ -1312,7 +1312,7 @@ namespace Macro
 
         FinishSequence:
             if (!bWithOutGrab && result.Result != 2 && gMC.Window != WindowID.ID_CAMERA)
-                m_CamView[nCamID].SaveTrayImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+                SetModuleImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
 
             m_DecodeResult = result;
 
@@ -1715,6 +1715,39 @@ namespace Macro
                 Debug.Write("Dimension Single Fail {0}", e.Message);
                 UnitDimensionResult.Result = 2;
                 return UnitDimensionResult;
+            }
+        }
+
+        public bool SetModuleImage(string sDevice, RectangleF roi)
+        {
+            try
+            {
+                string[] sBuffer = sDevice.Split('_');
+
+                if (sBuffer.Length < 4) return false;
+
+                int nDeviceNo = Convert.ToInt32(sBuffer[2]);
+
+                Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking].BitmapImage.Clone(new RectangleF(roi.X, roi.Y, roi.Width, roi.Height), System.Drawing.Imaging.PixelFormat.DontCare);
+                gVis.UnitView[nDeviceNo] = new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight);
+
+                //string FilePath;
+                //string sSortFilePath = "";
+
+                //if (!Directory.Exists(gDir.Setting)) Directory.CreateDirectory(gDir.Setting);
+
+                //FilePath = gDir.Setting + "\\TRAY";
+                //if (!Directory.Exists(FilePath)) Directory.CreateDirectory(FilePath);
+
+                //sSortFilePath = $"{FilePath}\\{nDeviceNo}";
+                //sSortFilePath += ".jpg";
+
+                //gFrm.Main.m_CamView[(int)eCam.Marking].SaveDrawCropImage(new string[] { sSortFilePath }, 1, new RectangleF[] { roi }, true, gFrm.Main.fUnitWidth, gFrm.Main.fUnitHeight);
+                return true;
+            }
+            catch
+            {
+                return false;
             }
         }
     }

@@ -829,7 +829,7 @@ namespace Macro
                             nIdleCurrModeSet = (int)gMC.CurrMode;
                             nIdleTimeSet = Environment.TickCount - nIdleTime;
 
-                            if (!bIdleTimeCheck && (gUse.IdleReasonCase_IdleRun || gUse.IdleReasonCase_IdleErrorRun))
+                            if (!bIdleTimeCheck && gUse.IdleReasonCase_IdleErrorRun)
                             {
                                 gMC.IdleStart = DateTime.Now;
                                 bIdleTimeCheck = true;
@@ -844,9 +844,8 @@ namespace Macro
                     bool bIdleTimeChecked = false;
 
                     if (gUse.IdleReasonCase_ErrorRun && nErrIdleTime > gDelay.IdleReasonCase_ErrorRun) bIdleTimeChecked = true;
-                    if (gUse.IdleReasonCase_ErrorIdleRun && nErrIdleTime + nIdleTime > gDelay.IdleReasonCase_ErrorIdleRun) bIdleTimeChecked = true;
-                    if (gUse.IdleReasonCase_IdleErrorRun && nErrIdleTime + nIdleTime > gDelay.IdleReasonCase_IdleErrorRun) bIdleTimeChecked = true;
-                    if (gUse.IdleReasonCase_IdleRun && nIdleTime > gDelay.IdleReasonCase_IdleRun) bIdleTimeChecked = true;
+                    if (gUse.IdleReasonCase_ErrorIdleRun && nIdleTime > 0 && nErrIdleTime + nIdleTime > gDelay.IdleReasonCase_ErrorIdleRun) bIdleTimeChecked = true;
+                    if (gUse.IdleReasonCase_IdleErrorRun && nErrIdleTime > 0 && nIdleTime + nErrIdleTime > gDelay.IdleReasonCase_IdleErrorRun) bIdleTimeChecked = true;
 
                     if (gUse.MES
                         && gFrm.Msg == null
@@ -1224,26 +1223,21 @@ namespace Macro
 
                         if (strip.Unit != null)
                         {
-                            if (gMC.UseUnitBitmap)
-                            {
-                                if (gVis.UnitView[nIndex] != null)
-                                    Graphics.DrawImage(gVis.UnitView[nIndex], fXPoint, fYPoint);
-                            }
-                            else
-                            {
-                                if (File.Exists(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg"))
-                                {
-                                    var DrawingImage = new Bitmap(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg");
+                            if (gVis.UnitView[nIndex] != null)
+                                Graphics.DrawImage(gVis.UnitView[nIndex], fXPoint, fYPoint);
+           
+                            //if (File.Exists(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg"))
+                            //{
+                            //    var DrawingImage = new Bitmap(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg");
 
-                                    if (DrawingImage != null)
-                                    {
-                                        Bitmap zoom = new Bitmap(DrawingImage, (int)fUnitWidth, (int)fUnitHeight);
+                            //    if (DrawingImage != null)
+                            //    {
+                            //        Bitmap zoom = new Bitmap(DrawingImage, (int)fUnitWidth, (int)fUnitHeight);
 
-                                        if (zoom != null)
-                                            Graphics.DrawImage(zoom, fXPoint, fYPoint);
-                                    }
-                                }
-                            }
+                            //        if (zoom != null)
+                            //            Graphics.DrawImage(zoom, fXPoint, fYPoint);
+                            //    }
+                            //}
 
                             if (strip.Unit[nIndex].On == 0)
                             {
@@ -2220,7 +2214,6 @@ namespace Macro
 
             if (!gMsg.MsgOk) return;
 
-            //gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
             gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
             gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
             gFrm.Main.IdleTimeReset();
@@ -2244,11 +2237,6 @@ namespace Macro
 
             gMC.CompletedLot = new List<CompletedLotInfo>();
             DisplayLotCompleteInfo();
-        }
-
-        private void chk_Unitbitmap_CheckedChanged(object sender, EventArgs e)
-        {
-            gMC.UseUnitBitmap = chk_Unitbitmap.Checked;
         }
     }
 }

@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Text;
 using System.Data.OleDb;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
 
 namespace Macro
 {
@@ -90,40 +87,22 @@ namespace Macro
                     return;
                 }
 
-                if (gMC.Lot.LotStarted)
+                if (gMC.IdleSelected && gMC.IdleReasonCodeNo == 5) //수동으로 Idle 선택 한 경우
                 {
-                    if (gMC.IdleSelected)
-                    {
-                        //gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
-
-                        gFrm.Main.IdleTimeReset();
-                    }
-                    else if (!gMC.IdleSelected && gMC.IdleTimeChecked)
-                    {
-                        gFrm.IdleReason = new frmIdleReason();
-                        var result = gFrm.IdleReason.ShowDialog();
-
-                        if (result == DialogResult.Abort) return;
-
-                        //gMES.SetIdleReason(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
-                        gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
-                        gFrm.Main.IdleTimeReset();
-                    }
+                    gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
+                    gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
+                    gFrm.Main.IdleTimeReset();
                 }
-                else
+                else if (!gMC.IdleSelected && gMC.IdleTimeChecked)
                 {
-                    if (!gMC.IdleSelected && !gMC.Lot.LotStarted)
-                    {
-                        gFrm.IdleReason = new frmIdleReason();
-                        var result = gFrm.IdleReason.ShowDialog();
+                    gFrm.IdleReason = new frmIdleReason();
+                    var result = gFrm.IdleReason.ShowDialog();
 
-                        if (result == DialogResult.Abort) return;
+                    if (result == System.Windows.Forms.DialogResult.Abort) return;
 
-                        gMC.IdleStart = gMC.LastLotCompleteTime;
-                    }
+                    gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
+                    gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
+                    gFrm.Main.IdleTimeReset();
                 }
 
                 if (gMC.Lot.LotStarted)
@@ -374,6 +353,8 @@ namespace Macro
             CurrStepLog();
 
             if (DoorOpen()) return;
+
+            gSt.Shuttle = new TrayInfo();
 
             gSeq.LD.m_nHomeStep = 0;
             gSeq.Shuttle.m_nHomeStep = 0;

@@ -1,18 +1,14 @@
 ﻿using System;
-using System.Text;
-using System.Data.OleDb;
-using System.IO;
-using System.Runtime.InteropServices;
-using System.Diagnostics;
-using System.Drawing;
 using System.Collections;
 using System.Collections.Generic;
-using System.Xml.Serialization;
+using System.Data.OleDb;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading.Tasks;
-using static System.Windows.Forms.AxHost;
-using System.Data.SqlClient;
-using System.Reflection;
-using System.Xml.Linq;
+using System.Xml.Serialization;
 
 namespace Macro
 {
@@ -887,6 +883,12 @@ namespace Macro
                 nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Baudrate", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Baudrate = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Port = sLoadStr.Substring(0, nLen);
+
+                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Baudrate", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Baudrate = Convert.ToInt32(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    Use Process Setting
                 // ************************************************************************************************************************
@@ -913,7 +915,7 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Use Params", "Use LAS Image", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.LASImage = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
-                
+
                 nLen = GetPrivateProfileString("Use Params", "Use LAS Log", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.LASLog = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
@@ -929,8 +931,11 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use Sensor PushBar B Type", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.SensorPushBarBType = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Use Params", "Use New Light Controller", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("Use Params", "Use New Light Controller", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use Inline", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.Inline = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use Idle Reason", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReason = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -943,9 +948,6 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Use Params", "Use IdleReasonCase_IdleErrorRun", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReasonCase_IdleErrorRun = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
-
-                nLen = GetPrivateProfileString("Use Params", "Use IdleReasonCase_IdleRun", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.IdleReasonCase_IdleRun = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
@@ -971,17 +973,14 @@ namespace Macro
                 nLen = GetPrivateProfileString("Delay Time Params", "AutoEnableDoor", "0", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.AutoEnableDoor = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_ErrorRun", "300000", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_ErrorRun", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_ErrorRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_ErrorIdleRun", "300000", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_ErrorIdleRun", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_ErrorIdleRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", "300000", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_IdleErrorRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
-
-                nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_IdleRun", "300000", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_IdleRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
                 //                                                    Option Data
@@ -1123,6 +1122,12 @@ namespace Macro
                 sParamsString = Convert.ToString(gSerial.HandBarcode_Baudrate);
                 WritePrivateProfileString("RS-232 Params", "HandBarcode Baudrate", sParamsString, gDir.Setting + "\\System.cfg");
 
+                sParamsString = Convert.ToString(gSerial.InlineNeck_Port);
+                WritePrivateProfileString("RS-232 Params", "InlineNeck Port", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gSerial.InlineNeck_Baudrate);
+                WritePrivateProfileString("RS-232 Params", "InlineNeck Baudrate", sParamsString, gDir.Setting + "\\System.cfg");
+
                 // ************************************************************************************************************************
                 //                                                    Use Process Setting
                 // ************************************************************************************************************************
@@ -1168,6 +1173,9 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.NewLightController);
                 WritePrivateProfileString("Use Params", "Use New Light Controller", sParamsString, gDir.Setting + "\\System.cfg");
 
+                sParamsString = Convert.ToString(gUse.Inline);
+                WritePrivateProfileString("Use Params", "Use Inline", sParamsString, gDir.Setting + "\\System.cfg");
+
                 sParamsString = Convert.ToString(gUse.IdleReason);
                 WritePrivateProfileString("Use Params", "Use Idle Reason", sParamsString, gDir.Setting + "\\System.cfg");
 
@@ -1180,8 +1188,6 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.IdleReasonCase_IdleErrorRun);
                 WritePrivateProfileString("Use Params", "Use IdleReasonCase_IdleErrorRun", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gUse.IdleReasonCase_IdleRun);
-                WritePrivateProfileString("Use Params", "Use IdleReasonCase_IdleRun", sParamsString, gDir.Setting + "\\System.cfg");
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
                 // ************************************************************************************************************************
@@ -1215,8 +1221,6 @@ namespace Macro
                 sParamsString = Convert.ToString(gDelay.IdleReasonCase_IdleErrorRun);
                 WritePrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gDelay.IdleReasonCase_IdleRun);
-                WritePrivateProfileString("Delay Time Params", "IdleReasonCase_IdleRun", sParamsString, gDir.Setting + "\\System.cfg");
                 // ************************************************************************************************************************
                 //                                                    Option Data
                 // ************************************************************************************************************************
@@ -1388,7 +1392,7 @@ namespace Macro
             {
                 if (!File.Exists(FilePath))
                     SaveIdleReasonCode();
-                
+
                 StreamReader input = new StreamReader(FilePath, Encoding.Default);
                 string sMaxCount = input.ReadLine();
 
@@ -1707,10 +1711,6 @@ namespace Macro
                 LotLoad = (LotSaveInfo)reader.Deserialize(file);
 
                 gMC.Lot = LotLoad.Lot;
-                gMC.LastLotCompleteTime = LotLoad.LastLotCompleteTime;
-
-                if (gMC.LastLotCompleteTime == DateTime.MinValue)
-                    gMC.LastLotCompleteTime = DateTime.Now;
 
                 file.Close();
                 return;
@@ -1742,7 +1742,6 @@ namespace Macro
                     LotSaveInfo LotSave = new LotSaveInfo();
 
                     LotSave.Lot = gMC.Lot;
-                    LotSave.LastLotCompleteTime = gMC.LastLotCompleteTime;
 
                     writer.Serialize(file, LotSave);
                     file.Close();
@@ -1798,7 +1797,7 @@ namespace Macro
                 CompletedLotSaveInfo CompletedLotSave = new CompletedLotSaveInfo();
 
                 CompletedLotSave.CompletedLot = gMC.CompletedLot;
-                
+
                 writer.Serialize(file, CompletedLotSave);
                 file.Close();
 
@@ -2180,12 +2179,12 @@ namespace Macro
                 else
                 {
                     swFile = File.CreateText(sFilePath);
-                    
-                    sWriteData = "Time,Station,EQPID,Tact_Time(Sec),LotNum,Barcode,SensorID,SW_VERSION,Result,CODE,ERROR,Tray ID,Coodinate,Left,Right,Top,Bottom,Width,Height,X_Master_Roi,Y_Master_Roi,Degree";
+
+                    sWriteData = "Time,Station,EQPID,Tact_Time(Sec),LotNum,Barcode,SensorID,SW_VERSION,Result,CODE,ERROR,Tray ID,Coordinate,Left,Right,Top,Bottom,Width,Height,X_Master_Roi,Y_Master_Roi,Degree,Barcode Rotation,Barcode Width,Barcode Height";
                     swFile.WriteLine(sWriteData);
                 }
 
-                IComparer Comparer = new ReverserClass(1);
+                IComparer Comparer = new ReverserClass(0);
                 Array.Sort(tray.Unit, Comparer);
 
                 foreach (var Module in tray.Unit)
@@ -2196,26 +2195,26 @@ namespace Macro
 
                     int nX = (int)Math.Truncate(Module.PocketID / gDevice.YTray) + 1;
                     int nY = (int)(Module.PocketID % gDevice.YTray) + 1;
-                    string sCoordiate = string.Format("{0:D2}{1:D2}", nX, nY);
+                    string sCoordinate = string.Format("{0:D2}_{1:D2}", nX, nY);
                     double dLeft = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) ? Module.Dimension.X : Module.Dimension2.X;
                     double dRight = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) ? Module.Dimension2.X : Module.Dimension.X;
                     double dTop = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) ? Module.Dimension.Y : Module.Dimension2.Y;
                     double dBottom = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) ? Module.Dimension2.Y : Module.Dimension.Y;
 
-                    sWriteData = 
+                    sWriteData =
                         strSaveDate + "," //Time
                         + gSet.LASStation + "," //Station
                         + gMC.EQPID + ","//EQPID
                         + Module.EndTime.ToString("yyyy-MM-dd HH:mm:ss") + "," //Tact_Time
                         + tray.LotID + ","//LotNum
-                        + Module.Barcode + "," //Marking barcode
+                        + Module.Barcode + "," //barcode
                         + ","//SensorID(공란)
                         + gMC.Version.ToString() + ","//SW_VERSION
                         + sResult + "," //Result
                         + ","//CODE(공란)
                         + ","//ERROR(공란)
-                        + Module.TrayID + "," //Tray ID
-                        + sCoordiate + "," //Coodinate
+                        + tray.TrayID + "," //Tray ID
+                        + sCoordinate + "," //Coordinate
                         + dLeft.ToString("F2") + "," //Left
                         + dRight.ToString("F2") + "," //Right
                         + dTop.ToString("F2") + "," //Top
@@ -2224,7 +2223,10 @@ namespace Macro
                         + Module.BarcodeSize.Y.ToString("F2") + "," //Height
                         + Module.MasterROI.X.ToString("F2") + "," //X_Master_Roi
                         + Module.MasterROI.X.ToString("F2") + "," //Y_Master_Roi
-                        + Module.Dimension.T.ToString("F2"); //Degree
+                        + Module.Align.T.ToString("F2") + "," //Degree
+                        + Module.Dimension.T.ToString("F2") + "," //Barcode Rotation
+                        + Module.BarcodeSize.X.ToString("F2") + "," //Barcode Width
+                        + Module.BarcodeSize.Y.ToString("F2"); //Barcode Height
 
                     swFile.WriteLine(sWriteData);
                 }

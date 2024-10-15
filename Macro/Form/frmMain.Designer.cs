@@ -94,6 +94,8 @@ namespace Macro
             this.btn_Test_1 = new System.Windows.Forms.Button();
             this.btn_Test_3 = new System.Windows.Forms.Button();
             this.pan_Debug = new System.Windows.Forms.Panel();
+            this.lbl_DoorOpen = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
             this.lbl_Dgt_UPH = new System.Windows.Forms.Label();
@@ -167,9 +169,6 @@ namespace Macro
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
-            this.chk_Unitbitmap = new System.Windows.Forms.CheckBox();
-            this.lbl_DoorOpen = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
             this.pan_Side.SuspendLayout();
             this.pan_Bottom.SuspendLayout();
             this.pan_Main.SuspendLayout();
@@ -1024,7 +1023,6 @@ namespace Macro
             this.pan_Debug.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pan_Debug.Controls.Add(this.lbl_DoorOpen);
             this.pan_Debug.Controls.Add(this.label9);
-            this.pan_Debug.Controls.Add(this.chk_Unitbitmap);
             this.pan_Debug.Controls.Add(this.label4);
             this.pan_Debug.Controls.Add(this.label28);
             this.pan_Debug.Controls.Add(this.lbl_Dgt_UPH);
@@ -1044,6 +1042,32 @@ namespace Macro
             this.pan_Debug.Name = "pan_Debug";
             this.pan_Debug.Size = new System.Drawing.Size(738, 429);
             this.pan_Debug.TabIndex = 367;
+            // 
+            // lbl_DoorOpen
+            // 
+            this.lbl_DoorOpen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.lbl_DoorOpen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_DoorOpen.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_DoorOpen.ForeColor = System.Drawing.Color.Black;
+            this.lbl_DoorOpen.Location = new System.Drawing.Point(355, 201);
+            this.lbl_DoorOpen.Name = "lbl_DoorOpen";
+            this.lbl_DoorOpen.Size = new System.Drawing.Size(132, 22);
+            this.lbl_DoorOpen.TabIndex = 1821;
+            this.lbl_DoorOpen.Text = "0";
+            this.lbl_DoorOpen.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.label9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.Location = new System.Drawing.Point(279, 201);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(75, 22);
+            this.label9.TabIndex = 1820;
+            this.label9.Text = "도어 시간";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label4
             // 
@@ -1995,43 +2019,6 @@ namespace Macro
             this.btn_Manu_2.UseVisualStyleBackColor = false;
             this.btn_Manu_2.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
-            // chk_Unitbitmap
-            // 
-            this.chk_Unitbitmap.AutoSize = true;
-            this.chk_Unitbitmap.Location = new System.Drawing.Point(370, 125);
-            this.chk_Unitbitmap.Name = "chk_Unitbitmap";
-            this.chk_Unitbitmap.Size = new System.Drawing.Size(100, 21);
-            this.chk_Unitbitmap.TabIndex = 1819;
-            this.chk_Unitbitmap.Text = "unit bitmap";
-            this.chk_Unitbitmap.UseVisualStyleBackColor = true;
-            this.chk_Unitbitmap.CheckedChanged += new System.EventHandler(this.chk_Unitbitmap_CheckedChanged);
-            // 
-            // lbl_DoorOpen
-            // 
-            this.lbl_DoorOpen.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.lbl_DoorOpen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_DoorOpen.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_DoorOpen.ForeColor = System.Drawing.Color.Black;
-            this.lbl_DoorOpen.Location = new System.Drawing.Point(355, 201);
-            this.lbl_DoorOpen.Name = "lbl_DoorOpen";
-            this.lbl_DoorOpen.Size = new System.Drawing.Size(132, 22);
-            this.lbl_DoorOpen.TabIndex = 1821;
-            this.lbl_DoorOpen.Text = "0";
-            this.lbl_DoorOpen.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.label9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(279, 201);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(75, 22);
-            this.label9.TabIndex = 1820;
-            this.label9.Text = "도어 시간";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // frmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2224,7 +2211,6 @@ namespace Macro
         public Label lbl_MarkingData;
         public Label label4;
         public Button btn_CycleStop;
-        private CheckBox chk_Unitbitmap;
         public Label lbl_DoorOpen;
         public Label label9;
     }
