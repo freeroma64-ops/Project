@@ -871,12 +871,6 @@ namespace Macro
                 nLen = GetPrivateProfileString("RS-232 Params", "Light Baudrate 0", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.Light_Baudrate[0] = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("RS-232 Params", "Light Port 1", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gSerial.Light_Port[1] = sLoadStr.Substring(0, nLen);
-
-                nLen = GetPrivateProfileString("RS-232 Params", "Light Baudrate 1", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gSerial.Light_Baudrate[1] = Convert.ToInt32(sLoadStr.Substring(0, nLen));
-
                 nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Port", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Port = sLoadStr.Substring(0, nLen);
 
@@ -886,7 +880,7 @@ namespace Macro
                 nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Port = sLoadStr.Substring(0, nLen);
 
-                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Baudrate", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Baudrate", "19200", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Baudrate = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
@@ -930,9 +924,6 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Use Params", "Use Sensor PushBar B Type", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.SensorPushBarBType = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
-
-                nLen = GetPrivateProfileString("Use Params", "Use New Light Controller", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use Inline", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.Inline = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -1011,6 +1002,7 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Option Params", "LAS Log Folder", @"D:\EVMS\TP\LOGT", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDir.LASLOG = sLoadStr.Substring(0, nLen);
+
                 // ************************************************************************************************************************
                 //                                                    Vision Pararm
                 // ************************************************************************************************************************
@@ -1110,12 +1102,6 @@ namespace Macro
                 sParamsString = Convert.ToString(gSerial.Light_Baudrate[0]);
                 WritePrivateProfileString("RS-232 Params", "Light Baudrate 0", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gSerial.Light_Port[1]);
-                WritePrivateProfileString("RS-232 Params", "Light Port 1", sParamsString, gDir.Setting + "\\System.cfg");
-
-                sParamsString = Convert.ToString(gSerial.Light_Baudrate[1]);
-                WritePrivateProfileString("RS-232 Params", "Light Baudrate 1", sParamsString, gDir.Setting + "\\System.cfg");
-
                 sParamsString = Convert.ToString(gSerial.HandBarcode_Port);
                 WritePrivateProfileString("RS-232 Params", "HandBarcode Port", sParamsString, gDir.Setting + "\\System.cfg");
 
@@ -1169,9 +1155,6 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.SensorPushBarBType);
                 WritePrivateProfileString("Use Params", "Use Sensor PushBar B Type", sParamsString, gDir.Setting + "\\System.cfg");
-
-                sParamsString = Convert.ToString(gUse.NewLightController);
-                WritePrivateProfileString("Use Params", "Use New Light Controller", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.Inline);
                 WritePrivateProfileString("Use Params", "Use Inline", sParamsString, gDir.Setting + "\\System.cfg");

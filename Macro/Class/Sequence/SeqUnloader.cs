@@ -227,8 +227,7 @@ namespace Macro
                     gOP.SetStop();
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
 
-                    gVis.LightCtrl[0].SetAllOff();
-                    gVis.LightCtrl[1].SetAllOff();
+                    gVis.LightCtrl.SetAllOff();
 
                     gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
                     gMC.Lot.EndTime = DateTime.Now;

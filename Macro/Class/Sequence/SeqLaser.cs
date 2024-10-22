@@ -167,8 +167,8 @@ namespace Macro
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXTrayID, gVel.ShuttleXTrayID, gAcl.ShuttleXTrayID);
                     gAxis.MoveAbs(AXIS.LASER_Y, gPos.LaserYTrayID, gVel.LaserYTrayID, gAcl.LaserYTrayID);
 
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.TrayID]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.TrayID]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.TrayID]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.TrayID]);
 
                     break;
 
@@ -458,10 +458,7 @@ namespace Macro
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXTopCam, gVel.ShuttleXTopCam, gAcl.ShuttleXTopCam);
                     gAxis.MoveAbs(AXIS.TOPCAM_Y, gPos.TopCamYFirst, gVel.TopCamYFirst, gAcl.TopCamYFirst);
 
-                    if (gUse.NewLightController)
-                        gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.Top], gVis.Light[(int)eLight.Top, (int)eInspType.Top]);
-                    else
-                        gVis.LightCtrl[1].AddLightQueue(gVis.Light_Ch[(int)eLight.Top], gVis.Light[(int)eLight.Top, (int)eInspType.Top]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.Top], gVis.Light[(int)eLight.Top, (int)eInspType.Top]);
                     break;
 
                 case 33:
@@ -723,8 +720,8 @@ namespace Macro
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, xyPos[m_nDeviceNo].X, bFirstMove ? gVel.ShuttleXMarking : gDevice.PitchMoveXVel, gAcl.ShuttleXMarking);
                     gAxis.MoveAbs(AXIS.LASER_Y, xyPos[m_nDeviceNo].Y, bFirstMove ? gVel.LaserYMarking : gDevice.PitchMoveYVel, gAcl.LaserYMarking);
 
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
 
                     gIO.O_ShuttleAlignFwd = true;
 
@@ -918,8 +915,8 @@ namespace Macro
                 case 70:
                     if (m_bDataSet) return;
 
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
 
                     gMC.Laser.SendData(LaserCommand.MKSHOW, "0");
 
@@ -1054,8 +1051,8 @@ namespace Macro
                 //  첫번째 모듈 - 바코드 유무 중복 마킹 검사
                 // ******************************************************
                 case 80:
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
                     if (!m_bAlreadyMarkInsp)
                     {
@@ -1124,8 +1121,8 @@ namespace Macro
                     {
                         gErr.ErrorMessage(42);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
-                        gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                        gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
                         gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
                         m_bAlwaysRunStop = true;
                         m_nStep = 80;
@@ -1160,8 +1157,8 @@ namespace Macro
                 //  Laser Marking
                 // ******************************************************
                 case 100:
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
                     gData.SaveLog(string.Format("[Laser] Marking Start  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
                     break;
@@ -1356,8 +1353,8 @@ namespace Macro
                 case 130:
                     gData.SaveLog(string.Format("[Laser] Decode Start Time  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
 
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
-                    gVis.LightCtrl[0].AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
                     sw.Restart();
                     gData.SaveSequenceLog(eSequencePart.LASER, "Vision Decode Dimension Start", sw.ElapsedMilliseconds);

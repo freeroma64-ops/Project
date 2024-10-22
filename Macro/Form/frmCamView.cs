@@ -180,9 +180,6 @@ namespace Macro
             tab_MarkingInspection.SelectedIndex = 0;
             pan_Resolution.Visible = gMC.WorkLevel > 0 ? true : false;
 
-            HScroll_Light_0.Maximum = gUse.NewLightController ? 1023 : 255;
-            HScroll_Light_1.Maximum = gUse.NewLightController ? 1023 : 255;
-
             LoadData();
 
             if (!m_AcquireImageThread.IsAlive)
@@ -1149,11 +1146,7 @@ namespace Macro
             {
                 txt_Light_0.Text = HScroll_Light_0.Value.ToString();
 
-                if (nCamID == (int)eCam.Top && !gUse.NewLightController)
-                    gVis.LightCtrl[1].AddLightQueue(Convert.ToInt32(txt_Light_Ch_0.Text), HScroll_Light_0.Value);
-                else
-                    gVis.LightCtrl[0].AddLightQueue(Convert.ToInt32(txt_Light_Ch_0.Text), HScroll_Light_0.Value);
-
+                gVis.LightCtrl.AddLightQueue(Convert.ToInt32(txt_Light_Ch_0.Text), HScroll_Light_0.Value);
             }
             catch
             {
@@ -1191,7 +1184,7 @@ namespace Macro
             {
                 if (nCamID != (int)eCam.Marking) return;
                 txt_Light_1.Text = HScroll_Light_1.Value.ToString();
-                gVis.LightCtrl[0].AddLightQueue(Convert.ToInt32(txt_Light_Ch_1.Text), HScroll_Light_1.Value);
+                gVis.LightCtrl.AddLightQueue(Convert.ToInt32(txt_Light_Ch_1.Text), HScroll_Light_1.Value);
             }
             catch
             {
@@ -2618,8 +2611,7 @@ namespace Macro
 
         private void btn_AllOff_Click(object sender, EventArgs e)
         {
-            gVis.LightCtrl[0].SetAllOff();
-            gVis.LightCtrl[1].SetAllOff();
+            gVis.LightCtrl.SetAllOff();
         }
 
         public void SetMapData()

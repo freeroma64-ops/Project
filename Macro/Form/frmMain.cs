@@ -605,10 +605,8 @@ namespace Macro
 
             gIO.O_LampOn = false;
 
-            if (gVis.LightCtrl[0].m_bOpened)
-                gVis.LightCtrl[0].SetAllOff();
-            if (gVis.LightCtrl[1].m_bOpened)
-                gVis.LightCtrl[1].SetAllOff();
+            if (gVis.LightCtrl.m_bOpened)
+                gVis.LightCtrl.SetAllOff();
 
             for (int nCamNo = 0; nCamNo < (int)eCam.Count; nCamNo++)
             {
@@ -947,8 +945,8 @@ namespace Macro
                     lbl_Cam_1.Text = gVis.Cam[1].m_bOpened ? "OPEN" : "CLOSE";
                 }
 
-                lbl_Serial_Light.BackColor = gVis.LightCtrl[0].m_bOpened ? Color.Lime : Color.Red;
-                lbl_Serial_Light.Text = gVis.LightCtrl[0].m_bOpened ? "OPEN" : "CLOSE";
+                lbl_Serial_Light.BackColor = gVis.LightCtrl.m_bOpened ? Color.Lime : Color.Red;
+                lbl_Serial_Light.Text = gVis.LightCtrl.m_bOpened ? "OPEN" : "CLOSE";
 
                 lbl_Serial_HandBarcode.BackColor = gMC.HandBarcode.m_bOpened ? Color.Lime : Color.Red;
                 lbl_Serial_HandBarcode.Text = gMC.HandBarcode.m_bOpened ? "OPEN" : "CLOSE";

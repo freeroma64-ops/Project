@@ -17,8 +17,8 @@ namespace Macro
         public Resonse ResonseSTART = new Resonse();
         public Resonse ResonseRECEIVE = new Resonse();
         public Resonse ResonseCOMPLETE = new Resonse();
-        
-        public bool PortOpen(string sPort, int nBaudRate)
+        public Resonse ResonseCONTINUE = new Resonse();
+        public bool PortOpen(string sPort, int nBaudRate = 19200)
         {
             try
             {
@@ -163,6 +163,10 @@ namespace Macro
                 else if (sBuffer[0] == "COMPLETE")
                 {
                     ResonseCOMPLETE.Res = 1;
+                }
+                else if (sBuffer[0] == "CONTINUE")
+                {
+                    ResonseCONTINUE.Res = 1;
                 }
             }
             catch (Exception ex)

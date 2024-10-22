@@ -76,6 +76,7 @@ namespace Macro
             try
             {
                 string sql = "SELECT * FROM ErrorList" + " ORDER BY ID";
+
                 OleDbCommand adoError = new OleDbCommand(sql);
                 adoError.Connection = gMC.adoConn;
                 mydata = adoError.ExecuteReader();
@@ -85,6 +86,20 @@ namespace Macro
                     i++;
                     gMC.ErrorLevel[i] = Convert.ToInt32(mydata.GetValue(1));
                     gMC.ErrorName[i] = mydata.GetValue(2).ToString();
+                }
+
+                i = 0;
+                sql = "SELECT * FROM ErrorList_Eng ORDER BY ID";
+                adoError = new OleDbCommand(sql);
+                adoError.Connection = gMC.adoConn;
+                mydata = adoError.ExecuteReader();
+
+                while (mydata.Read())
+                {
+                    i++;
+                    gMC.ErrorName_Eng[i] = mydata.GetValue(2).ToString();
+                    if (gMC.Language == eLanguage.English)
+                        gMC.ErrorName[i] = mydata.GetValue(2).ToString();
                 }
             }
             catch (Exception ex)

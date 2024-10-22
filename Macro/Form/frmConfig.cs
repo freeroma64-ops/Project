@@ -23,8 +23,8 @@ namespace Macro
                                 lbl_20, lbl_21, lbl_22};
 
             btn = new Button[] { btn_Save, btn_Return, btn_Delete_MarkedDataStorage,
-                                btn_RS232PortOpen_0, btn_RS232PortOpen_1, btn_RS232PortOpen_2, btn_RS232PortOpen_3,
-                                btn_RS232PortClose_0, btn_RS232PortClose_1, btn_RS232PortClose_2, btn_RS232PortClose_3,
+                                btn_RS232PortOpen_0, btn_RS232PortOpen_2, btn_RS232PortOpen_3,
+                                btn_RS232PortClose_0, btn_RS232PortClose_2, btn_RS232PortClose_3,
                                 btn_CamOpen_0, btn_CamOpen_1,
                                 btn_CamClose_0, btn_CamClose_1,
                                 btn_OpenLASLogFolder, btn_OpenLASImageFolder};
@@ -34,7 +34,7 @@ namespace Macro
             tp = new TabPage[] { tabPage_Run, tabPage_Stop, tabPage_Error, tabPage_Initial, tabPage_LotEnd,
                                 tabPage_TCP_0, tabPage_TCP_1,
                                 tabPage_Cam_0, tabPage_Cam_1,
-                                tabPage_RS232_0, tabPage_RS232_1, tabPage_RS232_2, tabPage_RS232_3};
+                                tabPage_RS232_0, tabPage_RS232_1, tabPage_RS232_1, tabPage_RS232_2};
 
             chk = new CheckBox[] {chk_Use_LogStandardization,
                                 chk_Use_LASImage,
@@ -49,7 +49,6 @@ namespace Macro
                                 chk_Use_Door,
                                 chk_Use_DryRun,
                                 chk_Use_Inline,
-                                chk_Use_NewLightController,
                                 chk_Use_IdleReason,
                                 chk_Use_IdleReasonCase_ErrorRun,
                                 chk_Use_IdleReasonCase_IdleErrorRun,
@@ -534,9 +533,6 @@ namespace Macro
             cobSerialPort_0.Text = gSerial.Light_Port[0].ToString();
             txt_SerialBaudrate_0.Text = gSerial.Light_Baudrate[0].ToString();
 
-            cobSerialPort_1.Text = gSerial.Light_Port[1].ToString();
-            txt_SerialBaudrate_1.Text = gSerial.Light_Baudrate[1].ToString();
-
             chk_Use_Door.Checked = gUse.Door;
             chk_Use_SaveImage.Checked = gUse.SaveImage;
             chk_Use_SaveOriginImage.Checked = gUse.SaveOriginImage;
@@ -552,7 +548,6 @@ namespace Macro
             chk_Use_SensorShuttleTray.Checked = gUse.SensorShuttleTray;
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
 
-            chk_Use_NewLightController.Checked = gUse.NewLightController;
             chk_Use_IdleReason.Checked = gUse.IdleReason;
             chk_Use_IdleReasonCase_ErrorRun.Checked = gUse.IdleReasonCase_ErrorRun;
             chk_Use_IdleReasonCase_ErrorIdleRun.Checked = gUse.IdleReasonCase_ErrorIdleRun;
@@ -625,9 +620,6 @@ namespace Macro
                 gSerial.Light_Port[0] = cobSerialPort_0.Text;
                 gSerial.Light_Baudrate[0] = Convert.ToInt32(txt_SerialBaudrate_0.Text);
 
-                gSerial.Light_Port[1] = cobSerialPort_1.Text;
-                gSerial.Light_Baudrate[1] = Convert.ToInt32(txt_SerialBaudrate_1.Text);
-
                 gUse.Door = chk_Use_Door.Checked;
                 gUse.SaveImage = chk_Use_SaveImage.Checked;
                 gUse.SaveOriginImage = chk_Use_SaveOriginImage.Checked;
@@ -639,7 +631,6 @@ namespace Macro
                 gUse.LASLog = chk_Use_LASLog.Checked;
                 gUse.LASDoorLog = chk_Use_LASDoorLog.Checked;
                 gUse.PushBar = chk_Use_PushBar.Checked;
-                gUse.NewLightController = chk_Use_NewLightController.Checked;
                 gUse.SensorShuttleTray = chk_Use_SensorShuttleTray.Checked;
                 gUse.SensorPushBarBType = chk_Use_SensorPushBarBType.Checked;
                 gUse.IdleReason = chk_Use_IdleReason.Checked;
@@ -699,7 +690,6 @@ namespace Macro
                         if (gFrm.CamView != null)
                             gFrm.CamView.LoadLanguage();
 
-
                         gErr.DataLoad();
                     }
                     else
@@ -750,8 +740,7 @@ namespace Macro
 
         private void Label_Paint(object sender, PaintEventArgs e)
         {
-
-            Brush bshFore; ;
+            Brush bshFore;
             Brush bshBack;
             Label m_Sender = (Label)sender;
             Rectangle rect = new Rectangle(0, 0, m_Sender.Width, m_Sender.Height);
@@ -779,11 +768,7 @@ namespace Macro
             switch (nIndex)
             {
                 case 0:
-                    gVis.LightCtrl[0].PortOpen(gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
-                    break;
-
-                case 1:
-                    gVis.LightCtrl[1].PortOpen(gSerial.Light_Port[1], gSerial.Light_Baudrate[1]);
+                    gVis.LightCtrl.PortOpen(gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
                     break;
             }
 
@@ -798,10 +783,7 @@ namespace Macro
             switch (nIndex)
             {
                 case 0:
-                    gVis.LightCtrl[0].PortClose();
-                    break;
-                case 1:
-                    gVis.LightCtrl[1].PortClose();
+                    gVis.LightCtrl.PortClose();
                     break;
             }
         }

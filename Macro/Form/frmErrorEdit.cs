@@ -81,6 +81,10 @@ namespace Macro
         {
             OleDbDataReader mydata;
             string sql = "SELECT * FROM ErrorList" + " Where ID = " + mCode + "";
+
+            if (gMC.Language == eLanguage.English)
+                sql = "SELECT * FROM ErrorList_Eng" + " Where ID = " + mCode + "";
+
             OleDbCommand adoError = new OleDbCommand(sql);
 
             adoError.Connection = gMC.adoConn;

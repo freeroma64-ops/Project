@@ -349,6 +349,7 @@ namespace Macro
                 {
                     if (!gUse.SaveImage && !gUse.LASImage) return true;
 
+                    //gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" + gSt.Shuttle.Unit[m_nDeviceNo].PocketID
                     string[] sBuffer = sDevice.Split('_');
 
                     if (sBuffer.Length < 5) return false;

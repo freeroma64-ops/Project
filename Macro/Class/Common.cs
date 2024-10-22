@@ -517,10 +517,7 @@ namespace Macro
         /// eLight
         /// </summary>
         public static int[] Light_Ch = new int[(int)eLight.Count];
-        /// <summary>
-        /// 0 = 신형 대곤 4 채널 1EA,  0,1 = 구형. 2 채널 2EA
-        /// </summary>
-        public static LightController[] LightCtrl = new LightController[2];
+        public static LightController LightCtrl;
 
         public static bool UseRefMatching;
         public static bool UseRefMatching2;
@@ -713,8 +710,8 @@ namespace Macro
     }
     public class gSerial
     {
-        public static string[] Light_Port = new string[2];
-        public static int[] Light_Baudrate = new int[2];
+        public static string[] Light_Port = new string[1];
+        public static int[] Light_Baudrate = new int[1];
 
         public static string HandBarcode_Port = "COM2";
         public static int HandBarcode_Baudrate = 9600;
@@ -737,7 +734,6 @@ namespace Macro
         public static bool SensorShuttleTray;
         public static bool SensorPushBarBType;
         public static bool Inline;
-        public static bool NewLightController;
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
 

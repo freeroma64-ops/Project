@@ -20,9 +20,6 @@ namespace Macro
             Revision.Append(Environment.NewLine);
 
 
-            //Revision.Append("Ver.1.0.1 SH Oh" + Environment.NewLine);
-            //Revision.Append("fix bug - 버그 수정" + Environment.NewLine);
-            //Revision.Append(Environment.NewLine);
             return Revision.ToString();
         }
     }
