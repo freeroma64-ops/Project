@@ -18,6 +18,7 @@ namespace Macro
 
         private void btn_Return_Click(object sender, EventArgs e)
         {
+            gData.SaveHMErrorLOG(eHMErrorEvent.MAIN);
             this.Close();
 
             gFrm.Job = null;
@@ -158,6 +159,7 @@ namespace Macro
 
                     lbl_Device.Text = gMC.LastDevice;
 
+                    gData.SaveHMErrorLOG(eHMErrorEvent.MODEL_CHANGE);
                     this.Close();
                     gFrm.Job = null;
                     break;
@@ -200,6 +202,8 @@ namespace Macro
                     }
 
                     lbl_Device.Text = gMC.LastDevice;
+
+                    gData.SaveHMErrorLOG(eHMErrorEvent.MODEL_ADD);
                     break;
 
                 case 3:
@@ -236,6 +240,8 @@ namespace Macro
                     }
 
                     File.Delete(gDir.Data + ("\\" + m_sSortData));
+
+                    gData.SaveHMErrorLOG(eHMErrorEvent.MODEL_DELETE);
                     break;
             }
 

@@ -133,6 +133,7 @@ namespace Macro
         {
             if (pan_User.Visible)
             {
+                gData.SaveHMErrorLOG(eHMErrorEvent.MAIN);
                 this.Close();
 
                 gFrm.User = null;
@@ -230,6 +231,7 @@ namespace Macro
                     {
                         case 0:
                             LevelChange(0);
+                            gData.SaveHMErrorLOG(eHMErrorEvent.LOGOUT);
                             this.Close();
                             gFrm.User = null;
                             break;
@@ -238,6 +240,7 @@ namespace Macro
                             if (txt_password.Text == gMC.EngineerPassword)
                             {
                                 LevelChange(1);
+                                gData.SaveHMErrorLOG(eHMErrorEvent.LOGIN);
                                 this.Close();
                                 gFrm.User = null;
                             }

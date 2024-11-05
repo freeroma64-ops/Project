@@ -247,6 +247,8 @@ namespace Macro
                         gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
 
                     gMES.SetLotProcessingCompleted(gMC.Lot);
+                    gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
+
                     gMC.Lot = new LotInfo();
 
                     gSeq.LD.SequenceReset();

@@ -325,6 +325,7 @@ namespace Macro
                     if (gUse.LASDoorLog)
                         gData.SaveLASDoorLOG(1);
 
+                    gData.SaveHMErrorLOG(eHMErrorEvent.DOOR_LOCK);
                     gData.SaveLog(string.Format("---   Auto Door Interlock On   ---      Set Time  :  {0}", gDelay.AutoEnableDoor));
                     m_nAutoDoorInterlockStep = 0;
                     return;

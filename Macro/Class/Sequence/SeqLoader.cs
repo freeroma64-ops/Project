@@ -780,6 +780,7 @@ namespace Macro
                         gMC.Lot.Loaded = true;
 
                         gLogStandard.CreateLotMSSCLog(m_LotStartLot.LotID);
+                        gData.SaveHMErrorLOG(eHMErrorEvent.LOT_SEND);
                         gData.SaveThreadLotInfo();
 
                         m_bReceiveDelay = false;

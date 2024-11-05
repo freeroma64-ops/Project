@@ -5,11 +5,44 @@ using System.Data.OleDb;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
+public enum eHMErrorEvent
+{
+    ERROR = 0,
 
+    START = 300,
+    STOP = 301,
+    ORIGN = 302,
+    CYCLE_STOP = 303,
+    TRAY_OUT = 304,
+    LOT_SEND = 305,
+    LOT_END = 306,
+
+    MODEL_CHANGE = 310,
+    MODEL_ADD = 311,
+    MODEL_DELETE = 312,
+    MODEL_SAVE = 313,
+
+    DOOR_UNLOCK = 320,
+    DOOR_LOCK = 321,
+
+    MAIN = 330,
+    MODEL = 331,
+    TEACHING = 332,
+    IO = 333,
+    HISTORY = 334,
+    CONFIG = 336,
+    USER = 337,
+
+    LOGIN = 340,
+    LOGOUT = 341,
+
+    EXIT = 399,
+}
 namespace Macro
 {
     public class gData
@@ -21,7 +54,7 @@ namespace Macro
 
         static object Lock_SaveDeviceInfo = new object();
         static object Lock_SaveLotInfo = new object();
-
+        static Stopwatch swHMError = new Stopwatch();
         public static void ApplyDevice(string JobName)
         {
             if (gMC.LastDevice != JobName || gMC.IniRun)
@@ -994,6 +1027,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("Option Params", "Line ID", "Campus 1 FOL", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSet.LineID = sLoadStr.Substring(0, nLen);
 
+                nLen = GetPrivateProfileString("Option Params", "LAS Station", "Station", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gSet.LASStation = sLoadStr.Substring(0, nLen);
+
                 nLen = GetPrivateProfileString("Option Params", "LASSite", "Gumi Campus 1 Area", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSet.LASSite = sLoadStr.Substring(0, nLen);
 
@@ -1225,6 +1261,9 @@ namespace Macro
                 sParamsString = Convert.ToString(gSet.LineID);
                 WritePrivateProfileString("Option Params", "Line ID", sParamsString, gDir.Setting + "\\System.cfg");
 
+                sParamsString = Convert.ToString(gSet.LASStation);
+                WritePrivateProfileString("Option Params", "LAS Station", sParamsString, gDir.Setting + "\\System.cfg");
+
                 sParamsString = Convert.ToString(gSet.LASSite);
                 WritePrivateProfileString("Option Params", "LASSite", sParamsString, gDir.Setting + "\\System.cfg");
 
@@ -1233,6 +1272,7 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gDir.LASImage);
                 WritePrivateProfileString("Option Params", "LAS Image Folder", sParamsString, gDir.Setting + "\\System.cfg");
+
                 // ************************************************************************************************************************
                 //                                                   Vision Params
                 // ************************************************************************************************************************
@@ -1973,7 +2013,7 @@ namespace Macro
             }
         }
 
-        public static int DirectionPocketID(int nOriginPocketID, PocketDir nDirection, int nXNum, int nYNum, int nStartNo = 1, bool bReverse = false)
+        public static int DirectionPocketID(int nOriginPocketID, PocketDir nDirection, int nXNum, int nYNum, int nStartNo = 1)
         {
             try
             {
@@ -2013,20 +2053,10 @@ namespace Macro
                     case PocketDir.LeftBottomXZigZag:
                         if (nYNum % 2 == 0)
                         {
-                            if (bReverse)
-                            {
-                                if (nRowY % 2 == 0)
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
-                                else
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
-                            }
+                            if (nRowY % 2 == 0)
+                                nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
                             else
-                            {
-                                if (nRowY % 2 == 0)
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
-                                else
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
-                            }
+                                nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
                         }
                         else
                         {
@@ -2044,20 +2074,10 @@ namespace Macro
                     case PocketDir.RightBottomXZigZag:
                         if (nYNum % 2 == 0)
                         {
-                            if (bReverse)
-                            {
-                                if (nRowY % 2 == 0)
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
-                                else
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
-                            }
+                            if (nRowY % 2 == 0)
+                                nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
                             else
-                            {
-                                if (nRowY % 2 == 0)
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nXNum + nColumnX;
-                                else
-                                    nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
-                            }
+                                nNewPocketID = nXNum * nYNum - nRowY * nXNum - nColumnX - 1;
                         }
                         else
                         {
@@ -2183,6 +2203,8 @@ namespace Macro
                     double dRight = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) ? Module.Dimension2.X : Module.Dimension.X;
                     double dTop = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) ? Module.Dimension.Y : Module.Dimension2.Y;
                     double dBottom = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) ? Module.Dimension2.Y : Module.Dimension.Y;
+                    double dWidth = dLeft + Module.BarcodeSize.X + dRight;
+                    double dHeight = dTop + Module.BarcodeSize.Y + dBottom;
 
                     sWriteData =
                         strSaveDate + "," //Time
@@ -2202,10 +2224,10 @@ namespace Macro
                         + dRight.ToString("F2") + "," //Right
                         + dTop.ToString("F2") + "," //Top
                         + dBottom.ToString("F2") + "," //Bottom
-                        + Module.BarcodeSize.X.ToString("F2") + "," //Width
-                        + Module.BarcodeSize.Y.ToString("F2") + "," //Height
+                        + dWidth.ToString("F2") + "," //Width
+                        + dHeight.ToString("F2") + "," //Height
                         + Module.MasterROI.X.ToString("F2") + "," //X_Master_Roi
-                        + Module.MasterROI.X.ToString("F2") + "," //Y_Master_Roi
+                        + Module.MasterROI.Y.ToString("F2") + "," //Y_Master_Roi
                         + Module.Align.T.ToString("F2") + "," //Degree
                         + Module.Dimension.T.ToString("F2") + "," //Barcode Rotation
                         + Module.BarcodeSize.X.ToString("F2") + "," //Barcode Width
@@ -2215,6 +2237,99 @@ namespace Macro
                 }
 
                 swFile.Close();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool SaveHMErrorLOG(eHMErrorEvent Event, string eventDescription = "")
+        {
+            StreamWriter swFile;
+
+            try
+            {
+                if (!gUse.LASLog) return false;
+                if (!Directory.Exists(gDir.LASTempLOG)) Directory.CreateDirectory(gDir.LASTempLOG);
+                if (!Directory.Exists(gDir.LASLOG)) Directory.CreateDirectory(gDir.LASLOG);
+
+                string sWriteData = "";
+                string strSaveDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+                string sFilePath = gDir.LASTempLOG;
+                string sLotID = string.IsNullOrEmpty(gMC.Lot.LotID) ? "" : gMC.Lot.LotID;
+                string sBarcode = string.IsNullOrEmpty(gSeq.Laser.m_sMarkingData) ? "" : gSeq.Laser.m_sMarkingData;
+                string sModuleConfig = gMC.LastDevice.Substring(0, gMC.LastDevice.Length - 4);
+                swHMError.Stop();
+                string sActionTime = ((double)swHMError.ElapsedMilliseconds / 1000).ToString("F3");
+                string sErrorCode = (Event == eHMErrorEvent.ERROR ? gMC.ErrorCode : (int)Event).ToString();
+                string sEventDescription = "";
+
+                if (Event == eHMErrorEvent.ERROR)
+                {
+                    sEventDescription = gMC.ErrorName_Eng[gMC.ErrorCode];
+                }
+                else if (Event == eHMErrorEvent.MODEL_CHANGE ||
+                        Event == eHMErrorEvent.MODEL_ADD ||
+                        Event == eHMErrorEvent.MODEL_DELETE ||
+                        Event == eHMErrorEvent.MODEL_SAVE)
+                {
+                    sEventDescription = sModuleConfig;
+                }
+                else if (Event == eHMErrorEvent.MAIN ||
+                        Event == eHMErrorEvent.MODEL ||
+                        Event == eHMErrorEvent.TEACHING ||
+                        Event == eHMErrorEvent.IO ||
+                        Event == eHMErrorEvent.HISTORY ||
+                        Event == eHMErrorEvent.CONFIG ||
+                        Event == eHMErrorEvent.USER)
+                {
+                    sEventDescription = (Event.ToString() + "_CHANGE WINDOW");
+                }
+                else if (Event == eHMErrorEvent.LOGIN ||
+                        Event == eHMErrorEvent.LOGOUT)
+                {
+                    sEventDescription = gMC.OPID;
+                }
+                else
+                {
+                    if (eventDescription != "")
+                        sEventDescription = eventDescription;
+                    else
+                        sEventDescription = Event.ToString();
+                }
+
+                sFilePath = sFilePath + "\\" + string.Format("{0}_{1}_HM_Error", sLotID, DateTime.Now.ToString("yyyyMMddHH")) + ".txt";
+
+                if (File.Exists(sFilePath))
+                    swFile = File.AppendText(sFilePath);
+                else
+                {
+                    swFile = File.CreateText(sFilePath);
+
+                    sWriteData = "time,station,site,moduleConfig,SWversion,lotNum,sensorID,barcode,Event,Error Code,event,Action Time";
+                    swFile.WriteLine(sWriteData);
+                }
+
+                sWriteData =
+                    strSaveDate + "," //Time
+                    + gSet.LASStation + "," //Station
+                    + gSet.LASSite + ","//site
+                    + sModuleConfig + "," //moduleConfig
+                    + gMC.Version.ToString() + ","//SWversion
+                    + sLotID + "," //lotNum
+                    + ","//SensorID(공란)
+                    + sBarcode + "," //Result
+                    + Event.ToString() + "," //Event
+                    + sErrorCode + "," //Error Code
+                    + sEventDescription + "," //event
+                    + sActionTime; //Action Time
+
+                swFile.WriteLine(sWriteData);
+                swFile.Close();
+
+                swHMError.Restart();
                 return true;
             }
             catch
@@ -2371,8 +2486,8 @@ namespace Macro
 
                     foreach (var file in Directory.GetFiles(sourceDir))
                     {
-                        if (Path.GetExtension(file) == ".csv")
-                            File.Copy(file, Path.Combine(targetDir, Path.GetFileName(file)));
+                        if (Path.GetExtension(file) == ".txt" || Path.GetExtension(file) == ".csv")
+                            File.Move(file, Path.Combine(targetDir, Path.GetFileName(file)));
                     }
                 }
             }

@@ -139,7 +139,9 @@ namespace Macro
                 gUtil.MsgBox("[Teaching] Do you want to save?", 0, TitleType.MsgCaution, FormType.Modal, BtnType.YesNo);
 
             if (!gMsg.MsgOk) return;
+
             SaveData();
+            gData.SaveHMErrorLOG(eHMErrorEvent.MODEL_SAVE);
         }
 
         private void btn_Return_Click(object sender, EventArgs e)
@@ -222,6 +224,7 @@ namespace Macro
             gMC.Window = WindowID.ID_MAIN;
 
             gFrm.Main.KeyPreview = true;
+            gData.SaveHMErrorLOG(eHMErrorEvent.MAIN);
         }
 
         private void frmTeach_KeyDown(object sender, KeyEventArgs e)

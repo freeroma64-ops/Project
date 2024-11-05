@@ -35,6 +35,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Down, LogUnitName.ALL, (int)LogEfficiencyType.Down, "");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Red, LogUnitName.ALL, (int)LogEfficiencyType.Red, "Tower Lamp Red");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Unlock, LogUnitName.ALL, (int)LogEfficiencyType.Unlock, "Interlock Unlock");
+            gData.SaveHMErrorLOG(eHMErrorEvent.ERROR);
             gScan.SetErrorTime();
             return;
         }

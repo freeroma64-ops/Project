@@ -492,6 +492,8 @@ namespace Macro
 
             form.MdiParent = this.MdiParent;
             form.Show();
+
+            gData.SaveHMErrorLOG(eHMErrorEvent.HISTORY);
         }
         private void btn_Config_Click(object sender, EventArgs e)
         {
@@ -513,6 +515,8 @@ namespace Macro
                 gFrm.Config.FormInitialize();
             }
             gMC.Window = WindowID.ID_CONFIG;
+
+            gData.SaveHMErrorLOG(eHMErrorEvent.CONFIG);
         }
         private void btn_Teaching_Click(object sender, EventArgs e)
         {
@@ -535,6 +539,8 @@ namespace Macro
             }
 
             gMC.Window = WindowID.ID_TEACHING;
+
+            gData.SaveHMErrorLOG(eHMErrorEvent.TEACHING);
         }
 
         private void btn_IO_Click(object sender, EventArgs e)
@@ -548,6 +554,8 @@ namespace Macro
 
             gFrm.IO.MdiParent = this.MdiParent;
             gFrm.IO.Show();
+
+            gData.SaveHMErrorLOG(eHMErrorEvent.IO);
         }
 
         private void btn_Job_Click(object sender, EventArgs e)
@@ -563,6 +571,8 @@ namespace Macro
 
             gFrm.Job = new frmJob();
             gFrm.Job.Show();
+
+            gData.SaveHMErrorLOG(eHMErrorEvent.MODEL);
         }
         private void btn_User_Click(object sender, EventArgs e)
         {
@@ -578,6 +588,7 @@ namespace Macro
             gFrm.User = new frmUser();
             gFrm.User.Show();
 
+            gData.SaveHMErrorLOG(eHMErrorEvent.USER);
         }
 
         private void btn_Exit_Click(object sender, EventArgs e)
@@ -600,6 +611,7 @@ namespace Macro
                 gData.SaveConfigData();
                 MarkedData.Instance.SaveData();
                 gMC.adoConn.Close();
+                gData.SaveHMErrorLOG(eHMErrorEvent.EXIT);
             }
             catch { }
 
@@ -1713,6 +1725,8 @@ namespace Macro
                         if (!gMsg.MsgOk) return;
 
                         gManu.TrayOut = true;
+
+                        gData.SaveHMErrorLOG(eHMErrorEvent.TRAY_OUT);
                         gOP.SetStart();
                     }
                     else
@@ -2220,6 +2234,9 @@ namespace Macro
         private void btn_CycleStop_Click(object sender, EventArgs e)
         {
             gManu.CycleStop = !gManu.CycleStop;
+
+            if (gManu.CycleStop)
+                gData.SaveHMErrorLOG(eHMErrorEvent.CYCLE_STOP);
         }
 
         private void btn_Reset_LotComplete_Click(object sender, EventArgs e)

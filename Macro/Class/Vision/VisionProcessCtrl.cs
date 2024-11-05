@@ -1229,7 +1229,6 @@ namespace Macro
                             result.DecodeResult.Result = 3;
                             m_CamView[nCamID].DrawText(string.Format("BCR Size {0} X {1} Y {2} Angle {3}", "Size Y Fail", result.DecodeResult.SizeX, result.DecodeResult.SizeY, result.DecodeResult.T), 1, 50, m_nTextSize[nCamID], Color.Red);
                         }
-
                         else if (gVis.UseMasterROI
                             && gVis.TeachInfo[nCamID].MasterROISpec.X != 0
                             && result.DecodeResult.MasterROIX > gVis.TeachInfo[nCamID].MasterROISpec.X)

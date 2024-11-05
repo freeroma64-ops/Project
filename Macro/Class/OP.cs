@@ -151,6 +151,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Run, LogUnitName.ALL, (int)LogEfficiencyType.Run, "All Run");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Green, LogUnitName.ALL, (int)LogEfficiencyType.Green, "Tower Lamp Green");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Lock, LogUnitName.ALL, (int)LogEfficiencyType.Lock, "Interlock Lock");
+            gData.SaveHMErrorLOG(eHMErrorEvent.START);
 
             gIO.O_LampOn = false;
             gMC.CurrMode = CurrModeID.ID_AUTO;
@@ -237,6 +238,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Stop, LogUnitName.ALL, (int)LogEfficiencyType.Stop, "Stop Button");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Yellow, LogUnitName.ALL, (int)LogEfficiencyType.Yellow, "Tower Lamp Yellow");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Unlock, LogUnitName.ALL, (int)LogEfficiencyType.Unlock, "Interlock Unlock");
+            gData.SaveHMErrorLOG(eHMErrorEvent.STOP);
         }
 
         public static void SetReset()
@@ -392,6 +394,7 @@ namespace Macro
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.UpdateDisplay, "" });
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
+            gData.SaveHMErrorLOG(eHMErrorEvent.ORIGN);
             frmLoading mform = new frmLoading();
             mform.Show();
         }

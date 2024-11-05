@@ -17,6 +17,7 @@ namespace Macro
 
         private void btn_Return_Click(object sender, EventArgs e)
         {
+            gData.SaveHMErrorLOG(eHMErrorEvent.MAIN);
             this.Close();
 
             gMC.Window = WindowID.ID_MAIN;

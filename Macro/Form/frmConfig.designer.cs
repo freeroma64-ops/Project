@@ -199,6 +199,8 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.txt_LASStation = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -409,6 +411,8 @@
             // 
             // Grp_Option
             // 
+            this.Grp_Option.Controls.Add(this.txt_LASStation);
+            this.Grp_Option.Controls.Add(this.label2);
             this.Grp_Option.Controls.Add(this.label19);
             this.Grp_Option.Controls.Add(this.txt_LASSite);
             this.Grp_Option.Controls.Add(this.label12);
@@ -455,7 +459,7 @@
             // 
             this.txt_LASSite.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASSite.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LASSite.Location = new System.Drawing.Point(258, 216);
+            this.txt_LASSite.Location = new System.Drawing.Point(258, 244);
             this.txt_LASSite.Name = "txt_LASSite";
             this.txt_LASSite.Size = new System.Drawing.Size(207, 25);
             this.txt_LASSite.TabIndex = 1923;
@@ -466,7 +470,7 @@
             // 
             this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(214, 216);
+            this.label12.Location = new System.Drawing.Point(214, 244);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(38, 23);
             this.label12.TabIndex = 1922;
@@ -477,7 +481,7 @@
             // 
             this.txt_LASImageDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASImageDir.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_LASImageDir.Location = new System.Drawing.Point(170, 277);
+            this.txt_LASImageDir.Location = new System.Drawing.Point(170, 305);
             this.txt_LASImageDir.Name = "txt_LASImageDir";
             this.txt_LASImageDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASImageDir.TabIndex = 1921;
@@ -488,7 +492,7 @@
             // 
             this.lbl_10.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_10.ForeColor = System.Drawing.Color.White;
-            this.lbl_10.Location = new System.Drawing.Point(19, 279);
+            this.lbl_10.Location = new System.Drawing.Point(19, 307);
             this.lbl_10.Name = "lbl_10";
             this.lbl_10.Size = new System.Drawing.Size(148, 21);
             this.lbl_10.TabIndex = 1920;
@@ -502,7 +506,7 @@
             this.btn_OpenLASImageFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_OpenLASImageFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASImageFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(390, 277);
+            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(390, 305);
             this.btn_OpenLASImageFolder.Name = "btn_OpenLASImageFolder";
             this.btn_OpenLASImageFolder.Size = new System.Drawing.Size(75, 25);
             this.btn_OpenLASImageFolder.TabIndex = 1919;
@@ -536,7 +540,7 @@
             // 
             this.txt_LASLogDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASLogDir.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LASLogDir.Location = new System.Drawing.Point(170, 248);
+            this.txt_LASLogDir.Location = new System.Drawing.Point(170, 276);
             this.txt_LASLogDir.Name = "txt_LASLogDir";
             this.txt_LASLogDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASLogDir.TabIndex = 1912;
@@ -547,7 +551,7 @@
             // 
             this.lbl_11.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_11.ForeColor = System.Drawing.Color.White;
-            this.lbl_11.Location = new System.Drawing.Point(19, 250);
+            this.lbl_11.Location = new System.Drawing.Point(19, 278);
             this.lbl_11.Name = "lbl_11";
             this.lbl_11.Size = new System.Drawing.Size(148, 21);
             this.lbl_11.TabIndex = 1911;
@@ -561,7 +565,7 @@
             this.btn_OpenLASLogFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_OpenLASLogFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASLogFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(390, 247);
+            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(390, 275);
             this.btn_OpenLASLogFolder.Name = "btn_OpenLASLogFolder";
             this.btn_OpenLASLogFolder.Size = new System.Drawing.Size(75, 27);
             this.btn_OpenLASLogFolder.TabIndex = 1910;
@@ -2416,6 +2420,28 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
+            // txt_LASStation
+            // 
+            this.txt_LASStation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_LASStation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txt_LASStation.Location = new System.Drawing.Point(258, 216);
+            this.txt_LASStation.Name = "txt_LASStation";
+            this.txt_LASStation.Size = new System.Drawing.Size(207, 25);
+            this.txt_LASStation.TabIndex = 1926;
+            this.txt_LASStation.Text = "0";
+            this.txt_LASStation.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label2
+            // 
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(170, 216);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(82, 23);
+            this.label2.TabIndex = 1925;
+            this.label2.Text = "Station ID";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // frmConfig
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2641,5 +2667,7 @@
         public System.Windows.Forms.Button btn_RS232PortOpen_3;
         public System.Windows.Forms.Label label21;
         internal System.Windows.Forms.ComboBox cobSerialPort_3;
+        internal System.Windows.Forms.TextBox txt_LASStation;
+        internal System.Windows.Forms.Label label2;
     }
 }

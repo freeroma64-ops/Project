@@ -85,6 +85,7 @@ namespace Macro
             this.SendToBack();
             gFrm.Main.KeyPreview = true;
             gMC.Window = WindowID.ID_MAIN;
+            gData.SaveHMErrorLOG(eHMErrorEvent.MAIN);
         }
         private void frmConfig_KeyDown(object sender, KeyEventArgs e)
         {
@@ -574,8 +575,8 @@ namespace Macro
             txt_ProcessName.Text = gSet.ProcessName;
             txt_PCName.Text = gSet.PCName;
             txt_LineID.Text = gSet.LineID;
+            txt_LASStation.Text = gSet.LASStation;
             txt_LASSite.Text = gSet.LASSite;
-
             txt_LASLogDir.Text = gDir.LASLOG;
             txt_LASImageDir.Text = gDir.LASImage;
 
@@ -611,6 +612,13 @@ namespace Macro
                     gData.SaveLASDoorLOG(2);
                 }
 
+                if (gUse.Door != chk_Use_Door.Checked)
+                {
+                    if (chk_Use_Door.Checked)
+                        gData.SaveHMErrorLOG(eHMErrorEvent.DOOR_LOCK);
+                    else
+                        gData.SaveHMErrorLOG(eHMErrorEvent.DOOR_UNLOCK);
+                }
                 gTCPIP.ServerAdd = txt_TcpAdd_0.Text;
                 gTCPIP.ServerPort = txt_TcpPort_0.Text;
                 gTCPIP.ServerMode = (rad_TcpMode_Server_0.Checked ? 0 : 1);
@@ -658,8 +666,8 @@ namespace Macro
                 gSet.ProcessName = txt_ProcessName.Text;
                 gSet.PCName = txt_PCName.Text;
                 gSet.LineID = txt_LineID.Text;
+                gSet.LASStation = txt_LASStation.Text;
                 gSet.LASSite = txt_LASSite.Text;
-
                 gDir.LASLOG = txt_LASLogDir.Text;
                 gDir.LASImage = txt_LASImageDir.Text;
 
