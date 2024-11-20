@@ -2205,12 +2205,13 @@ namespace Macro
                     double dBottom = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) ? Module.Dimension2.Y : Module.Dimension.Y;
                     double dWidth = dLeft + Module.BarcodeSize.X + dRight;
                     double dHeight = dTop + Module.BarcodeSize.Y + dBottom;
+                    double dTackTime = Math.Round(gUtil.DateDiff(DateInterval.Quarter, gMC.Lot.StartTime, Module.EndTime) / 1000, 3);
 
                     sWriteData =
                         strSaveDate + "," //Time
                         + gSet.LASStation + "," //Station
                         + gMC.EQPID + ","//EQPID
-                        + Module.EndTime.ToString("yyyy-MM-dd HH:mm:ss") + "," //Tact_Time
+                        + dTackTime.ToString() + "," //Tact_Time
                         + tray.LotID + ","//LotNum
                         + Module.Barcode + "," //barcode
                         + ","//SensorID(공란)

@@ -157,8 +157,12 @@ namespace Macro
                 txt_Trouble_1.Text = "Not Defined TroubleShooting";
             }
 
-            string sql = ("UPDATE ERRORLIST" + " SET GRADE='" + nLevel + "',NAME='" + txt_Name.Text + "', TROUBLESHOOTING_1='" + txt_Trouble_0.Text + "', TROUBLESHOOTING_2='"
+            string sql = ("UPDATE ErrorList" + " SET GRADE='" + nLevel + "',NAME='" + txt_Name.Text + "', TROUBLESHOOTING_1='" + txt_Trouble_0.Text + "', TROUBLESHOOTING_2='"
                         + txt_Trouble_1.Text  + "' " + " WHERE ID= " + int.Parse(txt_Code.Text));
+
+            if (gMC.Language == eLanguage.English)
+                sql = ("UPDATE ErrorList_Eng" + " SET GRADE='" + nLevel + "',NAME='" + txt_Name.Text + "', TROUBLESHOOTING_1='" + txt_Trouble_0.Text + "', TROUBLESHOOTING_2='"
+                        + txt_Trouble_1.Text + "' " + " WHERE ID= " + int.Parse(txt_Code.Text));
 
             OleDbCommand adoError = new OleDbCommand(sql);
             adoError.Connection = gMC.adoConn;
