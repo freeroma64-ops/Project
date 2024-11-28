@@ -402,6 +402,8 @@ namespace Macro
             DisplayAlarmList();
             DisplayLotInfo();
             DisplayLotCompleteInfo();
+            UpdateDriveInfo("C", progressBarC, labelC);
+            UpdateDriveInfo("D", progressBarD, labelD);
         }
         private void frmMain_KeyDown(object sender, KeyEventArgs e)
         {
@@ -1065,6 +1067,7 @@ namespace Macro
             lbl_HomeStep_2.Text = gSeq.Laser.m_nHomeStep.ToString();
             lbl_HomeStep_3.Text = gSeq.ULD.m_nHomeStep.ToString();
         }
+       
         private void SocketStatus()
         {
             if (gMC.IniRun) return;
@@ -1908,6 +1911,14 @@ namespace Macro
                                     gUtil.MsgBox(string.Format("There's overlapping marking data. {0} ID : {1}  Lot : {2}  Date : {3}", Environment.NewLine, result.Barcode, result.LotID, result.Time.ToString("yyyy-MM-dd HH:mm:ss")));
                                 return;
                             }
+                            if (MarkData.Length != gDevice.LaserTextLength)
+                            {
+                                if (gMC.Language == eLanguage.Korean)
+                                    gUtil.MsgBox(string.Format("마킹 길이가 일치 하지 않습니다 {0} ID : {1}", Environment.NewLine, result.Barcode));
+                                else
+                                    gUtil.MsgBox(string.Format("marking data length fail. {0} ID : {1}", Environment.NewLine, result.Barcode));
+                                return;
+                            }
                         }
                     }
 
@@ -2252,6 +2263,82 @@ namespace Macro
 
             gMC.CompletedLot = new List<CompletedLotInfo>();
             DisplayLotCompleteInfo();
+        }
+
+        private void timer_CheckHarkDisk_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                UpdateDriveInfo("C", progressBarC, labelC);
+                UpdateDriveInfo("D", progressBarD, labelD);
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void UpdateDriveInfo(string driveLetter, ProgressBar progressBar, Label label)
+        {
+            try
+            {
+                Stopwatch sw = new Stopwatch();
+                sw.Start();
+
+                DriveInfo drive = new DriveInfo(driveLetter);
+
+                if (drive.IsReady)
+                {
+                    // 전체 크기와 사용 가능 공간 계산
+                    long totalSize = drive.TotalSize;
+                    long freeSpace = drive.TotalFreeSpace;
+                    long usedSpace = totalSize - freeSpace;
+
+                    // ProgressBar 업데이트
+                    progressBar.Maximum = 100;
+                    progressBar.Value = (int)((usedSpace * 100) / totalSize);
+
+                    // Label에 정보 표시
+                    label.Text = $"{driveLetter}:{usedSpace / (1024 * 1024 * 1024)} GB / {totalSize / (1024 * 1024 * 1024)} GB";
+                }
+
+                sw.Stop();
+
+                Debug.WriteLine($"UpdateDriveInfo {sw.ElapsedMilliseconds}");
+            }
+            catch
+            {
+                label.Text = "Drive check fail";
+            }
+        }
+
+        private void lbl_Shuttle_DoubleClick(object sender, EventArgs e)
+        {
+            try
+            {
+                if (gMC.WorkLevel == 0) return;
+                if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
+
+                if (gMC.Language == eLanguage.Korean)
+                    gUtil.MsgBox("트레이 정보를 삭제 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                else
+                    gUtil.MsgBox("Do you want to delete tray infomation?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                if (gMsg.MsgOk)
+                {
+                    gSt.Shuttle = new TrayInfo();
+
+                    gSeq.LD.SequenceReset();
+                    gSeq.Shuttle.SequenceReset();
+                    gSeq.Laser.SequenceReset();
+                    gSeq.ULD.SequenceReset();
+
+                    gData.SaveThreadDeviceInfo();
+                    gFrm.Main.UpdateViewStrip();
+
+                }
+            }
+            catch { }
         }
     }
 }

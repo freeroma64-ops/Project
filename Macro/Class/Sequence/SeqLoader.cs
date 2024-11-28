@@ -745,25 +745,42 @@ namespace Macro
                                     return;
                                 }
                             }
-
+                            if (MarkData.Length != gDevice.LaserTextLength)
+                            {
+                                gErr.ErrorMessage(66);
+                                gMES.SetCanceled(m_sLotStartScanData);
+                                m_bLotStart = false;
+                                m_bReceiveDelay = false;
+                                return;
+                            }
                             m_LotStartLot.MarkingData.Add(MarkData);
                         }
 
                         m_LotStartLot.QtyTotal = sProductID.Length;
                         m_LotStartLot.QtyIn = 0;
                         m_LotStartLot.QtyOut = 0;
-                        m_LotStartLot.ModelCode = gMES.LOT_START.LOTID.Substring(3, 3);
                         m_LotStartLot.QtyMarking = 0;
                         m_LotStartLot.Tray = new List<TrayInfo>();
                         m_LotStartLot.LotStarted = false;
 
                         try
                         {
+                            m_LotStartLot.ModelCode = gMES.LOT_START.LOTID.Substring(gDevice.ModelCodeStartPos - 1, gDevice.ModelCodeLength);
+
                             if (gDevice.ConfigCodeStartPos != 0)
                                 m_LotStartLot.ConfigCode = m_LotStartLot.MarkingData[0].Substring(gDevice.ConfigCodeStartPos - 1, gDevice.ConfigCodeLength);
                         }
                         catch
                         { }
+
+                        if (gDevice.ModelCode != "" && m_LotStartLot.ModelCode != gDevice.ModelCode)
+                        {
+                            gErr.ErrorMessage(67);
+                            gMES.SetCanceled(m_sLotStartScanData);
+                            m_bLotStart = false;
+                            m_bReceiveDelay = false;
+                            return;
+                        }
 
                         gData.SaveLog(string.Format("[MES] LOT_START Check OK  Lot ID : {0}  Recipe ID : {1}  EEEER : {2}  CompanyCode : {3}  Total Qty : {4} Product ID : {5}"
                             , m_LotStartLot.LotID

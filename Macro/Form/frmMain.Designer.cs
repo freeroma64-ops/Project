@@ -32,6 +32,7 @@ namespace Macro
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btn_Reset = new System.Windows.Forms.Button();
             this.pan_Side = new System.Windows.Forms.Panel();
             this.btn_CycleStop = new System.Windows.Forms.Button();
@@ -167,8 +168,13 @@ namespace Macro
             this.tab_Main = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.labelD = new System.Windows.Forms.Label();
+            this.labelC = new System.Windows.Forms.Label();
+            this.progressBarD = new System.Windows.Forms.ProgressBar();
+            this.progressBarC = new System.Windows.Forms.ProgressBar();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
+            this.timer_CheckHarkDisk = new System.Windows.Forms.Timer(this.components);
             this.pan_Side.SuspendLayout();
             this.pan_Bottom.SuspendLayout();
             this.pan_Main.SuspendLayout();
@@ -488,7 +494,7 @@ namespace Macro
             this.pan_Cam_0.BackColor = System.Drawing.Color.Black;
             this.pan_Cam_0.Location = new System.Drawing.Point(2, 2);
             this.pan_Cam_0.Name = "pan_Cam_0";
-            this.pan_Cam_0.Size = new System.Drawing.Size(510, 424);
+            this.pan_Cam_0.Size = new System.Drawing.Size(510, 404);
             this.pan_Cam_0.TabIndex = 1321;
             // 
             // lbl_16
@@ -660,12 +666,13 @@ namespace Macro
             this.lbl_Shuttle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_Shuttle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.lbl_Shuttle.ForeColor = System.Drawing.Color.Yellow;
-            this.lbl_Shuttle.Location = new System.Drawing.Point(655, 180);
+            this.lbl_Shuttle.Location = new System.Drawing.Point(653, 181);
             this.lbl_Shuttle.Name = "lbl_Shuttle";
-            this.lbl_Shuttle.Size = new System.Drawing.Size(268, 39);
+            this.lbl_Shuttle.Size = new System.Drawing.Size(274, 30);
             this.lbl_Shuttle.TabIndex = 1675;
             this.lbl_Shuttle.Text = "TRAY ID : ";
             this.lbl_Shuttle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Shuttle.DoubleClick += new System.EventHandler(this.lbl_Shuttle_DoubleClick);
             // 
             // btn_Manu_1
             // 
@@ -673,7 +680,7 @@ namespace Macro
             this.btn_Manu_1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_1.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_1.Image")));
             this.btn_Manu_1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_1.Location = new System.Drawing.Point(1160, 273);
+            this.btn_Manu_1.Location = new System.Drawing.Point(1160, 276);
             this.btn_Manu_1.Name = "btn_Manu_1";
             this.btn_Manu_1.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_1.TabIndex = 1674;
@@ -688,7 +695,7 @@ namespace Macro
             this.btn_Manu_0.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_0.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_0.Image")));
             this.btn_Manu_0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_0.Location = new System.Drawing.Point(654, 273);
+            this.btn_Manu_0.Location = new System.Drawing.Point(654, 276);
             this.btn_Manu_0.Name = "btn_Manu_0";
             this.btn_Manu_0.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_0.TabIndex = 1326;
@@ -1300,7 +1307,7 @@ namespace Macro
             this.tab_Camera.Margin = new System.Windows.Forms.Padding(1);
             this.tab_Camera.Name = "tab_Camera";
             this.tab_Camera.SelectedIndex = 0;
-            this.tab_Camera.Size = new System.Drawing.Size(523, 462);
+            this.tab_Camera.Size = new System.Drawing.Size(523, 441);
             this.tab_Camera.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
             this.tab_Camera.TabIndex = 1804;
             this.tab_Camera.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.TabControl_DrawItem);
@@ -1313,7 +1320,7 @@ namespace Macro
             this.tabPage0.ForeColor = System.Drawing.Color.White;
             this.tabPage0.Location = new System.Drawing.Point(4, 29);
             this.tabPage0.Name = "tabPage0";
-            this.tabPage0.Size = new System.Drawing.Size(515, 429);
+            this.tabPage0.Size = new System.Drawing.Size(515, 408);
             this.tabPage0.TabIndex = 4;
             this.tabPage0.Text = "마킹 카메라";
             // 
@@ -1323,7 +1330,7 @@ namespace Macro
             this.tabPage1.Controls.Add(this.pan_Cam_1);
             this.tabPage1.Location = new System.Drawing.Point(4, 29);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Size = new System.Drawing.Size(515, 429);
+            this.tabPage1.Size = new System.Drawing.Size(515, 408);
             this.tabPage1.TabIndex = 5;
             this.tabPage1.Text = "상부 카메라";
             // 
@@ -1333,7 +1340,7 @@ namespace Macro
             this.pan_Cam_1.BackColor = System.Drawing.Color.Black;
             this.pan_Cam_1.Location = new System.Drawing.Point(2, 2);
             this.pan_Cam_1.Name = "pan_Cam_1";
-            this.pan_Cam_1.Size = new System.Drawing.Size(510, 424);
+            this.pan_Cam_1.Size = new System.Drawing.Size(510, 404);
             this.pan_Cam_1.TabIndex = 1322;
             // 
             // lbl_Tcp_Server
@@ -1835,6 +1842,14 @@ namespace Macro
             this.dgv_LotInfo.AllowUserToResizeRows = false;
             this.dgv_LotInfo.BackgroundColor = System.Drawing.Color.White;
             this.dgv_LotInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgv_LotInfo.DefaultCellStyle = dataGridViewCellStyle1;
             this.dgv_LotInfo.Enabled = false;
             this.dgv_LotInfo.Location = new System.Drawing.Point(2, 180);
             this.dgv_LotInfo.Name = "dgv_LotInfo";
@@ -1992,6 +2007,44 @@ namespace Macro
             this.tabPage2.TabIndex = 6;
             this.tabPage2.Text = "설비 상태";
             // 
+            // labelD
+            // 
+            this.labelD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.labelD.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.labelD.ForeColor = System.Drawing.Color.White;
+            this.labelD.Location = new System.Drawing.Point(266, 783);
+            this.labelD.Name = "labelD";
+            this.labelD.Size = new System.Drawing.Size(119, 20);
+            this.labelD.TabIndex = 1822;
+            this.labelD.Text = "-";
+            this.labelD.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // labelC
+            // 
+            this.labelC.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.labelC.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.labelC.ForeColor = System.Drawing.Color.White;
+            this.labelC.Location = new System.Drawing.Point(6, 783);
+            this.labelC.Name = "labelC";
+            this.labelC.Size = new System.Drawing.Size(119, 20);
+            this.labelC.TabIndex = 1821;
+            this.labelC.Text = "-";
+            this.labelC.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // progressBarD
+            // 
+            this.progressBarD.Location = new System.Drawing.Point(388, 783);
+            this.progressBarD.Name = "progressBarD";
+            this.progressBarD.Size = new System.Drawing.Size(134, 20);
+            this.progressBarD.TabIndex = 1819;
+            // 
+            // progressBarC
+            // 
+            this.progressBarC.Location = new System.Drawing.Point(127, 783);
+            this.progressBarC.Name = "progressBarC";
+            this.progressBarC.Size = new System.Drawing.Size(134, 20);
+            this.progressBarC.TabIndex = 1818;
+            // 
             // lbl_MarkingData
             // 
             this.lbl_MarkingData.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -2010,7 +2063,7 @@ namespace Macro
             this.btn_Manu_2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btn_Manu_2.Image = ((System.Drawing.Image)(resources.GetObject("btn_Manu_2.Image")));
             this.btn_Manu_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Manu_2.Location = new System.Drawing.Point(774, 273);
+            this.btn_Manu_2.Location = new System.Drawing.Point(774, 276);
             this.btn_Manu_2.Name = "btn_Manu_2";
             this.btn_Manu_2.Size = new System.Drawing.Size(103, 50);
             this.btn_Manu_2.TabIndex = 1818;
@@ -2019,16 +2072,26 @@ namespace Macro
             this.btn_Manu_2.UseVisualStyleBackColor = false;
             this.btn_Manu_2.Click += new System.EventHandler(this.btn_Manu_0_Click);
             // 
+            // timer_CheckHarkDisk
+            // 
+            this.timer_CheckHarkDisk.Enabled = true;
+            this.timer_CheckHarkDisk.Interval = 60000;
+            this.timer_CheckHarkDisk.Tick += new System.EventHandler(this.timer_CheckHarkDisk_Tick);
+            // 
             // frmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(82)))), ((int)(((byte)(109)))), ((int)(((byte)(168)))));
             this.ClientSize = new System.Drawing.Size(1274, 875);
             this.ControlBox = false;
+            this.Controls.Add(this.labelD);
             this.Controls.Add(this.lbl_Shuttle);
+            this.Controls.Add(this.labelC);
             this.Controls.Add(this.btn_Manu_2);
             this.Controls.Add(this.pan_IdleSummary);
+            this.Controls.Add(this.progressBarD);
             this.Controls.Add(this.btn_Manu_1);
+            this.Controls.Add(this.progressBarC);
             this.Controls.Add(this.btn_Manu_0);
             this.Controls.Add(this.btn_Reset_LotComplete);
             this.Controls.Add(this.listView_LotComplete);
@@ -2213,5 +2276,10 @@ namespace Macro
         public Button btn_CycleStop;
         public Label lbl_DoorOpen;
         public Label label9;
+        private ProgressBar progressBarD;
+        private ProgressBar progressBarC;
+        public Label labelD;
+        public Label labelC;
+        public Timer timer_CheckHarkDisk;
     }
 }
