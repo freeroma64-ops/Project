@@ -219,7 +219,7 @@
             this.btn_Decode_4 = new System.Windows.Forms.Button();
             this.lbl_38 = new System.Windows.Forms.Label();
             this.txt_DimensionResultOffset_Y = new System.Windows.Forms.TextBox();
-            this.txt_BarcodeSizeOffset_X = new System.Windows.Forms.TextBox();
+            this.Ftxt_BarcodeSizeOffset_X = new System.Windows.Forms.TextBox();
             this.btn_Decode_3 = new System.Windows.Forms.Button();
             this.txt_Dimension_Y = new System.Windows.Forms.TextBox();
             this.txt_BarcodeSizeOffset_Y = new System.Windows.Forms.TextBox();
@@ -2316,7 +2316,7 @@
             this.tabPage_Marking_1.Controls.Add(this.btn_Decode_4);
             this.tabPage_Marking_1.Controls.Add(this.lbl_38);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionResultOffset_Y);
-            this.tabPage_Marking_1.Controls.Add(this.txt_BarcodeSizeOffset_X);
+            this.tabPage_Marking_1.Controls.Add(this.Ftxt_BarcodeSizeOffset_X);
             this.tabPage_Marking_1.Controls.Add(this.btn_Decode_3);
             this.tabPage_Marking_1.Controls.Add(this.txt_Dimension_Y);
             this.tabPage_Marking_1.Controls.Add(this.txt_BarcodeSizeOffset_Y);
@@ -2969,17 +2969,17 @@
             this.txt_DimensionResultOffset_Y.Text = "0";
             this.txt_DimensionResultOffset_Y.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // txt_BarcodeSizeOffset_X
+            // Ftxt_BarcodeSizeOffset_X
             // 
-            this.txt_BarcodeSizeOffset_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_BarcodeSizeOffset_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_BarcodeSizeOffset_X.Location = new System.Drawing.Point(394, 334);
-            this.txt_BarcodeSizeOffset_X.Name = "txt_BarcodeSizeOffset_X";
-            this.txt_BarcodeSizeOffset_X.Size = new System.Drawing.Size(59, 25);
-            this.txt_BarcodeSizeOffset_X.TabIndex = 1791;
-            this.txt_BarcodeSizeOffset_X.Tag = "1";
-            this.txt_BarcodeSizeOffset_X.Text = "0";
-            this.txt_BarcodeSizeOffset_X.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.Ftxt_BarcodeSizeOffset_X.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Ftxt_BarcodeSizeOffset_X.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.Ftxt_BarcodeSizeOffset_X.Location = new System.Drawing.Point(394, 334);
+            this.Ftxt_BarcodeSizeOffset_X.Name = "Ftxt_BarcodeSizeOffset_X";
+            this.Ftxt_BarcodeSizeOffset_X.Size = new System.Drawing.Size(59, 25);
+            this.Ftxt_BarcodeSizeOffset_X.TabIndex = 1791;
+            this.Ftxt_BarcodeSizeOffset_X.Tag = "1";
+            this.Ftxt_BarcodeSizeOffset_X.Text = "0";
+            this.Ftxt_BarcodeSizeOffset_X.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btn_Decode_3
             // 
@@ -3243,7 +3243,7 @@
             this.lbl_6.AutoSize = true;
             this.lbl_6.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_6.ForeColor = System.Drawing.Color.White;
-            this.lbl_6.Location = new System.Drawing.Point(-1, 346);
+            this.lbl_6.Location = new System.Drawing.Point(1, 340);
             this.lbl_6.Name = "lbl_6";
             this.lbl_6.Size = new System.Drawing.Size(153, 34);
             this.lbl_6.TabIndex = 1691;
@@ -4187,7 +4187,7 @@
         internal System.Windows.Forms.PictureBox picStrip;
         public System.Windows.Forms.Label lbl_40;
         public System.Windows.Forms.TextBox txt_BarcodeSizeOffset_Y;
-        public System.Windows.Forms.TextBox txt_BarcodeSizeOffset_X;
+        public System.Windows.Forms.TextBox Ftxt_BarcodeSizeOffset_X;
         public System.Windows.Forms.Label lbl_41;
         public System.Windows.Forms.Label lbl_37;
         public System.Windows.Forms.TextBox txt_FindLine_X0Thresh;

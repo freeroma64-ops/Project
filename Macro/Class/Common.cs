@@ -299,6 +299,7 @@ namespace Macro
         public static OleDbConnection adoConn = new OleDbConnection();
         public static LaserControl Laser;
         public static HandBarcode HandBarcode;
+        public static InlineNeck NeckInline;
         public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
@@ -733,9 +734,11 @@ namespace Macro
         public static bool PushBar;
         public static bool SensorShuttleTray;
         public static bool SensorPushBarBType;
-        public static bool Inline;
+        public static bool NeckInline;
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
+        public static bool NewLightController;
+        public static bool EEEERCodeCompare;
 
         public static bool IdleReason;
         public static bool IdleReasonCase_ErrorRun;
@@ -772,6 +775,7 @@ namespace Macro
         public static long IdleReasonCase_ErrorIdleRun;
         public static long IdleReasonCase_IdleErrorRun;
         public static long AutoEnableDoor;
+        public static long NeckAck;
     }
     public class gManu
     {
@@ -799,6 +803,7 @@ namespace Macro
         public static string ModelCode;
         public static string LaserTextSelect;
         public static string LaserBarcodeSelect;
+        public static string EEEERCode;
         public static int LaserTextCnt;
         public static int LaserTextLength;
         public static int[] LaserTextRowLength = new int[3];

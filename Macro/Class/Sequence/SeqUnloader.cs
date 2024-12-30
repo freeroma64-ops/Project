@@ -310,6 +310,7 @@ namespace Macro
                     break;
 
                 case 5:
+                    gVis.LightCtrl.SetAllOff();
                     m_nHomeStep = 100;
                     return;
 

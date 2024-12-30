@@ -31,6 +31,8 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConfig));
             this.Grp_gDelay = new System.Windows.Forms.GroupBox();
+            this.txt_Delay_NeckAck = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.lbl_21 = new System.Windows.Forms.Label();
             this.txt_Delay_AutoEnableDoor = new System.Windows.Forms.TextBox();
             this.txt_Delay_LaserMove = new System.Windows.Forms.TextBox();
@@ -47,6 +49,8 @@
             this.txt_Delay_CamMove = new System.Windows.Forms.TextBox();
             this.lbl_19 = new System.Windows.Forms.Label();
             this.Grp_Option = new System.Windows.Forms.GroupBox();
+            this.txt_LASStation = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.txt_LASSite = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -71,7 +75,9 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
-            this.chk_Use_Inline = new System.Windows.Forms.CheckBox();
+            this.chk_Use_EEEERCodeCompare = new System.Windows.Forms.CheckBox();
+            this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
+            this.chk_Use_NeckInline = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
@@ -199,8 +205,6 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.txt_LASStation = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -225,6 +229,8 @@
             // 
             // Grp_gDelay
             // 
+            this.Grp_gDelay.Controls.Add(this.txt_Delay_NeckAck);
+            this.Grp_gDelay.Controls.Add(this.label5);
             this.Grp_gDelay.Controls.Add(this.lbl_21);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_AutoEnableDoor);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_LaserMove);
@@ -247,6 +253,27 @@
             this.Grp_gDelay.Size = new System.Drawing.Size(450, 266);
             this.Grp_gDelay.TabIndex = 10;
             this.Grp_gDelay.TabStop = false;
+            // 
+            // txt_Delay_NeckAck
+            // 
+            this.txt_Delay_NeckAck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_NeckAck.Location = new System.Drawing.Point(390, 235);
+            this.txt_Delay_NeckAck.Name = "txt_Delay_NeckAck";
+            this.txt_Delay_NeckAck.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_NeckAck.TabIndex = 387;
+            this.txt_Delay_NeckAck.Text = "0";
+            this.txt_Delay_NeckAck.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label5
+            // 
+            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.Location = new System.Drawing.Point(237, 237);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(153, 20);
+            this.label5.TabIndex = 386;
+            this.label5.Text = "Neck Ack 신호";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_21
             // 
@@ -443,6 +470,28 @@
             this.Grp_Option.Size = new System.Drawing.Size(474, 800);
             this.Grp_Option.TabIndex = 9;
             this.Grp_Option.TabStop = false;
+            // 
+            // txt_LASStation
+            // 
+            this.txt_LASStation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_LASStation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txt_LASStation.Location = new System.Drawing.Point(258, 216);
+            this.txt_LASStation.Name = "txt_LASStation";
+            this.txt_LASStation.Size = new System.Drawing.Size(207, 25);
+            this.txt_LASStation.TabIndex = 1926;
+            this.txt_LASStation.Text = "0";
+            this.txt_LASStation.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label2
+            // 
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(170, 216);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(82, 23);
+            this.label2.TabIndex = 1925;
+            this.label2.Text = "Station ID";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label19
             // 
@@ -712,7 +761,9 @@
             // 
             // Grp_Process
             // 
-            this.Grp_Process.Controls.Add(this.chk_Use_Inline);
+            this.Grp_Process.Controls.Add(this.chk_Use_EEEERCodeCompare);
+            this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
+            this.Grp_Process.Controls.Add(this.chk_Use_NeckInline);
             this.Grp_Process.Controls.Add(this.chk_Use_LASDoorLog);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
@@ -755,19 +806,43 @@
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
             // 
-            // chk_Use_Inline
+            // chk_Use_EEEERCodeCompare
             // 
-            this.chk_Use_Inline.AutoSize = true;
-            this.chk_Use_Inline.Checked = true;
-            this.chk_Use_Inline.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_Inline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_Inline.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Inline.Location = new System.Drawing.Point(230, 242);
-            this.chk_Use_Inline.Name = "chk_Use_Inline";
-            this.chk_Use_Inline.Size = new System.Drawing.Size(120, 21);
-            this.chk_Use_Inline.TabIndex = 1815;
-            this.chk_Use_Inline.Text = "Inline 모드 사용";
-            this.chk_Use_Inline.UseVisualStyleBackColor = true;
+            this.chk_Use_EEEERCodeCompare.AutoSize = true;
+            this.chk_Use_EEEERCodeCompare.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_EEEERCodeCompare.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_EEEERCodeCompare.Location = new System.Drawing.Point(230, 196);
+            this.chk_Use_EEEERCodeCompare.Name = "chk_Use_EEEERCodeCompare";
+            this.chk_Use_EEEERCodeCompare.Size = new System.Drawing.Size(158, 21);
+            this.chk_Use_EEEERCodeCompare.TabIndex = 1817;
+            this.chk_Use_EEEERCodeCompare.Text = "EEEER Code 비교 사용";
+            this.chk_Use_EEEERCodeCompare.UseVisualStyleBackColor = true;
+            // 
+            // chk_Use_NewLightController
+            // 
+            this.chk_Use_NewLightController.AutoSize = true;
+            this.chk_Use_NewLightController.Checked = true;
+            this.chk_Use_NewLightController.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_NewLightController.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_NewLightController.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_NewLightController.Location = new System.Drawing.Point(230, 137);
+            this.chk_Use_NewLightController.Name = "chk_Use_NewLightController";
+            this.chk_Use_NewLightController.Size = new System.Drawing.Size(182, 21);
+            this.chk_Use_NewLightController.TabIndex = 1816;
+            this.chk_Use_NewLightController.Text = "New Light Controller 사용";
+            this.chk_Use_NewLightController.UseVisualStyleBackColor = true;
+            // 
+            // chk_Use_NeckInline
+            // 
+            this.chk_Use_NeckInline.AutoSize = true;
+            this.chk_Use_NeckInline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_NeckInline.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_NeckInline.Location = new System.Drawing.Point(230, 242);
+            this.chk_Use_NeckInline.Name = "chk_Use_NeckInline";
+            this.chk_Use_NeckInline.Size = new System.Drawing.Size(154, 21);
+            this.chk_Use_NeckInline.TabIndex = 1815;
+            this.chk_Use_NeckInline.Text = "Neck Inline 모드 사용";
+            this.chk_Use_NeckInline.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASDoorLog
             // 
@@ -1194,7 +1269,7 @@
             this.chk_Use_Door.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_Door.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_Door.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Door.Location = new System.Drawing.Point(230, 164);
+            this.chk_Use_Door.Location = new System.Drawing.Point(230, 169);
             this.chk_Use_Door.Name = "chk_Use_Door";
             this.chk_Use_Door.Size = new System.Drawing.Size(126, 21);
             this.chk_Use_Door.TabIndex = 419;
@@ -2420,28 +2495,6 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
-            // txt_LASStation
-            // 
-            this.txt_LASStation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_LASStation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LASStation.Location = new System.Drawing.Point(258, 216);
-            this.txt_LASStation.Name = "txt_LASStation";
-            this.txt_LASStation.Size = new System.Drawing.Size(207, 25);
-            this.txt_LASStation.TabIndex = 1926;
-            this.txt_LASStation.Text = "0";
-            this.txt_LASStation.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label2
-            // 
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(170, 216);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(82, 23);
-            this.label2.TabIndex = 1925;
-            this.label2.Text = "Station ID";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // frmConfig
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2652,7 +2705,7 @@
         internal System.Windows.Forms.Label label12;
         internal System.Windows.Forms.CheckBox chk_Use_LASDoorLog;
         internal System.Windows.Forms.Label label19;
-        internal System.Windows.Forms.CheckBox chk_Use_Inline;
+        internal System.Windows.Forms.CheckBox chk_Use_NeckInline;
         private System.Windows.Forms.TabPage tabPage_RS232_0;
         public System.Windows.Forms.TextBox txt_SerialBaudrate_0;
         public System.Windows.Forms.Label label34;
@@ -2669,5 +2722,9 @@
         internal System.Windows.Forms.ComboBox cobSerialPort_3;
         internal System.Windows.Forms.TextBox txt_LASStation;
         internal System.Windows.Forms.Label label2;
+        internal System.Windows.Forms.TextBox txt_Delay_NeckAck;
+        internal System.Windows.Forms.Label label5;
+        internal System.Windows.Forms.CheckBox chk_Use_NewLightController;
+        internal System.Windows.Forms.CheckBox chk_Use_EEEERCodeCompare;
     }
 }

@@ -273,11 +273,26 @@ namespace Macro
                     gUtil.MsgBox(string.Format("Laser {0} Alloc Fail {1}", 0, ex));
                 }
 
-                gVis.LightCtrl = new LightController(0, LightController.Type.DAEGON_SPC150_4CH, gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
-                gData.SaveLog("LightCtrl OK");
+                if (gUse.NewLightController)
+                {
+                    gVis.LightCtrl = new LightController(0, LightController.Type.DAEGON_SPC150_4CH, gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
+                    gData.SaveLog("LightCtrl OK");
+                }
+                else
+                {
+                    gVis.LightCtrl = new LightController(0, LightController.Type.NOATECH_4CH, gSerial.Light_Port[0], gSerial.Light_Baudrate[0]);
+                    gData.SaveLog("Old LightCtrl OK");
+                }
 
                 gMC.HandBarcode = new HandBarcode(0, gSerial.HandBarcode_Port, gSerial.HandBarcode_Baudrate);
                 gData.SaveLog("HandBarcode OK");
+
+                if (gUse.NeckInline)
+                {
+                    gMC.NeckInline = new InlineNeck();
+                    gData.SaveLog("NeckInline OK");
+                }
+
                 gMES.Initial();
                 gData.SaveLog("MES Initial OK");
 

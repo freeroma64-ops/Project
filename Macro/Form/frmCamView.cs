@@ -469,6 +469,10 @@ namespace Macro
             lbl_APos_TOPCAM_Y.Text = (gAxis.GetCPos(AXIS.TOPCAM_Y) - dRefPos[AXIS.TOPCAM_Y]).ToString("F3");
             lbl_APos_TOPCAM_Y.ForeColor = bUseRefPos[AXIS.TOPCAM_Y] ? Color.Red : Color.Lime;
 
+
+            btn_PosMove_3.BackColor = gIO.I_PushBarDown == true ? Color.Yellow : Color.Gray;
+            btn_PosMove_3.ForeColor = gIO.I_PushBarDown == true ? Color.Black : Color.White;
+
             txt_Resolution_X.Text = gVis.CamInfo[nCamID].ResolutionX.ToString();
             txt_Resolution_Y.Text = gVis.CamInfo[nCamID].ResolutionY.ToString();
 
@@ -604,6 +608,11 @@ namespace Macro
                     txt_BlobAreaMin.Text = gVis.TeachInfo[nCamID].Blob.Area_Min.ToString();
 
                     // ******************************************************
+                    //  Tray Barcode 검사
+                    // ******************************************************
+                    chk_Use_TrayBarcode.Checked = gVis.UseTrayBarcode;
+
+                    // ******************************************************
                     //  디코드 & 치수 검사
                     // ******************************************************
                     chk_Use_MasterROI.Checked = gVis.UseMasterROI;
@@ -629,7 +638,7 @@ namespace Macro
                     txt_BarcodeSize_X.Text = gVis.TeachInfo[nCamID].BarcodeSize.X.ToString();
                     txt_BarcodeSize_Y.Text = gVis.TeachInfo[nCamID].BarcodeSize.Y.ToString();
                     txt_BarcodeSizeSpec.Text = gVis.TeachInfo[nCamID].BarcodeSizeSpec.ToString();
-                    txt_BarcodeSizeOffset_X.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.X.ToString();
+                    Ftxt_BarcodeSizeOffset_X.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.X.ToString();
                     txt_BarcodeSizeOffset_Y.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y.ToString();
                     txt_DimensionLineLength_X.Text = gVis.TeachInfo[nCamID].DimensionLineLength.X.ToString();
                     txt_DimensionLineLength_Y.Text = gVis.TeachInfo[nCamID].DimensionLineLength.Y.ToString();
@@ -649,8 +658,6 @@ namespace Macro
                 }
                 else
                 {
-                    chk_Use_TrayBarcode.Checked = gVis.UseTrayBarcode;
-
                     // ******************************************************
                     //  혼입 검사
                     // ******************************************************
@@ -748,6 +755,11 @@ namespace Macro
                     gVis.TeachInfo[nCamID].Blob.Area_Min = Convert.ToDouble(txt_BlobAreaMin.Text);
 
                     // ******************************************************
+                    //  Tray Barcode 검사
+                    // ******************************************************
+                    gVis.UseTrayBarcode = chk_Use_TrayBarcode.Checked;
+
+                    // ******************************************************
                     //  디코드 & 치수 검사
                     // ******************************************************
                     gVis.Use4DirDimensionCalc = chk_Use_4DirDimensionCalc.Checked;
@@ -772,7 +784,7 @@ namespace Macro
                     gVis.TeachInfo[nCamID].BarcodeSize.X = Convert.ToDouble(txt_BarcodeSize_X.Text);
                     gVis.TeachInfo[nCamID].BarcodeSize.Y = Convert.ToDouble(txt_BarcodeSize_Y.Text);
                     gVis.TeachInfo[nCamID].BarcodeSizeSpec = Convert.ToDouble(txt_BarcodeSizeSpec.Text);
-                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.X = Convert.ToDouble(txt_BarcodeSizeOffset_X.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.X = Convert.ToDouble(Ftxt_BarcodeSizeOffset_X.Text);
                     gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y = Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text);
                     gVis.TeachInfo[nCamID].DimensionLineLength.X = Convert.ToDouble(txt_DimensionLineLength_X.Text);
                     gVis.TeachInfo[nCamID].DimensionLineLength.Y = Convert.ToDouble(txt_DimensionLineLength_Y.Text);
@@ -782,8 +794,6 @@ namespace Macro
                 }
                 else
                 {
-                    gVis.UseTrayBarcode = chk_Use_TrayBarcode.Checked;
-
                     // ******************************************************
                     //  혼입 검사
                     // ******************************************************
@@ -901,7 +911,7 @@ namespace Macro
                     if (gVis.TeachInfo[nCamID].BarcodeSize.X != Convert.ToDouble(txt_BarcodeSize_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.X  : {gVis.TeachInfo[nCamID].BarcodeSize.X} -> {txt_BarcodeSize_X.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSize.Y != Convert.ToDouble(txt_BarcodeSize_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.Y  : {gVis.TeachInfo[nCamID].BarcodeSize.Y} -> {txt_BarcodeSize_Y.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(Ftxt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {Ftxt_BarcodeSizeOffset_X.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
 
                     if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");

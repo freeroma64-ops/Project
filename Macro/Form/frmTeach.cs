@@ -208,6 +208,7 @@ namespace Macro
                 }
             }
 
+            txt_EEEERCode.Enabled = gUse.EEEERCodeCompare;
             Timer_Scan.Enabled = true;
             btn_Motion.Visible = gMC.WorkLevel > 0;
 
@@ -352,6 +353,7 @@ namespace Macro
                 txt_ConfigCodeLength.Text = gDevice.ConfigCodeLength.ToString();
                 txt_ModelCodeStartPos.Text = gDevice.ModelCodeStartPos.ToString();
                 txt_ModelCodeLength.Text = gDevice.ModelCodeLength.ToString();
+                txt_EEEERCode.Text = gDevice.EEEERCode.ToString();
 
                 txt_Pos_0.Text = gPos.LDTrayZUp.ToString();
                 txt_Pos_1.Text = gPos.LDTrayZSeperate.ToString();
@@ -460,6 +462,7 @@ namespace Macro
                 gDevice.RecipeColor = lbl_RecipeColor.BackColor;
 
                 gDevice.ModelCode = txt_ModelCode.Text;
+                gDevice.EEEERCode = txt_EEEERCode.Text;
                 gDevice.EEEERCodeStartPos = Convert.ToInt32(txt_EEEERCodeStartPos.Text);
                 gDevice.EEEERCodeLength = Convert.ToInt32(txt_EEEERCodeLength.Text);
                 gDevice.CompanyCodeStartPos = Convert.ToInt32(txt_CompanyCodeStartPos.Text);
@@ -566,6 +569,7 @@ namespace Macro
                 if (gDevice.ConfigCodeLength != Convert.ToInt32(txt_ConfigCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] ConfigCodeLength  : {gDevice.ConfigCodeLength} -> {txt_ConfigCodeLength.Text}");
                 if (gDevice.ModelCodeStartPos != Convert.ToInt32(txt_ModelCodeStartPos.Text)) gData.SaveParameterChangeLog($"[Teaching] ModelCodeStartPos  : {gDevice.ModelCodeStartPos} -> {txt_ModelCodeStartPos.Text}");
                 if (gDevice.ModelCodeLength != Convert.ToInt32(txt_ModelCodeLength.Text)) gData.SaveParameterChangeLog($"[Teaching] ModelCodeLength  : {gDevice.ModelCodeLength} -> {txt_ModelCodeLength.Text}");
+                if (gDevice.EEEERCode != txt_EEEERCode.Text) gData.SaveParameterChangeLog($"[Teaching] EEEERCode  : {gDevice.EEEERCode} -> {txt_EEEERCode.Text}");
 
 
                 if (gPos.LDTrayZUp != Convert.ToDouble(txt_Pos_0.Text)) gData.SaveParameterChangeLog($"[Teaching] LDTrayZUp  : {gPos.LDTrayZUp} -> {txt_Pos_0.Text}");

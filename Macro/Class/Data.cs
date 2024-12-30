@@ -144,10 +144,11 @@ namespace Macro
                 nLen = GetPrivateProfileString(sSection, "RecipeColor", "-16776961", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); gDevice.RecipeColor = Color.FromArgb(Convert.ToInt32(sLoadStr.Substring(0, nLen)));
 
-                nLen = GetPrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength", "12,5", sParamsString, 80, FilePath);
+                nLen = GetPrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength/EEEERCode", "12,5,Text", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                 gDevice.EEEERCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.EEEERCodeLength = Convert.ToInt32(sBufferStr[1]);
+                gDevice.EEEERCode = Convert.ToString(sBufferStr[2]);
 
                 nLen = GetPrivateProfileString(sSection, "CompanyCodeStartPos/CompanyCodeLength", "1,3", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
@@ -295,8 +296,8 @@ namespace Macro
                 sParamsString = string.Format("{0}", Convert.ToInt32(gDevice.RecipeColor.ToArgb()));
                 WritePrivateProfileString(sSection, "RecipeColor", sParamsString, FilePath);
 
-                sParamsString = string.Format("{0},{1}", gDevice.EEEERCodeStartPos, gDevice.EEEERCodeLength);
-                WritePrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength", sParamsString, FilePath);
+                sParamsString = string.Format("{0},{1},{2}", gDevice.EEEERCodeStartPos, gDevice.EEEERCodeLength,gDevice.EEEERCode);
+                WritePrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength/EEEERCode", sParamsString, FilePath);
 
                 sParamsString = string.Format("{0},{1}", gDevice.CompanyCodeStartPos, gDevice.CompanyCodeLength);
                 WritePrivateProfileString(sSection, "CompanyCodeStartPos/CompanyCodeLength", sParamsString, FilePath);
@@ -958,8 +959,8 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use Sensor PushBar B Type", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.SensorPushBarBType = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Use Params", "Use Inline", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.Inline = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+                nLen = GetPrivateProfileString("Use Params", "Use NeckInline", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.NeckInline = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use Idle Reason", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReason = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -972,6 +973,12 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Use Params", "Use IdleReasonCase_IdleErrorRun", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReasonCase_IdleErrorRun = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use NewLightController", "true", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use EEEERCodeCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.EEEERCodeCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
@@ -1005,6 +1012,9 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_IdleErrorRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Delay Time Params", "NeckAck", "500", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gDelay.NeckAck = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
                 //                                                    Option Data
@@ -1192,8 +1202,8 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.SensorPushBarBType);
                 WritePrivateProfileString("Use Params", "Use Sensor PushBar B Type", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gUse.Inline);
-                WritePrivateProfileString("Use Params", "Use Inline", sParamsString, gDir.Setting + "\\System.cfg");
+                sParamsString = Convert.ToString(gUse.NeckInline);
+                WritePrivateProfileString("Use Params", "Use NeckInline", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.IdleReason);
                 WritePrivateProfileString("Use Params", "Use Idle Reason", sParamsString, gDir.Setting + "\\System.cfg");
@@ -1206,6 +1216,12 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.IdleReasonCase_IdleErrorRun);
                 WritePrivateProfileString("Use Params", "Use IdleReasonCase_IdleErrorRun", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.NewLightController);
+                WritePrivateProfileString("Use Params", "Use NewLightController", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.EEEERCodeCompare);
+                WritePrivateProfileString("Use Params", "Use EEEERCodeCompare", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
@@ -1239,6 +1255,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gDelay.IdleReasonCase_IdleErrorRun);
                 WritePrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gDelay.NeckAck);
+                WritePrivateProfileString("Delay Time Params", "NeckAck", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    Option Data

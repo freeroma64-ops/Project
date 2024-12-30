@@ -10,7 +10,7 @@ namespace Macro
     public class LightController
     {
         public enum Type
-        { ALT_2RSD, ALT_4RSDL, ALT_8RSDF, ALT_E4RS, ALT_E8RS, DAEGON_SPC150_2CH, DAEGON_SPC150_4CH, DAEGON_SPC150_8CH, NOATECH_2CH };
+        { ALT_2RSD, ALT_4RSDL, ALT_8RSDF, ALT_E4RS, ALT_E8RS, DAEGON_SPC150_2CH, DAEGON_SPC150_4CH, DAEGON_SPC150_8CH, NOATECH_2CH, NOATECH_4CH };
 
         struct stValue
         {
@@ -42,7 +42,7 @@ namespace Macro
             nType = _Type;
 
             if (nType == Type.ALT_2RSD || nType == Type.DAEGON_SPC150_2CH || nType == Type.NOATECH_2CH) nMaxCh = 2;
-            else if (nType == Type.ALT_4RSDL || nType == Type.ALT_E4RS || nType == Type.DAEGON_SPC150_4CH) nMaxCh = 4;
+            else if (nType == Type.ALT_4RSDL || nType == Type.ALT_E4RS || nType == Type.DAEGON_SPC150_4CH || nType == Type.NOATECH_4CH) nMaxCh = 4;
             else if (nType == Type.ALT_E8RS || nType == Type.ALT_8RSDF || nType == Type.DAEGON_SPC150_8CH) nMaxCh = 8;
 
             PortOpen(_Port, _BaudRate);
@@ -80,7 +80,7 @@ namespace Macro
 
                     if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH)
                         nBaudRate = 9600;
-                    else if (nType == Type.NOATECH_2CH)
+                    else if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                         nBaudRate = 19200;
 
                     serial.BaudRate = nBaudRate;
@@ -90,7 +90,7 @@ namespace Macro
                     {
                         serial.DataReceived += new SerialDataReceivedEventHandler(DataReceived);
 
-                        if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH)
+                        if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                         {
                             for (int i = 0; i < nMaxCh; i++)
                                 SetOn(i);
@@ -157,7 +157,7 @@ namespace Macro
 
                     serial.Write(sWriteData);
                 }
-                else if (nType == Type.NOATECH_2CH)
+                else if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                 {
                     string sWriteData = Convert.ToChar(2) + "WCH" + (nCh + 1).ToString() + nValue.ToString("D3") + Convert.ToChar(3);
 
@@ -209,11 +209,11 @@ namespace Macro
             try
             {
                 if (!serial.IsOpen) return;
-                if (nType != Type.DAEGON_SPC150_2CH && nType != Type.DAEGON_SPC150_4CH && nType != Type.DAEGON_SPC150_8CH && nType != Type.NOATECH_2CH) return;
+                if (nType != Type.DAEGON_SPC150_2CH && nType != Type.DAEGON_SPC150_4CH && nType != Type.DAEGON_SPC150_8CH && nType != Type.NOATECH_2CH && nType != Type.NOATECH_4CH) return;
 
                 string sWriteData = string.Empty;
 
-                if (nType == Type.NOATECH_2CH)
+                if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                 {
                     sWriteData = Convert.ToChar(2) + "CCH" + (nCh + 1).ToString() + "1" + Convert.ToChar(3);
                 }
@@ -242,7 +242,7 @@ namespace Macro
 
                     serial.Write(sWriteData);
                 }
-                else if (nType == Type.NOATECH_2CH)
+                else if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                 {
                     string sWriteData = Convert.ToChar(2) + "CCH" + (nCh + 1).ToString() + "0" + Convert.ToChar(3);
 
@@ -295,7 +295,7 @@ namespace Macro
             {
                 if (!serial.IsOpen) return;
 
-                if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH) return;
+                if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH) return;
 
                 byte[] byteData = new byte[20];
 
@@ -392,7 +392,7 @@ namespace Macro
             {
                 if (!serial.IsOpen) return;
 
-                if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH) return;
+                if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH) return;
 
                 byte[] byteData = new byte[20];
 
@@ -625,7 +625,7 @@ namespace Macro
                 sReadData = serial.ReadExisting();
                 string sEndstr = Convert.ToChar(10).ToString();
 
-                if (nType == Type.NOATECH_2CH)
+                if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                     sEndstr = Convert.ToChar(3).ToString();
 
                 while (sReadData.Substring(sReadData.Length - 1, 1) != sEndstr)
@@ -687,7 +687,7 @@ namespace Macro
                             nRes = 2;
                         }
                     }
-                    else if (nType == Type.NOATECH_2CH)
+                    else if (nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
                     {
                         if (sReadData.Substring(sReadData.Length - 2, 1) == "R")
                         {

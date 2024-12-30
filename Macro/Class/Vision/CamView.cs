@@ -392,8 +392,8 @@ namespace Macro
 
                     FilePath = gMC.Lot.LotID + "_"; //LotID
                     FilePath += string.Format("{0:D3}X{1:D2}Y{2:D2}", nPocketNo + 1, nX, nY) + "_"; //좌표 011X02Y02
-                    FilePath += sBarcode + "_"; //Barcode
                     FilePath += sInsType + "_"; //InsType Align or OK or NG
+                    FilePath += sBarcode + "_"; //Barcode
                     FilePath += DateTime.Now.ToString("yyyyMMddHHmmss") + "_"; //Time
                     FilePath += DateTime.Now.ToString("yyyyMMddHH") + "_"; //Date Hour
                     FilePath += gMC.EQPID + "_"; //EQPID

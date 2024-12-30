@@ -405,6 +405,7 @@ namespace Macro
             UpdateDriveInfo("C", progressBarC, labelC);
             UpdateDriveInfo("D", progressBarD, labelD);
         }
+
         private void frmMain_KeyDown(object sender, KeyEventArgs e)
         {
             if (gMC.WorkLevel == 3 && e.Alt && e.KeyCode == Keys.S && gMC.CurrMode == CurrModeID.ID_MANUAL)
@@ -965,6 +966,12 @@ namespace Macro
                 lbl_Serial_HandBarcode.BackColor = gMC.HandBarcode.m_bOpened ? Color.Lime : Color.Red;
                 lbl_Serial_HandBarcode.Text = gMC.HandBarcode.m_bOpened ? "OPEN" : "CLOSE";
 
+                if (gUse.NeckInline)
+                {
+                    lbl_Serial_InlineNeck.BackColor = gMC.NeckInline.m_bOpened ? Color.Lime : Color.Red;
+                    lbl_Serial_InlineNeck.Text = gMC.NeckInline.m_bOpened ? "OPEN" : "CLOSE";
+                }
+
                 lbl_MarkingData.Text = gSeq.Laser.m_sMarkingData;
 
                 switch (gMC.Laser.m_Status)
@@ -1393,8 +1400,11 @@ namespace Macro
         {
             try
             {
+                listView_Alarm.BeginUpdate(); // 업데이트 시작
+
                 if (!bDisplayAlarmList)
                 {
+                    // 초기화
                     listView_Alarm.Clear();
 
                     listView_Alarm.Columns.Add(gMC.Language == eLanguage.Korean ? "알람 발생 시간" : "Occurrence time", 330);
@@ -1402,7 +1412,6 @@ namespace Macro
 
                     listView_Alarm.View = View.Details;
                     listView_Alarm.GridLines = true;
-                    listView_Alarm.Refresh();
 
                     for (int i = 0; i < listView_Alarm.Columns.Count; i++)
                     {
@@ -1411,9 +1420,21 @@ namespace Macro
 
                     bDisplayAlarmList = true;
                 }
+                else
+                {
+                    // 컬럼 텍스트를 언어에 맞게 업데이트
+                    if (listView_Alarm.Columns.Count >= 2)
+                    {
+                        listView_Alarm.Columns[0].Text = gMC.Language == eLanguage.Korean ? "알람 발생 시간" : "Occurrence time";
+                        listView_Alarm.Columns[1].Text = gMC.Language == eLanguage.Korean ? "최근 알람 발생 내역" : "Alarm history";
+                    }
+                }
+
+                listView_Alarm.EndUpdate(); // 업데이트 종료 및 UI 갱신
             }
             catch
             {
+                // 초기화 실패 시 처리
                 listView_Alarm.Clear();
                 bDisplayAlarmList = false;
             }
@@ -1768,13 +1789,22 @@ namespace Macro
 
         private void btn_LotReceive_Click(object sender, EventArgs e)
         {
+            if (gUse.NeckInline)
+            {
+                if (gMC.Language == eLanguage.Korean)
+                    gUtil.MsgBox(string.Format("Neck Inline Mode 사용 중입니다."));
+                else
+                    gUtil.MsgBox(string.Format("The Neck inline mode is being used.."));
+
+                return;
+            }
+
             LotReceive();
         }
 
         private void btn_LotComplete_Click(object sender, EventArgs e)
         {
             LotComplete();
-
         }
         private void btn_LotAbort_Click(object sender, EventArgs e)
         {
@@ -1917,6 +1947,42 @@ namespace Macro
                                     gUtil.MsgBox(string.Format("마킹 길이가 일치 하지 않습니다 {0} ID : {1}", Environment.NewLine, result.Barcode));
                                 else
                                     gUtil.MsgBox(string.Format("marking data length fail. {0} ID : {1}", Environment.NewLine, result.Barcode));
+                                return;
+                            }
+                        }
+                    }
+                    if (gUse.EEEERCodeCompare)
+                    {
+                        foreach (var MarkData in LotData)
+                        {
+                            stMarkedData result = new stMarkedData();
+
+                            if (MarkData.Length != gDevice.LaserTextLength)
+                            {
+                                if (gMC.Language == eLanguage.Korean)
+                                    gUtil.MsgBox(string.Format("마킹 길이가 일치 하지 않습니다 {0} ID : {1}", Environment.NewLine, result.Barcode));
+                                else
+                                    gUtil.MsgBox(string.Format("Marking data length fail. {0} ID : {1}", Environment.NewLine, result.Barcode));
+                                return;
+                            }
+
+                            string extractedEEEERCode = MarkData.Substring(gDevice.EEEERCodeStartPos - 1, gDevice.EEEERCodeLength);
+                            if (extractedEEEERCode != gDevice.EEEERCode)
+                            {
+                                if (gMC.Language == eLanguage.Korean)
+                                {
+                                    gUtil.MsgBox(string.Format(
+                                        "Lot 파일의 EEEER Code와 상이합니다.{0}Code: {1}{0}추출된 EEEER 코드: {2}",
+                                        Environment.NewLine, gDevice.EEEERCode, extractedEEEERCode
+                                    ));
+                                }
+                                else
+                                {
+                                    gUtil.MsgBox(string.Format(
+                                        "The EEEER Code of the LOT File is different.{0}Code: {1}{0}Extracted EEEER Code: {2}",
+                                        Environment.NewLine, gDevice.EEEERCode, extractedEEEERCode
+                                    ));
+                                }
                                 return;
                             }
                         }

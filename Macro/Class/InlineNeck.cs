@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO.Ports;
 
 namespace Macro
@@ -17,6 +18,21 @@ namespace Macro
         public Resonse ResonseRECEIVE = new Resonse();
         public Resonse ResonseCOMPLETE = new Resonse();
         public Resonse ResonseCONTINUE = new Resonse();
+        Stopwatch AckStopwatch = new Stopwatch();
+
+        public InlineNeck()
+        {
+            try
+            {
+                PortOpen(gSerial.InlineNeck_Port, gSerial.InlineNeck_Baudrate);
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[Inline Neck] 초기화 실패: {ex.Message}");
+            }
+        }
+
+
         public bool PortOpen(string sPort, int nBaudRate = 19200)
         {
             try
@@ -83,6 +99,15 @@ namespace Macro
             {
                 if (!serial.IsOpen) return false;
 
+                if (ResonseRECEIVE.Res == 0 && ResonseCOMPLETE.Res == 1 || ResonseCONTINUE.Res == 1)
+                {
+                    gData.SaveLog("[Inline Neck] ACK 전송 조건 미충족. 신호 전송 생략.");
+                    return false;
+                }
+
+                AckStopwatch.Restart();
+                while (AckStopwatch.ElapsedMilliseconds < gDelay.NeckAck) { }
+
                 string sWriteData = string.Empty;
 
                 if (ack)
@@ -91,14 +116,20 @@ namespace Macro
                     sWriteData = Convert.ToChar(2) + "NACK" + Convert.ToChar(3);
 
                 serial.Write(sWriteData);
+                gData.SaveLog("[Inline Neck] ACK 신호 전송 완료.");
                 return true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] Set On Fail. {ex.Message}");
+                gData.SaveLog($"[Inline Neck] ACK 신호 전송 실패. {ex.Message}");
                 return false;
             }
+            finally
+            {
+                AckStopwatch.Stop(); 
+            }
         }
+
         public bool SendReady(bool ready)
         {
             try
@@ -157,15 +188,26 @@ namespace Macro
                 }
                 else if (sBuffer[0] == "RECEIVE")
                 {
-                    ResonseRECEIVE.Res = 1;
+                    if(gSt.Shuttle.On == 0 && gSeq.Shuttle.m_Status == eStatus.LDReady)
+                    {
+                        ResonseRECEIVE.Res = 1;
+                        SendReady(true);
+                    }
+                    else if(gSt.Shuttle.On < 1 && gSeq.Shuttle.m_Status == eStatus.LDBusy || gSeq.Shuttle.m_Status == eStatus.ULDBusy)
+                    {
+                        SendReady(false);
+                    }
+
                 }
                 else if (sBuffer[0] == "COMPLETE")
                 {
                     ResonseCOMPLETE.Res = 1;
+                    SendAck(true);
                 }
                 else if (sBuffer[0] == "CONTINUE")
                 {
                     ResonseCONTINUE.Res = 1;
+                    SendAck(true);
                 }
             }
             catch (Exception ex)
