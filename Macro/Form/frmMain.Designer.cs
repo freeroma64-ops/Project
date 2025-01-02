@@ -2008,7 +2008,7 @@ namespace Macro
             this.lbl_Serial_InlineNeck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Serial_InlineNeck.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lbl_Serial_InlineNeck.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Serial_InlineNeck.Location = new System.Drawing.Point(644, 153);
+            this.lbl_Serial_InlineNeck.Location = new System.Drawing.Point(644, 152);
             this.lbl_Serial_InlineNeck.Name = "lbl_Serial_InlineNeck";
             this.lbl_Serial_InlineNeck.Size = new System.Drawing.Size(90, 23);
             this.lbl_Serial_InlineNeck.TabIndex = 1819;

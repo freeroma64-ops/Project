@@ -1728,20 +1728,7 @@ namespace Macro
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);
 
                 Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking].BitmapImage.Clone(new RectangleF(roi.X, roi.Y, roi.Width, roi.Height), System.Drawing.Imaging.PixelFormat.DontCare);
-                gVis.UnitView[nDeviceNo] = new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight);
-
-                //string FilePath;
-                //string sSortFilePath = "";
-
-                //if (!Directory.Exists(gDir.Setting)) Directory.CreateDirectory(gDir.Setting);
-
-                //FilePath = gDir.Setting + "\\TRAY";
-                //if (!Directory.Exists(FilePath)) Directory.CreateDirectory(FilePath);
-
-                //sSortFilePath = $"{FilePath}\\{nDeviceNo}";
-                //sSortFilePath += ".jpg";
-
-                //gFrm.Main.m_CamView[(int)eCam.Marking].SaveDrawCropImage(new string[] { sSortFilePath }, 1, new RectangleF[] { roi }, true, gFrm.Main.fUnitWidth, gFrm.Main.fUnitHeight);
+                gVis.SetTrayCropImage(nDeviceNo, new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight));
                 return true;
             }
             catch

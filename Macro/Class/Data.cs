@@ -144,7 +144,7 @@ namespace Macro
                 nLen = GetPrivateProfileString(sSection, "RecipeColor", "-16776961", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); gDevice.RecipeColor = Color.FromArgb(Convert.ToInt32(sLoadStr.Substring(0, nLen)));
 
-                nLen = GetPrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength/EEEERCode", "12,5,Text", sParamsString, 80, FilePath);
+                nLen = GetPrivateProfileString(sSection, "EEEERCodeStartPos/EEEERCodeLength/EEEERCode", "12,7,", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                 gDevice.EEEERCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.EEEERCodeLength = Convert.ToInt32(sBufferStr[1]);
@@ -980,6 +980,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use EEEERCodeCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.EEEERCodeCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Use Params", "Use AutoRunLotIDCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.AutoRunLotIDCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
                 // ************************************************************************************************************************
@@ -1222,6 +1225,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.EEEERCodeCompare);
                 WritePrivateProfileString("Use Params", "Use EEEERCodeCompare", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.AutoRunLotIDCompare);
+                WritePrivateProfileString("Use Params", "Use AutoRunLotIDCompare", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
@@ -2510,19 +2516,6 @@ namespace Macro
                             File.Move(file, Path.Combine(targetDir, Path.GetFileName(file)));
                     }
                 }
-            }
-            catch
-            {
-            }
-        }
-
-        public static void DeleteTrayCropImage()
-        {
-            try
-            {
-                Directory.Delete(gDir.Setting + "\\TRAY\\", true);
-
-                gVis.UnitView = new Bitmap[200];
             }
             catch
             {

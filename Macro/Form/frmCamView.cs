@@ -638,7 +638,7 @@ namespace Macro
                     txt_BarcodeSize_X.Text = gVis.TeachInfo[nCamID].BarcodeSize.X.ToString();
                     txt_BarcodeSize_Y.Text = gVis.TeachInfo[nCamID].BarcodeSize.Y.ToString();
                     txt_BarcodeSizeSpec.Text = gVis.TeachInfo[nCamID].BarcodeSizeSpec.ToString();
-                    Ftxt_BarcodeSizeOffset_X.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.X.ToString();
+                    txt_BarcodeSizeOffset_X.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.X.ToString();
                     txt_BarcodeSizeOffset_Y.Text = gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y.ToString();
                     txt_DimensionLineLength_X.Text = gVis.TeachInfo[nCamID].DimensionLineLength.X.ToString();
                     txt_DimensionLineLength_Y.Text = gVis.TeachInfo[nCamID].DimensionLineLength.Y.ToString();
@@ -784,7 +784,7 @@ namespace Macro
                     gVis.TeachInfo[nCamID].BarcodeSize.X = Convert.ToDouble(txt_BarcodeSize_X.Text);
                     gVis.TeachInfo[nCamID].BarcodeSize.Y = Convert.ToDouble(txt_BarcodeSize_Y.Text);
                     gVis.TeachInfo[nCamID].BarcodeSizeSpec = Convert.ToDouble(txt_BarcodeSizeSpec.Text);
-                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.X = Convert.ToDouble(Ftxt_BarcodeSizeOffset_X.Text);
+                    gVis.TeachInfo[nCamID].BarcodeSizeOffset.X = Convert.ToDouble(txt_BarcodeSizeOffset_X.Text);
                     gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y = Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text);
                     gVis.TeachInfo[nCamID].DimensionLineLength.X = Convert.ToDouble(txt_DimensionLineLength_X.Text);
                     gVis.TeachInfo[nCamID].DimensionLineLength.Y = Convert.ToDouble(txt_DimensionLineLength_Y.Text);
@@ -911,7 +911,7 @@ namespace Macro
                     if (gVis.TeachInfo[nCamID].BarcodeSize.X != Convert.ToDouble(txt_BarcodeSize_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.X  : {gVis.TeachInfo[nCamID].BarcodeSize.X} -> {txt_BarcodeSize_X.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSize.Y != Convert.ToDouble(txt_BarcodeSize_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSize.Y  : {gVis.TeachInfo[nCamID].BarcodeSize.Y} -> {txt_BarcodeSize_Y.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
-                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(Ftxt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {Ftxt_BarcodeSizeOffset_X.Text}");
+                    if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
 
                     if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");

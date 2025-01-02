@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.OleDb;
 using System.Diagnostics;
 using System.Drawing;
+using System.Reflection;
 
 namespace Macro
 {
@@ -535,9 +536,59 @@ namespace Macro
         public static bool UseTrayBarcode;
         public static bool UseDisplayResult;
         public static eOriginDir OriginDir;
-
+        static object lockUnitView = new object();
         public static Bitmap[] UnitView = new Bitmap[200];
 
+        public static Bitmap GetTrayCropImage(int index)
+        {
+            lock (lockUnitView)
+            {
+                try
+                {
+                    if (UnitView == null)
+                        UnitView = new Bitmap[200];
+
+                    if (UnitView[index] != null)
+                        return (Bitmap)UnitView[index].Clone();
+                    else
+                        return null;
+                }
+                catch
+                {
+                    return null;
+                }
+            }
+        }
+        public static void SetTrayCropImage(int index, Bitmap bitmap)
+        {
+            lock (lockUnitView)
+            {
+                try
+                {
+                    if (UnitView == null)
+                        UnitView = new Bitmap[200];
+
+                    UnitView[index] = bitmap;
+                }
+                catch
+                {
+                    return;
+                }
+            }
+        }
+        public static void DeleteTrayCropImage()
+        {
+            lock (lockUnitView)
+            {
+                try
+                {
+                    UnitView = new Bitmap[200];
+                }
+                catch
+                {
+                }
+            }
+        }
         public static double Get2PAngle(XY xyMarkResult1, XY xyMarkResult2, XY xyOriginPos1, XY xyOriginPos2)
         {
             double dDefaultAngle = Math.Atan((xyOriginPos2.Y - xyOriginPos1.Y) / (xyOriginPos2.X - xyOriginPos1.X)) * RtoD;
@@ -739,7 +790,7 @@ namespace Macro
         public static bool LogStandardization;
         public static bool NewLightController;
         public static bool EEEERCodeCompare;
-
+        public static bool AutoRunLotIDCompare;
         public static bool IdleReason;
         public static bool IdleReasonCase_ErrorRun;
         public static bool IdleReasonCase_ErrorIdleRun;

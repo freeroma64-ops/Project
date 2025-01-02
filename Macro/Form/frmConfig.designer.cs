@@ -205,6 +205,7 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -248,16 +249,16 @@
             this.Grp_gDelay.Controls.Add(this.lbl_19);
             this.Grp_gDelay.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Grp_gDelay.ForeColor = System.Drawing.Color.Black;
-            this.Grp_gDelay.Location = new System.Drawing.Point(4, 534);
+            this.Grp_gDelay.Location = new System.Drawing.Point(2, 530);
             this.Grp_gDelay.Name = "Grp_gDelay";
-            this.Grp_gDelay.Size = new System.Drawing.Size(450, 266);
+            this.Grp_gDelay.Size = new System.Drawing.Size(471, 270);
             this.Grp_gDelay.TabIndex = 10;
             this.Grp_gDelay.TabStop = false;
             // 
             // txt_Delay_NeckAck
             // 
             this.txt_Delay_NeckAck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_NeckAck.Location = new System.Drawing.Point(390, 235);
+            this.txt_Delay_NeckAck.Location = new System.Drawing.Point(410, 235);
             this.txt_Delay_NeckAck.Name = "txt_Delay_NeckAck";
             this.txt_Delay_NeckAck.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_NeckAck.TabIndex = 387;
@@ -268,7 +269,7 @@
             // 
             this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(237, 237);
+            this.label5.Location = new System.Drawing.Point(257, 237);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(153, 20);
             this.label5.TabIndex = 386;
@@ -279,7 +280,7 @@
             // 
             this.lbl_21.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_21.ForeColor = System.Drawing.Color.White;
-            this.lbl_21.Location = new System.Drawing.Point(163, 166);
+            this.lbl_21.Location = new System.Drawing.Point(183, 166);
             this.lbl_21.Name = "lbl_21";
             this.lbl_21.Size = new System.Drawing.Size(224, 20);
             this.lbl_21.TabIndex = 385;
@@ -289,7 +290,7 @@
             // txt_Delay_AutoEnableDoor
             // 
             this.txt_Delay_AutoEnableDoor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(388, 166);
+            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(408, 166);
             this.txt_Delay_AutoEnableDoor.Name = "txt_Delay_AutoEnableDoor";
             this.txt_Delay_AutoEnableDoor.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoEnableDoor.TabIndex = 384;
@@ -299,7 +300,7 @@
             // txt_Delay_LaserMove
             // 
             this.txt_Delay_LaserMove.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_LaserMove.Location = new System.Drawing.Point(388, 49);
+            this.txt_Delay_LaserMove.Location = new System.Drawing.Point(408, 49);
             this.txt_Delay_LaserMove.Name = "txt_Delay_LaserMove";
             this.txt_Delay_LaserMove.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_LaserMove.TabIndex = 380;
@@ -310,7 +311,7 @@
             // 
             this.lbl_18.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_18.ForeColor = System.Drawing.Color.White;
-            this.lbl_18.Location = new System.Drawing.Point(235, 51);
+            this.lbl_18.Location = new System.Drawing.Point(255, 51);
             this.lbl_18.Name = "lbl_18";
             this.lbl_18.Size = new System.Drawing.Size(153, 20);
             this.lbl_18.TabIndex = 379;
@@ -384,7 +385,7 @@
             // 
             this.lbl_22.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_22.ForeColor = System.Drawing.Color.White;
-            this.lbl_22.Location = new System.Drawing.Point(163, 140);
+            this.lbl_22.Location = new System.Drawing.Point(183, 140);
             this.lbl_22.Name = "lbl_22";
             this.lbl_22.Size = new System.Drawing.Size(224, 20);
             this.lbl_22.TabIndex = 354;
@@ -394,7 +395,7 @@
             // txt_Delay_AutoLvlDown
             // 
             this.txt_Delay_AutoLvlDown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(388, 138);
+            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(408, 138);
             this.txt_Delay_AutoLvlDown.Name = "txt_Delay_AutoLvlDown";
             this.txt_Delay_AutoLvlDown.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoLvlDown.TabIndex = 353;
@@ -409,7 +410,7 @@
             this.lbl_1.ForeColor = System.Drawing.Color.White;
             this.lbl_1.Location = new System.Drawing.Point(6, 16);
             this.lbl_1.Name = "lbl_1";
-            this.lbl_1.Size = new System.Drawing.Size(439, 28);
+            this.lbl_1.Size = new System.Drawing.Size(459, 28);
             this.lbl_1.TabIndex = 345;
             this.lbl_1.Text = "딜레이 (mSec)";
             this.lbl_1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -418,7 +419,7 @@
             // txt_Delay_CamMove
             // 
             this.txt_Delay_CamMove.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_CamMove.Location = new System.Drawing.Point(388, 77);
+            this.txt_Delay_CamMove.Location = new System.Drawing.Point(408, 77);
             this.txt_Delay_CamMove.Name = "txt_Delay_CamMove";
             this.txt_Delay_CamMove.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_CamMove.TabIndex = 38;
@@ -429,7 +430,7 @@
             // 
             this.lbl_19.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_19.ForeColor = System.Drawing.Color.White;
-            this.lbl_19.Location = new System.Drawing.Point(235, 79);
+            this.lbl_19.Location = new System.Drawing.Point(255, 79);
             this.lbl_19.Name = "lbl_19";
             this.lbl_19.Size = new System.Drawing.Size(153, 20);
             this.lbl_19.TabIndex = 37;
@@ -465,9 +466,9 @@
             this.Grp_Option.Controls.Add(this.lbl_9);
             this.Grp_Option.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.Grp_Option.ForeColor = System.Drawing.Color.Black;
-            this.Grp_Option.Location = new System.Drawing.Point(457, 0);
+            this.Grp_Option.Location = new System.Drawing.Point(476, 0);
             this.Grp_Option.Name = "Grp_Option";
-            this.Grp_Option.Size = new System.Drawing.Size(474, 800);
+            this.Grp_Option.Size = new System.Drawing.Size(454, 800);
             this.Grp_Option.TabIndex = 9;
             this.Grp_Option.TabStop = false;
             // 
@@ -475,7 +476,7 @@
             // 
             this.txt_LASStation.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASStation.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LASStation.Location = new System.Drawing.Point(258, 216);
+            this.txt_LASStation.Location = new System.Drawing.Point(242, 216);
             this.txt_LASStation.Name = "txt_LASStation";
             this.txt_LASStation.Size = new System.Drawing.Size(207, 25);
             this.txt_LASStation.TabIndex = 1926;
@@ -486,7 +487,7 @@
             // 
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(170, 216);
+            this.label2.Location = new System.Drawing.Point(154, 216);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(82, 23);
             this.label2.TabIndex = 1925;
@@ -497,7 +498,7 @@
             // 
             this.label19.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.White;
-            this.label19.Location = new System.Drawing.Point(183, 190);
+            this.label19.Location = new System.Drawing.Point(167, 190);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(69, 23);
             this.label19.TabIndex = 1924;
@@ -508,7 +509,7 @@
             // 
             this.txt_LASSite.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASSite.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LASSite.Location = new System.Drawing.Point(258, 244);
+            this.txt_LASSite.Location = new System.Drawing.Point(242, 244);
             this.txt_LASSite.Name = "txt_LASSite";
             this.txt_LASSite.Size = new System.Drawing.Size(207, 25);
             this.txt_LASSite.TabIndex = 1923;
@@ -519,7 +520,7 @@
             // 
             this.label12.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(214, 244);
+            this.label12.Location = new System.Drawing.Point(198, 244);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(38, 23);
             this.label12.TabIndex = 1922;
@@ -530,7 +531,7 @@
             // 
             this.txt_LASImageDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASImageDir.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_LASImageDir.Location = new System.Drawing.Point(170, 305);
+            this.txt_LASImageDir.Location = new System.Drawing.Point(154, 305);
             this.txt_LASImageDir.Name = "txt_LASImageDir";
             this.txt_LASImageDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASImageDir.TabIndex = 1921;
@@ -541,7 +542,7 @@
             // 
             this.lbl_10.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_10.ForeColor = System.Drawing.Color.White;
-            this.lbl_10.Location = new System.Drawing.Point(19, 307);
+            this.lbl_10.Location = new System.Drawing.Point(3, 307);
             this.lbl_10.Name = "lbl_10";
             this.lbl_10.Size = new System.Drawing.Size(148, 21);
             this.lbl_10.TabIndex = 1920;
@@ -555,7 +556,7 @@
             this.btn_OpenLASImageFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_OpenLASImageFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASImageFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(390, 305);
+            this.btn_OpenLASImageFolder.Location = new System.Drawing.Point(374, 305);
             this.btn_OpenLASImageFolder.Name = "btn_OpenLASImageFolder";
             this.btn_OpenLASImageFolder.Size = new System.Drawing.Size(75, 25);
             this.btn_OpenLASImageFolder.TabIndex = 1919;
@@ -567,7 +568,7 @@
             // 
             this.txt_Retry_MES.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_Retry_MES.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_Retry_MES.Location = new System.Drawing.Point(410, 76);
+            this.txt_Retry_MES.Location = new System.Drawing.Point(394, 76);
             this.txt_Retry_MES.Name = "txt_Retry_MES";
             this.txt_Retry_MES.Size = new System.Drawing.Size(55, 25);
             this.txt_Retry_MES.TabIndex = 1914;
@@ -578,7 +579,7 @@
             // 
             this.lbl_6.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_6.ForeColor = System.Drawing.Color.White;
-            this.lbl_6.Location = new System.Drawing.Point(152, 78);
+            this.lbl_6.Location = new System.Drawing.Point(136, 78);
             this.lbl_6.Name = "lbl_6";
             this.lbl_6.Size = new System.Drawing.Size(250, 21);
             this.lbl_6.TabIndex = 1913;
@@ -589,7 +590,7 @@
             // 
             this.txt_LASLogDir.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LASLogDir.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_LASLogDir.Location = new System.Drawing.Point(170, 276);
+            this.txt_LASLogDir.Location = new System.Drawing.Point(154, 276);
             this.txt_LASLogDir.Name = "txt_LASLogDir";
             this.txt_LASLogDir.Size = new System.Drawing.Size(214, 25);
             this.txt_LASLogDir.TabIndex = 1912;
@@ -600,7 +601,7 @@
             // 
             this.lbl_11.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_11.ForeColor = System.Drawing.Color.White;
-            this.lbl_11.Location = new System.Drawing.Point(19, 278);
+            this.lbl_11.Location = new System.Drawing.Point(3, 278);
             this.lbl_11.Name = "lbl_11";
             this.lbl_11.Size = new System.Drawing.Size(148, 21);
             this.lbl_11.TabIndex = 1911;
@@ -614,7 +615,7 @@
             this.btn_OpenLASLogFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_OpenLASLogFolder.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.btn_OpenLASLogFolder.ForeColor = System.Drawing.Color.White;
-            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(390, 275);
+            this.btn_OpenLASLogFolder.Location = new System.Drawing.Point(374, 275);
             this.btn_OpenLASLogFolder.Name = "btn_OpenLASLogFolder";
             this.btn_OpenLASLogFolder.Size = new System.Drawing.Size(75, 27);
             this.btn_OpenLASLogFolder.TabIndex = 1910;
@@ -626,7 +627,7 @@
             // 
             this.txt_LineID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_LineID.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_LineID.Location = new System.Drawing.Point(258, 188);
+            this.txt_LineID.Location = new System.Drawing.Point(242, 188);
             this.txt_LineID.Name = "txt_LineID";
             this.txt_LineID.Size = new System.Drawing.Size(207, 25);
             this.txt_LineID.TabIndex = 1769;
@@ -637,7 +638,7 @@
             // 
             this.txt_ProcessName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ProcessName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_ProcessName.Location = new System.Drawing.Point(308, 132);
+            this.txt_ProcessName.Location = new System.Drawing.Point(292, 132);
             this.txt_ProcessName.Name = "txt_ProcessName";
             this.txt_ProcessName.Size = new System.Drawing.Size(157, 25);
             this.txt_ProcessName.TabIndex = 1767;
@@ -648,7 +649,7 @@
             // 
             this.lbl_8.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_8.ForeColor = System.Drawing.Color.White;
-            this.lbl_8.Location = new System.Drawing.Point(199, 132);
+            this.lbl_8.Location = new System.Drawing.Point(183, 132);
             this.lbl_8.Name = "lbl_8";
             this.lbl_8.Size = new System.Drawing.Size(103, 23);
             this.lbl_8.TabIndex = 1766;
@@ -659,7 +660,7 @@
             // 
             this.txt_PCName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_PCName.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_PCName.Location = new System.Drawing.Point(355, 160);
+            this.txt_PCName.Location = new System.Drawing.Point(339, 160);
             this.txt_PCName.Name = "txt_PCName";
             this.txt_PCName.Size = new System.Drawing.Size(110, 25);
             this.txt_PCName.TabIndex = 1765;
@@ -670,7 +671,7 @@
             // 
             this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(211, 760);
+            this.label3.Location = new System.Drawing.Point(195, 768);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(159, 21);
             this.label3.TabIndex = 1727;
@@ -684,7 +685,7 @@
             this.cob_Language.Items.AddRange(new object[] {
             "한글",
             "English"});
-            this.cob_Language.Location = new System.Drawing.Point(376, 758);
+            this.cob_Language.Location = new System.Drawing.Point(360, 766);
             this.cob_Language.Name = "cob_Language";
             this.cob_Language.Size = new System.Drawing.Size(89, 25);
             this.cob_Language.TabIndex = 1726;
@@ -694,7 +695,7 @@
             // 
             this.txt_EQPID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EQPID.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_EQPID.Location = new System.Drawing.Point(283, 104);
+            this.txt_EQPID.Location = new System.Drawing.Point(267, 104);
             this.txt_EQPID.Name = "txt_EQPID";
             this.txt_EQPID.Size = new System.Drawing.Size(182, 25);
             this.txt_EQPID.TabIndex = 1721;
@@ -705,7 +706,7 @@
             // 
             this.lbl_7.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_7.ForeColor = System.Drawing.Color.White;
-            this.lbl_7.Location = new System.Drawing.Point(72, 106);
+            this.lbl_7.Location = new System.Drawing.Point(56, 106);
             this.lbl_7.Name = "lbl_7";
             this.lbl_7.Size = new System.Drawing.Size(204, 21);
             this.lbl_7.TabIndex = 1720;
@@ -720,7 +721,7 @@
             this.lbl_2.ForeColor = System.Drawing.Color.White;
             this.lbl_2.Location = new System.Drawing.Point(7, 16);
             this.lbl_2.Name = "lbl_2";
-            this.lbl_2.Size = new System.Drawing.Size(461, 28);
+            this.lbl_2.Size = new System.Drawing.Size(442, 28);
             this.lbl_2.TabIndex = 346;
             this.lbl_2.Text = "옵션 설정";
             this.lbl_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -730,7 +731,7 @@
             // 
             this.txt_Retry_Vision.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_Retry_Vision.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.txt_Retry_Vision.Location = new System.Drawing.Point(410, 48);
+            this.txt_Retry_Vision.Location = new System.Drawing.Point(394, 48);
             this.txt_Retry_Vision.Name = "txt_Retry_Vision";
             this.txt_Retry_Vision.Size = new System.Drawing.Size(55, 25);
             this.txt_Retry_Vision.TabIndex = 358;
@@ -741,7 +742,7 @@
             // 
             this.lbl_5.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_5.ForeColor = System.Drawing.Color.White;
-            this.lbl_5.Location = new System.Drawing.Point(152, 51);
+            this.lbl_5.Location = new System.Drawing.Point(136, 51);
             this.lbl_5.Name = "lbl_5";
             this.lbl_5.Size = new System.Drawing.Size(250, 21);
             this.lbl_5.TabIndex = 352;
@@ -752,7 +753,7 @@
             // 
             this.lbl_9.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_9.ForeColor = System.Drawing.Color.White;
-            this.lbl_9.Location = new System.Drawing.Point(280, 160);
+            this.lbl_9.Location = new System.Drawing.Point(264, 160);
             this.lbl_9.Name = "lbl_9";
             this.lbl_9.Size = new System.Drawing.Size(67, 23);
             this.lbl_9.TabIndex = 1764;
@@ -761,6 +762,7 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_AutoRunLotIDCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_EEEERCodeCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
             this.Grp_Process.Controls.Add(this.chk_Use_NeckInline);
@@ -800,9 +802,9 @@
             this.Grp_Process.Controls.Add(this.lbl_0);
             this.Grp_Process.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Grp_Process.ForeColor = System.Drawing.Color.Black;
-            this.Grp_Process.Location = new System.Drawing.Point(4, 0);
+            this.Grp_Process.Location = new System.Drawing.Point(2, 0);
             this.Grp_Process.Name = "Grp_Process";
-            this.Grp_Process.Size = new System.Drawing.Size(450, 534);
+            this.Grp_Process.Size = new System.Drawing.Size(471, 534);
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
             // 
@@ -811,7 +813,7 @@
             this.chk_Use_EEEERCodeCompare.AutoSize = true;
             this.chk_Use_EEEERCodeCompare.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_EEEERCodeCompare.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_EEEERCodeCompare.Location = new System.Drawing.Point(230, 196);
+            this.chk_Use_EEEERCodeCompare.Location = new System.Drawing.Point(229, 196);
             this.chk_Use_EEEERCodeCompare.Name = "chk_Use_EEEERCodeCompare";
             this.chk_Use_EEEERCodeCompare.Size = new System.Drawing.Size(158, 21);
             this.chk_Use_EEEERCodeCompare.TabIndex = 1817;
@@ -825,7 +827,7 @@
             this.chk_Use_NewLightController.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_NewLightController.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_NewLightController.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NewLightController.Location = new System.Drawing.Point(230, 137);
+            this.chk_Use_NewLightController.Location = new System.Drawing.Point(229, 137);
             this.chk_Use_NewLightController.Name = "chk_Use_NewLightController";
             this.chk_Use_NewLightController.Size = new System.Drawing.Size(182, 21);
             this.chk_Use_NewLightController.TabIndex = 1816;
@@ -837,7 +839,7 @@
             this.chk_Use_NeckInline.AutoSize = true;
             this.chk_Use_NeckInline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_NeckInline.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NeckInline.Location = new System.Drawing.Point(230, 242);
+            this.chk_Use_NeckInline.Location = new System.Drawing.Point(229, 267);
             this.chk_Use_NeckInline.Name = "chk_Use_NeckInline";
             this.chk_Use_NeckInline.Size = new System.Drawing.Size(154, 21);
             this.chk_Use_NeckInline.TabIndex = 1815;
@@ -851,7 +853,7 @@
             this.chk_Use_LASDoorLog.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_LASDoorLog.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_LASDoorLog.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_LASDoorLog.Location = new System.Drawing.Point(230, 110);
+            this.chk_Use_LASDoorLog.Location = new System.Drawing.Point(229, 110);
             this.chk_Use_LASDoorLog.Name = "chk_Use_LASDoorLog";
             this.chk_Use_LASDoorLog.Size = new System.Drawing.Size(212, 21);
             this.chk_Use_LASDoorLog.TabIndex = 1814;
@@ -866,7 +868,7 @@
             this.chk_Use_SensorPushBarBType.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_SensorPushBarBType.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_SensorPushBarBType.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_SensorPushBarBType.Location = new System.Drawing.Point(230, 83);
+            this.chk_Use_SensorPushBarBType.Location = new System.Drawing.Point(229, 83);
             this.chk_Use_SensorPushBarBType.Name = "chk_Use_SensorPushBarBType";
             this.chk_Use_SensorPushBarBType.Size = new System.Drawing.Size(198, 21);
             this.chk_Use_SensorPushBarBType.TabIndex = 1813;
@@ -880,7 +882,7 @@
             this.chk_Use_SensorShuttleTray.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_SensorShuttleTray.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_SensorShuttleTray.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_SensorShuttleTray.Location = new System.Drawing.Point(230, 56);
+            this.chk_Use_SensorShuttleTray.Location = new System.Drawing.Point(229, 56);
             this.chk_Use_SensorShuttleTray.Name = "chk_Use_SensorShuttleTray";
             this.chk_Use_SensorShuttleTray.Size = new System.Drawing.Size(113, 21);
             this.chk_Use_SensorShuttleTray.TabIndex = 1812;
@@ -1255,7 +1257,7 @@
             this.chk_Use_DryRun.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_DryRun.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_DryRun.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_DryRun.Location = new System.Drawing.Point(230, 326);
+            this.chk_Use_DryRun.Location = new System.Drawing.Point(229, 326);
             this.chk_Use_DryRun.Name = "chk_Use_DryRun";
             this.chk_Use_DryRun.Size = new System.Drawing.Size(143, 21);
             this.chk_Use_DryRun.TabIndex = 435;
@@ -1269,7 +1271,7 @@
             this.chk_Use_Door.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_Door.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_Door.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_Door.Location = new System.Drawing.Point(230, 169);
+            this.chk_Use_Door.Location = new System.Drawing.Point(229, 169);
             this.chk_Use_Door.Name = "chk_Use_Door";
             this.chk_Use_Door.Size = new System.Drawing.Size(126, 21);
             this.chk_Use_Door.TabIndex = 419;
@@ -1298,7 +1300,7 @@
             this.lbl_0.ForeColor = System.Drawing.Color.White;
             this.lbl_0.Location = new System.Drawing.Point(6, 16);
             this.lbl_0.Name = "lbl_0";
-            this.lbl_0.Size = new System.Drawing.Size(438, 28);
+            this.lbl_0.Size = new System.Drawing.Size(459, 28);
             this.lbl_0.TabIndex = 344;
             this.lbl_0.Text = "가동 옵션";
             this.lbl_0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2495,6 +2497,18 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
+            // chk_Use_AutoRunLotIDCompare
+            // 
+            this.chk_Use_AutoRunLotIDCompare.AutoSize = true;
+            this.chk_Use_AutoRunLotIDCompare.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_AutoRunLotIDCompare.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_AutoRunLotIDCompare.Location = new System.Drawing.Point(229, 223);
+            this.chk_Use_AutoRunLotIDCompare.Name = "chk_Use_AutoRunLotIDCompare";
+            this.chk_Use_AutoRunLotIDCompare.Size = new System.Drawing.Size(173, 21);
+            this.chk_Use_AutoRunLotIDCompare.TabIndex = 1818;
+            this.chk_Use_AutoRunLotIDCompare.Text = "가동 시 LOT ID 비교 사용";
+            this.chk_Use_AutoRunLotIDCompare.UseVisualStyleBackColor = true;
+            // 
             // frmConfig
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2726,5 +2740,6 @@
         internal System.Windows.Forms.Label label5;
         internal System.Windows.Forms.CheckBox chk_Use_NewLightController;
         internal System.Windows.Forms.CheckBox chk_Use_EEEERCodeCompare;
+        internal System.Windows.Forms.CheckBox chk_Use_AutoRunLotIDCompare;
     }
 }

@@ -493,7 +493,7 @@ namespace Macro
 
                     sw.Stop();
 
-                    gData.DeleteTrayCropImage();
+                    gVis.DeleteTrayCropImage();
                     gData.SaveThreadDeviceInfo();
                     gData.SaveThreadLotInfo();
                     gFrm.Main.UpdateViewStrip();

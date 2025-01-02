@@ -105,6 +105,14 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
+                if (gUse.AutoRunLotIDCompare && !gUse.NeckInline)
+                {
+                    frmCheckLotID form = new frmCheckLotID();
+                    var result = form.ShowDialog();
+
+                    if (result == System.Windows.Forms.DialogResult.Abort) return;
+                }
+
                 if (gMC.Lot.LotStarted)
                     gMES.SetEquipmentStateChange(eEQPState.Executing);
             }

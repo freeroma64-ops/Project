@@ -193,7 +193,7 @@ namespace Macro
 
                     gData.SaveThreadLotInfo();
                     gData.SaveThreadDeviceInfo();
-                    gData.DeleteTrayCropImage();
+                    gVis.DeleteTrayCropImage();
 
                     if (!gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {

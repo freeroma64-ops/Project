@@ -362,6 +362,12 @@
     <Compile Include="Class\MES\MES.cs" />
     <Compile Include="Class\MES\MESDefine.cs" />
     <Compile Include="Class\BCR\HandBarcode.cs" />
+    <Compile Include="Form\frmCheckLotID.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\frmCheckLotID.Designer.cs">
+      <DependentUpon>frmCheckLotID.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Class\zRevision.cs" />
     <Compile Include="Class\SingletonBase.cs" />
@@ -445,6 +451,9 @@
     <EmbeddedResource Include="Form\frmTeach.resx">
       <DependentUpon>frmTeach.cs</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\frmCheckLotID.resx">
+      <DependentUpon>frmCheckLotID.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

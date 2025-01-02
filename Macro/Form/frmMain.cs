@@ -308,51 +308,18 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
+            if (gUse.AutoRunLotIDCompare && !gUse.NeckInline)
+            {
+                frmCheckLotID form = new frmCheckLotID();
+                var result = form.ShowDialog();
+
+                if (result == System.Windows.Forms.DialogResult.Abort) return;
+            }
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)
         {
-            gSt.Shuttle = new TrayInfo();
-            gSt.Shuttle.StartTime = DateTime.Now;
-            gSt.Shuttle.Unit = new UnitInfo[(int)gDevice.XTray * (int)gDevice.YTray];
-
-            int i = 0;
-
-            for (int y = 0; y < (int)gDevice.YTray; y++)
-            {
-                for (int x = 0; x < (int)gDevice.XTray; x++)
-                {
-                    gSt.Shuttle.Unit[i].Barcode = "2134566778989900-aaasdf";
-
-                    gSt.Shuttle.Unit[i].PocketID = gData.DirectionPocketID(i, PocketDir.RightTopY, (int)gDevice.XTray, (int)gDevice.YTray);
-                    gSt.Shuttle.Unit[i].DeviceNo = i;
-
-                    if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
-                    {
-                        if (gManu.RemainingMap.Substring(i, 1) == "1")
-                        {
-                            gSt.Shuttle.Unit[i].On = 2;
-                            gSt.Shuttle.Map += "2";
-                        }
-                        else
-                        {
-                            gSt.Shuttle.Unit[i].On = 0;
-                            gSt.Shuttle.Map += "0";
-                        }
-                    }
-                    else
-                    {
-                        gSt.Shuttle.Map += "2";
-                        gSt.Shuttle.Unit[i].On = 2;
-                    }
-                    i++;
-                }
-            }
-
-            gSt.Shuttle.On = 1;
-
             
-            gFrm.Main.UpdateViewStrip();
         }
 
         public frmMain()
@@ -968,10 +935,15 @@ namespace Macro
 
                 if (gUse.NeckInline)
                 {
+                    lbl_Serial_InlineNeck.Visible = label8.Visible = true;
+
                     lbl_Serial_InlineNeck.BackColor = gMC.NeckInline.m_bOpened ? Color.Lime : Color.Red;
                     lbl_Serial_InlineNeck.Text = gMC.NeckInline.m_bOpened ? "OPEN" : "CLOSE";
                 }
-
+                else
+                {
+                    lbl_Serial_InlineNeck.Visible = label8.Visible = false;
+                }
                 lbl_MarkingData.Text = gSeq.Laser.m_sMarkingData;
 
                 switch (gMC.Laser.m_Status)
@@ -1243,21 +1215,10 @@ namespace Macro
 
                         if (strip.Unit != null)
                         {
-                            if (gVis.UnitView[nIndex] != null)
-                                Graphics.DrawImage(gVis.UnitView[nIndex], fXPoint, fYPoint);
-           
-                            //if (File.Exists(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg"))
-                            //{
-                            //    var DrawingImage = new Bitmap(gDir.Setting + "\\TRAY\\" + strip.Unit[nIndex].DeviceNo + ".jpg");
+                            Bitmap unitView = gVis.GetTrayCropImage(nIndex);
 
-                            //    if (DrawingImage != null)
-                            //    {
-                            //        Bitmap zoom = new Bitmap(DrawingImage, (int)fUnitWidth, (int)fUnitHeight);
-
-                            //        if (zoom != null)
-                            //            Graphics.DrawImage(zoom, fXPoint, fYPoint);
-                            //    }
-                            //}
+                            if (unitView != null)
+                                Graphics.DrawImage(unitView, fXPoint, fYPoint);
 
                             if (strip.Unit[nIndex].On == 0)
                             {
@@ -1268,21 +1229,6 @@ namespace Macro
                                 if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
                                 {
                                     string sTemp = strip.Unit[nIndex].Barcode;
-                                    //string sName = Environment.NewLine;
-                                    //int nMaxLength = (int)(rect.Width / 7.5);
-                                    //if (sTemp.Length > nMaxLength)
-                                    //{
-                                    //    while (sTemp.Length > nMaxLength)
-                                    //    {
-                                    //        sName += sTemp.Substring(0, nMaxLength) + Environment.NewLine;
-                                    //        sTemp = sTemp.Substring(nMaxLength, sTemp.Length - nMaxLength);
-                                    //    }
-                                    //    sName += sTemp.Substring(0, sTemp.Length);
-                                    //}
-                                    //else
-                                    //{
-                                    //    sName = sTemp;
-                                    //}
 
                                     Graphics.DrawString(sTemp, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1 + fUnitHeight - 15));
 
