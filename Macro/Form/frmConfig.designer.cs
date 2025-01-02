@@ -75,6 +75,7 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_EEEERCodeCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
             this.chk_Use_NeckInline = new System.Windows.Forms.CheckBox();
@@ -205,7 +206,6 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -808,6 +808,18 @@
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
             // 
+            // chk_Use_AutoRunLotIDCompare
+            // 
+            this.chk_Use_AutoRunLotIDCompare.AutoSize = true;
+            this.chk_Use_AutoRunLotIDCompare.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_AutoRunLotIDCompare.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_AutoRunLotIDCompare.Location = new System.Drawing.Point(229, 223);
+            this.chk_Use_AutoRunLotIDCompare.Name = "chk_Use_AutoRunLotIDCompare";
+            this.chk_Use_AutoRunLotIDCompare.Size = new System.Drawing.Size(173, 21);
+            this.chk_Use_AutoRunLotIDCompare.TabIndex = 1818;
+            this.chk_Use_AutoRunLotIDCompare.Text = "가동 시 LOT ID 비교 사용";
+            this.chk_Use_AutoRunLotIDCompare.UseVisualStyleBackColor = true;
+            // 
             // chk_Use_EEEERCodeCompare
             // 
             this.chk_Use_EEEERCodeCompare.AutoSize = true;
@@ -839,7 +851,7 @@
             this.chk_Use_NeckInline.AutoSize = true;
             this.chk_Use_NeckInline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_NeckInline.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NeckInline.Location = new System.Drawing.Point(229, 267);
+            this.chk_Use_NeckInline.Location = new System.Drawing.Point(229, 293);
             this.chk_Use_NeckInline.Name = "chk_Use_NeckInline";
             this.chk_Use_NeckInline.Size = new System.Drawing.Size(154, 21);
             this.chk_Use_NeckInline.TabIndex = 1815;
@@ -2496,18 +2508,6 @@
             this.groupBox1.Size = new System.Drawing.Size(338, 325);
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
-            // 
-            // chk_Use_AutoRunLotIDCompare
-            // 
-            this.chk_Use_AutoRunLotIDCompare.AutoSize = true;
-            this.chk_Use_AutoRunLotIDCompare.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_AutoRunLotIDCompare.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_AutoRunLotIDCompare.Location = new System.Drawing.Point(229, 223);
-            this.chk_Use_AutoRunLotIDCompare.Name = "chk_Use_AutoRunLotIDCompare";
-            this.chk_Use_AutoRunLotIDCompare.Size = new System.Drawing.Size(173, 21);
-            this.chk_Use_AutoRunLotIDCompare.TabIndex = 1818;
-            this.chk_Use_AutoRunLotIDCompare.Text = "가동 시 LOT ID 비교 사용";
-            this.chk_Use_AutoRunLotIDCompare.UseVisualStyleBackColor = true;
             // 
             // frmConfig
             // 

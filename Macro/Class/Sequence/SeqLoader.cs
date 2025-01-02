@@ -102,7 +102,7 @@ namespace Macro
                 // ******************************************************
                 case 10:
                     if (gManu.LDStop) return;
-                    if (!gManu.LDTest && !gManu.MarkingTest && !gUse.MES && !gMC.Lot.Loaded) return;
+                    if (!gUse.DryRun && !gManu.LDTest && !gManu.MarkingTest && !gUse.MES && !gMC.Lot.Loaded) return;
                     if (!gUse.DryRun && !gManu.MarkingTest && !gManu.LDTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal) return;
                     if (gSeq.Shuttle.m_Status != eStatus.LDReady) return;
 
