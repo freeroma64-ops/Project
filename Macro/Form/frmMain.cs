@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Linq;
 using System.Text;
+using System.Diagnostics.Eventing.Reader;
 
 namespace Macro
 {
@@ -308,7 +309,7 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            if (gUse.AutoRunLotIDCompare && !gUse.NeckInline)
+            if (gUse.AutoRunLotIDCompare && !gUse.InlineMode)
             {
                 frmCheckLotID form = new frmCheckLotID();
                 var result = form.ShowDialog();
@@ -319,7 +320,7 @@ namespace Macro
 
         private void btn_Test_3_Click(object sender, EventArgs e)
         {
-            
+            gMC.InlineNeck.SendReady(true);
         }
 
         public frmMain()
@@ -933,17 +934,18 @@ namespace Macro
                 lbl_Serial_HandBarcode.BackColor = gMC.HandBarcode.m_bOpened ? Color.Lime : Color.Red;
                 lbl_Serial_HandBarcode.Text = gMC.HandBarcode.m_bOpened ? "OPEN" : "CLOSE";
 
-                if (gUse.NeckInline)
-                {
-                    lbl_Serial_InlineNeck.Visible = label8.Visible = true;
+                lbl_Serial_InlineNeck.BackColor = gMC.InlineNeck.m_bOpened ? Color.Lime : Color.Red;
+                lbl_Serial_InlineNeck.Text = gMC.InlineNeck.m_bOpened ? "OPEN" : "CLOSE";
+                
+                pan_InlineMode.Visible = gUse.InlineMode;
 
-                    lbl_Serial_InlineNeck.BackColor = gMC.NeckInline.m_bOpened ? Color.Lime : Color.Red;
-                    lbl_Serial_InlineNeck.Text = gMC.NeckInline.m_bOpened ? "OPEN" : "CLOSE";
-                }
-                else
+                if (gUse.InlineMode)
                 {
-                    lbl_Serial_InlineNeck.Visible = label8.Visible = false;
+                    lbl_InlineMode_LotID.Text = gMC.Lot.InlineLotID;
+                    lbl_InlineMode_QtyTray.Text = gMC.Lot.InlineQtyTray.ToString();
+                    lbl_InlineMode_BundleStatus.Text = gMC.Lot.InlineBundleStatus.ToString();
                 }
+
                 lbl_MarkingData.Text = gSeq.Laser.m_sMarkingData;
 
                 switch (gMC.Laser.m_Status)
@@ -1735,7 +1737,7 @@ namespace Macro
 
         private void btn_LotReceive_Click(object sender, EventArgs e)
         {
-            if (gUse.NeckInline)
+            if (gUse.InlineMode)
             {
                 if (gMC.Language == eLanguage.Korean)
                     gUtil.MsgBox(string.Format("Neck Inline Mode 사용 중입니다."));
@@ -2348,6 +2350,37 @@ namespace Macro
                     gData.SaveThreadDeviceInfo();
                     gFrm.Main.UpdateViewStrip();
 
+                }
+            }
+            catch { }
+        }
+
+        private void btn_Reset_InlineMode_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (gMC.WorkLevel == 0) return;
+                if (gMC.CurrMode == CurrModeID.ID_AUTO) return;
+
+                if (gMC.Language == eLanguage.Korean)
+                    gUtil.MsgBox("인라인 정보를 삭제 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+                else
+                    gUtil.MsgBox("Do you want to delete Inline infomation?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
+
+                if (gMsg.MsgOk)
+                {
+                    gMC.InlineNeck.ResponseRECEIVE = new InlineNeck.Response();
+                    gMC.InlineNeck.ResponseSTART = new InlineNeck.Response();
+                    gMC.InlineNeck.ResponseBUNDLE = new InlineNeck.Response();
+
+                    gMC.Lot.InlineLotID = string.Empty;
+                    gMC.Lot.InlineQtyTray = 0;
+                    gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
+
+                    gSeq.LD.SequenceReset();
+
+                    gData.SaveThreadDeviceInfo();
+                    gData.SaveLotInfo();
                 }
             }
             catch { }

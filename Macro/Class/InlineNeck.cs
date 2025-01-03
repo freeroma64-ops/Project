@@ -4,9 +4,12 @@ using System.IO.Ports;
 
 namespace Macro
 {
+    public enum BundleStatus { Wait, Continue, Complete }
+
     public sealed class InlineNeck : SingletonBase<InlineNeck>
     {
-        public struct Resonse
+        
+        public struct Response
         {
             public string LotID;
             public int QtyTray;
@@ -14,11 +17,9 @@ namespace Macro
         }
         public bool m_bOpened = false;
         public SerialPort serial = new SerialPort();
-        public Resonse ResonseSTART = new Resonse();
-        public Resonse ResonseRECEIVE = new Resonse();
-        public Resonse ResonseCOMPLETE = new Resonse();
-        public Resonse ResonseCONTINUE = new Resonse();
-        Stopwatch AckStopwatch = new Stopwatch();
+        public Response ResponseSTART = new Response();
+        public Response ResponseRECEIVE = new Response();
+        public Response ResponseBUNDLE = new Response();
 
         public InlineNeck()
         {
@@ -99,15 +100,6 @@ namespace Macro
             {
                 if (!serial.IsOpen) return false;
 
-                if (ResonseRECEIVE.Res == 0 && ResonseCOMPLETE.Res == 1 || ResonseCONTINUE.Res == 1)
-                {
-                    gData.SaveLog("[Inline Neck] ACK 전송 조건 미충족. 신호 전송 생략.");
-                    return false;
-                }
-
-                AckStopwatch.Restart();
-                while (AckStopwatch.ElapsedMilliseconds < gDelay.NeckAck) { }
-
                 string sWriteData = string.Empty;
 
                 if (ack)
@@ -126,7 +118,6 @@ namespace Macro
             }
             finally
             {
-                AckStopwatch.Stop(); 
             }
         }
 
@@ -177,37 +168,35 @@ namespace Macro
 
                 string[] sBuffer = sReadData.Split(',');
 
-                if (sBuffer[0] == "START") //START,LOTID,TRAYCOUNT
+                if (sBuffer[0].ToUpper() == "START") //START,LOTID,TRAYCOUNT
                 {
                     if (sBuffer.Length == 3)
                     {
-                        ResonseSTART.LotID = sBuffer[1];
-                        ResonseSTART.QtyTray = Convert.ToInt32(sBuffer[2]);
-                        ResonseSTART.Res = 1;
+                        ResponseSTART.LotID = sBuffer[1];
+                        ResponseSTART.QtyTray = Convert.ToInt32(sBuffer[2]);
+                        ResponseSTART.Res = 1;
                     }
                 }
-                else if (sBuffer[0] == "RECEIVE")
+                else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
-                    if(gSt.Shuttle.On == 0 && gSeq.Shuttle.m_Status == eStatus.LDReady)
+                    //로더에 트레이가 없고 투입 대기 상태 이면
+                    if (!gIO.I_LDTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
-                        ResonseRECEIVE.Res = 1;
-                        SendReady(true);
+                        ResponseRECEIVE.Res = 1;
                     }
-                    else if(gSt.Shuttle.On < 1 && gSeq.Shuttle.m_Status == eStatus.LDBusy || gSeq.Shuttle.m_Status == eStatus.ULDBusy)
+                    else
                     {
+                        ResponseRECEIVE.Res = -1;
                         SendReady(false);
                     }
-
                 }
-                else if (sBuffer[0] == "COMPLETE")
+                else if (sBuffer[0].ToUpper() == "COMPLETE")
                 {
-                    ResonseCOMPLETE.Res = 1;
-                    SendAck(true);
+                    ResponseBUNDLE.Res = 2;
                 }
-                else if (sBuffer[0] == "CONTINUE")
+                else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {
-                    ResonseCONTINUE.Res = 1;
-                    SendAck(true);
+                    ResponseBUNDLE.Res = 1;
                 }
             }
             catch (Exception ex)

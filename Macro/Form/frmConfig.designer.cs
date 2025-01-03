@@ -78,7 +78,7 @@
             this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_EEEERCodeCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
-            this.chk_Use_NeckInline = new System.Windows.Forms.CheckBox();
+            this.chk_Use_InlineMode = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
@@ -765,7 +765,7 @@
             this.Grp_Process.Controls.Add(this.chk_Use_AutoRunLotIDCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_EEEERCodeCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
-            this.Grp_Process.Controls.Add(this.chk_Use_NeckInline);
+            this.Grp_Process.Controls.Add(this.chk_Use_InlineMode);
             this.Grp_Process.Controls.Add(this.chk_Use_LASDoorLog);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
@@ -846,17 +846,17 @@
             this.chk_Use_NewLightController.Text = "New Light Controller 사용";
             this.chk_Use_NewLightController.UseVisualStyleBackColor = true;
             // 
-            // chk_Use_NeckInline
+            // chk_Use_InlineMode
             // 
-            this.chk_Use_NeckInline.AutoSize = true;
-            this.chk_Use_NeckInline.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_NeckInline.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NeckInline.Location = new System.Drawing.Point(229, 293);
-            this.chk_Use_NeckInline.Name = "chk_Use_NeckInline";
-            this.chk_Use_NeckInline.Size = new System.Drawing.Size(154, 21);
-            this.chk_Use_NeckInline.TabIndex = 1815;
-            this.chk_Use_NeckInline.Text = "Neck Inline 모드 사용";
-            this.chk_Use_NeckInline.UseVisualStyleBackColor = true;
+            this.chk_Use_InlineMode.AutoSize = true;
+            this.chk_Use_InlineMode.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_InlineMode.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_InlineMode.Location = new System.Drawing.Point(229, 293);
+            this.chk_Use_InlineMode.Name = "chk_Use_InlineMode";
+            this.chk_Use_InlineMode.Size = new System.Drawing.Size(154, 21);
+            this.chk_Use_InlineMode.TabIndex = 1815;
+            this.chk_Use_InlineMode.Text = "Neck Inline 모드 사용";
+            this.chk_Use_InlineMode.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASDoorLog
             // 
@@ -2719,7 +2719,7 @@
         internal System.Windows.Forms.Label label12;
         internal System.Windows.Forms.CheckBox chk_Use_LASDoorLog;
         internal System.Windows.Forms.Label label19;
-        internal System.Windows.Forms.CheckBox chk_Use_NeckInline;
+        internal System.Windows.Forms.CheckBox chk_Use_InlineMode;
         private System.Windows.Forms.TabPage tabPage_RS232_0;
         public System.Windows.Forms.TextBox txt_SerialBaudrate_0;
         public System.Windows.Forms.Label label34;

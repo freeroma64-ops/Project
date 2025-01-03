@@ -167,8 +167,17 @@ namespace Macro
             this.tab_Main = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.lbl_Serial_InlineNeck = new System.Windows.Forms.Label();
+            this.pan_InlineMode = new System.Windows.Forms.Panel();
+            this.btn_Reset_InlineMode = new System.Windows.Forms.Button();
+            this.lbl_InlineMode_BundleStatus = new System.Windows.Forms.Label();
+            this.lbl_20 = new System.Windows.Forms.Label();
+            this.lbl_InlineMode_LotID = new System.Windows.Forms.Label();
+            this.lbl_19 = new System.Windows.Forms.Label();
+            this.lbl_InlineMode_QtyTray = new System.Windows.Forms.Label();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
+            this.lbl_Serial_InlineNeck = new System.Windows.Forms.Label();
             this.lbl_MarkingData = new System.Windows.Forms.Label();
             this.labelD = new System.Windows.Forms.Label();
             this.labelC = new System.Windows.Forms.Label();
@@ -193,6 +202,7 @@ namespace Macro
             this.tab_Main.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage2.SuspendLayout();
+            this.pan_InlineMode.SuspendLayout();
             this.SuspendLayout();
             // 
             // btn_Reset
@@ -1279,7 +1289,7 @@ namespace Macro
             this.lbl_14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_14.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_14.ForeColor = System.Drawing.Color.Black;
-            this.lbl_14.Location = new System.Drawing.Point(3, 219);
+            this.lbl_14.Location = new System.Drawing.Point(3, 231);
             this.lbl_14.Name = "lbl_14";
             this.lbl_14.Size = new System.Drawing.Size(237, 25);
             this.lbl_14.TabIndex = 1646;
@@ -1444,7 +1454,7 @@ namespace Macro
             this.lbl_LaserStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_LaserStatus.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_LaserStatus.ForeColor = System.Drawing.Color.Black;
-            this.lbl_LaserStatus.Location = new System.Drawing.Point(3, 245);
+            this.lbl_LaserStatus.Location = new System.Drawing.Point(3, 257);
             this.lbl_LaserStatus.Name = "lbl_LaserStatus";
             this.lbl_LaserStatus.Size = new System.Drawing.Size(237, 23);
             this.lbl_LaserStatus.TabIndex = 26;
@@ -1948,8 +1958,8 @@ namespace Macro
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.pan_Main);
             this.tabPage3.Controls.Add(this.pan_Debug);
+            this.tabPage3.Controls.Add(this.pan_Main);
             this.tabPage3.Location = new System.Drawing.Point(4, 29);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(738, 429);
@@ -1959,8 +1969,7 @@ namespace Macro
             // tabPage2
             // 
             this.tabPage2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            this.tabPage2.Controls.Add(this.lbl_Serial_InlineNeck);
-            this.tabPage2.Controls.Add(this.label8);
+            this.tabPage2.Controls.Add(this.pan_InlineMode);
             this.tabPage2.Controls.Add(this.lbl_MarkingData);
             this.tabPage2.Controls.Add(this.lbl_2);
             this.tabPage2.Controls.Add(this.lbl_Cam_0);
@@ -2002,17 +2011,122 @@ namespace Macro
             this.tabPage2.TabIndex = 6;
             this.tabPage2.Text = "설비 상태";
             // 
-            // lbl_Serial_InlineNeck
+            // pan_InlineMode
             // 
-            this.lbl_Serial_InlineNeck.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Serial_InlineNeck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_Serial_InlineNeck.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lbl_Serial_InlineNeck.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Serial_InlineNeck.Location = new System.Drawing.Point(644, 152);
-            this.lbl_Serial_InlineNeck.Name = "lbl_Serial_InlineNeck";
-            this.lbl_Serial_InlineNeck.Size = new System.Drawing.Size(90, 23);
-            this.lbl_Serial_InlineNeck.TabIndex = 1819;
-            this.lbl_Serial_InlineNeck.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.pan_InlineMode.Controls.Add(this.btn_Reset_InlineMode);
+            this.pan_InlineMode.Controls.Add(this.lbl_InlineMode_BundleStatus);
+            this.pan_InlineMode.Controls.Add(this.lbl_20);
+            this.pan_InlineMode.Controls.Add(this.lbl_InlineMode_LotID);
+            this.pan_InlineMode.Controls.Add(this.lbl_19);
+            this.pan_InlineMode.Controls.Add(this.lbl_InlineMode_QtyTray);
+            this.pan_InlineMode.Controls.Add(this.label19);
+            this.pan_InlineMode.Controls.Add(this.label11);
+            this.pan_InlineMode.Controls.Add(this.label8);
+            this.pan_InlineMode.Controls.Add(this.lbl_Serial_InlineNeck);
+            this.pan_InlineMode.Location = new System.Drawing.Point(504, 151);
+            this.pan_InlineMode.Name = "pan_InlineMode";
+            this.pan_InlineMode.Size = new System.Drawing.Size(232, 273);
+            this.pan_InlineMode.TabIndex = 1820;
+            // 
+            // btn_Reset_InlineMode
+            // 
+            this.btn_Reset_InlineMode.BackColor = System.Drawing.Color.White;
+            this.btn_Reset_InlineMode.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btn_Reset_InlineMode.Location = new System.Drawing.Point(140, 180);
+            this.btn_Reset_InlineMode.Name = "btn_Reset_InlineMode";
+            this.btn_Reset_InlineMode.Size = new System.Drawing.Size(88, 42);
+            this.btn_Reset_InlineMode.TabIndex = 1829;
+            this.btn_Reset_InlineMode.Text = "초기화";
+            this.btn_Reset_InlineMode.UseVisualStyleBackColor = false;
+            this.btn_Reset_InlineMode.Click += new System.EventHandler(this.btn_Reset_InlineMode_Click);
+            // 
+            // lbl_InlineMode_BundleStatus
+            // 
+            this.lbl_InlineMode_BundleStatus.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_InlineMode_BundleStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_InlineMode_BundleStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_InlineMode_BundleStatus.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InlineMode_BundleStatus.Location = new System.Drawing.Point(140, 154);
+            this.lbl_InlineMode_BundleStatus.Name = "lbl_InlineMode_BundleStatus";
+            this.lbl_InlineMode_BundleStatus.Size = new System.Drawing.Size(90, 23);
+            this.lbl_InlineMode_BundleStatus.TabIndex = 1827;
+            this.lbl_InlineMode_BundleStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_20
+            // 
+            this.lbl_20.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_20.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_20.ForeColor = System.Drawing.Color.Black;
+            this.lbl_20.Location = new System.Drawing.Point(2, 154);
+            this.lbl_20.Name = "lbl_20";
+            this.lbl_20.Size = new System.Drawing.Size(136, 23);
+            this.lbl_20.TabIndex = 1828;
+            this.lbl_20.Text = "트레이 묶음";
+            this.lbl_20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_InlineMode_LotID
+            // 
+            this.lbl_InlineMode_LotID.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_InlineMode_LotID.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_InlineMode_LotID.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_InlineMode_LotID.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InlineMode_LotID.Location = new System.Drawing.Point(68, 106);
+            this.lbl_InlineMode_LotID.Name = "lbl_InlineMode_LotID";
+            this.lbl_InlineMode_LotID.Size = new System.Drawing.Size(162, 23);
+            this.lbl_InlineMode_LotID.TabIndex = 1821;
+            this.lbl_InlineMode_LotID.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_19
+            // 
+            this.lbl_19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_19.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_19.ForeColor = System.Drawing.Color.Black;
+            this.lbl_19.Location = new System.Drawing.Point(2, 130);
+            this.lbl_19.Name = "lbl_19";
+            this.lbl_19.Size = new System.Drawing.Size(136, 23);
+            this.lbl_19.TabIndex = 1825;
+            this.lbl_19.Text = "트레이 수량";
+            this.lbl_19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_InlineMode_QtyTray
+            // 
+            this.lbl_InlineMode_QtyTray.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_InlineMode_QtyTray.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_InlineMode_QtyTray.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_InlineMode_QtyTray.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InlineMode_QtyTray.Location = new System.Drawing.Point(140, 130);
+            this.lbl_InlineMode_QtyTray.Name = "lbl_InlineMode_QtyTray";
+            this.lbl_InlineMode_QtyTray.Size = new System.Drawing.Size(90, 23);
+            this.lbl_InlineMode_QtyTray.TabIndex = 1822;
+            this.lbl_InlineMode_QtyTray.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label19
+            // 
+            this.label19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.label19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label19.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.ForeColor = System.Drawing.Color.Black;
+            this.label19.Location = new System.Drawing.Point(2, 106);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(64, 23);
+            this.label19.TabIndex = 1824;
+            this.label19.Text = "LOT ID";
+            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.label11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label11.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.Location = new System.Drawing.Point(2, 80);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(228, 25);
+            this.label11.TabIndex = 1820;
+            this.label11.Text = "NECK INLINE";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label8
             // 
@@ -2020,19 +2134,31 @@ namespace Macro
             this.label8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.Location = new System.Drawing.Point(506, 152);
+            this.label8.Location = new System.Drawing.Point(2, 2);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(136, 23);
             this.label8.TabIndex = 1818;
-            this.label8.Text = "Neck";
+            this.label8.Text = "Neck Inline";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Serial_InlineNeck
+            // 
+            this.lbl_Serial_InlineNeck.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Serial_InlineNeck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Serial_InlineNeck.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_Serial_InlineNeck.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Serial_InlineNeck.Location = new System.Drawing.Point(140, 2);
+            this.lbl_Serial_InlineNeck.Name = "lbl_Serial_InlineNeck";
+            this.lbl_Serial_InlineNeck.Size = new System.Drawing.Size(90, 23);
+            this.lbl_Serial_InlineNeck.TabIndex = 1819;
+            this.lbl_Serial_InlineNeck.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_MarkingData
             // 
             this.lbl_MarkingData.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_MarkingData.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_MarkingData.ForeColor = System.Drawing.Color.Black;
-            this.lbl_MarkingData.Location = new System.Drawing.Point(3, 269);
+            this.lbl_MarkingData.Location = new System.Drawing.Point(3, 281);
             this.lbl_MarkingData.Name = "lbl_MarkingData";
             this.lbl_MarkingData.Size = new System.Drawing.Size(237, 23);
             this.lbl_MarkingData.TabIndex = 1817;
@@ -2154,6 +2280,7 @@ namespace Macro
             this.tab_Main.ResumeLayout(false);
             this.tabPage3.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
+            this.pan_InlineMode.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2303,5 +2430,14 @@ namespace Macro
         public Timer timer_CheckHarkDisk;
         public Label lbl_Serial_InlineNeck;
         public Label label8;
+        private Panel pan_InlineMode;
+        public Label lbl_InlineMode_LotID;
+        public Label lbl_19;
+        public Label lbl_InlineMode_QtyTray;
+        public Label label19;
+        public Label label11;
+        public Label lbl_InlineMode_BundleStatus;
+        public Label lbl_20;
+        private Button btn_Reset_InlineMode;
     }
 }

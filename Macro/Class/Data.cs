@@ -959,8 +959,8 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use Sensor PushBar B Type", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.SensorPushBarBType = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Use Params", "Use NeckInline", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.NeckInline = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+                nLen = GetPrivateProfileString("Use Params", "Use InlineMode", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.InlineMode = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use Idle Reason", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.IdleReason = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -1205,8 +1205,8 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.SensorPushBarBType);
                 WritePrivateProfileString("Use Params", "Use Sensor PushBar B Type", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gUse.NeckInline);
-                WritePrivateProfileString("Use Params", "Use NeckInline", sParamsString, gDir.Setting + "\\System.cfg");
+                sParamsString = Convert.ToString(gUse.InlineMode);
+                WritePrivateProfileString("Use Params", "Use InlineMode", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.IdleReason);
                 WritePrivateProfileString("Use Params", "Use Idle Reason", sParamsString, gDir.Setting + "\\System.cfg");

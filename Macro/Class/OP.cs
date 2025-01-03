@@ -105,7 +105,7 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
-                if (gUse.AutoRunLotIDCompare && !gUse.NeckInline)
+                if (gUse.AutoRunLotIDCompare && !gUse.InlineMode)
                 {
                     frmCheckLotID form = new frmCheckLotID();
                     var result = form.ShowDialog();
@@ -124,6 +124,14 @@ namespace Macro
                         gUtil.MsgBox("착공된 LOT 정보가 없습니다..");
                     else
                         gUtil.MsgBox("There's no train in LOT..");
+                    return;
+                }
+                if (gUse.InlineMode)
+                {
+                    if (gMC.Language == eLanguage.Korean)
+                        gUtil.MsgBox("무전산 모드에서는 인라인 모드를 사용 할 수 없습니다.");
+                    else
+                        gUtil.MsgBox("Inline mode is not available in MES skip.");
                     return;
                 }
             }

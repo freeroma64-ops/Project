@@ -118,6 +118,11 @@ namespace Macro
                 case 2:  //작업 완료
                     gOP.SetStop();
                     break;
+
+                case 9:  //넥 인라인 로더 트레이 감지 실패 - LOT 완료
+                    gMC.Lot.QtyTrayIn = gMC.Lot.InlineQtyTray;
+                    gData.SaveLotInfo();
+                    break;
             }
             gData.SaveLog(string.Format("[Msg Box] Mode - {0}  {1} Click", gMsg.MsgMode, btnName));
 
@@ -132,6 +137,12 @@ namespace Macro
                     break;
 
                 case 1: ///Program EXIT
+                    break;
+
+
+                case 9:  //넥 인라인 로더 트레이 감지 실패 - 재투입 대기
+                    gMC.Lot.InlineBundleStatus = BundleStatus.Continue;
+                    gData.SaveLotInfo();
                     break;
 
                 case 10: //셔틀 트레이 감지 실패 - 트레이 없음

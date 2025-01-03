@@ -28,6 +28,10 @@ namespace Macro
             Revision.Append("Modifying dry run without MES - 무전산 시 드라이런 수정" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.3 SH Oh" + Environment.NewLine);
+            Revision.Append("Neck Inline Sequence - 넥인라인 수정" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

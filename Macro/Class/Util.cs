@@ -92,6 +92,7 @@ namespace Macro
                     if (gMsg.Btn_Name1 == "제거") gMsg.Btn_Name1 = "Remove";
                     if (gMsg.Btn_Name1 == "취소") gMsg.Btn_Name1 = "Cancel";
                     if (gMsg.Btn_Name1 == "리젝") gMsg.Btn_Name1 = "Reject";
+                    if (gMsg.Btn_Name1 == "LOT 완료") gMsg.Btn_Name1 = "LOT Complete";
 
                     if (gMsg.Btn_Name2 == "재시도") gMsg.Btn_Name2 = "Retry";
                     if (gMsg.Btn_Name2 == "자재없음") gMsg.Btn_Name2 = "Remove";
@@ -103,6 +104,7 @@ namespace Macro
                     if (gMsg.Btn_Name2 == "다시 픽업") gMsg.Btn_Name2 = "Pick up again";
                     if (gMsg.Btn_Name2 == "계속 진행") gMsg.Btn_Name2 = "Continue";
                     if (gMsg.Btn_Name2 == "리젝") gMsg.Btn_Name2 = "Reject";
+                    if (gMsg.Btn_Name2 == "재투입 대기") gMsg.Btn_Name2 = "Retry Input Tray";
 
                     if (gMsg.Btn_Name3 == "트레이 완료") gMsg.Btn_Name3 = "Tray Complete";
                     if (gMsg.Btn_Name3 == "재시도") gMsg.Btn_Name3 = "Retry";

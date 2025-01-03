@@ -48,7 +48,7 @@ namespace Macro
                                 chk_Use_MarkedDataCheck,
                                 chk_Use_Door,
                                 chk_Use_DryRun,
-                                chk_Use_NeckInline,
+                                chk_Use_InlineMode,
                                 chk_Use_IdleReason,
                                 chk_Use_IdleReasonCase_ErrorRun,
                                 chk_Use_IdleReasonCase_IdleErrorRun,
@@ -551,7 +551,7 @@ namespace Macro
             chk_Use_PushBar.Checked = gUse.PushBar;
             chk_Use_SensorShuttleTray.Checked = gUse.SensorShuttleTray;
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
-            chk_Use_NeckInline.Checked = gUse.NeckInline;
+            chk_Use_InlineMode.Checked = gUse.InlineMode;
             chk_Use_NewLightController.Checked = gUse.NewLightController;
             chk_Use_EEEERCodeCompare.Checked = gUse.EEEERCodeCompare;
             chk_Use_AutoRunLotIDCompare.Checked = gUse.AutoRunLotIDCompare;
@@ -652,7 +652,7 @@ namespace Macro
                 gUse.IdleReasonCase_ErrorRun = chk_Use_IdleReasonCase_ErrorRun.Checked;
                 gUse.IdleReasonCase_ErrorIdleRun = chk_Use_IdleReasonCase_ErrorIdleRun.Checked;
                 gUse.IdleReasonCase_IdleErrorRun = chk_Use_IdleReasonCase_IdleErrorRun.Checked;
-                gUse.NeckInline = chk_Use_NeckInline.Checked;
+                gUse.InlineMode = chk_Use_InlineMode.Checked;
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
                 gUse.EEEERCodeCompare = chk_Use_EEEERCodeCompare.Checked;
                 gUse.AutoRunLotIDCompare = chk_Use_AutoRunLotIDCompare.Checked;

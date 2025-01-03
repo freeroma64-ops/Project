@@ -300,7 +300,7 @@ namespace Macro
         public static OleDbConnection adoConn = new OleDbConnection();
         public static LaserControl Laser;
         public static HandBarcode HandBarcode;
-        public static InlineNeck NeckInline;
+        public static InlineNeck InlineNeck;
         public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
@@ -661,6 +661,10 @@ namespace Macro
         public bool MixingComplete;
         public DateTime StartTime;
         public DateTime EndTime;
+
+        public string InlineLotID;
+        public int InlineQtyTray;
+        public BundleStatus InlineBundleStatus;
     }
     public struct CompletedLotInfo
     {
@@ -785,7 +789,7 @@ namespace Macro
         public static bool PushBar;
         public static bool SensorShuttleTray;
         public static bool SensorPushBarBType;
-        public static bool NeckInline;
+        public static bool InlineMode;
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
         public static bool NewLightController;
