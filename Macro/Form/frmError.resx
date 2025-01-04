@@ -204,7 +204,7 @@
   <data name="panel3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAMwAAAI7CAYAAACgKnR6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAAJpZJREFUeF7tnU1yG0mShetUfYDRqMqqesxm3ZtZzkXEnYgz9H/3lpLMROou/f93
+        vQAADr0BR/uQrQAAJpZJREFUeF7tnU1yG0mShetUfYDRqMqqesxm3ZtZzkXEnYgz9H/3lpLMROou/f93
         AlLdXHH4lHoY76AnkIGAIyM83zP7aCCAjPQI989QZkWK3zwpirI4EkZRKiJhFKUiEkZRKiJhFKUiEkZR
         KiJhFKUiEkZRKiJhFKUiEkZRKiJhFKUiEkZRKiJhFKUiEkZRKiJhFKUiEkZRKiJhFKUiEkZRKiJhFKUi
         EkZRKiJhFKUimxLmm2++2Rz//T//ezJ2HWWKhEkKh/53v/vdyZTiKBsV5sc//q+UcH8Y8t///vdng9Io
@@ -375,7 +375,7 @@
   <data name="panel2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAZMAAAKnCAYAAABDH6BHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAAfexJREFUeF7tvef3P8lV3zmPvH/AzAMLMFEJBELAYu8Dc46Pz3pZC/OAY4K9XgcM
+        vAAADrwBlbxySQAAfexJREFUeF7tvef3P8lV3zmPvH/AzAMLMFEJBELAYu8Dc46Pz3pZC/OAY4K9XgcM
         FkgIZQk0ChOkUQ4zioOkGUWTWdsCY2C9lhHGGFsiI5BABAVkhIQkQBHv9lZ9um/3repX5+ru6v7ce87r
         zPfzqa7qW7duvd/z/c2MdENhYWGRfbzglluKz3zi04fH78PinGFmYmFxgDAzscg9zEwsLA4QZiYWuYeZ
         iYXFAcLMxCL3MDOxsDhAmJlY5B5mJhYWBwgzE4vcw8zEwuIAcTGTTzpBHgOIeC6YmZw3zEwsLA4Qk8xk
@@ -918,7 +918,7 @@
   <data name="panel1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAyMAAAMYCAYAAADYbjirAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAA/7JJREFUeF7s/Ve05FZ2potyjFa/3Jd7x1A/9PN56DNa5Vj0TE/PYhWLVZJK5qil
+        vAAADrwBlbxySQAA/7JJREFUeF7s/Ve05FZ2potyjFa/3Jd7x1A/9PN56DNa5Vj0TE/PYhWLVZJK5qil
         VqslSuo+3S2pnMpT5ciiN8lMMn0yvWcyk55Mb+nJzKR3SSZNWUllVBLL4MaP2H/sGWtPIBARAAJA/HOM
         bwABLCyshVgA5rcREfukSKFQKBQKhUKhUChGEJIRhUKhUCgUCoVCMZKQjCgUCoVCoVAoFIqRhGREoVAo
         FAqFQqFQjCQkIwqFQqFQKBQKhWIkIRlRKBQKhUKhUCgUIwnJiEKhUCgUCoVCoRhJSEYUCoVCkRgnnXRS

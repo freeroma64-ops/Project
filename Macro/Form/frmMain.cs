@@ -331,11 +331,12 @@ namespace Macro
             tab_Camera.DrawMode = TabDrawMode.OwnerDrawFixed;
 
             lbl = new Label[] { lbl_0, lbl_1, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
-                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18 };
+                                lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
+                                lbl_20};
 
             btn = new Button[] {btn_OPStart, btn_OPStop, btn_OPInitial, btn_CycleStop,
                 btn_Config, btn_Teaching, btn_IO, btn_Error, btn_Job, btn_History, btn_User, btn_Exit,
-                btn_Reset_Time, btn_Reset_TotalCnt, btn_ResetAlarmHistory, btn_Reset_LotComplete,
+                btn_Reset_Time, btn_Reset_TotalCnt, btn_ResetAlarmHistory, btn_Reset_LotComplete, btn_Reset_InlineMode,
                 btn_Manu_0, btn_Manu_1, btn_Manu_2,
                 btn_IdleReason, btn_HostMsg, btn_LotReceive, btn_LotAbort, btn_LotComplete};
 
@@ -933,9 +934,6 @@ namespace Macro
 
                 lbl_Serial_HandBarcode.BackColor = gMC.HandBarcode.m_bOpened ? Color.Lime : Color.Red;
                 lbl_Serial_HandBarcode.Text = gMC.HandBarcode.m_bOpened ? "OPEN" : "CLOSE";
-
-                lbl_Serial_InlineNeck.BackColor = gMC.InlineNeck.m_bOpened ? Color.Lime : Color.Red;
-                lbl_Serial_InlineNeck.Text = gMC.InlineNeck.m_bOpened ? "OPEN" : "CLOSE";
                 
                 pan_InlineMode.Visible = gUse.InlineMode;
 
@@ -944,6 +942,12 @@ namespace Macro
                     lbl_InlineMode_LotID.Text = gMC.Lot.InlineLotID;
                     lbl_InlineMode_QtyTray.Text = gMC.Lot.InlineQtyTray.ToString();
                     lbl_InlineMode_BundleStatus.Text = gMC.Lot.InlineBundleStatus.ToString();
+
+                    if (gMC.InlineNeck != null)
+                    {
+                        lbl_Serial_InlineNeck.BackColor = gMC.InlineNeck.m_bOpened ? Color.Lime : Color.Red;
+                        lbl_Serial_InlineNeck.Text = gMC.InlineNeck.m_bOpened ? "OPEN" : "CLOSE";
+                    }
                 }
 
                 lbl_MarkingData.Text = gSeq.Laser.m_sMarkingData;
@@ -2375,6 +2379,7 @@ namespace Macro
 
                     gMC.Lot.InlineLotID = string.Empty;
                     gMC.Lot.InlineQtyTray = 0;
+                    gMC.Lot.InlineComplete = false;
                     gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
 
                     gSeq.LD.SequenceReset();

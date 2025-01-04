@@ -1016,7 +1016,7 @@ namespace Macro
                 nLen = GetPrivateProfileString("Delay Time Params", "IdleReasonCase_IdleErrorRun", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.IdleReasonCase_IdleErrorRun = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("Delay Time Params", "NeckAck", "500", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("Delay Time Params", "NeckAck", "100", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.NeckAck = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************

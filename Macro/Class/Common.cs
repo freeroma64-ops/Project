@@ -665,6 +665,7 @@ namespace Macro
         public string InlineLotID;
         public int InlineQtyTray;
         public BundleStatus InlineBundleStatus;
+        public bool InlineComplete;
     }
     public struct CompletedLotInfo
     {

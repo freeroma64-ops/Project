@@ -32,7 +32,7 @@ namespace Macro
 
             if (m_bAlwaysRunStop) return false;
 
-            if ((m_nStep > 5 && m_nStep < 20) || m_nStep == 25 || m_nStep > 37)
+            if ((m_nStep > 5 && m_nStep < 20) || (m_nStep > 20 && m_nStep < 30) || m_nStep > 37)
                 return true;
             else
                 return false;
@@ -102,7 +102,7 @@ namespace Macro
                     break;
 
                 // ******************************************************
-                //  Neck Inline Mode
+                //  Neck Inline Mode - 투입 LOT 체크
                 // ******************************************************
                 case 5:
                     if (gUse.DryRun || gManu.LDTest || gManu.MarkingTest || !gUse.MES || !gUse.InlineMode)
@@ -110,22 +110,38 @@ namespace Macro
                         m_nStep = 20;
                         return;
                     }
-
-                    if (gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal) return;
-                    if (gMC.Lot.LotStarted && gMC.Lot.QtyTrayIn >= gMC.Lot.InlineQtyTray) return;
+           
+                    if (gMC.Lot.LotStarted &&
+                        (gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal) || //모듈 마킹 완료
+                        (gMC.Lot.QtyTrayIn >= gMC.Lot.InlineQtyTray) || // 트레이 투입 완료
+                        gMC.Lot.InlineComplete)  //트레이 투입 수동 완료
+                    {
+                        if (gIO.I_LDTray)  //투입 완료 시 트레이 감지되면
+                        {
+                            gErr.ErrorMessage(93);
+                            gData.SaveLog($"[Loader] Neck Inline Lot Complete LDTray Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray}");
+                        }
+                        return;
+                    }
 
                     if (gIO.I_LDTray)
                     {
                         if (gMC.Lot.LotStarted && gMC.Lot.QtyTrayIn < gMC.Lot.InlineQtyTray)
                         {
-                            gData.SaveLog($"[Loader] Neck Inline LDTray Checked  Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray}");
+                            gData.SaveLog($"[Loader] Neck Inline LDTray Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray}");
                             m_nStep = 20;
+                            return;
+                        }
+                        else if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID))
+                        {
+                            gData.SaveLog($"[Loader] Neck Inline LDTray InlineLotID Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray} Bundle {gMC.Lot.InlineBundleStatus}");
+                            m_nStep = 10;
                             return;
                         }
                         else
                         {
-                            gErr.ErrorMessage(10);
-                            gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "Neck Inline 정보가 없습니다." : "No Neck Inline information.");
+                            gErr.ErrorMessage(92);
+                            gData.SaveLog($"[Loader] Neck Inline LDTray No Information  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray} Bundle {gMC.Lot.InlineBundleStatus}");
                             return;
                         }
                     }
@@ -133,11 +149,13 @@ namespace Macro
                     {
                         if (gMC.Lot.InlineBundleStatus == BundleStatus.Complete && gMC.Lot.LotStarted && gMC.Lot.QtyTrayIn < gMC.Lot.InlineQtyTray)
                         {
-                            gErr.ErrorMessage(11);
+                            gErr.ErrorMessage(91);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 9, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "LOT 완료", "재투입 대기");
                             return;
                         }
                     }
+
+                    if (gManu.LDStop) return;
 
                     gMC.InlineNeck.ResponseRECEIVE = new InlineNeck.Response();
                     gMC.InlineNeck.ResponseSTART = new InlineNeck.Response();
@@ -147,12 +165,13 @@ namespace Macro
                     {
                         gMC.Lot.InlineLotID = string.Empty;
                         gMC.Lot.InlineQtyTray = 0;
+                        gMC.Lot.InlineComplete = false;
                     }
 
                     gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
 
                     m_InlineStatus = eStatus.LDReady;
-                    gData.SaveLog($"[Loader] Neck Inline Wait Response");
+                    gData.SaveLog($"[Loader] Neck Inline Wait RECEIVE Response");
                     break;
 
                 // ******************************************************
@@ -168,6 +187,7 @@ namespace Macro
 
                     gMC.InlineNeck.SendReady(true);
                     gData.SaveLog($"[Loader] Neck Inline Response RECEIVE OK");
+                    gData.SaveLog($"[Loader] Neck Inline Wait START Response");
                     break;
 
                 // ******************************************************
@@ -183,12 +203,51 @@ namespace Macro
                     if (gMC.InlineNeck.ResponseSTART.Res == 0) return;
                     if (gMC.InlineNeck.ResponseBUNDLE.Res == 0) return;
 
+                    m_Time.Restart();
+                    break;
+
+                case 8:
+                    if (m_Time.ElapsedMilliseconds < gDelay.NeckAck) return;
+                    break;
+
+                case 9:
+                    if (string.IsNullOrEmpty(gMC.InlineNeck.ResponseSTART.LotID))
+                    {
+                        gErr.ErrorMessage(90);
+                        gUtil.MsgBox($"Inline LotID Fail  " +
+                        $"Lot ID : {gMC.InlineNeck.ResponseSTART.LotID} " +
+                        $"Tray Qty. : {gMC.InlineNeck.ResponseSTART.QtyTray}" +
+                        $"Bundle : {(gMC.InlineNeck.ResponseBUNDLE.Res == 1 ? "CONTINUE" : "COMPLETE")}");
+
+                        gMC.InlineNeck.ResponseSTART = new InlineNeck.Response();
+                        gMC.InlineNeck.ResponseBUNDLE = new InlineNeck.Response();
+                        gMC.InlineNeck.SendAck(false);
+                        m_bAlwaysRunStop = true;
+                        m_nStep -= 2;
+                        return;
+                    }
+                    else if (gMC.InlineNeck.ResponseSTART.QtyTray == 0)
+                    {
+                        gErr.ErrorMessage(90);
+                        gUtil.MsgBox($"Inline Tray Count Fail  " +
+                        $"Lot ID : {gMC.InlineNeck.ResponseSTART.LotID} " +
+                        $"Tray Qty. : {gMC.InlineNeck.ResponseSTART.QtyTray}" +
+                        $"Bundle : {(gMC.InlineNeck.ResponseBUNDLE.Res == 1 ? "CONTINUE" : "COMPLETE")}");
+
+                        gMC.InlineNeck.ResponseSTART = new InlineNeck.Response();
+                        gMC.InlineNeck.ResponseBUNDLE = new InlineNeck.Response();
+                        gMC.InlineNeck.SendAck(false);
+                        m_bAlwaysRunStop = true;
+                        m_nStep -= 2;
+                        return;
+                    }
+
                     gMC.InlineNeck.SendAck(true);
 
                     gData.SaveLog($"[Loader] Neck Inline Response START OK  " +
                         $"Lot ID : {gMC.InlineNeck.ResponseSTART.LotID} " +
                         $"Tray Qty. : {gMC.InlineNeck.ResponseSTART.QtyTray}" +
-                        $"Last Bundle : {gMC.InlineNeck.ResponseBUNDLE.Res}");
+                        $"Bundle : {gMC.InlineNeck.ResponseBUNDLE.Res}");
 
                     gMC.Lot.InlineLotID = gMC.InlineNeck.ResponseSTART.LotID;
                     gMC.Lot.InlineQtyTray = gMC.InlineNeck.ResponseSTART.QtyTray;
@@ -201,11 +260,13 @@ namespace Macro
                 //  Neck Inline 착공
                 // ******************************************************
                 case 10:
-                    if (gMC.Lot.LotStarted)
+                    if (gMC.Lot.Loaded || gMC.Lot.LotStarted)
                     {
                         m_nStep = 30;
                         return;
                     }
+
+                    if (gSeq.LD.m_bLotStart) return;
 
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.HandBarcode, gMC.Lot.InlineLotID });
 
@@ -288,12 +349,14 @@ namespace Macro
 
                         gMES.SetConversationTimeout();
                         gErr.ErrorMessage(53);
+                        m_bAlwaysRunStop = true;
                         m_nStep--;
                         return;
                     }
                     else if (LotStartAck.Ack > 0)
                     {
                         gErr.ErrorMessage(53);
+                        m_bAlwaysRunStop = true;
                         m_nStep--;
                         return;
                     }
@@ -347,6 +410,7 @@ namespace Macro
                             m_nRetryCnt = 0;
                             gMES.SetConversationTimeout();
                             gErr.ErrorMessage(57);
+                            m_bAlwaysRunStop = true;
                             return;
                         }
                     }
@@ -364,6 +428,7 @@ namespace Macro
                         {
                             m_nRetryCnt = 0;
                             gErr.ErrorMessage(57);
+                            m_bAlwaysRunStop = true;
                             return;
                         }
                     }

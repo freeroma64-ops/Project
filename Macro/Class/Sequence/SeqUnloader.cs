@@ -203,6 +203,18 @@ namespace Macro
                         m_nStep = 20;
                         return;
                     }
+                    if (gUse.InlineMode && !gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && 
+                        (gMC.Lot.QtyTrayOut >= gMC.Lot.InlineQtyTray ||  //배출 트레이 수량 완료
+                        (gSt.Shuttle.On == 0 && gMC.Lot.InlineComplete))) //투입 트레이 수동 완료
+                    {
+                        gManu.CycleStop = false;
+                        gManu.Remaining = false;
+                        gData.SaveLog($"[Unloader] Inline Lot Completed Checked Lot ID {gMC.Lot.LotID}" +
+                            $"Tray In {gMC.Lot.QtyTrayIn}  Tray Out {gMC.Lot.QtyTrayOut} Total {gMC.Lot.InlineQtyTray} Bundle {gMC.Lot.InlineBundleStatus}");
+
+                        m_nStep = 20;
+                        return;
+                    }
                     if (gManu.CycleStop)
                     {
                         gManu.CycleStop = false;
@@ -211,7 +223,6 @@ namespace Macro
                     }
                     if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
                     {
-                        gSeq.LD.SequenceReset();
                         gManu.Remaining = false;
                         gOP.SetStop();
                         gData.SaveLog($"[Unloader] Remaining Stop");

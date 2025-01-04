@@ -29,7 +29,7 @@ namespace Macro
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] 초기화 실패: {ex.Message}");
+                gData.SaveLog($"[Inline Neck] Initial Fail : {ex.Message}");
             }
         }
 
@@ -61,13 +61,13 @@ namespace Macro
                 }
                 else
                 {
-                    gUtil.MsgBox($"[Inline Neck] Already Open Light Port");
+                    gUtil.MsgBox($"[Inline Neck] Already Open Port");
                 }
                 return false;
             }
             catch (Exception ex)
             {
-                gUtil.MsgBox($"[Inline Neck] Port Open Fail. {ex.Message}");
+                gData.SaveLog($"[Inline Neck] Port Open Fail : {ex.Message}");
                 return false;
             }
         }
@@ -108,12 +108,12 @@ namespace Macro
                     sWriteData = Convert.ToChar(2) + "NACK" + Convert.ToChar(3);
 
                 serial.Write(sWriteData);
-                gData.SaveLog("[Inline Neck] ACK 신호 전송 완료.");
+                gData.SaveLog($"[Inline Neck] Send {sWriteData}");
                 return true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] ACK 신호 전송 실패. {ex.Message}");
+                gData.SaveLog($"[Inline Neck] Send ACK Fail. {ex.Message}");
                 return false;
             }
             finally
@@ -135,11 +135,12 @@ namespace Macro
                     sWriteData = Convert.ToChar(2) + "RECEIVENOT" + Convert.ToChar(3);
 
                 serial.Write(sWriteData);
+                gData.SaveLog($"[Inline Neck] Send {sWriteData}");
                 return true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] Set On Fail. {ex.Message}");
+                gData.SaveLog($"[Inline Neck] Set Ready Fail. {ex.Message}");
                 return false;
             }
         }
@@ -186,7 +187,6 @@ namespace Macro
                     }
                     else
                     {
-                        ResponseRECEIVE.Res = -1;
                         SendReady(false);
                     }
                 }

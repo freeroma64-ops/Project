@@ -126,7 +126,7 @@ namespace Macro
                         gUtil.MsgBox("There's no train in LOT..");
                     return;
                 }
-                if (gUse.InlineMode)
+                if (!gUse.DryRun && gUse.InlineMode)
                 {
                     if (gMC.Language == eLanguage.Korean)
                         gUtil.MsgBox("무전산 모드에서는 인라인 모드를 사용 할 수 없습니다.");

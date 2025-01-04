@@ -853,9 +853,9 @@
             this.chk_Use_InlineMode.ForeColor = System.Drawing.Color.White;
             this.chk_Use_InlineMode.Location = new System.Drawing.Point(229, 293);
             this.chk_Use_InlineMode.Name = "chk_Use_InlineMode";
-            this.chk_Use_InlineMode.Size = new System.Drawing.Size(154, 21);
+            this.chk_Use_InlineMode.Size = new System.Drawing.Size(120, 21);
             this.chk_Use_InlineMode.TabIndex = 1815;
-            this.chk_Use_InlineMode.Text = "Neck Inline 모드 사용";
+            this.chk_Use_InlineMode.Text = "Inline 모드 사용";
             this.chk_Use_InlineMode.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASDoorLog

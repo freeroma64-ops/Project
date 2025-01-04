@@ -250,15 +250,5 @@ namespace Macro
             gFrm.Error = null;
             gFrm.Main.KeyPreview = true;
         }
-
-        private void lbl_ErrorPos_26_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lbl_ErrorPos_25_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

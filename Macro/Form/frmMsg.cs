@@ -120,7 +120,7 @@ namespace Macro
                     break;
 
                 case 9:  //넥 인라인 로더 트레이 감지 실패 - LOT 완료
-                    gMC.Lot.QtyTrayIn = gMC.Lot.InlineQtyTray;
+                    gMC.Lot.InlineComplete = true;
                     gData.SaveLotInfo();
                     break;
             }
