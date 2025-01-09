@@ -235,6 +235,7 @@ namespace Macro
                 case 13: //레이저 마킹 실패 - 트레이 배출
                 case 14: //바코드 검사 실패 - 트레이 배출
                 case 15: //중복 마킹 검사 실패 - 트레이 배출
+                    gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
                     break;

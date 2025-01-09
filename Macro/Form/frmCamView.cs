@@ -1999,7 +1999,20 @@ namespace Macro
 
                         if (!gMsg.MsgOk) return;
 
-                        gVis.TeachInfo[nCamID].Decode_MasterROI = m_CamView[nCamID].ROIRect;
+                        PointF centerPoint = new PointF
+                        {
+                            X = m_CamView[nCamID].ROIRect.Left + m_CamView[nCamID].ROIRect.Width / 2,
+                            Y = m_CamView[nCamID].ROIRect.Top + m_CamView[nCamID].ROIRect.Height / 2
+                        };
+                        RectangleF masterROI = new RectangleF
+                        {
+                            X = (float)(centerPoint.X - (gVis.TeachInfo[nCamID].BarcodeSize.X + gVis.TeachInfo[nCamID].MasterROISpec.X * 2) / 2 / gVis.CamInfo[nCamID].ResolutionX),
+                            Y = (float)(centerPoint.Y - (gVis.TeachInfo[nCamID].BarcodeSize.Y + gVis.TeachInfo[nCamID].MasterROISpec.Y * 2) / 2 / gVis.CamInfo[nCamID].ResolutionY),
+                            Width = (float)((gVis.TeachInfo[nCamID].BarcodeSize.X + gVis.TeachInfo[nCamID].MasterROISpec.X * 2) / gVis.CamInfo[nCamID].ResolutionX),
+                            Height = (float)((gVis.TeachInfo[nCamID].BarcodeSize.Y + gVis.TeachInfo[nCamID].MasterROISpec.Y * 2) / gVis.CamInfo[nCamID].ResolutionY)
+                        };
+
+                        gVis.TeachInfo[nCamID].Decode_MasterROI = masterROI;
 
                         gData.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_MasterROI Change", nCamID));
                     }
