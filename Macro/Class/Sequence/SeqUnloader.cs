@@ -83,8 +83,6 @@ namespace Macro
                     if (gSeq.Shuttle.m_Status != eStatus.ULDReady) return;
                     if (!gManu.ULDTest && gSt.Shuttle.On == 0) return;
 
-                    gManu.TrayOut = false;
-
                     sw.Restart();
                     gSeq.Shuttle.m_Status = eStatus.ULDBusy;
                     gData.SaveLog(string.Format("[Unloader] Tray Unloading Start"));
@@ -219,7 +217,13 @@ namespace Macro
                     {
                         gManu.CycleStop = false;
                         gOP.SetStop();
-                        gUtil.MsgBox("Cycle 정지 완료");
+                        gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "Cycle 정지 완료" : "Complete Cycle Stop");
+                    }
+                    if (gManu.TrayOut)
+                    {
+                        gManu.TrayOut = false;
+                        gOP.SetStop();
+                        gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "트레이 배출 완료" : "Complete Tray Out");
                     }
                     if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
                     {
@@ -321,7 +325,10 @@ namespace Macro
                     break;
 
                 case 5:
-                    gVis.LightCtrl.SetAllOff();
+                    for (int i = 0; i <  4; i++)
+                    {
+                        gVis.LightCtrl.SetOff(i);
+                    }
                     m_nHomeStep = 100;
                     return;
 

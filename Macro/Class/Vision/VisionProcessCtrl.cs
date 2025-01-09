@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Reflection;
 
 namespace Macro
 {
@@ -1444,9 +1445,33 @@ namespace Macro
 
                         DimensionResult[i].DistanceResult += (i == 0 ? gVis.TeachInfo[nCamID].DimensionResultOffset.X : gVis.TeachInfo[nCamID].DimensionResultOffset.Y);
 
-                        double dSpecMax = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX1Max : gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                        double dSpecMax = 0;
+                        double dSpecMin = 0;
 
-                        double dSpecMin = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX1Min : gVis.TeachInfo[nCamID].DimensionSpecY1Min;
+                        if (i == 0) //X
+                        {
+                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
+                            else
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+
+                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
+                            else
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
+                        }
+                        else  //Y
+                        {
+                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                            else
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+
+                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
+                            else
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
+                        }
 
                         UnitDimensionResult.Distance[i] = DimensionResult[i].DistanceResult;
 
@@ -1456,7 +1481,7 @@ namespace Macro
                             DimensionResult[i].Result = 1;
                         }
 
-                        if (gVis.Use4DirDimensionCalc && DimensionResult[i].Result == 1)
+                        if (gVis.Use4DirDimensionCalc)
                         {
                             DimensionResult[i].Result = 2;
 
@@ -1464,9 +1489,30 @@ namespace Macro
                                 gDevice.XSize - gVis.TeachInfo[nCamID].BarcodeSize.X - DimensionResult[i].DistanceResult + gVis.TeachInfo[nCamID].DimensionResultOffset2.X :
                                 gDevice.YSize - gVis.TeachInfo[nCamID].BarcodeSize.Y - DimensionResult[i].DistanceResult + gVis.TeachInfo[nCamID].DimensionResultOffset2.Y);
 
-                            dSpecMax = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX2Max : gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                            if (i == 0) //X
+                            {
+                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+                                else
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
 
-                            dSpecMin = i == 0 ? gVis.TeachInfo[nCamID].DimensionSpecX2Min : gVis.TeachInfo[nCamID].DimensionSpecY2Min;
+                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
+                                else
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
+                            }
+                            else  //Y
+                            {
+                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                                else
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+
+                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
+                                else
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
+                            }
 
                             UnitDimensionResult.Distance[i + 2] = DimensionResult[i].DistanceResult2;
 

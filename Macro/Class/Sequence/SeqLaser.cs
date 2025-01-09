@@ -636,7 +636,6 @@ namespace Macro
                     {
                         gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
 
-                        gManu.TrayOut = false;
                         gSt.Shuttle.On = 2;
                         gData.SaveThreadDeviceInfo();
                         m_nStep = 150;

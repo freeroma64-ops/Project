@@ -1,14 +1,18 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO.Ports;
+using System.Text;
 
 namespace Macro
 {
     public enum BundleStatus { Wait, Continue, Complete }
 
-    public sealed class InlineNeck : SingletonBase<InlineNeck>
+    public sealed class InlineNeck
     {
-        
+        private static readonly Lazy<InlineNeck> instance = new Lazy<InlineNeck>(() => new InlineNeck());
+
+        public static InlineNeck Instance => instance.Value;
+
         public struct Response
         {
             public string LotID;
@@ -16,54 +20,75 @@ namespace Macro
             public int Res;
         }
         public bool m_bOpened = false;
+        private bool isInitialized = false;
         public SerialPort serial = new SerialPort();
         public Response ResponseSTART = new Response();
         public Response ResponseRECEIVE = new Response();
         public Response ResponseBUNDLE = new Response();
 
-        public InlineNeck()
+        private InlineNeck() { }
+
+        public void Initialize(string port, int baudRate)
         {
+            if (isInitialized) return;
+
             try
             {
-                PortOpen(gSerial.InlineNeck_Port, gSerial.InlineNeck_Baudrate);
+                if (serial.IsOpen)
+                {
+                    m_bOpened = true;
+                    gData.SaveLog($"[Inline Neck] Port {port} is already open.");
+                }
+                else
+                {
+                    PortOpen(port, baudRate);
+                    m_bOpened = serial.IsOpen;
+                    gData.SaveLog($"[Inline Neck] Port {port} initialized at {baudRate} baud.");
+                }
+
+                isInitialized = true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] Initial Fail : {ex.Message}");
+                isInitialized = false;
+                gData.SaveLog($"[Inline Neck] Initialization failed: {ex.Message}");
             }
         }
-
 
         public bool PortOpen(string sPort, int nBaudRate = 19200)
         {
             try
             {
-                if (!serial.IsOpen)
+                if (serial.IsOpen)
                 {
-                    m_bOpened = false;
+                    gUtil.MsgBox($"[Inline Neck] Already Open Port");
+                    return false;
+                }
 
-                    serial.PortName = sPort;
-                    serial.BaudRate = nBaudRate;
-                    serial.Open();
+                m_bOpened = false;
+                serial.PortName = sPort;
+                serial.BaudRate = nBaudRate;
+                serial.Encoding = Encoding.ASCII;
+                serial.Parity = Parity.None;
+                serial.DataBits = 8;
+                serial.StopBits = StopBits.One;
+                serial.RtsEnable = true;
+                serial.DtrEnable = true;
 
-                    if (serial.IsOpen)
-                    {
-                        serial.DataReceived += new SerialDataReceivedEventHandler(DataReceived);
-                        m_bOpened = true;
-                        return true;
-                    }
-                    else
-                    {
-                        gData.SaveLog($"[Inline Neck] Port Open Fail");
-                        m_bOpened = false;
-                        return false;
-                    }
+                serial.Open();
+
+                if (serial.IsOpen)
+                {
+                    serial.DataReceived -= DataReceived; 
+                    serial.DataReceived += DataReceived;
+                    m_bOpened = true;
+                    return true;
                 }
                 else
                 {
-                    gUtil.MsgBox($"[Inline Neck] Already Open Port");
+                    gData.SaveLog($"[Inline Neck] Port Open Fail");
+                    return false;
                 }
-                return false;
             }
             catch (Exception ex)
             {
@@ -71,27 +96,28 @@ namespace Macro
                 return false;
             }
         }
+
         public bool PortClose()
         {
             try
             {
-                if (serial.IsOpen)
+                if (!serial.IsOpen)
                 {
-                    serial.Close();
-                    m_bOpened = false;
+                    gData.SaveLog($"[Inline Neck] Port is already closed.");
                     return true;
                 }
-                else
-                {
-                    gUtil.MsgBox($"[Inline Neck] Already Close Light Port");
-                }
-                return false;
+
+                serial.DataReceived -= DataReceived;
+                serial.Close();
+                gData.SaveLog($"[Inline Neck] Port closed successfully.");
             }
             catch (Exception ex)
             {
-                gUtil.MsgBox($"[Inline Neck] Port Open Fail. {ex.Message}");
-                return false;
+                gUtil.MsgBox($"[Inline Neck] Port Close Fail: {ex.Message}");
             }
+
+            m_bOpened = serial.IsOpen;
+            return !serial.IsOpen;
         }
 
         public bool SendAck(bool ack)

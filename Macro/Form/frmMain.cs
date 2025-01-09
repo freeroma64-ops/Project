@@ -945,8 +945,8 @@ namespace Macro
 
                     if (gMC.InlineNeck != null)
                     {
-                        lbl_Serial_InlineNeck.BackColor = gMC.InlineNeck.m_bOpened ? Color.Lime : Color.Red;
-                        lbl_Serial_InlineNeck.Text = gMC.InlineNeck.m_bOpened ? "OPEN" : "CLOSE";
+                        lbl_Serial_InlineNeck.BackColor = InlineNeck.Instance.m_bOpened ? Color.Lime : Color.Red;
+                        lbl_Serial_InlineNeck.Text = InlineNeck.Instance.m_bOpened ? "OPEN" : "CLOSE";
                     }
                 }
 

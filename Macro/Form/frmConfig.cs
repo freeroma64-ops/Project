@@ -536,6 +536,7 @@ namespace Macro
 
             cobSerialPort_0.Text = gSerial.Light_Port[0].ToString();
             txt_SerialBaudrate_0.Text = gSerial.Light_Baudrate[0].ToString();
+            cobSerialPort_3.Text = gSerial.InlineNeck_Port.ToString();
 
             chk_Use_Door.Checked = gUse.Door;
             chk_Use_SaveImage.Checked = gUse.SaveImage;
@@ -634,6 +635,8 @@ namespace Macro
 
                 gSerial.Light_Port[0] = cobSerialPort_0.Text;
                 gSerial.Light_Baudrate[0] = Convert.ToInt32(txt_SerialBaudrate_0.Text);
+
+                gSerial.InlineNeck_Port = cobSerialPort_3.Text;
 
                 gUse.Door = chk_Use_Door.Checked;
                 gUse.SaveImage = chk_Use_SaveImage.Checked;
