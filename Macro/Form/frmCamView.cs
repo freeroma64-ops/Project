@@ -469,19 +469,9 @@ namespace Macro
             lbl_APos_TOPCAM_Y.Text = (gAxis.GetCPos(AXIS.TOPCAM_Y) - dRefPos[AXIS.TOPCAM_Y]).ToString("F3");
             lbl_APos_TOPCAM_Y.ForeColor = bUseRefPos[AXIS.TOPCAM_Y] ? Color.Red : Color.Lime;
 
-            if (gIO.I_PushBarDown)
-            {
-                btn_PosMove_3.FlatAppearance.MouseOverBackColor = Color.Yellow;
-                btn_PosMove_3.ForeColor = Color.Black;
-            }
-            else
-            {
-                btn_PosMove_3.FlatAppearance.MouseOverBackColor = Color.DodgerBlue;
-                btn_PosMove_3.ForeColor = Color.Black;
-            }
 
-            btn_PosMove_3.BackColor = gIO.I_PushBarDown ? Color.Yellow : Color.Gray;
-            btn_PosMove_3.ForeColor = gIO.I_PushBarDown ? Color.Black : Color.White;
+            btn_PosMove_3.BackColor = gIO.I_PushBarDown == true ? Color.Yellow : Color.Gray;
+            btn_PosMove_3.ForeColor = gIO.I_PushBarDown == true ? Color.Black : Color.White;
 
             txt_Resolution_X.Text = gVis.CamInfo[nCamID].ResolutionX.ToString();
             txt_Resolution_Y.Text = gVis.CamInfo[nCamID].ResolutionY.ToString();
@@ -2009,20 +1999,7 @@ namespace Macro
 
                         if (!gMsg.MsgOk) return;
 
-                        PointF centerPoint = new PointF
-                        {
-                            X = m_CamView[nCamID].ROIRect.Left + m_CamView[nCamID].ROIRect.Width / 2,
-                            Y = m_CamView[nCamID].ROIRect.Top + m_CamView[nCamID].ROIRect.Height / 2
-                        };
-                        RectangleF masterROI = new RectangleF
-                        {
-                            X = (float)(centerPoint.X - (gVis.TeachInfo[nCamID].BarcodeSize.X + gVis.TeachInfo[nCamID].MasterROISpec.X * 2) / 2 / gVis.CamInfo[nCamID].ResolutionX),
-                            Y = (float)(centerPoint.Y - (gVis.TeachInfo[nCamID].BarcodeSize.Y + gVis.TeachInfo[nCamID].MasterROISpec.Y * 2) / 2 / gVis.CamInfo[nCamID].ResolutionY),
-                            Width = (float)((gVis.TeachInfo[nCamID].BarcodeSize.X + gVis.TeachInfo[nCamID].MasterROISpec.X * 2) / gVis.CamInfo[nCamID].ResolutionX),
-                            Height = (float)((gVis.TeachInfo[nCamID].BarcodeSize.Y + gVis.TeachInfo[nCamID].MasterROISpec.Y * 2) / gVis.CamInfo[nCamID].ResolutionY)
-                        };
-
-                        gVis.TeachInfo[nCamID].Decode_MasterROI = masterROI;
+                        gVis.TeachInfo[nCamID].Decode_MasterROI = m_CamView[nCamID].ROIRect;
 
                         gData.SaveParameterChangeLog(string.Format("[Vision] Cam {0} Decode_MasterROI Change", nCamID));
                     }

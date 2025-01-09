@@ -155,7 +155,7 @@ namespace Macro
                 gDevice.CompanyCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.CompanyCodeLength = Convert.ToInt32(sBufferStr[1]);
 
-                nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength", "20,4", sParamsString, 80, FilePath);
+                nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength", "0,4", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                 gDevice.ConfigCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.ConfigCodeLength = Convert.ToInt32(sBufferStr[1]);
@@ -905,13 +905,13 @@ namespace Macro
                 nLen = GetPrivateProfileString("RS-232 Params", "Light Baudrate 0", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.Light_Baudrate[0] = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Port", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Port = sLoadStr.Substring(0, nLen);
 
                 nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Baudrate", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Baudrate = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Port = sLoadStr.Substring(0, nLen);
 
                 nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Baudrate", "19200", sParamsString, 80, gDir.Setting + "\\System.cfg");

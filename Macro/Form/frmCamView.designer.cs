@@ -2342,7 +2342,7 @@
             this.lbl_43.Name = "lbl_43";
             this.lbl_43.Size = new System.Drawing.Size(210, 25);
             this.lbl_43.TabIndex = 1815;
-            this.lbl_43.Text = "치수 검사 NG 세팅 값 LT";
+            this.lbl_43.Text = "치수 검사 NG 세팅 값 X1,Y1 (LT)";
             this.lbl_43.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_44
@@ -2355,7 +2355,7 @@
             this.lbl_44.Name = "lbl_44";
             this.lbl_44.Size = new System.Drawing.Size(210, 25);
             this.lbl_44.TabIndex = 1816;
-            this.lbl_44.Text = "치수 검사 NG 세팅 값 RB";
+            this.lbl_44.Text = "치수 검사 NG 세팅 값 X2,Y2 (RB)";
             this.lbl_44.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // txt_DimensionSpecY2Min

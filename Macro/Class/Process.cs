@@ -287,8 +287,7 @@ namespace Macro
                 gMC.HandBarcode = new HandBarcode(0, gSerial.HandBarcode_Port, gSerial.HandBarcode_Baudrate);
                 gData.SaveLog("HandBarcode OK");
 
-                gMC.InlineNeck = InlineNeck.Instance;
-                gMC.InlineNeck.Initialize(gSerial.InlineNeck_Port, gSerial.InlineNeck_Baudrate);
+                gMC.InlineNeck = new InlineNeck();
                 gData.SaveLog("InlineNeck OK");
 
                 gMES.Initial();
