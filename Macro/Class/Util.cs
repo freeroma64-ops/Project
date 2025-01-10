@@ -87,6 +87,7 @@ namespace Macro
                 if (gMC.Language == eLanguage.English)
                 {
                     if (gMsg.Btn_Name1 == "재시도") gMsg.Btn_Name1 = "Retry";
+                    if (gMsg.Btn_Name1 == "재시도 및 시작") gMsg.Btn_Name1 = "Retry And Start";
                     if (gMsg.Btn_Name1 == "자재없음") gMsg.Btn_Name1 = "Remove";
                     if (gMsg.Btn_Name1 == "트레이 없음") gMsg.Btn_Name1 = "Remove";
                     if (gMsg.Btn_Name1 == "제거") gMsg.Btn_Name1 = "Remove";
@@ -95,6 +96,7 @@ namespace Macro
                     if (gMsg.Btn_Name1 == "LOT 완료") gMsg.Btn_Name1 = "LOT Complete";
 
                     if (gMsg.Btn_Name2 == "재시도") gMsg.Btn_Name2 = "Retry";
+                    if (gMsg.Btn_Name2 == "정지") gMsg.Btn_Name2 = "Stop";
                     if (gMsg.Btn_Name2 == "자재없음") gMsg.Btn_Name2 = "Remove";
                     if (gMsg.Btn_Name2 == "트레이 없음") gMsg.Btn_Name2 = "Remove";
                     if (gMsg.Btn_Name2 == "트레이 제거") gMsg.Btn_Name2 = "Remove";

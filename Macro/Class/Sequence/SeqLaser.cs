@@ -1001,7 +1001,7 @@ namespace Macro
                     else if (m_VPC.m_AlignResult.Result != 1)
                     {
                         gErr.ErrorMessage(43);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도 및 시작", "정지", "트레이 배출");
                         m_bAlwaysRunStop = true;
 
                         gIO.O_PushBarDown = false;
@@ -1417,7 +1417,7 @@ namespace Macro
                         else
                             gErr.ErrorMessage(48);
 
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                         m_bAlwaysRunStop = true;
                         m_nStep = 130;

@@ -98,10 +98,11 @@ namespace Macro
                     gFrm.IdleReason = new frmIdleReason();
                     var result = gFrm.IdleReason.ShowDialog();
 
-                    if (result == System.Windows.Forms.DialogResult.Abort) return;
-
-                    gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
-                    gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
+                    if (result != System.Windows.Forms.DialogResult.Abort)
+                    {
+                        gMES.SetIdleReasonSet(gMC.IdleReasonCode[gMC.IdleReasonCodeNo], gMC.IdleStart.ToString("yyyyMMddHHmmss"));
+                        gMES.SetIdleReasonReset(gMC.IdleReasonCode[gMC.IdleReasonCodeNo]);
+                    }
                     gFrm.Main.IdleTimeReset();
                 }
 
