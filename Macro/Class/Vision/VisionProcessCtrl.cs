@@ -1450,26 +1450,28 @@ namespace Macro
                         if (i == 0) //X
                         {
                             if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
-                            else
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
-
-                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                            {
                                 dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
+                            }
                             else
+                            {
                                 dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+                            }
                         }
                         else  //Y
                         {
-                            if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
-                            else
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
-
                             if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                            {
                                 dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                            }
                             else
+                            {
                                 dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                            }
                         }
 
                         UnitDimensionResult.Distance[i] = DimensionResult[i].DistanceResult;
@@ -1482,7 +1484,9 @@ namespace Macro
 
                         if (gVis.Use4DirDimensionCalc)
                         {
-                            DimensionResult[i].Result = 2;
+                            //X1,Y1 OK 일때만 
+                            if (DimensionResult[i].Result == 1)
+                                DimensionResult[i].Result = 3;
 
                             DimensionResult[i].DistanceResult2 = (i == 0 ?
                                 gDevice.XSize - gVis.TeachInfo[nCamID].BarcodeSize.X - DimensionResult[i].DistanceResult + gVis.TeachInfo[nCamID].DimensionResultOffset2.X :
@@ -1491,26 +1495,28 @@ namespace Macro
                             if (i == 0) //X
                             {
                                 if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
-                                else
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
-
-                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                {
                                     dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+                                }
                                 else
+                                {
                                     dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
+                                }
                             }
                             else  //Y
                             {
-                                if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
-                                else
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
-
                                 if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
+                                {
                                     dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                                }
                                 else
+                                {
                                     dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                                }
                             }
 
                             UnitDimensionResult.Distance[i + 2] = DimensionResult[i].DistanceResult2;
@@ -1518,7 +1524,8 @@ namespace Macro
                             if (DimensionResult[i].DistanceResult2 <= dSpecMax
                                 && DimensionResult[i].DistanceResult2 >= dSpecMin)
                             {
-                                DimensionResult[i].Result = 1;
+                                if (DimensionResult[i].Result == 3)
+                                    DimensionResult[i].Result = 1;
                             }
                         }
                         try
@@ -1628,11 +1635,14 @@ namespace Macro
                                           nDimensionTextHeight,
                                           DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
 
-                                    //m_CamView[nCamID].DrawText(string.Format("X2 {0:F3}", DimensionResult[i].DistanceResult2),
-                                    //    fTextPos.X + fDimensionExtensionLine,
-                                    //    fTextPos.Y + nDimensionTextHeight + 10,
-                                    //    nDimensionTextHeight,
-                                    //    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+                                    if (DimensionResult[i].Result == 3)
+                                    {
+                                        m_CamView[nCamID].DrawText(string.Format("X2 {0:F3}", DimensionResult[i].DistanceResult2),
+                                        fTextPos.X + fDimensionExtensionLine,
+                                        fTextPos.Y + nDimensionTextHeight + 10,
+                                        nDimensionTextHeight,
+                                        DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+                                    }
                                 }
                             }
                             else if (gVis.TeachInfo[nCamID].EdgeLine[i].EdgeDir == eEdgeLineDir.Top ||
@@ -1726,11 +1736,14 @@ namespace Macro
                                         nDimensionTextHeight,
                                         DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
 
-                                    //m_CamView[nCamID].DrawText(string.Format("Y2 {0:F3}", DimensionResult[i].DistanceResult2),
-                                    //    fTextPos.X,
-                                    //    fTextPos.Y + fDimensionExtensionLine + nDimensionTextHeight + 10,
-                                    //    nDimensionTextHeight,
-                                    //    DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+                                    if (DimensionResult[i].Result == 3)
+                                    {
+                                        m_CamView[nCamID].DrawText(string.Format("Y2 {0:F3}", DimensionResult[i].DistanceResult2),
+                                        fTextPos.X,
+                                        fTextPos.Y + fDimensionExtensionLine + nDimensionTextHeight + 10,
+                                        nDimensionTextHeight,
+                                        DimensionResult[i].Result == 1 ? Color.Lime : Color.Red);
+                                    }
                                 }
                             }
                         }

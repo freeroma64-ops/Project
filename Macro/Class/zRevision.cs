@@ -22,19 +22,19 @@ namespace Macro
             Revision.Append("Create program - 프로그램 작성" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            Revision.Append("Ver.6.3.1 SH Oh" + Environment.NewLine);
+            Revision.Append("Ver.6.3.1" + Environment.NewLine);
             Revision.Append("Modifying the Main Screen Tray Module Image - 메인 화면 트레이 모듈 이미지 수정" + Environment.NewLine);
             Revision.Append("Add LOT ID check pop-up window when Auto Run - 가동 시 LOT ID 체크 팝업 창 추가" + Environment.NewLine);
 
-            Revision.Append("Ver.6.3.2 SH Oh" + Environment.NewLine);
+            Revision.Append("Ver.6.3.2" + Environment.NewLine);
             Revision.Append("Modifying dry run without MES - 무전산 시 드라이런 수정" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            Revision.Append("Ver.6.3.3 SH Oh" + Environment.NewLine);
+            Revision.Append("Ver.6.3.3" + Environment.NewLine);
             Revision.Append("Neck Inline Sequence - 넥인라인 수정" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            Revision.Append("Ver.6.3.4 SH Oh" + Environment.NewLine);
+            Revision.Append("Ver.6.3.4" + Environment.NewLine);
             Revision.Append("Window7 PLMM 설비 기준(X, Y, XR, YB) 로 수정 예정 - Modified to Window7 PLMM facility standard(X, Y, XR, YB)" + Environment.NewLine);
             Revision.Append("LG 마크 선택 시, Idle 기존 상태 유지▶ When selecting LG mark, maintain existing status of Idle" + Environment.NewLine);
             Revision.Append("Align 진행 시, NG 발생하면 Retry 후 자동시작 / Stop / 트레이 배출 로 수정 예정 - During alignment, if NG occurs, auto start after Retry / Stop / tray discharge path modification" + Environment.NewLine);
