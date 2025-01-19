@@ -308,14 +308,14 @@ namespace Macro
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.MES) return;
 
-                        gErr.ErrorMessage(57);
+                        gErr.ErrorMessage(60);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_nStep--;
                         return;
                     }
                     else if (gMES.TRAY_ID_CONFIRM.Res == 2)
                     {
-                        gErr.ErrorMessage(58);
+                        gErr.ErrorMessage(61);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_nStep--;
                         return;
@@ -324,7 +324,7 @@ namespace Macro
                     {
                         if (gMC.Lot.LotID != gMES.TRAY_ID_CONFIRM.LOTID)
                         {
-                            gErr.ErrorMessage(59);
+                            gErr.ErrorMessage(62);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                             gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Lot ID : {gSt.Shuttle.LotID}");
@@ -333,7 +333,7 @@ namespace Macro
                         }
                         if (gMC.Lot.RecipeID != gMES.TRAY_ID_CONFIRM.RECIPEID)
                         {
-                            gErr.ErrorMessage(60);
+                            gErr.ErrorMessage(63);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 1, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                             gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
