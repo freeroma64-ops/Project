@@ -308,14 +308,14 @@ namespace Macro
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.MES) return;
 
-                        gErr.ErrorMessage(57);
+                        gErr.ErrorMessage(60);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_nStep--;
                         return;
                     }
                     else if (gMES.TRAY_ID_CONFIRM.Res == 2)
                     {
-                        gErr.ErrorMessage(58);
+                        gErr.ErrorMessage(61);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_nStep--;
                         return;
@@ -324,7 +324,7 @@ namespace Macro
                     {
                         if (gMC.Lot.LotID != gMES.TRAY_ID_CONFIRM.LOTID)
                         {
-                            gErr.ErrorMessage(59);
+                            gErr.ErrorMessage(62);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                             gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Lot ID : {gSt.Shuttle.LotID}");
@@ -333,7 +333,7 @@ namespace Macro
                         }
                         if (gMC.Lot.RecipeID != gMES.TRAY_ID_CONFIRM.RECIPEID)
                         {
-                            gErr.ErrorMessage(60);
+                            gErr.ErrorMessage(63);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 1, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                             gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
@@ -636,7 +636,6 @@ namespace Macro
                     {
                         gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
 
-                        gManu.TrayOut = false;
                         gSt.Shuttle.On = 2;
                         gData.SaveThreadDeviceInfo();
                         m_nStep = 150;
@@ -1002,7 +1001,7 @@ namespace Macro
                     else if (m_VPC.m_AlignResult.Result != 1)
                     {
                         gErr.ErrorMessage(43);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도 및 시작", "정지", "트레이 배출");
                         m_bAlwaysRunStop = true;
 
                         gIO.O_PushBarDown = false;
@@ -1108,25 +1107,28 @@ namespace Macro
                     break;
 
                 case 83:
-                    if (m_VPC.m_AlreadyMarkResult.Result == 0)
+                    if (gUse.MarkedDataCheck)
                     {
-                        if (m_Time.ElapsedMilliseconds < 5000) return;
+                        if (m_VPC.m_AlreadyMarkResult.Result == 0)
+                        {
+                            if (m_Time.ElapsedMilliseconds < 5000) return;
 
-                        gErr.ErrorMessage(42);
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 80;
-                        return;
-                    }
-                    else if (m_VPC.m_AlreadyMarkResult.Result != 1)
-                    {
-                        gErr.ErrorMessage(42);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
-                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
-                        gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 80;
-                        return;
+                            gErr.ErrorMessage(42);
+                            m_bAlwaysRunStop = true;
+                            m_nStep = 80;
+                            return;
+                        }
+                        else if (m_VPC.m_AlreadyMarkResult.Result != 1)
+                        {
+                            gErr.ErrorMessage(42);
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                            gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                            gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                            gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
+                            m_bAlwaysRunStop = true;
+                            m_nStep = 80;
+                            return;
+                        }
                     }
                     else
                     {
@@ -1418,7 +1420,7 @@ namespace Macro
                         else
                             gErr.ErrorMessage(48);
 
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
                         m_bAlwaysRunStop = true;
                         m_nStep = 130;

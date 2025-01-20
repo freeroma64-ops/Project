@@ -17,7 +17,7 @@ namespace Macro
             txt_LotID.Text = "";
             txt_EEEERCode.Text = "";
 
-            lbl_EEEER.Visible = txt_EEEERCode.Visible = gUse.EEEERCodeCompare;
+            lbl_EEEER.Visible = txt_EEEERCode.Visible = gUse.CodeCompare;
         }
         private void btn_OK_Click(object sender, EventArgs e)
         {
@@ -39,7 +39,7 @@ namespace Macro
                     return;
                 }
 
-                if (gUse.EEEERCodeCompare)
+                if (gUse.CodeCompare)
                 {
                     string EEEERAndCONFIGCode = txt_EEEERCode.Text;
                     string EEEERCode = "";

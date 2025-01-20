@@ -313,6 +313,7 @@ namespace Macro
 
                 case 1:
                     gIO.O_PushBarDown = false;
+                    gIO.O_ShuttleAlignFwd = true; // 예압방지
 
                     m_Time.Restart();
                     break;
@@ -463,6 +464,72 @@ namespace Macro
                         {
                             gErr.ErrorMessage(19);
                             return;
+                        }
+                    }
+                    m_Time.Restart();
+                    break;
+
+                case 33:
+                    if (gUse.PushBar)
+                    {
+                        if (gUse.SensorPushBarBType)
+                        {
+                            if ((!gIO.I_PushBarSeat1) ||
+                                (!gIO.I_PushBarSeat2) ||
+                                (!gIO.I_PushBarSeat3) ||
+                                (!gIO.I_PushBarSeat4) ||
+                                (!gIO.I_PushBarSeat5) ||
+                                (!gIO.I_PushBarSeat6) ||
+                                (!gIO.I_PushBarSeat7) ||
+                                (!gIO.I_PushBarSeat8) ||
+                                (!gIO.I_PushBarSeat9) ||
+                                (!gIO.I_PushBarSeat10))
+                            {
+
+                                if (m_Time.ElapsedMilliseconds < 1000) return;
+
+                                if (!gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                                else if (!gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
+                                else if (!gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
+                                else if (!gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
+                                else if (!gIO.I_PushBarSeat5) gErr.ErrorMessage(74);
+                                else if (!gIO.I_PushBarSeat6) gErr.ErrorMessage(75);
+                                else if (!gIO.I_PushBarSeat7) gErr.ErrorMessage(76);
+                                else if (!gIO.I_PushBarSeat8) gErr.ErrorMessage(77);
+                                else if (!gIO.I_PushBarSeat9) gErr.ErrorMessage(78);
+                                else if (!gIO.I_PushBarSeat10) gErr.ErrorMessage(79);
+
+                                return;
+                            }
+                        }
+                        else
+                        {
+                            if ((gIO.I_PushBarSeat1) ||
+                                (gIO.I_PushBarSeat2) ||
+                                (gIO.I_PushBarSeat3) ||
+                                (gIO.I_PushBarSeat4) ||
+                                (gIO.I_PushBarSeat5) ||
+                                (gIO.I_PushBarSeat6) ||
+                                (gIO.I_PushBarSeat7) ||
+                                (gIO.I_PushBarSeat8) ||
+                                (gIO.I_PushBarSeat9) ||
+                                (gIO.I_PushBarSeat10))
+                            {
+                                if (m_Time.ElapsedMilliseconds < 1000) return;
+
+                                if (gIO.I_PushBarSeat1) gErr.ErrorMessage(70);
+                                else if (gIO.I_PushBarSeat2) gErr.ErrorMessage(71);
+                                else if (gIO.I_PushBarSeat3) gErr.ErrorMessage(72);
+                                else if (gIO.I_PushBarSeat4) gErr.ErrorMessage(73);
+                                else if (gIO.I_PushBarSeat5) gErr.ErrorMessage(74);
+                                else if (gIO.I_PushBarSeat6) gErr.ErrorMessage(75);
+                                else if (gIO.I_PushBarSeat7) gErr.ErrorMessage(76);
+                                else if (gIO.I_PushBarSeat8) gErr.ErrorMessage(77);
+                                else if (gIO.I_PushBarSeat9) gErr.ErrorMessage(78);
+                                else if (gIO.I_PushBarSeat10) gErr.ErrorMessage(79);
+
+                                return;
+                            }
                         }
                     }
 

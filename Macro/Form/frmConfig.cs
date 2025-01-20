@@ -536,6 +536,7 @@ namespace Macro
 
             cobSerialPort_0.Text = gSerial.Light_Port[0].ToString();
             txt_SerialBaudrate_0.Text = gSerial.Light_Baudrate[0].ToString();
+            cobSerialPort_3.Text = gSerial.InlineNeck_Port.ToString();
 
             chk_Use_Door.Checked = gUse.Door;
             chk_Use_SaveImage.Checked = gUse.SaveImage;
@@ -553,7 +554,7 @@ namespace Macro
             chk_Use_SensorPushBarBType.Checked = gUse.SensorPushBarBType;
             chk_Use_InlineMode.Checked = gUse.InlineMode;
             chk_Use_NewLightController.Checked = gUse.NewLightController;
-            chk_Use_EEEERCodeCompare.Checked = gUse.EEEERCodeCompare;
+            chk_Use_EEEERCodeCompare.Checked = gUse.CodeCompare;
             chk_Use_AutoRunLotIDCompare.Checked = gUse.AutoRunLotIDCompare;
             chk_Use_IdleReason.Checked = gUse.IdleReason;
             chk_Use_IdleReasonCase_ErrorRun.Checked = gUse.IdleReasonCase_ErrorRun;
@@ -634,6 +635,7 @@ namespace Macro
 
                 gSerial.Light_Port[0] = cobSerialPort_0.Text;
                 gSerial.Light_Baudrate[0] = Convert.ToInt32(txt_SerialBaudrate_0.Text);
+                gSerial.InlineNeck_Port = cobSerialPort_3.Text;
 
                 gUse.Door = chk_Use_Door.Checked;
                 gUse.SaveImage = chk_Use_SaveImage.Checked;
@@ -654,7 +656,7 @@ namespace Macro
                 gUse.IdleReasonCase_IdleErrorRun = chk_Use_IdleReasonCase_IdleErrorRun.Checked;
                 gUse.InlineMode = chk_Use_InlineMode.Checked;
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
-                gUse.EEEERCodeCompare = chk_Use_EEEERCodeCompare.Checked;
+                gUse.CodeCompare = chk_Use_EEEERCodeCompare.Checked;
                 gUse.AutoRunLotIDCompare = chk_Use_AutoRunLotIDCompare.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);

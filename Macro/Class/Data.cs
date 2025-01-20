@@ -155,10 +155,11 @@ namespace Macro
                 gDevice.CompanyCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.CompanyCodeLength = Convert.ToInt32(sBufferStr[1]);
 
-                nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength", "0,4", sParamsString, 80, FilePath);
+                nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength/ConfigCode", "20,4,", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                 gDevice.ConfigCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.ConfigCodeLength = Convert.ToInt32(sBufferStr[1]);
+                gDevice.ConfigCode = Convert.ToString(sBufferStr[2]);
 
                 nLen = GetPrivateProfileString(sSection, "ModelCodeStartPos/ModelCodeLength", "4,3", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
@@ -302,8 +303,8 @@ namespace Macro
                 sParamsString = string.Format("{0},{1}", gDevice.CompanyCodeStartPos, gDevice.CompanyCodeLength);
                 WritePrivateProfileString(sSection, "CompanyCodeStartPos/CompanyCodeLength", sParamsString, FilePath);
 
-                sParamsString = string.Format("{0},{1}", gDevice.ConfigCodeStartPos, gDevice.ConfigCodeLength);
-                WritePrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength", sParamsString, FilePath);
+                sParamsString = string.Format("{0},{1},{2}", gDevice.ConfigCodeStartPos, gDevice.ConfigCodeLength,gDevice.ConfigCode);
+                WritePrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength/ConfigCode", sParamsString, FilePath);
 
                 sParamsString = string.Format("{0},{1}", gDevice.ModelCodeStartPos, gDevice.ModelCodeLength);
                 WritePrivateProfileString(sSection, "ModelCodeStartPos/ModelCodeLength", sParamsString, FilePath);
@@ -905,13 +906,13 @@ namespace Macro
                 nLen = GetPrivateProfileString("RS-232 Params", "Light Baudrate 0", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.Light_Baudrate[0] = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Port", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Port = sLoadStr.Substring(0, nLen);
 
                 nLen = GetPrivateProfileString("RS-232 Params", "HandBarcode Baudrate", "9600", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.HandBarcode_Baudrate = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
-                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM3", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Port", "COM2", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gSerial.InlineNeck_Port = sLoadStr.Substring(0, nLen);
 
                 nLen = GetPrivateProfileString("RS-232 Params", "InlineNeck Baudrate", "19200", sParamsString, 80, gDir.Setting + "\\System.cfg");
@@ -978,7 +979,7 @@ namespace Macro
                 sLoadStr = sParamsString.ToString(); gUse.NewLightController = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use EEEERCodeCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
-                sLoadStr = sParamsString.ToString(); gUse.EEEERCodeCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+                sLoadStr = sParamsString.ToString(); gUse.CodeCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 nLen = GetPrivateProfileString("Use Params", "Use AutoRunLotIDCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.AutoRunLotIDCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
@@ -1223,7 +1224,7 @@ namespace Macro
                 sParamsString = Convert.ToString(gUse.NewLightController);
                 WritePrivateProfileString("Use Params", "Use NewLightController", sParamsString, gDir.Setting + "\\System.cfg");
 
-                sParamsString = Convert.ToString(gUse.EEEERCodeCompare);
+                sParamsString = Convert.ToString(gUse.CodeCompare);
                 WritePrivateProfileString("Use Params", "Use EEEERCodeCompare", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.AutoRunLotIDCompare);

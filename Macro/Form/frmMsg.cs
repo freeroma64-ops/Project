@@ -123,6 +123,11 @@ namespace Macro
                     gMC.Lot.InlineComplete = true;
                     gData.SaveLotInfo();
                     break;
+
+                case 12:  //얼라인 검사 실패 - 재시도 및 시작
+                    gOP.SetReset();
+                    gOP.SetStart();
+                    break;
             }
             gData.SaveLog(string.Format("[Msg Box] Mode - {0}  {1} Click", gMsg.MsgMode, btnName));
 
@@ -158,18 +163,18 @@ namespace Macro
                     break;
 
                 case 12: //얼라인 검사 실패 - NG 처리
-                    gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 3;
-                    gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
+                    //gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 3;
+                    //gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
-                    if (gManu.MarkingTest)
-                        gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
-                    else
-                    {
-                        gMC.Lot.QtyAlignNG++;
-                    }
-                    gData.SaveLotInfo();
-                    gData.SaveThreadDeviceInfo();
-                    gFrm.Main.UpdateViewStrip();
+                    //if (gManu.MarkingTest)
+                    //    gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
+                    //else
+                    //{
+                    //    gMC.Lot.QtyAlignNG++;
+                    //}
+                    //gData.SaveLotInfo();
+                    //gData.SaveThreadDeviceInfo();
+                    //gFrm.Main.UpdateViewStrip();
                     break;
 
                 case 13: //레이저 마킹 실패 - NG 처리
@@ -188,20 +193,22 @@ namespace Macro
                     gFrm.Main.UpdateViewStrip();
                     break;
 
-                case 14: //바코드 검사 실패 - NG 처리
-                    gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 4;
-                    gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
+                case 14: //바코드 검사 실패 - 트레이 배출
+                    gManu.TrayOut = true;
+                    gSt.Shuttle.On = 3;
+                    gData.SaveDeviceInfo();
+                    gOP.SetStart();
 
-                    if (gManu.MarkingTest)
-                        gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
-                    else
-                    {
-                        gMC.QtyNG++;
-                        gMC.Lot.QtyNG++;
-                    }
-                    gData.SaveLotInfo();
-                    gData.SaveThreadDeviceInfo();
-                    gFrm.Main.UpdateViewStrip();
+                    //if (gManu.MarkingTest)
+                    //    gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
+                    //else
+                    //{
+                    //    gMC.QtyNG++;
+                    //    gMC.Lot.QtyNG++;
+                    //}
+                    //gData.SaveLotInfo();
+                    //gData.SaveThreadDeviceInfo();
+                    //gFrm.Main.UpdateViewStrip();
                     break;
 
                 case 15: //중복 마킹 검사 실패 - NG 처리
@@ -233,10 +240,11 @@ namespace Macro
             {
                 case 12: //얼라인 검사 실패 - 트레이 배출
                 case 13: //레이저 마킹 실패 - 트레이 배출
-                case 14: //바코드 검사 실패 - 트레이 배출
                 case 15: //중복 마킹 검사 실패 - 트레이 배출
+                    gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
+                    gOP.SetStart();
                     break;
             }
 
