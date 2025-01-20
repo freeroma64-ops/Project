@@ -411,12 +411,21 @@ namespace Macro
             this.txt_Acl_16 = new System.Windows.Forms.TextBox();
             this.txt_Vel_16 = new System.Windows.Forms.TextBox();
 <<<<<<< HEAD
+<<<<<<< HEAD
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btn_MarkingTestOption = new System.Windows.Forms.Button();
 =======
             this.txt_ConfigCode = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
 >>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
+=======
+            this.txt_ConfigCode = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+=======
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btn_MarkingTestOption = new System.Windows.Forms.Button();
+>>>>>>> origin/main
+>>>>>>> origin/Edit
             this.GroupBox3.SuspendLayout();
             this.TabTeach.SuspendLayout();
             this.tabPage4.SuspendLayout();
@@ -682,10 +691,17 @@ namespace Macro
             this.txt_EEEERCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EEEERCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
 <<<<<<< HEAD
+<<<<<<< HEAD
             this.txt_EEEERCode.Location = new System.Drawing.Point(325, 233);
 =======
             this.txt_EEEERCode.Location = new System.Drawing.Point(324, 198);
 >>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
+=======
+            this.txt_EEEERCode.Location = new System.Drawing.Point(324, 198);
+=======
+            this.txt_EEEERCode.Location = new System.Drawing.Point(325, 233);
+>>>>>>> origin/main
+>>>>>>> origin/Edit
             this.txt_EEEERCode.Name = "txt_EEEERCode";
             this.txt_EEEERCode.Size = new System.Drawing.Size(65, 25);
             this.txt_EEEERCode.TabIndex = 1870;
@@ -699,10 +715,17 @@ namespace Macro
             this.lbl_68.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_68.ForeColor = System.Drawing.Color.White;
 <<<<<<< HEAD
+<<<<<<< HEAD
             this.lbl_68.Location = new System.Drawing.Point(172, 236);
 =======
             this.lbl_68.Location = new System.Drawing.Point(171, 203);
 >>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
+=======
+            this.lbl_68.Location = new System.Drawing.Point(171, 203);
+=======
+            this.lbl_68.Location = new System.Drawing.Point(172, 236);
+>>>>>>> origin/main
+>>>>>>> origin/Edit
             this.lbl_68.Name = "lbl_68";
             this.lbl_68.Size = new System.Drawing.Size(150, 17);
             this.lbl_68.TabIndex = 1871;
@@ -5312,6 +5335,34 @@ namespace Macro
             this.txt_Vel_16.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+            // txt_ConfigCode
+            // 
+            this.txt_ConfigCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_ConfigCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.txt_ConfigCode.Location = new System.Drawing.Point(324, 285);
+            this.txt_ConfigCode.Name = "txt_ConfigCode";
+            this.txt_ConfigCode.Size = new System.Drawing.Size(65, 25);
+            this.txt_ConfigCode.TabIndex = 1872;
+            this.txt_ConfigCode.Tag = "3";
+            this.txt_ConfigCode.Text = "0";
+            this.txt_ConfigCode.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(171, 287);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(150, 17);
+            this.label1.TabIndex = 1873;
+            this.label1.Tag = "0";
+            this.label1.Text = "Config Code";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+=======
+>>>>>>> origin/Edit
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.Transparent;
@@ -5346,6 +5397,7 @@ namespace Macro
             this.btn_MarkingTestOption.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btn_MarkingTestOption.UseVisualStyleBackColor = false;
             this.btn_MarkingTestOption.Click += new System.EventHandler(this.btn_MarkingTestOption_Click);
+<<<<<<< HEAD
 =======
             // txt_ConfigCode
             // 
@@ -5372,6 +5424,9 @@ namespace Macro
             this.label1.Text = "Config Code";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 >>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
+=======
+>>>>>>> origin/main
+>>>>>>> origin/Edit
             // 
             // frmTeach
             // 
@@ -5803,11 +5858,20 @@ namespace Macro
         public TextBox txt_EEEERCode;
         public Label lbl_68;
 <<<<<<< HEAD
+<<<<<<< HEAD
         public GroupBox groupBox2;
         public Button btn_MarkingTestOption;
 =======
         public TextBox txt_ConfigCode;
         public Label label1;
 >>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
+=======
+        public TextBox txt_ConfigCode;
+        public Label label1;
+=======
+        public GroupBox groupBox2;
+        public Button btn_MarkingTestOption;
+>>>>>>> origin/main
+>>>>>>> origin/Edit
     }
 }
