@@ -410,8 +410,13 @@ namespace Macro
             this.txt_Pos_16 = new System.Windows.Forms.TextBox();
             this.txt_Acl_16 = new System.Windows.Forms.TextBox();
             this.txt_Vel_16 = new System.Windows.Forms.TextBox();
+<<<<<<< HEAD
             this.txt_ConfigCode = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
+=======
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btn_MarkingTestOption = new System.Windows.Forms.Button();
+>>>>>>> origin/main
             this.GroupBox3.SuspendLayout();
             this.TabTeach.SuspendLayout();
             this.tabPage4.SuspendLayout();
@@ -438,6 +443,7 @@ namespace Macro
             this.tabControl2.SuspendLayout();
             this.tabPage31.SuspendLayout();
             this.tabPage32.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // GroupBox3
@@ -675,7 +681,11 @@ namespace Macro
             // 
             this.txt_EEEERCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EEEERCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+<<<<<<< HEAD
             this.txt_EEEERCode.Location = new System.Drawing.Point(324, 198);
+=======
+            this.txt_EEEERCode.Location = new System.Drawing.Point(325, 233);
+>>>>>>> origin/main
             this.txt_EEEERCode.Name = "txt_EEEERCode";
             this.txt_EEEERCode.Size = new System.Drawing.Size(65, 25);
             this.txt_EEEERCode.TabIndex = 1870;
@@ -688,7 +698,11 @@ namespace Macro
             this.lbl_68.BackColor = System.Drawing.Color.Transparent;
             this.lbl_68.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_68.ForeColor = System.Drawing.Color.White;
+<<<<<<< HEAD
             this.lbl_68.Location = new System.Drawing.Point(171, 203);
+=======
+            this.lbl_68.Location = new System.Drawing.Point(172, 236);
+>>>>>>> origin/main
             this.lbl_68.Name = "lbl_68";
             this.lbl_68.Size = new System.Drawing.Size(150, 17);
             this.lbl_68.TabIndex = 1871;
@@ -1516,6 +1530,8 @@ namespace Macro
             // 
             this.tabPage5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage5.Controls.Add(this.btn_MarkingTestOption);
+            this.tabPage5.Controls.Add(this.groupBox2);
             this.tabPage5.Controls.Add(this.btn_Manu_2);
             this.tabPage5.Controls.Add(this.btn_Manu_3);
             this.tabPage5.Controls.Add(this.btn_Manu_0);
@@ -1724,9 +1740,10 @@ namespace Macro
             // chk_MarkingTest_UseLotMarkingData
             // 
             this.chk_MarkingTest_UseLotMarkingData.AutoSize = true;
-            this.chk_MarkingTest_UseLotMarkingData.Location = new System.Drawing.Point(285, 219);
+            this.chk_MarkingTest_UseLotMarkingData.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chk_MarkingTest_UseLotMarkingData.Location = new System.Drawing.Point(15, 167);
             this.chk_MarkingTest_UseLotMarkingData.Name = "chk_MarkingTest_UseLotMarkingData";
-            this.chk_MarkingTest_UseLotMarkingData.Size = new System.Drawing.Size(200, 21);
+            this.chk_MarkingTest_UseLotMarkingData.Size = new System.Drawing.Size(195, 21);
             this.chk_MarkingTest_UseLotMarkingData.TabIndex = 1640;
             this.chk_MarkingTest_UseLotMarkingData.Text = "무전산 LOT 마킹 데이터 사용";
             this.chk_MarkingTest_UseLotMarkingData.UseVisualStyleBackColor = true;
@@ -1736,9 +1753,10 @@ namespace Macro
             this.chk_MarkingTest_UseVisionDecode.AutoSize = true;
             this.chk_MarkingTest_UseVisionDecode.Checked = true;
             this.chk_MarkingTest_UseVisionDecode.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_MarkingTest_UseVisionDecode.Location = new System.Drawing.Point(285, 190);
+            this.chk_MarkingTest_UseVisionDecode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chk_MarkingTest_UseVisionDecode.Location = new System.Drawing.Point(15, 138);
             this.chk_MarkingTest_UseVisionDecode.Name = "chk_MarkingTest_UseVisionDecode";
-            this.chk_MarkingTest_UseVisionDecode.Size = new System.Drawing.Size(185, 21);
+            this.chk_MarkingTest_UseVisionDecode.Size = new System.Drawing.Size(183, 21);
             this.chk_MarkingTest_UseVisionDecode.TabIndex = 1638;
             this.chk_MarkingTest_UseVisionDecode.Text = "비전 디코드/치수검사 사용";
             this.chk_MarkingTest_UseVisionDecode.UseVisualStyleBackColor = true;
@@ -5293,6 +5311,7 @@ namespace Macro
             this.txt_Vel_16.Text = "0";
             this.txt_Vel_16.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
+<<<<<<< HEAD
             // txt_ConfigCode
             // 
             this.txt_ConfigCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -5317,6 +5336,42 @@ namespace Macro
             this.label1.Tag = "0";
             this.label1.Text = "Config Code";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+=======
+            // groupBox2
+            // 
+            this.groupBox2.BackColor = System.Drawing.Color.Transparent;
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseTrayBarcode);
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseVisionAlign);
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseLaser);
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseVisionDecode);
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseTopVision);
+            this.groupBox2.Controls.Add(this.chk_MarkingTest_UseLotMarkingData);
+            this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox2.ForeColor = System.Drawing.Color.White;
+            this.groupBox2.Location = new System.Drawing.Point(242, 78);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(278, 239);
+            this.groupBox2.TabIndex = 1683;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "수동 마킹 테스트 시 옵션";
+            // 
+            // btn_MarkingTestOption
+            // 
+            this.btn_MarkingTestOption.BackColor = System.Drawing.Color.Gray;
+            this.btn_MarkingTestOption.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_MarkingTestOption.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MarkingTestOption.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.btn_MarkingTestOption.ForeColor = System.Drawing.Color.White;
+            this.btn_MarkingTestOption.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_MarkingTestOption.Location = new System.Drawing.Point(459, 74);
+            this.btn_MarkingTestOption.Name = "btn_MarkingTestOption";
+            this.btn_MarkingTestOption.Size = new System.Drawing.Size(55, 23);
+            this.btn_MarkingTestOption.TabIndex = 1684;
+            this.btn_MarkingTestOption.Text = "▼";
+            this.btn_MarkingTestOption.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btn_MarkingTestOption.UseVisualStyleBackColor = false;
+            this.btn_MarkingTestOption.Click += new System.EventHandler(this.btn_MarkingTestOption_Click);
+>>>>>>> origin/main
             // 
             // frmTeach
             // 
@@ -5351,7 +5406,6 @@ namespace Macro
             this.panel4.PerformLayout();
             this.tab_Manual.ResumeLayout(false);
             this.tabPage5.ResumeLayout(false);
-            this.tabPage5.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picStrip)).EndInit();
@@ -5375,6 +5429,8 @@ namespace Macro
             this.tabPage31.PerformLayout();
             this.tabPage32.ResumeLayout(false);
             this.tabPage32.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -5746,7 +5802,12 @@ namespace Macro
         internal Button btn_Home_3;
         public TextBox txt_EEEERCode;
         public Label lbl_68;
+<<<<<<< HEAD
         public TextBox txt_ConfigCode;
         public Label label1;
+=======
+        public GroupBox groupBox2;
+        public Button btn_MarkingTestOption;
+>>>>>>> origin/main
     }
 }

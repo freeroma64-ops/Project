@@ -102,7 +102,7 @@ namespace Macro
 
             chk = new CheckBox[] { chk_MarkingTest_UseTrayBarcode, chk_MarkingTest_UseTopVision, chk_MarkingTest_UseVisionAlign, chk_MarkingTest_UseLaser, chk_MarkingTest_UseVisionDecode, chk_MarkingTest_UseLotMarkingData };
 
-            grp = new GroupBox[] { groupBox1 };
+            grp = new GroupBox[] { groupBox1, groupBox2 };
 
             tm = new ToolStripMenuItem[] { Menu_SelectAll, Menu_SelectRow, Menu_SelectColumn };
         }
@@ -191,6 +191,8 @@ namespace Macro
             LoadInputName();
             LoadOutputName();
             LoadData();
+
+            groupBox2.Height = 25;
 
             //for (int i = 0; i < 120; i++)
             //{
@@ -1930,6 +1932,14 @@ namespace Macro
             {
 
             }
+        }
+
+        private void btn_MarkingTestOption_Click(object sender, EventArgs e)
+        {
+            if (groupBox2.Height < 50)
+                groupBox2.Height = 241;
+            else
+                groupBox2.Height = 25;
         }
 
         public void SaveLanguage(eLanguage nLanguage = 0)

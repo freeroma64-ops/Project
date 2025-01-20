@@ -155,7 +155,11 @@ namespace Macro
                 gDevice.CompanyCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.CompanyCodeLength = Convert.ToInt32(sBufferStr[1]);
 
+<<<<<<< HEAD
                 nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength/ConfigCode", "20,4,", sParamsString, 80, FilePath);
+=======
+                nLen = GetPrivateProfileString(sSection, "ConfigCodeStartPos/ConfigCodeLength", "20,4", sParamsString, 80, FilePath);
+>>>>>>> origin/main
                 sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                 gDevice.ConfigCodeStartPos = Convert.ToInt32(sBufferStr[0]);
                 gDevice.ConfigCodeLength = Convert.ToInt32(sBufferStr[1]);
