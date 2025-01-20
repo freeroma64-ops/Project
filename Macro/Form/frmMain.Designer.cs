@@ -1836,7 +1836,9 @@ namespace Macro
             this.listView_LotComplete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
             this.listView_LotComplete.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.listView_LotComplete.ForeColor = System.Drawing.Color.Black;
+            this.listView_LotComplete.FullRowSelect = true;
             this.listView_LotComplete.HideSelection = false;
+            this.listView_LotComplete.HoverSelection = true;
             this.listView_LotComplete.Location = new System.Drawing.Point(2, 249);
             this.listView_LotComplete.MultiSelect = false;
             this.listView_LotComplete.Name = "listView_LotComplete";
@@ -1853,7 +1855,7 @@ namespace Macro
             this.dgv_LotInfo.AllowUserToResizeRows = false;
             this.dgv_LotInfo.BackgroundColor = System.Drawing.Color.White;
             this.dgv_LotInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgv_LotInfo.Enabled = false;
+            this.dgv_LotInfo.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.dgv_LotInfo.Location = new System.Drawing.Point(2, 180);
             this.dgv_LotInfo.Name = "dgv_LotInfo";
             this.dgv_LotInfo.ReadOnly = true;

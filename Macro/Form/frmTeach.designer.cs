@@ -410,8 +410,13 @@ namespace Macro
             this.txt_Pos_16 = new System.Windows.Forms.TextBox();
             this.txt_Acl_16 = new System.Windows.Forms.TextBox();
             this.txt_Vel_16 = new System.Windows.Forms.TextBox();
+<<<<<<< HEAD
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btn_MarkingTestOption = new System.Windows.Forms.Button();
+=======
+            this.txt_ConfigCode = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
             this.GroupBox3.SuspendLayout();
             this.TabTeach.SuspendLayout();
             this.tabPage4.SuspendLayout();
@@ -601,6 +606,8 @@ namespace Macro
             // 
             this.tabPage1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage1.Controls.Add(this.txt_ConfigCode);
+            this.tabPage1.Controls.Add(this.label1);
             this.tabPage1.Controls.Add(this.txt_EEEERCode);
             this.tabPage1.Controls.Add(this.lbl_68);
             this.tabPage1.Controls.Add(this.lbl_67);
@@ -674,7 +681,11 @@ namespace Macro
             // 
             this.txt_EEEERCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EEEERCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+<<<<<<< HEAD
             this.txt_EEEERCode.Location = new System.Drawing.Point(325, 233);
+=======
+            this.txt_EEEERCode.Location = new System.Drawing.Point(324, 198);
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
             this.txt_EEEERCode.Name = "txt_EEEERCode";
             this.txt_EEEERCode.Size = new System.Drawing.Size(65, 25);
             this.txt_EEEERCode.TabIndex = 1870;
@@ -687,7 +698,11 @@ namespace Macro
             this.lbl_68.BackColor = System.Drawing.Color.Transparent;
             this.lbl_68.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_68.ForeColor = System.Drawing.Color.White;
+<<<<<<< HEAD
             this.lbl_68.Location = new System.Drawing.Point(172, 236);
+=======
+            this.lbl_68.Location = new System.Drawing.Point(171, 203);
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
             this.lbl_68.Name = "lbl_68";
             this.lbl_68.Size = new System.Drawing.Size(150, 17);
             this.lbl_68.TabIndex = 1871;
@@ -712,7 +727,7 @@ namespace Macro
             // 
             this.txt_YSize.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_YSize.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_YSize.Location = new System.Drawing.Point(325, 16);
+            this.txt_YSize.Location = new System.Drawing.Point(325, 3);
             this.txt_YSize.Name = "txt_YSize";
             this.txt_YSize.Size = new System.Drawing.Size(65, 25);
             this.txt_YSize.TabIndex = 1867;
@@ -726,7 +741,7 @@ namespace Macro
             this.label47.BackColor = System.Drawing.Color.Transparent;
             this.label47.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label47.ForeColor = System.Drawing.Color.White;
-            this.label47.Location = new System.Drawing.Point(306, 20);
+            this.label47.Location = new System.Drawing.Point(306, 11);
             this.label47.Name = "label47";
             this.label47.Size = new System.Drawing.Size(15, 17);
             this.label47.TabIndex = 1869;
@@ -751,7 +766,7 @@ namespace Macro
             this.lbl_3.BackColor = System.Drawing.Color.Transparent;
             this.lbl_3.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_3.ForeColor = System.Drawing.Color.White;
-            this.lbl_3.Location = new System.Drawing.Point(44, 18);
+            this.lbl_3.Location = new System.Drawing.Point(44, 5);
             this.lbl_3.Name = "lbl_3";
             this.lbl_3.Size = new System.Drawing.Size(156, 20);
             this.lbl_3.TabIndex = 1868;
@@ -763,7 +778,7 @@ namespace Macro
             // 
             this.txt_XSize.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_XSize.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_XSize.Location = new System.Drawing.Point(206, 16);
+            this.txt_XSize.Location = new System.Drawing.Point(206, 3);
             this.txt_XSize.Name = "txt_XSize";
             this.txt_XSize.Size = new System.Drawing.Size(65, 25);
             this.txt_XSize.TabIndex = 1866;
@@ -787,7 +802,7 @@ namespace Macro
             // 
             this.txt_ModelCodeStartPos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ModelCodeStartPos.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_ModelCodeStartPos.Location = new System.Drawing.Point(206, 319);
+            this.txt_ModelCodeStartPos.Location = new System.Drawing.Point(205, 314);
             this.txt_ModelCodeStartPos.Name = "txt_ModelCodeStartPos";
             this.txt_ModelCodeStartPos.Size = new System.Drawing.Size(65, 25);
             this.txt_ModelCodeStartPos.TabIndex = 1860;
@@ -799,7 +814,7 @@ namespace Macro
             // 
             this.txt_ConfigCodeLength.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ConfigCodeLength.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_ConfigCodeLength.Location = new System.Drawing.Point(325, 289);
+            this.txt_ConfigCodeLength.Location = new System.Drawing.Point(324, 256);
             this.txt_ConfigCodeLength.Name = "txt_ConfigCodeLength";
             this.txt_ConfigCodeLength.Size = new System.Drawing.Size(65, 25);
             this.txt_ConfigCodeLength.TabIndex = 1865;
@@ -824,7 +839,7 @@ namespace Macro
             this.label45.BackColor = System.Drawing.Color.Transparent;
             this.label45.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label45.ForeColor = System.Drawing.Color.White;
-            this.label45.Location = new System.Drawing.Point(162, 151);
+            this.label45.Location = new System.Drawing.Point(162, 119);
             this.label45.Name = "label45";
             this.label45.Size = new System.Drawing.Size(156, 20);
             this.label45.TabIndex = 1731;
@@ -836,7 +851,7 @@ namespace Macro
             // 
             this.txt_ConfigCodeStartPos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ConfigCodeStartPos.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_ConfigCodeStartPos.Location = new System.Drawing.Point(206, 291);
+            this.txt_ConfigCodeStartPos.Location = new System.Drawing.Point(205, 254);
             this.txt_ConfigCodeStartPos.Name = "txt_ConfigCodeStartPos";
             this.txt_ConfigCodeStartPos.Size = new System.Drawing.Size(65, 25);
             this.txt_ConfigCodeStartPos.TabIndex = 1864;
@@ -861,7 +876,7 @@ namespace Macro
             // 
             this.txt_ModelCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ModelCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_ModelCode.Location = new System.Drawing.Point(325, 177);
+            this.txt_ModelCode.Location = new System.Drawing.Point(324, 140);
             this.txt_ModelCode.Name = "txt_ModelCode";
             this.txt_ModelCode.Size = new System.Drawing.Size(65, 25);
             this.txt_ModelCode.TabIndex = 1730;
@@ -887,7 +902,7 @@ namespace Macro
             this.lbl_2.BackColor = System.Drawing.Color.Transparent;
             this.lbl_2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_2.ForeColor = System.Drawing.Color.White;
-            this.lbl_2.Location = new System.Drawing.Point(172, 181);
+            this.lbl_2.Location = new System.Drawing.Point(171, 148);
             this.lbl_2.Name = "lbl_2";
             this.lbl_2.Size = new System.Drawing.Size(150, 17);
             this.lbl_2.TabIndex = 1737;
@@ -982,7 +997,7 @@ namespace Macro
             this.lbl_RecipeColor.BackColor = System.Drawing.Color.Blue;
             this.lbl_RecipeColor.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_RecipeColor.ForeColor = System.Drawing.Color.White;
-            this.lbl_RecipeColor.Location = new System.Drawing.Point(325, 151);
+            this.lbl_RecipeColor.Location = new System.Drawing.Point(325, 115);
             this.lbl_RecipeColor.Name = "lbl_RecipeColor";
             this.lbl_RecipeColor.Size = new System.Drawing.Size(65, 21);
             this.lbl_RecipeColor.TabIndex = 1730;
@@ -1007,7 +1022,7 @@ namespace Macro
             this.lbl_11.BackColor = System.Drawing.Color.Transparent;
             this.lbl_11.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_11.ForeColor = System.Drawing.Color.White;
-            this.lbl_11.Location = new System.Drawing.Point(260, 291);
+            this.lbl_11.Location = new System.Drawing.Point(259, 258);
             this.lbl_11.Name = "lbl_11";
             this.lbl_11.Size = new System.Drawing.Size(61, 20);
             this.lbl_11.TabIndex = 1863;
@@ -1032,7 +1047,7 @@ namespace Macro
             // 
             this.txt_YTray.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_YTray.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_YTray.Location = new System.Drawing.Point(325, 44);
+            this.txt_YTray.Location = new System.Drawing.Point(325, 31);
             this.txt_YTray.Name = "txt_YTray";
             this.txt_YTray.Size = new System.Drawing.Size(65, 25);
             this.txt_YTray.TabIndex = 348;
@@ -1057,7 +1072,7 @@ namespace Macro
             this.lbl_7.BackColor = System.Drawing.Color.Transparent;
             this.lbl_7.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_7.ForeColor = System.Drawing.Color.White;
-            this.lbl_7.Location = new System.Drawing.Point(15, 294);
+            this.lbl_7.Location = new System.Drawing.Point(14, 257);
             this.lbl_7.Name = "lbl_7";
             this.lbl_7.Size = new System.Drawing.Size(189, 20);
             this.lbl_7.TabIndex = 1862;
@@ -1084,7 +1099,7 @@ namespace Macro
             this.label127.BackColor = System.Drawing.Color.Transparent;
             this.label127.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label127.ForeColor = System.Drawing.Color.White;
-            this.label127.Location = new System.Drawing.Point(306, 48);
+            this.label127.Location = new System.Drawing.Point(306, 39);
             this.label127.Name = "label127";
             this.label127.Size = new System.Drawing.Size(15, 17);
             this.label127.TabIndex = 1698;
@@ -1108,7 +1123,7 @@ namespace Macro
             // 
             this.txt_ModelCodeLength.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_ModelCodeLength.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_ModelCodeLength.Location = new System.Drawing.Point(325, 317);
+            this.txt_ModelCodeLength.Location = new System.Drawing.Point(324, 314);
             this.txt_ModelCodeLength.Name = "txt_ModelCodeLength";
             this.txt_ModelCodeLength.Size = new System.Drawing.Size(65, 25);
             this.txt_ModelCodeLength.TabIndex = 1861;
@@ -1135,7 +1150,7 @@ namespace Macro
             this.label123.BackColor = System.Drawing.Color.Transparent;
             this.label123.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label123.ForeColor = System.Drawing.Color.White;
-            this.label123.Location = new System.Drawing.Point(306, 76);
+            this.label123.Location = new System.Drawing.Point(306, 67);
             this.label123.Name = "label123";
             this.label123.Size = new System.Drawing.Size(15, 17);
             this.label123.TabIndex = 1697;
@@ -1161,7 +1176,7 @@ namespace Macro
             this.lbl_0.BackColor = System.Drawing.Color.Transparent;
             this.lbl_0.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_0.ForeColor = System.Drawing.Color.White;
-            this.lbl_0.Location = new System.Drawing.Point(44, 46);
+            this.lbl_0.Location = new System.Drawing.Point(44, 33);
             this.lbl_0.Name = "lbl_0";
             this.lbl_0.Size = new System.Drawing.Size(156, 20);
             this.lbl_0.TabIndex = 1696;
@@ -1186,7 +1201,7 @@ namespace Macro
             this.lbl_12.BackColor = System.Drawing.Color.Transparent;
             this.lbl_12.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_12.ForeColor = System.Drawing.Color.White;
-            this.lbl_12.Location = new System.Drawing.Point(260, 320);
+            this.lbl_12.Location = new System.Drawing.Point(259, 313);
             this.lbl_12.Name = "lbl_12";
             this.lbl_12.Size = new System.Drawing.Size(61, 20);
             this.lbl_12.TabIndex = 1859;
@@ -1212,7 +1227,7 @@ namespace Macro
             this.lbl_1.BackColor = System.Drawing.Color.Transparent;
             this.lbl_1.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_1.ForeColor = System.Drawing.Color.White;
-            this.lbl_1.Location = new System.Drawing.Point(44, 74);
+            this.lbl_1.Location = new System.Drawing.Point(44, 61);
             this.lbl_1.Name = "lbl_1";
             this.lbl_1.Size = new System.Drawing.Size(156, 20);
             this.lbl_1.TabIndex = 1695;
@@ -1238,7 +1253,7 @@ namespace Macro
             this.lbl_8.BackColor = System.Drawing.Color.Transparent;
             this.lbl_8.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_8.ForeColor = System.Drawing.Color.White;
-            this.lbl_8.Location = new System.Drawing.Point(15, 322);
+            this.lbl_8.Location = new System.Drawing.Point(14, 317);
             this.lbl_8.Name = "lbl_8";
             this.lbl_8.Size = new System.Drawing.Size(189, 20);
             this.lbl_8.TabIndex = 1858;
@@ -1262,7 +1277,7 @@ namespace Macro
             // 
             this.txt_PitchMoveXVel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_PitchMoveXVel.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_PitchMoveXVel.Location = new System.Drawing.Point(206, 122);
+            this.txt_PitchMoveXVel.Location = new System.Drawing.Point(206, 87);
             this.txt_PitchMoveXVel.Name = "txt_PitchMoveXVel";
             this.txt_PitchMoveXVel.Size = new System.Drawing.Size(65, 25);
             this.txt_PitchMoveXVel.TabIndex = 1699;
@@ -1288,7 +1303,7 @@ namespace Macro
             // 
             this.txt_CompanyCodeLength.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_CompanyCodeLength.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_CompanyCodeLength.Location = new System.Drawing.Point(325, 261);
+            this.txt_CompanyCodeLength.Location = new System.Drawing.Point(324, 227);
             this.txt_CompanyCodeLength.Name = "txt_CompanyCodeLength";
             this.txt_CompanyCodeLength.Size = new System.Drawing.Size(65, 25);
             this.txt_CompanyCodeLength.TabIndex = 1857;
@@ -1313,7 +1328,7 @@ namespace Macro
             // 
             this.txt_YTrayPitch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_YTrayPitch.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_YTrayPitch.Location = new System.Drawing.Point(325, 72);
+            this.txt_YTrayPitch.Location = new System.Drawing.Point(325, 59);
             this.txt_YTrayPitch.Name = "txt_YTrayPitch";
             this.txt_YTrayPitch.Size = new System.Drawing.Size(65, 25);
             this.txt_YTrayPitch.TabIndex = 349;
@@ -1337,7 +1352,7 @@ namespace Macro
             // 
             this.txt_CompanyCodeStartPos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_CompanyCodeStartPos.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_CompanyCodeStartPos.Location = new System.Drawing.Point(206, 263);
+            this.txt_CompanyCodeStartPos.Location = new System.Drawing.Point(205, 226);
             this.txt_CompanyCodeStartPos.Name = "txt_CompanyCodeStartPos";
             this.txt_CompanyCodeStartPos.Size = new System.Drawing.Size(65, 25);
             this.txt_CompanyCodeStartPos.TabIndex = 1856;
@@ -1362,7 +1377,7 @@ namespace Macro
             // 
             this.txt_PitchMoveYVel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_PitchMoveYVel.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_PitchMoveYVel.Location = new System.Drawing.Point(325, 122);
+            this.txt_PitchMoveYVel.Location = new System.Drawing.Point(325, 87);
             this.txt_PitchMoveYVel.Name = "txt_PitchMoveYVel";
             this.txt_PitchMoveYVel.Size = new System.Drawing.Size(65, 25);
             this.txt_PitchMoveYVel.TabIndex = 1700;
@@ -1375,7 +1390,7 @@ namespace Macro
             this.lbl_10.BackColor = System.Drawing.Color.Transparent;
             this.lbl_10.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_10.ForeColor = System.Drawing.Color.White;
-            this.lbl_10.Location = new System.Drawing.Point(260, 262);
+            this.lbl_10.Location = new System.Drawing.Point(259, 229);
             this.lbl_10.Name = "lbl_10";
             this.lbl_10.Size = new System.Drawing.Size(61, 20);
             this.lbl_10.TabIndex = 1855;
@@ -1387,7 +1402,7 @@ namespace Macro
             // 
             this.txt_XTrayPitch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_XTrayPitch.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_XTrayPitch.Location = new System.Drawing.Point(206, 72);
+            this.txt_XTrayPitch.Location = new System.Drawing.Point(206, 59);
             this.txt_XTrayPitch.Name = "txt_XTrayPitch";
             this.txt_XTrayPitch.Size = new System.Drawing.Size(65, 25);
             this.txt_XTrayPitch.TabIndex = 347;
@@ -1400,7 +1415,7 @@ namespace Macro
             this.lbl_6.BackColor = System.Drawing.Color.Transparent;
             this.lbl_6.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_6.ForeColor = System.Drawing.Color.White;
-            this.lbl_6.Location = new System.Drawing.Point(15, 266);
+            this.lbl_6.Location = new System.Drawing.Point(14, 229);
             this.lbl_6.Name = "lbl_6";
             this.lbl_6.Size = new System.Drawing.Size(189, 20);
             this.lbl_6.TabIndex = 1854;
@@ -1413,7 +1428,7 @@ namespace Macro
             this.lbl_4.BackColor = System.Drawing.Color.Transparent;
             this.lbl_4.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.lbl_4.ForeColor = System.Drawing.Color.White;
-            this.lbl_4.Location = new System.Drawing.Point(44, 124);
+            this.lbl_4.Location = new System.Drawing.Point(44, 89);
             this.lbl_4.Name = "lbl_4";
             this.lbl_4.Size = new System.Drawing.Size(156, 20);
             this.lbl_4.TabIndex = 1701;
@@ -1425,7 +1440,7 @@ namespace Macro
             // 
             this.txt_EEEERCodeLength.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EEEERCodeLength.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_EEEERCodeLength.Location = new System.Drawing.Point(325, 205);
+            this.txt_EEEERCodeLength.Location = new System.Drawing.Point(324, 169);
             this.txt_EEEERCodeLength.Name = "txt_EEEERCodeLength";
             this.txt_EEEERCodeLength.Size = new System.Drawing.Size(65, 25);
             this.txt_EEEERCodeLength.TabIndex = 1853;
@@ -1437,7 +1452,7 @@ namespace Macro
             // 
             this.txt_EEEERCodeStartPos.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_EEEERCodeStartPos.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_EEEERCodeStartPos.Location = new System.Drawing.Point(206, 205);
+            this.txt_EEEERCodeStartPos.Location = new System.Drawing.Point(205, 168);
             this.txt_EEEERCodeStartPos.Name = "txt_EEEERCodeStartPos";
             this.txt_EEEERCodeStartPos.Size = new System.Drawing.Size(65, 25);
             this.txt_EEEERCodeStartPos.TabIndex = 1852;
@@ -1449,7 +1464,7 @@ namespace Macro
             // 
             this.txt_XTray.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txt_XTray.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.txt_XTray.Location = new System.Drawing.Point(206, 44);
+            this.txt_XTray.Location = new System.Drawing.Point(206, 31);
             this.txt_XTray.Name = "txt_XTray";
             this.txt_XTray.Size = new System.Drawing.Size(65, 25);
             this.txt_XTray.TabIndex = 0;
@@ -1462,7 +1477,7 @@ namespace Macro
             this.lbl_9.BackColor = System.Drawing.Color.Transparent;
             this.lbl_9.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_9.ForeColor = System.Drawing.Color.White;
-            this.lbl_9.Location = new System.Drawing.Point(260, 207);
+            this.lbl_9.Location = new System.Drawing.Point(259, 174);
             this.lbl_9.Name = "lbl_9";
             this.lbl_9.Size = new System.Drawing.Size(61, 20);
             this.lbl_9.TabIndex = 1851;
@@ -1476,7 +1491,7 @@ namespace Macro
             this.label42.BackColor = System.Drawing.Color.Transparent;
             this.label42.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.label42.ForeColor = System.Drawing.Color.White;
-            this.label42.Location = new System.Drawing.Point(306, 126);
+            this.label42.Location = new System.Drawing.Point(306, 93);
             this.label42.Name = "label42";
             this.label42.Size = new System.Drawing.Size(15, 17);
             this.label42.TabIndex = 1702;
@@ -1489,7 +1504,7 @@ namespace Macro
             this.lbl_5.BackColor = System.Drawing.Color.Transparent;
             this.lbl_5.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
             this.lbl_5.ForeColor = System.Drawing.Color.White;
-            this.lbl_5.Location = new System.Drawing.Point(15, 208);
+            this.lbl_5.Location = new System.Drawing.Point(14, 171);
             this.lbl_5.Name = "lbl_5";
             this.lbl_5.Size = new System.Drawing.Size(189, 20);
             this.lbl_5.TabIndex = 1850;
@@ -5296,6 +5311,7 @@ namespace Macro
             this.txt_Vel_16.Text = "0";
             this.txt_Vel_16.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
+<<<<<<< HEAD
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.Transparent;
@@ -5330,6 +5346,32 @@ namespace Macro
             this.btn_MarkingTestOption.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btn_MarkingTestOption.UseVisualStyleBackColor = false;
             this.btn_MarkingTestOption.Click += new System.EventHandler(this.btn_MarkingTestOption_Click);
+=======
+            // txt_ConfigCode
+            // 
+            this.txt_ConfigCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_ConfigCode.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.txt_ConfigCode.Location = new System.Drawing.Point(324, 285);
+            this.txt_ConfigCode.Name = "txt_ConfigCode";
+            this.txt_ConfigCode.Size = new System.Drawing.Size(65, 25);
+            this.txt_ConfigCode.TabIndex = 1872;
+            this.txt_ConfigCode.Tag = "3";
+            this.txt_ConfigCode.Text = "0";
+            this.txt_ConfigCode.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(171, 287);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(150, 17);
+            this.label1.TabIndex = 1873;
+            this.label1.Tag = "0";
+            this.label1.Text = "Config Code";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
             // 
             // frmTeach
             // 
@@ -5760,7 +5802,12 @@ namespace Macro
         internal Button btn_Home_3;
         public TextBox txt_EEEERCode;
         public Label lbl_68;
+<<<<<<< HEAD
         public GroupBox groupBox2;
         public Button btn_MarkingTestOption;
+=======
+        public TextBox txt_ConfigCode;
+        public Label label1;
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
     }
 }

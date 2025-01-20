@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Linq;
 using System.Text;
-using System.Diagnostics.Eventing.Reader;
 
 namespace Macro
 {
@@ -320,7 +319,12 @@ namespace Macro
 
         private void btn_Test_3_Click(object sender, EventArgs e)
         {
-            gMC.InlineNeck.SendReady(true);
+            gManu.Remaining = false;
+            gMC.IgnoreBuzzer = false;
+
+            gOP.SetStop();
+            gSeq.Manual.OnceBuzzer(true);
+            gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "잔량 체크 완료" : "Remaining Stop", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
         }
 
         public frmMain()
@@ -373,6 +377,7 @@ namespace Macro
             DisplayLotCompleteInfo();
             UpdateDriveInfo("C", progressBarC, labelC);
             UpdateDriveInfo("D", progressBarD, labelD);
+            ConfigureDataGridViewForCopy(dgv_LotInfo);
         }
 
         private void frmMain_KeyDown(object sender, KeyEventArgs e)
@@ -943,10 +948,10 @@ namespace Macro
                     lbl_InlineMode_QtyTray.Text = gMC.Lot.InlineQtyTray.ToString();
                     lbl_InlineMode_BundleStatus.Text = gMC.Lot.InlineBundleStatus.ToString();
 
-                    if (gMC.InlineNeck != null)
+                    if (InlineNeck.Instance != null)
                     {
-                        lbl_Serial_InlineNeck.BackColor = gMC.InlineNeck.m_bOpened ? Color.Lime : Color.Red;
-                        lbl_Serial_InlineNeck.Text = gMC.InlineNeck.m_bOpened ? "OPEN" : "CLOSE";
+                        lbl_Serial_InlineNeck.BackColor = InlineNeck.Instance.m_bOpened ? Color.Lime : Color.Red;
+                        lbl_Serial_InlineNeck.Text = InlineNeck.Instance.m_bOpened ? "OPEN" : "CLOSE";
                     }
                 }
 
@@ -1903,7 +1908,7 @@ namespace Macro
                             }
                         }
                     }
-                    if (gUse.EEEERCodeCompare)
+                    if (gUse.CodeCompare)
                     {
                         foreach (var MarkData in LotData)
                         {
@@ -1937,6 +1942,26 @@ namespace Macro
                                 }
                                 return;
                             }
+
+                            string extractedConfigCode = MarkData.Substring(gDevice.ConfigCodeStartPos - 1, gDevice.ConfigCodeLength);
+                            if (extractedConfigCode != gDevice.ConfigCode)
+                            {
+                                if (gMC.Language == eLanguage.Korean)
+                                {
+                                    gUtil.MsgBox(string.Format(
+                                        "Lot 파일의 Config Code와 상이합니다.{0}Code: {1}{0}추출된 Config 코드: {2}",
+                                        Environment.NewLine, gDevice.ConfigCode, extractedConfigCode
+                                    ));
+                                }
+                                else
+                                {
+                                    gUtil.MsgBox(string.Format(
+                                        "The Config Code of the LOT File is different.{0}Code: {1}{0}Extracted Config Code: {2}",
+                                        Environment.NewLine, gDevice.ConfigCode, extractedConfigCode
+                                    ));
+                                }
+                                return;
+                            }
                         }
                     }
 
@@ -1944,7 +1969,7 @@ namespace Macro
                     //=> EEEER 코드 = 0 부터 시작 11 자리 ~ 5개
                     string sCompanyCode = LotData[0].Substring(gDevice.CompanyCodeStartPos - 1, gDevice.CompanyCodeLength);
                     string sEEEERCode = LotData[0].Substring(gDevice.EEEERCodeStartPos - 1, gDevice.EEEERCodeLength);
-                    string sConfigCode = string.Empty;
+                    string sConfigCode = LotData[0].Substring(gDevice.ConfigCodeStartPos - 1, gDevice.ConfigCodeLength);
 
                     if (gDevice.ConfigCodeStartPos != 0)
                         sConfigCode = LotData[0].Substring(gDevice.ConfigCodeStartPos - 1, gDevice.ConfigCodeLength);
@@ -2373,9 +2398,9 @@ namespace Macro
 
                 if (gMsg.MsgOk)
                 {
-                    gMC.InlineNeck.ResponseRECEIVE = new InlineNeck.Response();
-                    gMC.InlineNeck.ResponseSTART = new InlineNeck.Response();
-                    gMC.InlineNeck.ResponseBUNDLE = new InlineNeck.Response();
+                    InlineNeck.Instance.ResponseRECEIVE = new InlineNeck.Response();
+                    InlineNeck.Instance.ResponseSTART = new InlineNeck.Response();
+                    InlineNeck.Instance.ResponseBUNDLE = new InlineNeck.Response();
 
                     gMC.Lot.InlineLotID = string.Empty;
                     gMC.Lot.InlineQtyTray = 0;
@@ -2389,6 +2414,38 @@ namespace Macro
                 }
             }
             catch { }
+        }
+
+        private void ConfigureDataGridViewForCopy(DataGridView dgv)
+        {
+            dgv.SelectionMode = DataGridViewSelectionMode.CellSelect; 
+            dgv.MultiSelect = false;
+            dgv.DefaultCellStyle.SelectionBackColor = Color.DarkBlue; 
+            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            ContextMenuStrip contextMenu = new ContextMenuStrip();
+            contextMenu.Items.Add("Copy", null, (s, e) =>
+            {
+                if (dgv.SelectedCells.Count == 1)
+                {
+                    string cellValue = dgv.SelectedCells[0].Value?.ToString() ?? string.Empty;
+                    Clipboard.SetText(cellValue);
+                }
+            });
+            dgv.ContextMenuStrip = contextMenu;
+
+            dgv.CellMouseEnter += (s, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+                {
+                    dgv.Cursor = Cursors.Hand;
+                }
+            };
+
+            dgv.CellMouseLeave += (s, e) =>
+            {
+                dgv.Cursor = Cursors.Default; 
+            };
         }
     }
 }

@@ -770,11 +770,11 @@ namespace Macro
         public static string[] Light_Port = new string[1];
         public static int[] Light_Baudrate = new int[1];
 
-        public static string HandBarcode_Port = "COM2";
+        public static string HandBarcode_Port = "COM3";
         public static int HandBarcode_Baudrate = 9600;
 
-        public static string InlineNeck_Port = "COM3";
-        public static int InlineNeck_Baudrate = 9600;
+        public static string InlineNeck_Port = "COM2";
+        public static int InlineNeck_Baudrate = 192000;
     }
     public class gUse
     {
@@ -794,7 +794,7 @@ namespace Macro
         public static bool MarkedDataCheck;
         public static bool LogStandardization;
         public static bool NewLightController;
-        public static bool EEEERCodeCompare;
+        public static bool CodeCompare;
         public static bool AutoRunLotIDCompare;
         public static bool IdleReason;
         public static bool IdleReasonCase_ErrorRun;
@@ -843,6 +843,7 @@ namespace Macro
         public static bool LDTest;
         public static bool ULDTest;
         public static bool CycleStop;
+        public static bool CTQCheck;
     }
 
     public class gDevice
@@ -860,6 +861,7 @@ namespace Macro
         public static string LaserTextSelect;
         public static string LaserBarcodeSelect;
         public static string EEEERCode;
+        public static string ConfigCode;
         public static int LaserTextCnt;
         public static int LaserTextLength;
         public static int[] LaserTextRowLength = new int[3];

@@ -1107,25 +1107,28 @@ namespace Macro
                     break;
 
                 case 83:
-                    if (m_VPC.m_AlreadyMarkResult.Result == 0)
+                    if (gUse.MarkedDataCheck)
                     {
-                        if (m_Time.ElapsedMilliseconds < 5000) return;
+                        if (m_VPC.m_AlreadyMarkResult.Result == 0)
+                        {
+                            if (m_Time.ElapsedMilliseconds < 5000) return;
 
-                        gErr.ErrorMessage(42);
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 80;
-                        return;
-                    }
-                    else if (m_VPC.m_AlreadyMarkResult.Result != 1)
-                    {
-                        gErr.ErrorMessage(42);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
-                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                        gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
-                        gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 80;
-                        return;
+                            gErr.ErrorMessage(42);
+                            m_bAlwaysRunStop = true;
+                            m_nStep = 80;
+                            return;
+                        }
+                        else if (m_VPC.m_AlreadyMarkResult.Result != 1)
+                        {
+                            gErr.ErrorMessage(42);
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 15, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도", "NG 처리", "트레이 배출");
+                            gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
+                            gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
+                            gData.SaveLog($"[Laser] AlreadyMark Result Fail  Pocket ID : {gSt.Shuttle.Unit[m_nDeviceNo].PocketID}  Decode : {m_VPC.m_AlreadyMarkResult.DecodeResult}");
+                            m_bAlwaysRunStop = true;
+                            m_nStep = 80;
+                            return;
+                        }
                     }
                     else
                     {

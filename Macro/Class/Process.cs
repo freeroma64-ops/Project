@@ -157,7 +157,7 @@ namespace Macro
                 //**************************************************************
                 //  Auto Back Up Start
                 //**************************************************************
-                System.Diagnostics.Process.Start(Application.StartupPath + "\\AutoBackup\\AutoBackUp.exe");
+                System.Diagnostics.Process.Start(gDir.AppDir + "\\AutoBackup\\AutoBackUp.exe");
             }
             catch
             {
@@ -287,7 +287,8 @@ namespace Macro
                 gMC.HandBarcode = new HandBarcode(0, gSerial.HandBarcode_Port, gSerial.HandBarcode_Baudrate);
                 gData.SaveLog("HandBarcode OK");
 
-                gMC.InlineNeck = new InlineNeck();
+                var inlineNeck = InlineNeck.Instance;
+                inlineNeck.Initialize(gSerial.InlineNeck_Port, gSerial.InlineNeck_Baudrate);
                 gData.SaveLog("InlineNeck OK");
 
                 gMES.Initial();

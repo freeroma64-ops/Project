@@ -162,7 +162,11 @@ namespace Macro
                     gData.SaveDeviceInfo();
                     break;
 
+<<<<<<< HEAD
                 case 12: //얼라인 검사 실패 - 정지
+=======
+                case 12: //얼라인 검사 실패 - NG 처리
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
                     //gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 3;
                     //gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
@@ -197,10 +201,15 @@ namespace Macro
                     gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
+<<<<<<< HEAD
 
                     //gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 4;
                     //gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
+=======
+                    gOP.SetStart();
+
+>>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
                     //if (gManu.MarkingTest)
                     //    gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
                     //else
@@ -246,6 +255,7 @@ namespace Macro
                     gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
+                    gOP.SetStart();
                     break;
             }
 

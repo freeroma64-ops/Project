@@ -827,9 +827,9 @@
             this.chk_Use_EEEERCodeCompare.ForeColor = System.Drawing.Color.White;
             this.chk_Use_EEEERCodeCompare.Location = new System.Drawing.Point(229, 196);
             this.chk_Use_EEEERCodeCompare.Name = "chk_Use_EEEERCodeCompare";
-            this.chk_Use_EEEERCodeCompare.Size = new System.Drawing.Size(158, 21);
+            this.chk_Use_EEEERCodeCompare.Size = new System.Drawing.Size(204, 21);
             this.chk_Use_EEEERCodeCompare.TabIndex = 1817;
-            this.chk_Use_EEEERCodeCompare.Text = "EEEER Code 비교 사용";
+            this.chk_Use_EEEERCodeCompare.Text = "EEEER, Config Code 비교 사용";
             this.chk_Use_EEEERCodeCompare.UseVisualStyleBackColor = true;
             // 
             // chk_Use_NewLightController
