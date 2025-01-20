@@ -118,10 +118,18 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="panel4.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEQAAAA/CAIAAADWlPnnAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        vAAADrwBlbxySQAAAG9JREFUaEPtz7ENACEQA0H6b5onoIU/jdBO5MzaNWPvfdcDilEVoypGVYyqGFUx
+        qmJUxaiKURWjKkZVjKoYVTGqYlRDMefmGTfpb3NPA4pRFaMqRlWMqhhVMapiVMWoilEVoypGVYyqGFUx
+        qomYtT4ovoSKxab5WwAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="btn_Manu_0.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTNAay06AAAAHeSURBVFhH
+        DAAACwwBP0AiyAAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTNAay06AAAAHeSURBVFhH
         xZfLccMwDERdgktwCS4hRx1dgktJCS7BJWRSgUtwATm4hMykAGZXQ3pAcPmRNYkO7yBgAYEUAUm7EMKm
         SGONaZpO4ALuIAhop/+k4hXS6EHCM3gAddMa1J9VPos0JpDgAG4x4asw/qDyE2kkCDqC75hkLcxzVPcp
         DIRiE9yCq0sov6coIrsgEHHbWyu/Arka2qNfxRHmzR5HloBA0FtN92BBw0JqnXKzWh/I066CPBcbp4Bm
@@ -131,14 +139,6 @@
         jJBPwphIHa5mfyegGX2RkfJd0EnSnHQJaN5Ar02JfhsSOIt2iXAnRh4HD9xPjFHUvwcIBNt+ERGIVNso
         uFsJ5fcUhWcXForByPMcgXnkrhUGC4K2+y+wIAG7Y8nnGqF+3Z+RBwm3+Tf8S6Tx/wi7XzgyJx9aLT7X
         AAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="panel4.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAEQAAAA/CAIAAADWlPnnAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAG9JREFUaEPtz7ENACEQA0H6b5onoIU/jdBO5MzaNWPvfdcDilEVoypGVYyqGFUx
-        qmJUxaiKURWjKkZVjKoYVTGqYlRDMefmGTfpb3NPA4pRFaMqRlWMqhhVMapiVMWoilEVoypGVYyqGFUx
-        qomYtT4ovoSKxab5WwAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="btn_Home_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

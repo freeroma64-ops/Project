@@ -32,19 +32,6 @@ using System.Runtime.InteropServices;
 // 모든 값을 지정하거나 아래와 같이 '*'를 사용하여 빌드 번호 및 수정 버전이 자동으로
 // 지정되도록 할 수 있습니다.
 // [assembly: AssemblyVersion("1.0.*")]
-<<<<<<< HEAD
-<<<<<<< HEAD
-[assembly: AssemblyVersion("6.3.0.4")]
-[assembly: AssemblyFileVersion("6.3.0.4")]
-=======
 [assembly: AssemblyVersion("6.3.0.5")]
 [assembly: AssemblyFileVersion("6.3.0.5")]
->>>>>>> 2d263d9901e968179343557bec1d7aef7a2a77a9
-=======
-[assembly: AssemblyVersion("6.3.0.5")]
-[assembly: AssemblyFileVersion("6.3.0.5")]
-=======
-[assembly: AssemblyVersion("6.3.0.4")]
-[assembly: AssemblyFileVersion("6.3.0.4")]
->>>>>>> origin/main
->>>>>>> origin/Edit
+
