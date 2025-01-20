@@ -2875,6 +2875,7 @@ namespace Macro
                         dHomeVel = m_dHomeSpeed[axis] * (m_dMotorPulse[axis] / m_dLeadPitch[axis]);
                         dHomeAcl = 100;
 
+                        AlphaMotion_MotionNet.nmiAxSetSoftLimitEnable(AXIS.CARDNO, axis, 0);   //Soft Limit Disable
                         AlphaMotion_MotionNet.nmiAxHomeSetVelProf(AXIS.CARDNO, axis, 1, dHomeVel, dHomeVel / 10, dHomeAcl);
                         AlphaMotion_MotionNet.nmiAxHomeSetDir(AXIS.CARDNO, axis, m_nHomeDir[axis]);
                         AlphaMotion_MotionNet.nmiAxHomeSetEscapePul(AXIS.CARDNO, axis, 10);
@@ -2887,6 +2888,7 @@ namespace Macro
                         dHomeVel = m_dHomeSpeed[axis] * (m_dMotorPulse[axis] / m_dLeadPitch[axis]);
                         dHomeAcl = 100;
 
+                        AlphaMotion_MotionComposer.pmiAxSetSoftLimitEnable(AXIS.CARDNO, axis, 0);  //Soft Limit Disable
                         AlphaMotion_MotionComposer.pmiAxHomeSetVelProf(AXIS.CARDNO, axis, 1, dHomeVel, dHomeVel / 10, dHomeAcl);
                         AlphaMotion_MotionComposer.pmiAxHomeSetDir(AXIS.CARDNO, axis, m_nHomeDir[axis]);
                         AlphaMotion_MotionComposer.pmiAxHomeSetEscapePul(AXIS.CARDNO, axis, 10);
@@ -3001,6 +3003,7 @@ namespace Macro
 
                         AlphaMotion_MotionNet.nmiAxSetCmdPos(0, axis, 0);
                         AlphaMotion_MotionNet.nmiAxSetActPos(0, axis, 0);
+                        AlphaMotion_MotionNet.nmiAxSetSoftLimitEnable(AXIS.CARDNO, axis, 1);   //Soft Limit Enable
                     }
                     else if (m_nBoardType == eMotionBoardType.AlphaMotion_MotionComposer)
                     {
@@ -3010,6 +3013,7 @@ namespace Macro
 
                         AlphaMotion_MotionComposer.pmiAxSetCmdPos(0, axis, 0);
                         AlphaMotion_MotionComposer.pmiAxSetActPos(0, axis, 0);
+                        AlphaMotion_MotionComposer.pmiAxSetSoftLimitEnable(AXIS.CARDNO, axis, 1);  //Soft Limit Enable
                     }
                     else if (m_nBoardType == eMotionBoardType.AlphaMotion_MotionPro)
                     {
