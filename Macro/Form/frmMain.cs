@@ -308,7 +308,7 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            if (gUse.AutoRunLotIDCompare && !gUse.InlineMode)
+            if (gUse.AutoRunLotIDCompare)
             {
                 frmCheckLotID form = new frmCheckLotID();
                 var result = form.ShowDialog();
@@ -1321,21 +1321,23 @@ namespace Macro
 
             for (int i = 0; i < nXNum * nYNum; i++)
             {
-                if ((e.X >= m_UnitArea[i].x1 && e.X <= m_UnitArea[i].x2) && (e.Y >= m_UnitArea[i].y1 && e.Y <= m_UnitArea[i].y2))
+                if ((e.X >= m_UnitArea[i].x1 && e.X <= m_UnitArea[i].x2) &&
+                    (e.Y >= m_UnitArea[i].y1 && e.Y <= m_UnitArea[i].y2))
                 {
-                    nUnitIndex = m_UnitArea[i].Index;
+                    nUnitIndex = i;
+                    break;
                 }
             }
 
             if (nUnitIndex == -1) return;
 
-            if (gManu.RemainingMap == string.Empty)
+            if (string.IsNullOrEmpty(gManu.RemainingMap))
             {
-                int nRemainingStartNp = gData.DirectionPocketID(Convert.ToInt32(nUnitIndex), PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
+                int nRemainingStartNp = gData.DirectionPocketID(nUnitIndex, PocketDir.RightTopYZigZag, nXNum, nYNum);
 
-                for (int i = 0; i < (int)gDevice.XTray * (int)gDevice.YTray; i++)
+                for (int i = 0; i < nXNum * nYNum; i++)
                 {
-                    int nSeqUnit = gData.DirectionPocketID(i, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
+                    int nSeqUnit = gData.DirectionPocketID(i, PocketDir.RightTopYZigZag, nXNum, nYNum);
 
                     if (nSeqUnit >= nRemainingStartNp)
                         gManu.RemainingMap += "1";
@@ -1345,14 +1347,14 @@ namespace Macro
             }
             else
             {
-                if (gManu.RemainingMap.Substring(nUnitIndex, 1) == "0")
-                    gManu.RemainingMap = gData.UpdateMapData(gManu.RemainingMap, nUnitIndex, "1");
-                else if (gManu.RemainingMap.Substring(nUnitIndex, 1) == "1")
-                    gManu.RemainingMap = gData.UpdateMapData(gManu.RemainingMap, nUnitIndex, "0");
+                string currentState = gManu.RemainingMap.Substring(nUnitIndex, 1);
+                string newState = currentState == "0" ? "1" : "0";
+                gManu.RemainingMap = gData.UpdateMapData(gManu.RemainingMap, nUnitIndex, newState);
             }
 
             ViewStrip();
         }
+
         private void DisplayAlarmList()
         {
             try
@@ -1706,6 +1708,7 @@ namespace Macro
                         if (!gMsg.MsgOk) return;
 
                         gManu.TrayOut = true;
+                        gSt.Shuttle.On = 2;
 
                         gData.SaveHMErrorLOG(eHMErrorEvent.TRAY_OUT);
                         gOP.SetStart();

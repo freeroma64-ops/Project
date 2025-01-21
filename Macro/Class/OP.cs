@@ -106,7 +106,7 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
-                if (gUse.AutoRunLotIDCompare && !gUse.InlineMode)
+                if (gUse.AutoRunLotIDCompare)
                 {
                     frmCheckLotID form = new frmCheckLotID();
                     var result = form.ShowDialog();

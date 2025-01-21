@@ -74,3 +74,4 @@ chk_Use_EEEERCodeCompare=Use EEEER Code Compare
 chk_Use_NewLightController=Use NewLightController
 chk_Use_AutoRunLotIDCompare=Use Check Lot ID When Auto Run
 chk_Use_InlineMode=Use Inline Mode
+chk_Use_CheckCTQ=Use Check CTQ and Auto Stop

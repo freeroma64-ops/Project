@@ -158,8 +158,10 @@ namespace Macro
                     break;
 
                 case 11: //셔틀 트레이 ID 검사 실패 - 트레이 배출
+                    gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
+                    gOP.SetStart();
                     break;
 
                 case 12: //얼라인 검사 실패 - 정지

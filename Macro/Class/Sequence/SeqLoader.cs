@@ -111,11 +111,13 @@ namespace Macro
                         return;
                     }
 
-                    if (gMC.Lot.LotStarted &&  // Lot이 시작된 상태인지 확인
-                        (
-                            (gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal) || // Lot 내 모듈 마킹 완료 조건
-                            gMC.Lot.InlineComplete // 수동으로 트레이 투입 완료 여부 확인
-                        ))
+                    if (gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray) // Inline 1번들 작업 중일때..﻿
+                    {
+                        return;
+                    }
+
+                    // Lot이 시작된 상태인지 확인
+                    if (gMC.Lot.LotStarted && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
                         if (gIO.I_LDTray)  //투입 완료 시 트레이 감지되면
                         {
@@ -169,26 +171,32 @@ namespace Macro
                         m_nStep = 5;
                         return;
                     }
+
                     if (InlineNeck.Instance.ResponseRECEIVE.Res == 0) return;
 
                     InlineNeck.Instance.SendReady(true);
                     gData.SaveLog($"[Loader] Neck Inline Response RECEIVE OK");
                     gData.SaveLog($"[Loader] Neck Inline Wait START Response");
+
+                    m_Time.Restart();
                     break;
 
-                // ******************************************************
-                //  Neck 에서 LOT 정보 수신 확인
-                // ******************************************************
                 case 7:
-                    if (gManu.LDStop)
-                    {
-                        m_nStep = 5;
-                        return;
-                    }
+                    if (m_Time.ElapsedMilliseconds < gDelay.NeckAck) return;
 
                     if (InlineNeck.Instance.ResponseRECEIVE.Res != 0)  // Neck에서 신호를 1번 더 보냄
                     {
                         InlineNeck.Instance.SendReady(true);
+                    }
+                    break;
+                // ******************************************************
+                //  Neck 에서 LOT 정보 수신 확인
+                // ******************************************************
+                case 8:
+                    if (gManu.LDStop)
+                    {
+                        m_nStep = 5;
+                        return;
                     }
 
                     if (InlineNeck.Instance.ResponseSTART.Res == 0) return;
@@ -197,11 +205,11 @@ namespace Macro
                     m_Time.Restart();
                     break;
 
-                case 8:
+                case 9:
                     if (m_Time.ElapsedMilliseconds < gDelay.NeckAck) return;
                     break;
 
-                case 9:
+                case 10:
                     if (string.IsNullOrEmpty(InlineNeck.Instance.ResponseSTART.LotID))
                     {
                         gErr.ErrorMessage(90);
@@ -250,10 +258,10 @@ namespace Macro
                 // ******************************************************
                 //  Neck Inline 착공
                 // ******************************************************
-                case 10:
+                case 11:
                     if (gMC.Lot.Loaded || gMC.Lot.LotStarted)
                     {
-                        m_nStep = 30;
+                        m_nStep = 20;
                         return;
                     }
 
@@ -262,10 +270,9 @@ namespace Macro
                     gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.HandBarcode, gMC.Lot.InlineLotID });
 
                     LotStart(true, gMC.Lot.InlineLotID);
-                    m_Time.Restart();
                     break;
 
-                case 11:
+                case 12:
                     if (m_bLotStart) return;
 
                     if (!gMC.Lot.Loaded)

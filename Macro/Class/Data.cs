@@ -984,6 +984,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use AutoRunLotIDCompare", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.AutoRunLotIDCompare = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Use Params", "Use CheckCTQ", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.CheckCTQ = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
                 // ************************************************************************************************************************
@@ -1229,6 +1232,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.AutoRunLotIDCompare);
                 WritePrivateProfileString("Use Params", "Use AutoRunLotIDCompare", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.CheckCTQ);
+                WritePrivateProfileString("Use Params", "Use CheckCTQ", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data

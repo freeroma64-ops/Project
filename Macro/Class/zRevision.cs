@@ -51,6 +51,21 @@ namespace Macro
             Revision.Append("Main화면 Lot Info 복사 기능 추가" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.6 SY Lee" + Environment.NewLine);
+            Revision.Append("Neck Inline  RECEIVEREADY and Get Tray Modify" + Environment.NewLine);
+            Revision.Append("Already Mark Fail Modify" + Environment.NewLine);
+            Revision.Append("Tray Out Modify" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.7 SY Lee" + Environment.NewLine);
+            Revision.Append("잔량 체크 후 장비 정지 사용 옵션 추가 - Add option to use equipment stop after checking the remaining capacity " + Environment.NewLine);
+            Revision.Append("셔틀 트레이 ID 검사 알람 발생 후 자동 배출 - Automatic eject after Shuttle tray ID alarm is triggered" + Environment.NewLine);
+            Revision.Append("잔량 체크 개별 선택으로 변경 - Change Remaining Check to Individual Selection" + Environment.NewLine);
+            Revision.Append("만재 센서 알람 번호 수정 - Modifying Manjae Sensor Alarm Number" + Environment.NewLine);
+            Revision.Append("Neck Inline 연속 Lot 작업 수정 - Modify Neck Inline Continuous Lot Job" + Environment.NewLine);
+
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

@@ -206,7 +206,8 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
                     //로더에 트레이가 없고 투입 대기 상태 이면
-                    if (!gIO.I_LDTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)
+                    if (!gIO.I_LDTray &&
+                        gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
                         ResponseRECEIVE.Res = 1;
                     }
@@ -218,6 +219,7 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "COMPLETE")
                 {
                     ResponseBUNDLE.Res = 2;
+                    gMC.Lot.InlineComplete = true;
                 }
                 else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {

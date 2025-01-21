@@ -800,6 +800,7 @@ namespace Macro
         public static bool IdleReasonCase_ErrorRun;
         public static bool IdleReasonCase_ErrorIdleRun;
         public static bool IdleReasonCase_IdleErrorRun;
+        public static bool CheckCTQ;
     }
 
     public class gSet

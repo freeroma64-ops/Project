@@ -94,7 +94,7 @@ namespace Macro
                 case 11:
                     if (gIO.I_ULDTrayFull)
                     {
-                        gErr.ErrorMessage(49);
+                        gErr.ErrorMessage(22);
                         return;
                     }
 
@@ -227,11 +227,14 @@ namespace Macro
                     if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
                     {
                         gManu.Remaining = false;
-                        gMC.IgnoreBuzzer = false;
 
-                        gOP.SetStop();
-                        gSeq.Manual.OnceBuzzer(true);
-                        gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "잔량 체크 완료" : "Remaining Stop", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
+                        if (gUse.CheckCTQ)
+                        {
+                            gMC.IgnoreBuzzer = false;
+                            gOP.SetStop();
+                            gSeq.Manual.OnceBuzzer(true);
+                            gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "잔량 체크 완료" : "Remaining Stop", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
+                        }
                     }
 
                     m_nStep = 0;
@@ -267,6 +270,7 @@ namespace Macro
                     gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
 
                     gMC.Lot = new LotInfo();
+                    gMC.Lot.InlineComplete = false;
 
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();

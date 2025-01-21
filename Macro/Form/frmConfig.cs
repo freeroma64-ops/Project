@@ -55,7 +55,8 @@ namespace Macro
                                 chk_Use_IdleReasonCase_ErrorIdleRun,
                                 chk_Use_EEEERCodeCompare,
                                 chk_Use_NewLightController,
-                                chk_Use_AutoRunLotIDCompare};
+                                chk_Use_AutoRunLotIDCompare,
+                                chk_Use_CheckCTQ};
         }
 
         private void btn_Return_Click(object sender, EventArgs e)
@@ -560,6 +561,7 @@ namespace Macro
             chk_Use_IdleReasonCase_ErrorRun.Checked = gUse.IdleReasonCase_ErrorRun;
             chk_Use_IdleReasonCase_ErrorIdleRun.Checked = gUse.IdleReasonCase_ErrorIdleRun;
             chk_Use_IdleReasonCase_IdleErrorRun.Checked = gUse.IdleReasonCase_IdleErrorRun;
+            chk_Use_CheckCTQ.Checked = gUse.CheckCTQ;
 
             txt_Delay_Laser.Text = gDelay.Laser.ToString();
             txt_Delay_MES.Text = gDelay.MES.ToString();
@@ -658,6 +660,7 @@ namespace Macro
                 gUse.NewLightController = chk_Use_NewLightController.Checked;
                 gUse.CodeCompare = chk_Use_EEEERCodeCompare.Checked;
                 gUse.AutoRunLotIDCompare = chk_Use_AutoRunLotIDCompare.Checked;
+                gUse.CheckCTQ = chk_Use_CheckCTQ.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);
                 gDelay.MES = Convert.ToInt64(txt_Delay_MES.Text);

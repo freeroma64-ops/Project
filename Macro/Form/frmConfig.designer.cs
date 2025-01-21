@@ -206,6 +206,7 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.chk_Use_CheckCTQ = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -762,6 +763,7 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_CheckCTQ);
             this.Grp_Process.Controls.Add(this.chk_Use_AutoRunLotIDCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_EEEERCodeCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
@@ -2509,6 +2511,18 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
+            // chk_Use_CheckCTQ
+            // 
+            this.chk_Use_CheckCTQ.AutoSize = true;
+            this.chk_Use_CheckCTQ.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_CheckCTQ.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_CheckCTQ.Location = new System.Drawing.Point(229, 250);
+            this.chk_Use_CheckCTQ.Name = "chk_Use_CheckCTQ";
+            this.chk_Use_CheckCTQ.Size = new System.Drawing.Size(190, 21);
+            this.chk_Use_CheckCTQ.TabIndex = 1819;
+            this.chk_Use_CheckCTQ.Text = "잔량 체크 후 장비 정지 사용";
+            this.chk_Use_CheckCTQ.UseVisualStyleBackColor = true;
+            // 
             // frmConfig
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2741,5 +2755,6 @@
         internal System.Windows.Forms.CheckBox chk_Use_NewLightController;
         internal System.Windows.Forms.CheckBox chk_Use_EEEERCodeCompare;
         internal System.Windows.Forms.CheckBox chk_Use_AutoRunLotIDCompare;
+        internal System.Windows.Forms.CheckBox chk_Use_CheckCTQ;
     }
 }
