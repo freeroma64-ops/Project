@@ -63,7 +63,10 @@ namespace Macro
             Revision.Append("잔량 체크 개별 선택으로 변경 - Change Remaining Check to Individual Selection" + Environment.NewLine);
             Revision.Append("만재 센서 알람 번호 수정 - Modifying Manjae Sensor Alarm Number" + Environment.NewLine);
             Revision.Append("Neck Inline 연속 Lot 작업 수정 - Modify Neck Inline Continuous Lot Job" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.8 SY Lee" + Environment.NewLine);
+            Revision.Append("가동 시 LOT ID 비교 사용 오프라인 사용 가능 - Use LOT ID comparison when up and running Off-line enabled" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

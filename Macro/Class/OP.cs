@@ -135,6 +135,13 @@ namespace Macro
                         gUtil.MsgBox("Inline mode is not available in MES skip.");
                     return;
                 }
+                if (gUse.AutoRunLotIDCompare)
+                {
+                    frmCheckLotID form = new frmCheckLotID();
+                    var result = form.ShowDialog();
+
+                    if (result == System.Windows.Forms.DialogResult.Abort) return;
+                }
             }
             if (DoorOpen()) return;
             if (SemiRunCheck(0)) return;

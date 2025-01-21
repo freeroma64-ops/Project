@@ -781,7 +781,7 @@ namespace Macro
                         m_nStep = 70;
                         return;
                     }
-
+                    sw.Restart();
                     gData.SaveSequenceLog(eSequencePart.LASER, "Pusher Bar Down Pos. Move Start", sw.ElapsedMilliseconds);
                     break;
 
@@ -907,7 +907,6 @@ namespace Macro
                     m_bAlwaysRunStop = true;
                     m_nStep = 51;
                     return;
-
 
                 // ******************************************************
                 //  얼라인 검사
