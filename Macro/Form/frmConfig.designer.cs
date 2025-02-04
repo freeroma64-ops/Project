@@ -32,7 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConfig));
             this.Grp_gDelay = new System.Windows.Forms.GroupBox();
             this.txt_Delay_NeckAck = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
+            this.lbl_24 = new System.Windows.Forms.Label();
             this.lbl_21 = new System.Windows.Forms.Label();
             this.txt_Delay_AutoEnableDoor = new System.Windows.Forms.TextBox();
             this.txt_Delay_LaserMove = new System.Windows.Forms.TextBox();
@@ -75,6 +75,7 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_Use_CheckCTQ = new System.Windows.Forms.CheckBox();
             this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_EEEERCodeCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
@@ -206,7 +207,8 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.chk_Use_CheckCTQ = new System.Windows.Forms.CheckBox();
+            this.txt_Delay_PushBar = new System.Windows.Forms.TextBox();
+            this.lbl_23 = new System.Windows.Forms.Label();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -231,8 +233,10 @@
             // 
             // Grp_gDelay
             // 
+            this.Grp_gDelay.Controls.Add(this.txt_Delay_PushBar);
+            this.Grp_gDelay.Controls.Add(this.lbl_23);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_NeckAck);
-            this.Grp_gDelay.Controls.Add(this.label5);
+            this.Grp_gDelay.Controls.Add(this.lbl_24);
             this.Grp_gDelay.Controls.Add(this.lbl_21);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_AutoEnableDoor);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_LaserMove);
@@ -259,23 +263,23 @@
             // txt_Delay_NeckAck
             // 
             this.txt_Delay_NeckAck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_NeckAck.Location = new System.Drawing.Point(410, 235);
+            this.txt_Delay_NeckAck.Location = new System.Drawing.Point(408, 235);
             this.txt_Delay_NeckAck.Name = "txt_Delay_NeckAck";
             this.txt_Delay_NeckAck.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_NeckAck.TabIndex = 387;
             this.txt_Delay_NeckAck.Text = "0";
             this.txt_Delay_NeckAck.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label5
+            // lbl_24
             // 
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(257, 237);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(153, 20);
-            this.label5.TabIndex = 386;
-            this.label5.Text = "Neck Ack 신호";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_24.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_24.ForeColor = System.Drawing.Color.White;
+            this.lbl_24.Location = new System.Drawing.Point(255, 236);
+            this.lbl_24.Name = "lbl_24";
+            this.lbl_24.Size = new System.Drawing.Size(153, 20);
+            this.lbl_24.TabIndex = 386;
+            this.lbl_24.Text = "Neck Ack 신호";
+            this.lbl_24.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_21
             // 
@@ -809,6 +813,18 @@
             this.Grp_Process.Size = new System.Drawing.Size(471, 534);
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
+            // 
+            // chk_Use_CheckCTQ
+            // 
+            this.chk_Use_CheckCTQ.AutoSize = true;
+            this.chk_Use_CheckCTQ.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_CheckCTQ.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_CheckCTQ.Location = new System.Drawing.Point(229, 250);
+            this.chk_Use_CheckCTQ.Name = "chk_Use_CheckCTQ";
+            this.chk_Use_CheckCTQ.Size = new System.Drawing.Size(190, 21);
+            this.chk_Use_CheckCTQ.TabIndex = 1819;
+            this.chk_Use_CheckCTQ.Text = "잔량 체크 후 장비 정지 사용";
+            this.chk_Use_CheckCTQ.UseVisualStyleBackColor = true;
             // 
             // chk_Use_AutoRunLotIDCompare
             // 
@@ -2511,17 +2527,26 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
-            // chk_Use_CheckCTQ
+            // txt_Delay_PushBar
             // 
-            this.chk_Use_CheckCTQ.AutoSize = true;
-            this.chk_Use_CheckCTQ.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_CheckCTQ.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_CheckCTQ.Location = new System.Drawing.Point(229, 250);
-            this.chk_Use_CheckCTQ.Name = "chk_Use_CheckCTQ";
-            this.chk_Use_CheckCTQ.Size = new System.Drawing.Size(190, 21);
-            this.chk_Use_CheckCTQ.TabIndex = 1819;
-            this.chk_Use_CheckCTQ.Text = "잔량 체크 후 장비 정지 사용";
-            this.chk_Use_CheckCTQ.UseVisualStyleBackColor = true;
+            this.txt_Delay_PushBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_PushBar.Location = new System.Drawing.Point(408, 204);
+            this.txt_Delay_PushBar.Name = "txt_Delay_PushBar";
+            this.txt_Delay_PushBar.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_PushBar.TabIndex = 389;
+            this.txt_Delay_PushBar.Text = "0";
+            this.txt_Delay_PushBar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lbl_23
+            // 
+            this.lbl_23.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_23.ForeColor = System.Drawing.Color.White;
+            this.lbl_23.Location = new System.Drawing.Point(255, 206);
+            this.lbl_23.Name = "lbl_23";
+            this.lbl_23.Size = new System.Drawing.Size(153, 20);
+            this.lbl_23.TabIndex = 388;
+            this.lbl_23.Text = "누름바 하강 감지";
+            this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // frmConfig
             // 
@@ -2751,10 +2776,12 @@
         internal System.Windows.Forms.TextBox txt_LASStation;
         internal System.Windows.Forms.Label label2;
         internal System.Windows.Forms.TextBox txt_Delay_NeckAck;
-        internal System.Windows.Forms.Label label5;
+        internal System.Windows.Forms.Label lbl_24;
         internal System.Windows.Forms.CheckBox chk_Use_NewLightController;
         internal System.Windows.Forms.CheckBox chk_Use_EEEERCodeCompare;
         internal System.Windows.Forms.CheckBox chk_Use_AutoRunLotIDCompare;
         internal System.Windows.Forms.CheckBox chk_Use_CheckCTQ;
+        internal System.Windows.Forms.TextBox txt_Delay_PushBar;
+        internal System.Windows.Forms.Label lbl_23;
     }
 }

@@ -73,7 +73,7 @@ namespace Macro
             Revision.Append("누름바 알람 상시 확인 - Always check the press bar alarm " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            Revision.Append("Ver.6.3.1.0 SY Lee" + Environment.NewLine);
+            Revision.Append("Ver.6.3.10 SY Lee" + Environment.NewLine);
             Revision.Append("SaveLASLOG 수정 - Edit SaveLASLOG " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 

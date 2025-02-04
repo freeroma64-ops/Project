@@ -34,7 +34,6 @@ namespace Macro
         Stopwatch sw = new Stopwatch();
         Stopwatch swUnit = new Stopwatch();
         Stopwatch swTotal = new Stopwatch();
-        Stopwatch sensorTimer = new Stopwatch();
         bool bFirstMove = false;
         public int m_nLastColNum = -1;
         VisionProcessCtrl m_VPC = VisionProcessCtrl.Instance;
@@ -69,22 +68,7 @@ namespace Macro
             if (bStopReset)
                 m_bAlwaysRunStop = false;
 
-            if (m_bAlwaysRunStop)
-                return false;
-
-            if ((m_nStep >= 63 && m_nStep <= 137) && !(m_nStep >= 65 && m_nStep <= 67))
-            {
-                if (!sensorTimer.IsRunning)
-                {
-                    sensorTimer.Restart();
-                }
-
-                if (!CheckPushBarSeatSensors())
-                {
-                    m_nStep = 65;
-                    return false;
-                }
-            }
+            if (m_bAlwaysRunStop) return false;
 
             if (m_nStep > 60)
                 return true;
@@ -808,6 +792,73 @@ namespace Macro
                     break;
 
                 case 62:
+                    if (m_Time.ElapsedMilliseconds < gDelay.PushBarDown) return;
+
+                    if (gUse.SensorPushBarBType)
+                    {
+                        if (!gIO.I_PushBarSeat1 || !gIO.I_PushBarSeat2 || !gIO.I_PushBarSeat3 ||
+                            !gIO.I_PushBarSeat4 || !gIO.I_PushBarSeat5 || !gIO.I_PushBarSeat6 ||
+                            !gIO.I_PushBarSeat7 || !gIO.I_PushBarSeat8 || !gIO.I_PushBarSeat9 ||
+                            !gIO.I_PushBarSeat10)
+                        {
+                            if (!gIO.I_PushBarSeat1)
+                                gErr.ErrorMessage(70);
+                            else if (!gIO.I_PushBarSeat2)
+                                gErr.ErrorMessage(71);
+                            else if (!gIO.I_PushBarSeat3)
+                                gErr.ErrorMessage(72);
+                            else if (!gIO.I_PushBarSeat4)
+                                gErr.ErrorMessage(73);
+                            else if (!gIO.I_PushBarSeat5)
+                                gErr.ErrorMessage(74);
+                            else if (!gIO.I_PushBarSeat6)
+                                gErr.ErrorMessage(75);
+                            else if (!gIO.I_PushBarSeat7)
+                                gErr.ErrorMessage(76);
+                            else if (!gIO.I_PushBarSeat8)
+                                gErr.ErrorMessage(77);
+                            else if (!gIO.I_PushBarSeat9)
+                                gErr.ErrorMessage(78);
+                            else if (!gIO.I_PushBarSeat10)
+                                gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        if (gIO.I_PushBarSeat1 || gIO.I_PushBarSeat2 || gIO.I_PushBarSeat3 ||
+                            gIO.I_PushBarSeat4 || gIO.I_PushBarSeat5 || gIO.I_PushBarSeat6 ||
+                            gIO.I_PushBarSeat7 || gIO.I_PushBarSeat8 || gIO.I_PushBarSeat9 ||
+                            gIO.I_PushBarSeat10)
+                        {
+                            if (gIO.I_PushBarSeat1)
+                                gErr.ErrorMessage(70);
+                            else if (gIO.I_PushBarSeat2)
+                                gErr.ErrorMessage(71);
+                            else if (gIO.I_PushBarSeat3)
+                                gErr.ErrorMessage(72);
+                            else if (gIO.I_PushBarSeat4)
+                                gErr.ErrorMessage(73);
+                            else if (gIO.I_PushBarSeat5)
+                                gErr.ErrorMessage(74);
+                            else if (gIO.I_PushBarSeat6)
+                                gErr.ErrorMessage(75);
+                            else if (gIO.I_PushBarSeat7)
+                                gErr.ErrorMessage(76);
+                            else if (gIO.I_PushBarSeat8)
+                                gErr.ErrorMessage(77);
+                            else if (gIO.I_PushBarSeat9)
+                                gErr.ErrorMessage(78);
+                            else if (gIO.I_PushBarSeat10)
+                                gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
+                    }
+
                     if (gIO.I_PushBarUp || !gIO.I_PushBarDown)
                     {
                         if (m_Time.ElapsedMilliseconds < 3000) return;
@@ -821,6 +872,72 @@ namespace Macro
                     break;
 
                 case 63:
+                    if (m_Time.ElapsedMilliseconds < gDelay.PushBarDown) return;
+
+                    if (gUse.SensorPushBarBType)
+                    {
+                        if (!gIO.I_PushBarSeat1 || !gIO.I_PushBarSeat2 || !gIO.I_PushBarSeat3 ||
+                            !gIO.I_PushBarSeat4 || !gIO.I_PushBarSeat5 || !gIO.I_PushBarSeat6 ||
+                            !gIO.I_PushBarSeat7 || !gIO.I_PushBarSeat8 || !gIO.I_PushBarSeat9 ||
+                            !gIO.I_PushBarSeat10)
+                        {
+                            if (!gIO.I_PushBarSeat1)
+                                gErr.ErrorMessage(70);
+                            else if (!gIO.I_PushBarSeat2)
+                                gErr.ErrorMessage(71);
+                            else if (!gIO.I_PushBarSeat3)
+                                gErr.ErrorMessage(72);
+                            else if (!gIO.I_PushBarSeat4)
+                                gErr.ErrorMessage(73);
+                            else if (!gIO.I_PushBarSeat5)
+                                gErr.ErrorMessage(74);
+                            else if (!gIO.I_PushBarSeat6)
+                                gErr.ErrorMessage(75);
+                            else if (!gIO.I_PushBarSeat7)
+                                gErr.ErrorMessage(76);
+                            else if (!gIO.I_PushBarSeat8)
+                                gErr.ErrorMessage(77);
+                            else if (!gIO.I_PushBarSeat9)
+                                gErr.ErrorMessage(78);
+                            else if (!gIO.I_PushBarSeat10)
+                                gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        if (gIO.I_PushBarSeat1 || gIO.I_PushBarSeat2 || gIO.I_PushBarSeat3 ||
+                            gIO.I_PushBarSeat4 || gIO.I_PushBarSeat5 || gIO.I_PushBarSeat6 ||
+                            gIO.I_PushBarSeat7 || gIO.I_PushBarSeat8 || gIO.I_PushBarSeat9 ||
+                            gIO.I_PushBarSeat10)
+                        {
+                            if (gIO.I_PushBarSeat1)
+                                gErr.ErrorMessage(70);
+                            else if (gIO.I_PushBarSeat2)
+                                gErr.ErrorMessage(71);
+                            else if (gIO.I_PushBarSeat3)
+                                gErr.ErrorMessage(72);
+                            else if (gIO.I_PushBarSeat4)
+                                gErr.ErrorMessage(73);
+                            else if (gIO.I_PushBarSeat5)
+                                gErr.ErrorMessage(74);
+                            else if (gIO.I_PushBarSeat6)
+                                gErr.ErrorMessage(75);
+                            else if (gIO.I_PushBarSeat7)
+                                gErr.ErrorMessage(76);
+                            else if (gIO.I_PushBarSeat8)
+                                gErr.ErrorMessage(77);
+                            else if (gIO.I_PushBarSeat9)
+                                gErr.ErrorMessage(78);
+                            else if (gIO.I_PushBarSeat10)
+                                gErr.ErrorMessage(79);
+
+                            m_nStep = 65;
+                            return;
+                        }
+                    }
                     break;
 
                 case 64:
@@ -1966,81 +2083,6 @@ namespace Macro
         {
             return false;
         }
-        private bool CheckPushBarSeatSensors()
-        {
-            if (sensorTimer.ElapsedMilliseconds < 500)
-                return true;
 
-            if (gUse.SensorPushBarBType)
-            {
-                if (!gIO.I_PushBarSeat1 || !gIO.I_PushBarSeat2 || !gIO.I_PushBarSeat3 ||
-                    !gIO.I_PushBarSeat4 || !gIO.I_PushBarSeat5 || !gIO.I_PushBarSeat6 ||
-                    !gIO.I_PushBarSeat7 || !gIO.I_PushBarSeat8 || !gIO.I_PushBarSeat9 ||
-                    !gIO.I_PushBarSeat10)
-                {
-                    if (sensorTimer.ElapsedMilliseconds < 2000)
-                        return true;
-
-                    if (!gIO.I_PushBarSeat1)
-                        gErr.ErrorMessage(70);
-                    else if (!gIO.I_PushBarSeat2)
-                        gErr.ErrorMessage(71);
-                    else if (!gIO.I_PushBarSeat3)
-                        gErr.ErrorMessage(72);
-                    else if (!gIO.I_PushBarSeat4)
-                        gErr.ErrorMessage(73);
-                    else if (!gIO.I_PushBarSeat5)
-                        gErr.ErrorMessage(74);
-                    else if (!gIO.I_PushBarSeat6)
-                        gErr.ErrorMessage(75);
-                    else if (!gIO.I_PushBarSeat7)
-                        gErr.ErrorMessage(76);
-                    else if (!gIO.I_PushBarSeat8)
-                        gErr.ErrorMessage(77);
-                    else if (!gIO.I_PushBarSeat9)
-                        gErr.ErrorMessage(78);
-                    else if (!gIO.I_PushBarSeat10)
-                        gErr.ErrorMessage(79);
-
-                    return false;
-                }
-            }
-            else 
-            {
-                if (gIO.I_PushBarSeat1 || gIO.I_PushBarSeat2 || gIO.I_PushBarSeat3 ||
-                    gIO.I_PushBarSeat4 || gIO.I_PushBarSeat5 || gIO.I_PushBarSeat6 ||
-                    gIO.I_PushBarSeat7 || gIO.I_PushBarSeat8 || gIO.I_PushBarSeat9 ||
-                    gIO.I_PushBarSeat10)
-                {
-                    if (sensorTimer.ElapsedMilliseconds < 2000)
-                        return true;
-
-                    if (gIO.I_PushBarSeat1)
-                        gErr.ErrorMessage(70);
-                    else if (gIO.I_PushBarSeat2)
-                        gErr.ErrorMessage(71);
-                    else if (gIO.I_PushBarSeat3)
-                        gErr.ErrorMessage(72);
-                    else if (gIO.I_PushBarSeat4)
-                        gErr.ErrorMessage(73);
-                    else if (gIO.I_PushBarSeat5)
-                        gErr.ErrorMessage(74);
-                    else if (gIO.I_PushBarSeat6)
-                        gErr.ErrorMessage(75);
-                    else if (gIO.I_PushBarSeat7)
-                        gErr.ErrorMessage(76);
-                    else if (gIO.I_PushBarSeat8)
-                        gErr.ErrorMessage(77);
-                    else if (gIO.I_PushBarSeat9)
-                        gErr.ErrorMessage(78);
-                    else if (gIO.I_PushBarSeat10)
-                        gErr.ErrorMessage(79);
-
-                    return false;
-                }
-            }
-
-            return true;
-        }
     }
 }
