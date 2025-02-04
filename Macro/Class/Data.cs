@@ -2207,7 +2207,7 @@ namespace Macro
                 string sWriteData = "";
                 string strSaveDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
                 string sFilePath = gDir.LASTempLOG;
-                sFilePath = sFilePath + "\\" + string.Format("{0}_{1}_LOT_TIME", tray.LotID, DateTime.Now.ToString("yyyyMMddHH")) + ".txt";
+                sFilePath = sFilePath + "\\" + string.Format("{0}_{1}_LOT_TIME", tray.LotID, DateTime.Now.ToString("yyyyMMddHH")) + ".csv";
 
                 if (File.Exists(sFilePath))
                     swFile = File.AppendText(sFilePath);
@@ -2228,8 +2228,8 @@ namespace Macro
                     if (Module.On == 0) continue;
                     if (Module.On > 2) sResult = "FAIL";
 
-                    int nX = (int)Math.Truncate(Module.PocketID / gDevice.YTray) + 1;
-                    int nY = (int)(Module.PocketID % gDevice.YTray) + 1;
+                    int nX = (int)Math.Truncate((Module.PocketID - 1) / gDevice.YTray) + 1;
+                    int nY = (int)((Module.PocketID - 1) % gDevice.YTray) + 1;
                     string sCoordinate = string.Format("{0:D2}_{1:D2}", nX, nY);
                     double dLeft = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) ? Module.Dimension.X : Module.Dimension2.X;
                     double dRight = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) ? Module.Dimension2.X : Module.Dimension.X;

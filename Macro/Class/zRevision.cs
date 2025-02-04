@@ -69,6 +69,14 @@ namespace Macro
             Revision.Append("가동 시 LOT ID 비교 사용 오프라인 사용 가능 - Use LOT ID comparison when up and running Off-line enabled" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.9 SY Lee" + Environment.NewLine);
+            Revision.Append("누름바 알람 상시 확인 - Always check the press bar alarm " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.1.0 SY Lee" + Environment.NewLine);
+            Revision.Append("SaveLASLOG 수정 - Edit SaveLASLOG " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

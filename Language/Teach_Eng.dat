@@ -101,4 +101,4 @@ Menu_SelectAll=Select/Deselect All
 Menu_SelectRow=Select/Deselect Row
 Menu_SelectColumn=Select/Deselect Column
 groupBox1=Marking Results
-groupBox1=Manual Marking Options
+groupBox2=Manual Marking Options
