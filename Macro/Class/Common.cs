@@ -833,6 +833,7 @@ namespace Macro
         public static long IdleReasonCase_IdleErrorRun;
         public static long AutoEnableDoor;
         public static long NeckAck;
+        public static long ModuleDetect;
     }
     public class gManu
     {

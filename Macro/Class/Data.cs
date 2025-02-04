@@ -1026,6 +1026,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("Delay Time Params", "PushBarDown", "500", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.PushBarDown = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Delay Time Params", "ModuleDetect", "10", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gDelay.ModuleDetect = Convert.ToInt64(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    Option Data
                 // ************************************************************************************************************************
@@ -1277,6 +1280,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gDelay.PushBarDown);
                 WritePrivateProfileString("Delay Time Params", "PushBarDown", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gDelay.ModuleDetect);
+                WritePrivateProfileString("Delay Time Params", "ModuleDetect", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    Option Data

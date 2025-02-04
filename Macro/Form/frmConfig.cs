@@ -20,7 +20,7 @@ namespace Macro
 
             lbl = new Label[] { lbl_0, lbl_1, lbl_2, lbl_3, lbl_4, lbl_5, lbl_6, lbl_7, lbl_8, lbl_9,
                                 lbl_10, lbl_11, lbl_12, lbl_13, lbl_14, lbl_15, lbl_16, lbl_17, lbl_18, lbl_19,
-                                lbl_20, lbl_21, lbl_22,lbl_23,lbl_24};
+                                lbl_20, lbl_21, lbl_22,lbl_23,lbl_24,lbl_25};
 
             btn = new Button[] { btn_Save, btn_Return, btn_Delete_MarkedDataStorage,
                                 btn_RS232PortOpen_0, btn_RS232PortOpen_2, btn_RS232PortOpen_3,
@@ -575,6 +575,7 @@ namespace Macro
             txt_Delay_AutoEnableDoor.Text = gDelay.AutoEnableDoor.ToString();
             txt_Delay_NeckAck.Text = gDelay.NeckAck.ToString();
             txt_Delay_PushBar.Text = gDelay.PushBarDown.ToString();
+            txt_Delay_ModuleDetect.Text = gDelay.ModuleDetect.ToString();
 
             txt_EQPID.Text = gMC.EQPID;
 
@@ -675,6 +676,7 @@ namespace Macro
                 gDelay.AutoEnableDoor = Convert.ToInt64(txt_Delay_AutoEnableDoor.Text);
                 gDelay.NeckAck = Convert.ToInt64(txt_Delay_NeckAck.Text);
                 gDelay.PushBarDown = Convert.ToInt64(txt_Delay_PushBar.Text);
+                gDelay.ModuleDetect = Convert.ToInt64(txt_Delay_ModuleDetect.Text);
 
                 gMC.EQPID = txt_EQPID.Text;
                 gSet.Retry_Vision = Convert.ToInt32(txt_Retry_Vision.Text);

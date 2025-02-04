@@ -31,6 +31,8 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConfig));
             this.Grp_gDelay = new System.Windows.Forms.GroupBox();
+            this.txt_Delay_PushBar = new System.Windows.Forms.TextBox();
+            this.lbl_23 = new System.Windows.Forms.Label();
             this.txt_Delay_NeckAck = new System.Windows.Forms.TextBox();
             this.lbl_24 = new System.Windows.Forms.Label();
             this.lbl_21 = new System.Windows.Forms.Label();
@@ -207,8 +209,8 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.txt_Delay_PushBar = new System.Windows.Forms.TextBox();
-            this.lbl_23 = new System.Windows.Forms.Label();
+            this.txt_Delay_ModuleDetect = new System.Windows.Forms.TextBox();
+            this.lbl_25 = new System.Windows.Forms.Label();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.Grp_Process.SuspendLayout();
@@ -233,6 +235,8 @@
             // 
             // Grp_gDelay
             // 
+            this.Grp_gDelay.Controls.Add(this.txt_Delay_ModuleDetect);
+            this.Grp_gDelay.Controls.Add(this.lbl_25);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_PushBar);
             this.Grp_gDelay.Controls.Add(this.lbl_23);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_NeckAck);
@@ -259,6 +263,27 @@
             this.Grp_gDelay.Size = new System.Drawing.Size(471, 270);
             this.Grp_gDelay.TabIndex = 10;
             this.Grp_gDelay.TabStop = false;
+            // 
+            // txt_Delay_PushBar
+            // 
+            this.txt_Delay_PushBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_PushBar.Location = new System.Drawing.Point(163, 234);
+            this.txt_Delay_PushBar.Name = "txt_Delay_PushBar";
+            this.txt_Delay_PushBar.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_PushBar.TabIndex = 389;
+            this.txt_Delay_PushBar.Text = "0";
+            this.txt_Delay_PushBar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lbl_23
+            // 
+            this.lbl_23.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_23.ForeColor = System.Drawing.Color.White;
+            this.lbl_23.Location = new System.Drawing.Point(10, 236);
+            this.lbl_23.Name = "lbl_23";
+            this.lbl_23.Size = new System.Drawing.Size(153, 20);
+            this.lbl_23.TabIndex = 388;
+            this.lbl_23.Text = "누름바 하강 감지";
+            this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Delay_NeckAck
             // 
@@ -2527,26 +2552,26 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
-            // txt_Delay_PushBar
+            // txt_Delay_ModuleDetect
             // 
-            this.txt_Delay_PushBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_PushBar.Location = new System.Drawing.Point(408, 204);
-            this.txt_Delay_PushBar.Name = "txt_Delay_PushBar";
-            this.txt_Delay_PushBar.Size = new System.Drawing.Size(55, 25);
-            this.txt_Delay_PushBar.TabIndex = 389;
-            this.txt_Delay_PushBar.Text = "0";
-            this.txt_Delay_PushBar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_Delay_ModuleDetect.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_ModuleDetect.Location = new System.Drawing.Point(163, 207);
+            this.txt_Delay_ModuleDetect.Name = "txt_Delay_ModuleDetect";
+            this.txt_Delay_ModuleDetect.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_ModuleDetect.TabIndex = 391;
+            this.txt_Delay_ModuleDetect.Text = "0";
+            this.txt_Delay_ModuleDetect.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // lbl_23
+            // lbl_25
             // 
-            this.lbl_23.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_23.ForeColor = System.Drawing.Color.White;
-            this.lbl_23.Location = new System.Drawing.Point(255, 206);
-            this.lbl_23.Name = "lbl_23";
-            this.lbl_23.Size = new System.Drawing.Size(153, 20);
-            this.lbl_23.TabIndex = 388;
-            this.lbl_23.Text = "누름바 하강 감지";
-            this.lbl_23.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_25.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_25.ForeColor = System.Drawing.Color.White;
+            this.lbl_25.Location = new System.Drawing.Point(10, 209);
+            this.lbl_25.Name = "lbl_25";
+            this.lbl_25.Size = new System.Drawing.Size(153, 20);
+            this.lbl_25.TabIndex = 390;
+            this.lbl_25.Text = "모듈 제품 감지";
+            this.lbl_25.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // frmConfig
             // 
@@ -2783,5 +2808,7 @@
         internal System.Windows.Forms.CheckBox chk_Use_CheckCTQ;
         internal System.Windows.Forms.TextBox txt_Delay_PushBar;
         internal System.Windows.Forms.Label lbl_23;
+        internal System.Windows.Forms.TextBox txt_Delay_ModuleDetect;
+        internal System.Windows.Forms.Label lbl_25;
     }
 }

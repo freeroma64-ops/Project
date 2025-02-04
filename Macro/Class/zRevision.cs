@@ -77,6 +77,10 @@ namespace Macro
             Revision.Append("SaveLASLOG 수정 - Edit SaveLASLOG " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.11 SY Lee" + Environment.NewLine);
+            Revision.Append("모듈 제품 감지 딜레이 추가  - ADD Module Detect Delay" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

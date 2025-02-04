@@ -24,6 +24,7 @@ lbl_21=Auto Door interlock setting (min)
 lbl_22=Auto Work level down (min)
 lbl_23=PushBar Down Check
 lbl_24=Neck Ack Delay
+lbl_25=Module Detect
 btn_Save=SAVE
 btn_Return=RETURN
 btn_Delete_MarkedDataStorage=Delete duplicate marked data

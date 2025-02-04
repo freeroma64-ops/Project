@@ -792,7 +792,7 @@ namespace Macro
                     break;
 
                 case 62:
-                    if (m_Time.ElapsedMilliseconds < gDelay.PushBarDown) return;
+                    if (m_Time.ElapsedMilliseconds < gDelay.ModuleDetect) return;
 
                     if (gUse.SensorPushBarBType)
                     {

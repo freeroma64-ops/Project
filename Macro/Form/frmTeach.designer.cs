@@ -1857,9 +1857,9 @@ namespace Macro
             // 
             this.picStrip.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.picStrip.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picStrip.Location = new System.Drawing.Point(417, 8);
+            this.picStrip.Location = new System.Drawing.Point(8, 8);
             this.picStrip.Name = "picStrip";
-            this.picStrip.Size = new System.Drawing.Size(66, 368);
+            this.picStrip.Size = new System.Drawing.Size(475, 368);
             this.picStrip.TabIndex = 1517;
             this.picStrip.TabStop = false;
             this.picStrip.MouseClick += new System.Windows.Forms.MouseEventHandler(this.picStrip_MouseClick);
