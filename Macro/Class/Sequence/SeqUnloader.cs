@@ -331,10 +331,9 @@ namespace Macro
                     break;
 
                 case 5:
-                    for (int i = 0; i < 4; i++)
-                    {
-                        gVis.LightCtrl.SetOff(i);
-                    }
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], 0);
+                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], 0);
+
                     m_nHomeStep = 100;
                     return;
 
