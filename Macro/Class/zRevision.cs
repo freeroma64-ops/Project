@@ -85,6 +85,10 @@ namespace Macro
             Revision.Append("조명 관련 버그 수정  - Edit Light Controller Problems" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.13 SY Lee" + Environment.NewLine);
+            Revision.Append("Tray ID MES 알람 버그 수정  - Edit Tray ID MES TRAY_ID_CONFIRM Alarm" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }
