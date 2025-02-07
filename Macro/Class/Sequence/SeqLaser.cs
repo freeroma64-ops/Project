@@ -1246,14 +1246,14 @@ namespace Macro
                     {
                         gData.SaveLog(string.Format("[Laser] DryRun Skip"));
                         m_Time.Restart();
-                        m_nStep = 103;
+                        m_nStep = 130;
                         return;
                     }
                     if (gManu.MarkingTest && !gSeq.Manual.m_bMarkingTestUseLaser)
                     {
                         gData.SaveLog(string.Format("[Laser] Marking Skip"));
                         m_Time.Restart();
-                        m_nStep = 103;
+                        m_nStep = 130;
                         return;
                     }
 

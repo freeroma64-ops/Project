@@ -89,6 +89,10 @@ namespace Macro
             Revision.Append("Tray ID MES 알람 버그 수정  - Edit Tray ID MES TRAY_ID_CONFIRM Alarm" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.14 SY Lee" + Environment.NewLine);
+            Revision.Append("Dry Run일 경우 레이저 사용 안 하도록 수정 - Edit Dry Run Use Laser" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }
