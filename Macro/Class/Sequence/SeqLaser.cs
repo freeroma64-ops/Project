@@ -331,15 +331,15 @@ namespace Macro
                             m_nStep--;
                             return;
                         }
-                        if (gMC.Lot.RecipeID != gMES.TRAY_ID_CONFIRM.RECIPEID)
-                        {
-                            gErr.ErrorMessage(63);
-                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        //if (gMC.Lot.RecipeID != gMES.TRAY_ID_CONFIRM.RECIPEID)
+                        //{
+                        //    gErr.ErrorMessage(63);
+                        //    gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
-                            gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
-                            m_nStep--;
-                            return;
-                        }
+                        //    gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Mismatch MES RECIPEID ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}  RECIPEID ID : {gMC.Lot.RecipeID}");
+                        //    m_nStep--;
+                        //    return;
+                        //}
 
                         gData.SaveLog($"[Laser] TRAY_ID_CONFIRM Check OK  Lot ID : {gMES.TRAY_ID_CONFIRM.LOTID}  Tray ID : {gSt.Shuttle.LotID}  Recipe ID : {gMES.TRAY_ID_CONFIRM.RECIPEID}");
                     }

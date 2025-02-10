@@ -111,6 +111,12 @@ namespace Macro
                         return;
                     }
 
+                    if (gMC.Lot.LotStarted && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                    {
+                        m_nStep = 20;
+                        return;
+                    }
+
                     if (gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray) // Inline 1번들 작업 중일때..﻿
                     {
                         return;

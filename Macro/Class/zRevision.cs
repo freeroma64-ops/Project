@@ -91,6 +91,10 @@ namespace Macro
 
             Revision.Append("Ver.6.3.14 SY Lee" + Environment.NewLine);
             Revision.Append("Dry Run일 경우 레이저 사용 안 하도록 수정 - Edit Dry Run Use Laser" + Environment.NewLine);
+            Revision.Append("Neck Inline 사용시 재 가동 불가 수정 - Edit Starting again  Neck Inline Problems" + Environment.NewLine);
+
+            Revision.Append("Ver.6.3.15 SY Lee" + Environment.NewLine);
+            Revision.Append("알람 63번 삭제 - Delete Alaram 63 " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();
