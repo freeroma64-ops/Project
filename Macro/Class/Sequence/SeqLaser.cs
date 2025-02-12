@@ -70,15 +70,6 @@ namespace Macro
 
             if (m_bAlwaysRunStop) return false;
 
-            if (gManu.TrayOut)
-            {
-                gData.SaveLog("[Laser] Tray Out detected in AlwaysRun");
-                gSt.Shuttle.On = 2;               
-                gData.SaveThreadDeviceInfo();     
-                m_nStep = 150;                    
-                return false;                     
-            }
-
             if (m_nStep > 60)
                 return true;
             else
@@ -529,6 +520,15 @@ namespace Macro
                     }
                     if (gSt.Shuttle.On > 1 || gSt.Shuttle.On == 0)
                     {
+                        m_nStep = 150;
+                        return;
+                    }
+                    if (gManu.TrayOut)
+                    {
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
+
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
                         m_nStep = 150;
                         return;
                     }

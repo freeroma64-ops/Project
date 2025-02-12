@@ -107,7 +107,7 @@ namespace Macro
             Revision.Append("자재 유/무 검사시 이미지 저장 수정 - Modify image saving when material is present or not inspected " + Environment.NewLine);
             Revision.Append("2번들 무언 정지 수정 - 2Bundle correct the pause" + Environment.NewLine);
             Revision.Append("MarkingResult 수정 - Modify MarkingResult" + Environment.NewLine);
-            Revision.Append("상시 TrayOut 확인 - Always Check TrayOut" + Environment.NewLine);
+            Revision.Append("TrayOut 추가 - ADD TrayOut" + Environment.NewLine);
 
             Revision.Append(Environment.NewLine);
 
