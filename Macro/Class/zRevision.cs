@@ -97,6 +97,12 @@ namespace Macro
             Revision.Append("알람 63번 삭제 - Delete Alaram 63 " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.16 SY Lee" + Environment.NewLine);
+            Revision.Append("알람 발생 후 트레이 배출 시 LOT ID 비교 팝업 삭제 -Delete LOT ID comparison pop-up when tray is discharged after alarm " + Environment.NewLine);
+            Revision.Append("LOT시작 후 미 마킹이 있고, 트레이가 없을 경우 알람 발생 추가(1번들) - If there is unmarked after LOT start, and there is no tray, add alarm (No.1) " + Environment.NewLine);
+            Revision.Append("LOT 작업 중 신규 LOT 받지 않음 - Do not receive new LOT during LOT operation" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

@@ -207,7 +207,7 @@ namespace Macro
                 {
                     //로더에 트레이가 없고 투입 대기 상태 이면
                     if (!gIO.I_LDTray &&
-                        gSeq.LD.m_InlineStatus == eStatus.LDReady)
+                        gSeq.LD.m_InlineStatus == eStatus.LDReady && !gMC.Lot.LotStarted)
                     {
                         ResponseRECEIVE.Res = 1;
                     }

@@ -106,12 +106,16 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
-                if (gUse.AutoRunLotIDCompare)
+                if (!gManu.TrayOut && !gMC.Lot.LotStarted)
                 {
-                    frmCheckLotID form = new frmCheckLotID();
-                    var result = form.ShowDialog();
+                    if (gUse.AutoRunLotIDCompare)
+                    {
+                        frmCheckLotID form = new frmCheckLotID();
+                        var result = form.ShowDialog();
+                        gData.SaveLog("[OP Start] Online Mode Use AutoRunLotIDCompare");
 
-                    if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                    }
                 }
 
                 if (gMC.Lot.LotStarted)
@@ -135,12 +139,16 @@ namespace Macro
                         gUtil.MsgBox("Inline mode is not available in MES skip.");
                     return;
                 }
-                if (gUse.AutoRunLotIDCompare)
+                if (!gManu.TrayOut)
                 {
-                    frmCheckLotID form = new frmCheckLotID();
-                    var result = form.ShowDialog();
+                    if (gUse.AutoRunLotIDCompare)
+                    {
+                        frmCheckLotID form = new frmCheckLotID();
+                        var result = form.ShowDialog();
+                        gData.SaveLog("[OP Start] Offline Mode Use AutoRunLotIDCompare");
 
-                    if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                    }
                 }
             }
             if (DoorOpen()) return;

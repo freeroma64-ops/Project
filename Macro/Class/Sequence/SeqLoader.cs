@@ -111,16 +111,26 @@ namespace Macro
                         return;
                     }
 
-                    if (gMC.Lot.LotStarted && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                    if (gUse.InlineMode && gMC.Lot.LotStarted && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal) 
+                    {
+                        m_nStep = 20;
+                        return;
+
+                    }
+
+                    if (gUse.InlineMode && gMC.Lot.LotStarted && gMC.Lot.InlineComplete && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
                     {
                         m_nStep = 20;
                         return;
                     }
 
-                    if (gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray) // Inline 1번들 작업 중일때..﻿
+                    if (gUse.InlineMode && gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
                     {
+                        gErr.ErrorMessage(11);
                         return;
                     }
+
+                    //if (gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray) return;     //Inline 1번들 작업 중일때..﻿
 
                     // Lot이 시작된 상태인지 확인
                     if (gMC.Lot.LotStarted && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
@@ -249,9 +259,9 @@ namespace Macro
 
                     InlineNeck.Instance.SendAck(true);
 
-                    gData.SaveLog($"[Loader] Neck Inline Response START OK  " +
-                        $"Lot ID : {InlineNeck.Instance.ResponseSTART.LotID} " +
-                        $"Tray Qty. : {InlineNeck.Instance.ResponseSTART.QtyTray}" +
+                    gData.SaveLog($"[Loader] Neck Inline Response START OK,  " +
+                        $"Lot ID : {InlineNeck.Instance.ResponseSTART.LotID}, " +
+                        $"Tray Qty. : {InlineNeck.Instance.ResponseSTART.QtyTray}, " +
                         $"Bundle : {InlineNeck.Instance.ResponseBUNDLE.Res}");
 
                     gMC.Lot.InlineLotID = InlineNeck.Instance.ResponseSTART.LotID;
