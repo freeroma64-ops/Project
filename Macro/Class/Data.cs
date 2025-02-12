@@ -2544,29 +2544,29 @@ namespace Macro
         public static bool SaveMarkingResult(UnitInfo module)
         {
             StreamWriter swFile;
-
             string sWriteData = string.Empty;
             string strSaveDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
             string sResult = string.Empty;
 
             try
             {
-                if (!Directory.Exists(gDir.Result)) Directory.CreateDirectory(gDir.Result);
+                if (!Directory.Exists(gDir.Result))
+                    Directory.CreateDirectory(gDir.Result);
 
                 string sFilePath = gDir.Result + "\\" + DateTime.Now.ToString("yyyy-MM-dd");
-                if (!Directory.Exists(sFilePath)) Directory.CreateDirectory(sFilePath);
+                if (!Directory.Exists(sFilePath))
+                    Directory.CreateDirectory(sFilePath);
 
                 string sLotID = gMC.Lot.LotID;
 
                 sFilePath = sFilePath + "\\" + sLotID;
-                if (!Directory.Exists(sFilePath)) Directory.CreateDirectory(sFilePath);
+                if (!Directory.Exists(sFilePath))
+                    Directory.CreateDirectory(sFilePath);
 
                 sFilePath = sFilePath + "\\" + "MarkingResult" + ".csv";
 
                 if (File.Exists(sFilePath))
-                {
                     swFile = File.AppendText(sFilePath);
-                }
                 else
                 {
                     swFile = File.CreateText(sFilePath);
@@ -2574,24 +2574,46 @@ namespace Macro
                     swFile.WriteLine(sWriteData);
                 }
 
-                if (module.On == 0) return false;
+                if (module.On == 0)
+                {
+                    swFile.Close();
+                    return false;
+                }
 
-                if (module.On == 1) sResult = "No Marking";
-                if (module.On == 2) sResult = "OK";
-                if (module.On == 3) sResult = "Align NG";
-                if (module.On == 4) sResult = "Dimension NG";
-                if (module.On == 5) sResult = "Laser NG";
+                if (module.On == 1)
+                    sResult = "No Marking";
+                else if (module.On == 2)
+                    sResult = "OK";
+                else if (module.On == 3)
+                    sResult = "Align NG";
+                else if (module.On == 4)
+                    sResult = "Dimension NG";
+                else if (module.On == 5)
+                    sResult = "Laser NG";
 
-                sWriteData = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ","
-                                + sLotID + ","
-                                + module.Barcode + ","
-                                + sResult + ","
-                                + module.Align.X.ToString() + ","
-                                + module.Align.Y.ToString() + ","
-                                + module.Align.T.ToString() + ","
-                                + module.Dimension.X.ToString() + ","
-                                + module.Dimension.Y.ToString() + ","
-                                + module.Dimension.T.ToString();
+                double dLeft = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom)
+                                ? module.Dimension.X : module.Dimension2.X;
+                double dRight = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom)
+                                 ? module.Dimension2.X : module.Dimension.X;
+                double dTop = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop)
+                               ? module.Dimension.Y : module.Dimension2.Y;
+                double dBottom = (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop)
+                                  ? module.Dimension2.Y : module.Dimension.Y;
+
+                double dWidth = dLeft + module.BarcodeSize.X + dRight;
+                double dHeight = dTop + module.BarcodeSize.Y + dBottom;
+
+                sWriteData =
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "," +  // TIME
+                    sLotID + "," +                                         // LOT ID
+                    module.Barcode + "," +                                 // BARCODE
+                    sResult + "," +                                        // RESULT
+                    module.Align.X.ToString("F2") + "," +                  // ALIGN X
+                    module.Align.Y.ToString("F2") + "," +                  // ALIGN Y
+                    module.Align.T.ToString("F2") + "," +                  // ALIGN T
+                    dWidth.ToString("F2") + "," +                          // DIMENSION X
+                    dHeight.ToString("F2") + "," +                         // DIMENSION Y
+                    module.Dimension.T.ToString("F2");                     // DIMENSION T
 
                 swFile.WriteLine(sWriteData);
                 swFile.Close();

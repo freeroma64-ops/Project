@@ -100,7 +100,7 @@ namespace Macro
                             return;
                     }
                     break;
-                    
+
                 // ******************************************************
                 //  Neck Inline Mode - 투입 LOT 체크
                 // ******************************************************
@@ -111,31 +111,28 @@ namespace Macro
                         return;
                     }
 
-                    if (gUse.InlineMode && gMC.Lot.LotStarted && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal) 
+                    bool isLotActive = gMC.Lot.LotStarted &&
+                                       gMC.Lot.QtyTotal > 0 &&
+                                       gMC.Lot.QtyMarking < gMC.Lot.QtyTotal;
+
+                    if (isLotActive)
                     {
-                        m_nStep = 20;
-                        return;
-
+                        if (gIO.I_LDTray)
+                        {
+                            m_nStep = 20;
+                            return;
+                        }
+                        if (gMC.Lot.InlineComplete || gMC.Lot.InlineContinue)
+                        {
+                            gErr.ErrorMessage(11);
+                            return;
+                        }
                     }
-
-                    if (gUse.InlineMode && gMC.Lot.LotStarted && gMC.Lot.InlineComplete && gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
-                    {
-                        m_nStep = 20;
-                        return;
-                    }
-
-                    if (gUse.InlineMode && gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
-                    {
-                        gErr.ErrorMessage(11);
-                        return;
-                    }
-
-                    //if (gMC.Lot.LotStarted && gMC.Lot.InlineComplete && !gIO.I_LDTray) return;     //Inline 1번들 작업 중일때..﻿
 
                     // Lot이 시작된 상태인지 확인
                     if (gMC.Lot.LotStarted && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
-                        if (gIO.I_LDTray)  //투입 완료 시 트레이 감지되면
+                        if (gIO.I_LDTray)
                         {
                             gErr.ErrorMessage(93);
                             gData.SaveLog($"[Loader] Neck Inline Lot Complete LDTray Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray}");
@@ -170,6 +167,7 @@ namespace Macro
                         gMC.Lot.InlineLotID = string.Empty;
                         gMC.Lot.InlineQtyTray = 0;
                         gMC.Lot.InlineComplete = false;
+                        gMC.Lot.InlineContinue = false;
                     }
 
                     gMC.Lot.InlineBundleStatus = BundleStatus.Wait;

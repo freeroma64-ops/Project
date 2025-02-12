@@ -206,8 +206,8 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
                     //로더에 트레이가 없고 투입 대기 상태 이면
-                    if (!gIO.I_LDTray &&
-                        gSeq.LD.m_InlineStatus == eStatus.LDReady && !gMC.Lot.LotStarted)
+                    if (!gIO.I_LDTray && !gIO.I_ShuttleTray &&
+                        gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
                         ResponseRECEIVE.Res = 1;
                     }
@@ -224,6 +224,7 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {
                     ResponseBUNDLE.Res = 1;
+                    gMC.Lot.InlineContinue = true;
                 }
             }
             catch (Exception ex)

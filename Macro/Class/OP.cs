@@ -139,7 +139,7 @@ namespace Macro
                         gUtil.MsgBox("Inline mode is not available in MES skip.");
                     return;
                 }
-                if (!gManu.TrayOut)
+                if (!gManu.TrayOut && !gMC.Lot.LotStarted)
                 {
                     if (gUse.AutoRunLotIDCompare)
                     {

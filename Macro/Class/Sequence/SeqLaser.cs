@@ -70,6 +70,15 @@ namespace Macro
 
             if (m_bAlwaysRunStop) return false;
 
+            if (gManu.TrayOut)
+            {
+                gData.SaveLog("[Laser] Tray Out detected in AlwaysRun");
+                gSt.Shuttle.On = 2;               
+                gData.SaveThreadDeviceInfo();     
+                m_nStep = 150;                    
+                return false;                     
+            }
+
             if (m_nStep > 60)
                 return true;
             else
@@ -1019,6 +1028,15 @@ namespace Macro
                         m_nStep = 100;
                         return;
                     }
+                    if (gManu.TrayOut)
+                    {
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
+
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
+                        m_nStep = 150;
+                        return;
+                    }
 
                     if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
                         || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
@@ -1256,6 +1274,15 @@ namespace Macro
                         m_nStep = 130;
                         return;
                     }
+                    if (gManu.TrayOut)
+                    {
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
+
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
+                        m_nStep = 150;
+                        return;
+                    }
 
                     if ((!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData)) && gUse.MarkedDataCheck)
                     {
@@ -1455,6 +1482,15 @@ namespace Macro
                     if (gSt.Shuttle.Unit[m_nDeviceNo].On > 2)
                     {
                         m_nStep = 137;
+                        return;
+                    }
+                    if (gManu.TrayOut)
+                    {
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
+
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
+                        m_nStep = 150;
                         return;
                     }
 

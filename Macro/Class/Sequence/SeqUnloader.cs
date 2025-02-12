@@ -271,6 +271,7 @@ namespace Macro
 
                     gMC.Lot = new LotInfo();
                     gMC.Lot.InlineComplete = false;
+                    gMC.Lot.InlineContinue = false;
 
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();

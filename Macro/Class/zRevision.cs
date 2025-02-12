@@ -103,6 +103,15 @@ namespace Macro
             Revision.Append("LOT 작업 중 신규 LOT 받지 않음 - Do not receive new LOT during LOT operation" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.17 SY Lee" + Environment.NewLine);
+            Revision.Append("자재 유/무 검사시 이미지 저장 수정 - Modify image saving when material is present or not inspected " + Environment.NewLine);
+            Revision.Append("2번들 무언 정지 수정 - 2Bundle correct the pause" + Environment.NewLine);
+            Revision.Append("MarkingResult 수정 - Modify MarkingResult" + Environment.NewLine);
+            Revision.Append("상시 TrayOut 확인 - Always Check TrayOut" + Environment.NewLine);
+
+            Revision.Append(Environment.NewLine);
+
+
             return Revision.ToString();
         }
     }

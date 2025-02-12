@@ -600,7 +600,7 @@ namespace Macro
 
             swSave.Restart();
 
-            if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
+            if (!bWithOutGrab && !gManu.MarkingTest && (result.Result == 2 || result.Result == 6))
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
             }
