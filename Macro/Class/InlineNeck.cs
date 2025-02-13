@@ -218,12 +218,12 @@ namespace Macro
                 }
                 else if (sBuffer[0].ToUpper() == "COMPLETE")
                 {
-                    ResponseBUNDLE.Res = 2;
+                    ResponseBUNDLE.Res = 1;
                     gMC.Lot.InlineComplete = true;
                 }
                 else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {
-                    ResponseBUNDLE.Res = 1;
+                    ResponseBUNDLE.Res = 2;
                     gMC.Lot.InlineContinue = true;
                 }
             }

@@ -112,6 +112,13 @@ namespace Macro
             Revision.Append("Ver.6.3.18 SY Lee" + Environment.NewLine);
             Revision.Append("2번들 대기 수정 - Modify 2Bundle" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
+
+
+            Revision.Append("Ver.6.3.19 SY Lee" + Environment.NewLine);
+            Revision.Append("로그 번들 갯수 수정 - Modify Bundle Count Log" + Environment.NewLine);
+            Revision.Append("LOT 완료 수정 - Modify LOT END" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

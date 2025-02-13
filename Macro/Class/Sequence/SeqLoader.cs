@@ -122,7 +122,7 @@ namespace Macro
                             m_nStep = 20;
                             return;
                         }
-                        if (gMC.Lot.InlineComplete)
+                        if (!gIO.I_LDTray && gMC.Lot.InlineComplete)
                         {
                             gErr.ErrorMessage(11);
                             return;
@@ -231,7 +231,7 @@ namespace Macro
                         gUtil.MsgBox($"Inline LotID Fail  " +
                         $"Lot ID : {InlineNeck.Instance.ResponseSTART.LotID} " +
                         $"Tray Qty. : {InlineNeck.Instance.ResponseSTART.QtyTray}" +
-                        $"Bundle : {(InlineNeck.Instance.ResponseBUNDLE.Res == 1 ? "CONTINUE" : "COMPLETE")}");
+                        $"Bundle : {(InlineNeck.Instance.ResponseBUNDLE.Res == 2 ? "CONTINUE" : "COMPLETE")}");
 
                         InlineNeck.Instance.ResponseSTART = new InlineNeck.Response();
                         InlineNeck.Instance.ResponseBUNDLE = new InlineNeck.Response();
@@ -246,7 +246,7 @@ namespace Macro
                         gUtil.MsgBox($"Inline Tray Count Fail  " +
                         $"Lot ID : {InlineNeck.Instance.ResponseSTART.LotID} " +
                         $"Tray Qty. : {InlineNeck.Instance.ResponseSTART.QtyTray}" +
-                        $"Bundle : {(InlineNeck.Instance.ResponseBUNDLE.Res == 1 ? "CONTINUE" : "COMPLETE")}");
+                        $"Bundle : {(InlineNeck.Instance.ResponseBUNDLE.Res == 2 ? "CONTINUE" : "COMPLETE")}");
 
                         InlineNeck.Instance.ResponseSTART = new InlineNeck.Response();
                         InlineNeck.Instance.ResponseBUNDLE = new InlineNeck.Response();
@@ -265,7 +265,7 @@ namespace Macro
 
                     gMC.Lot.InlineLotID = InlineNeck.Instance.ResponseSTART.LotID;
                     gMC.Lot.InlineQtyTray = InlineNeck.Instance.ResponseSTART.QtyTray;
-                    gMC.Lot.InlineBundleStatus = InlineNeck.Instance.ResponseBUNDLE.Res == 2 ? BundleStatus.Complete : BundleStatus.Continue;
+                    gMC.Lot.InlineBundleStatus = InlineNeck.Instance.ResponseBUNDLE.Res == 1 ? BundleStatus.Complete : BundleStatus.Continue;
 
                     gData.SaveThreadLotInfo();
                     break;

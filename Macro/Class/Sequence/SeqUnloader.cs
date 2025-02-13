@@ -201,8 +201,9 @@ namespace Macro
                         m_nStep = 20;
                         return;
                     }
-                    if (gUse.InlineMode && !gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && 
-                        (gSt.Shuttle.On == 0 && gMC.Lot.InlineComplete)) //투입 트레이 수동 완료
+                    if (gUse.InlineMode && !gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted &&
+                        gSt.Shuttle.On == 0 && (gMC.Lot.InlineComplete || gMC.Lot.InlineContinue) &&
+                        gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
                         gManu.CycleStop = false;
                         gManu.Remaining = false;
