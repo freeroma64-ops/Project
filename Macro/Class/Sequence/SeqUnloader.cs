@@ -202,7 +202,7 @@ namespace Macro
                         return;
                     }
                     if (gUse.InlineMode && !gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted &&
-                        gSt.Shuttle.On == 0 && (gMC.Lot.InlineComplete || gMC.Lot.InlineContinue) &&
+                        gSt.Shuttle.On == 0 && gMC.Lot.InlineComplete &&
                         gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
                         gManu.CycleStop = false;
@@ -271,8 +271,6 @@ namespace Macro
                     gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
 
                     gMC.Lot = new LotInfo();
-                    gMC.Lot.InlineComplete = false;
-                    gMC.Lot.InlineContinue = false;
 
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();

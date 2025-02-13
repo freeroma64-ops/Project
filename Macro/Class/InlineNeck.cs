@@ -224,7 +224,7 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {
                     ResponseBUNDLE.Res = 2;
-                    gMC.Lot.InlineContinue = true;
+                    gMC.Lot.InlineComplete = false;
                 }
             }
             catch (Exception ex)

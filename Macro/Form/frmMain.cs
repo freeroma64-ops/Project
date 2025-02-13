@@ -2409,7 +2409,6 @@ namespace Macro
                     gMC.Lot.InlineLotID = string.Empty;
                     gMC.Lot.InlineQtyTray = 0;
                     gMC.Lot.InlineComplete = false;
-                    gMC.Lot.InlineContinue = false;
                     gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
 
                     gSeq.LD.SequenceReset();

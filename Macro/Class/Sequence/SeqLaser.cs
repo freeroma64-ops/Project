@@ -93,6 +93,16 @@ namespace Macro
 
             if (!m_bRun) return;
 
+            if (gManu.TrayOut && (m_nStep >= 0 && m_nStep <= 100))
+            {
+                gData.SaveLog($"[Laser] Checked Tray Out  Step {m_nStep}");
+
+                gSt.Shuttle.On = 2;
+                gData.SaveThreadDeviceInfo();
+                m_nStep = 150;
+                return;
+            }
+
             switch (m_nStep)
             {
                 case 0:
@@ -523,15 +533,6 @@ namespace Macro
                         m_nStep = 150;
                         return;
                     }
-                    if (gManu.TrayOut)
-                    {
-                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
-
-                        gSt.Shuttle.On = 2;
-                        gData.SaveThreadDeviceInfo();
-                        m_nStep = 150;
-                        return;
-                    }
 
                     m_VPC.m_MixingResult = new stBlobResult();
 
@@ -641,15 +642,6 @@ namespace Macro
                     break;
 
                 case 55:
-                    if (gManu.TrayOut)
-                    {
-                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
-
-                        gSt.Shuttle.On = 2;
-                        gData.SaveThreadDeviceInfo();
-                        m_nStep = 150;
-                        return;
-                    }
                     if (m_nWorkCnt >= gDevice.XTray * gDevice.YTray)
                     {
                         gSt.Shuttle.On = 2;
@@ -1028,15 +1020,6 @@ namespace Macro
                         m_nStep = 100;
                         return;
                     }
-                    if (gManu.TrayOut)
-                    {
-                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
-
-                        gSt.Shuttle.On = 2;
-                        gData.SaveThreadDeviceInfo();
-                        m_nStep = 150;
-                        return;
-                    }
 
                     if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
                         || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
@@ -1178,15 +1161,6 @@ namespace Macro
                         gData.SaveLog($"[Laser] AlreadyMark Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
 
                         m_nStep = 51;
-                        return;
-                    }
-                    if (gManu.TrayOut)
-                    {
-                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
-
-                        gSt.Shuttle.On = 2;
-                        gData.SaveThreadDeviceInfo();
-                        m_nStep = 150;
                         return;
                     }
 
@@ -1683,6 +1657,23 @@ namespace Macro
                 //  Finish
                 // ******************************************************
                 case 200:
+                    switch (gAxis.MotionDone(AXIS.SHUTTLE_X))
+                    {
+                        case 0: break;
+                        case 1: return;
+                        case 2:
+                            gErr.ErrorMessage(AXIS.SHUTTLE_X + 1);
+                            return;
+                    }
+                    switch (gAxis.MotionDone(AXIS.LASER_Y))
+                    {
+                        case 0: break;
+                        case 1: return;
+                        case 2:
+                            gErr.ErrorMessage(AXIS.LASER_Y + 1);
+                            return;
+                    }
+
                     gIO.O_PushBarDown = false;
 
                     m_Time.Restart();

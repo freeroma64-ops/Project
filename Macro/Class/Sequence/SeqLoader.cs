@@ -111,39 +111,50 @@ namespace Macro
                         return;
                     }
 
-                    bool isLotActive = gMC.Lot.LotStarted &&
-                                       gMC.Lot.QtyTotal > 0 &&
-                                       gMC.Lot.QtyMarking < gMC.Lot.QtyTotal;
-
-                    if (isLotActive)
+                    // 작업 중이 LOT 이 있고 작업 완료 수량 미달 이면 
+                    if (gMC.Lot.LotStarted && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
                     {
+                        //트레이가 감지 되면
                         if (gIO.I_LDTray)
                         {
+                            gData.SaveLog($"[Loader] Neck Inline LDTray Checked  Lot ID {gMC.Lot.InlineLotID} Marking {gMC.Lot.QtyMarking} Total {gMC.Lot.QtyTotal}");
                             m_nStep = 20;
                             return;
                         }
+
+                        //번들 완료 및 트레이가 없으면
                         if (!gIO.I_LDTray && gMC.Lot.InlineComplete)
                         {
-                            gErr.ErrorMessage(11);
+                            //로더 셔틀 투입 준비 중이면 알람
+                            if (gSeq.Shuttle.m_Status == eStatus.LDReady)
+                            {
+                                gErr.ErrorMessage(11);
+                                return;
+                            }
+
+                            //작업 완료 될때 까지 대기
                             return;
                         }
-                        if (gMC.Lot.InlineContinue) return;
                     }
 
-                    // Lot이 시작된 상태인지 확인
+                    // 작업 중이 LOT 이 있고 작업 수량 완료 도달 됬으면
                     if (gMC.Lot.LotStarted && gMC.Lot.QtyTotal > 0 && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
+                        //트레이가 감지 되면 알람
                         if (gIO.I_LDTray)
                         {
                             gErr.ErrorMessage(93);
                             gData.SaveLog($"[Loader] Neck Inline Lot Complete LDTray Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray}");
                         }
+
+                        //작업 완료 될때 까지 대기
                         return;
                     }
 
                     if (gIO.I_LDTray)
                     {
-                        if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID))
+                        //Neck 에서 LOT ID 를 이미 받았으면
+                        if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID)) 
                         {
                             gData.SaveLog($"[Loader] Neck Inline LDTray InlineLotID Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray} Bundle {gMC.Lot.InlineBundleStatus}");
                             m_nStep = 10;
@@ -168,7 +179,6 @@ namespace Macro
                         gMC.Lot.InlineLotID = string.Empty;
                         gMC.Lot.InlineQtyTray = 0;
                         gMC.Lot.InlineComplete = false;
-                        gMC.Lot.InlineContinue = false;
                     }
 
                     gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
