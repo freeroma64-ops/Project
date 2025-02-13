@@ -1180,6 +1180,15 @@ namespace Macro
                         m_nStep = 51;
                         return;
                     }
+                    if (gManu.TrayOut)
+                    {
+                        gData.SaveLog(string.Format("[Laser] Checked Tray Out"));
+
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
+                        m_nStep = 150;
+                        return;
+                    }
 
                     m_VPC.m_AlreadyMarkResult = new stAlreadyMarkResult();
 

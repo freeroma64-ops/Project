@@ -1839,7 +1839,8 @@ namespace Macro
                         if (gMC.Language == eLanguage.Korean)
                             gUtil.MsgBox("Lot 파일이 없습니다.");
                         else
-                            gUtil.MsgBox("Can not find LOT file.");
+                            gUtil.MsgBox("Can not find LOT file.");                                                                             
+
                         return;
                     }
                     string FileName = string.Empty;

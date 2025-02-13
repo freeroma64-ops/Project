@@ -2273,7 +2273,7 @@ namespace Macro
                         + dHeight.ToString("F2") + "," //Height
                         + Module.MasterROI.X.ToString("F2") + "," //X_Master_Roi
                         + Module.MasterROI.Y.ToString("F2") + "," //Y_Master_Roi
-                        + Module.Align.T.ToString("F2") + "," //Degree
+                        + Module.Align.T.ToString("F2") + ","     //Degree
                         + Module.Dimension.T.ToString("F2") + "," //Barcode Rotation
                         + Module.BarcodeSize.X.ToString("F2") + "," //Barcode Width
                         + Module.BarcodeSize.Y.ToString("F2"); //Barcode Height
@@ -2604,7 +2604,7 @@ namespace Macro
                 double dHeight = dTop + module.BarcodeSize.Y + dBottom;
 
                 sWriteData =
-                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "," +  // TIME
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "," +   // TIME
                     sLotID + "," +                                         // LOT ID
                     module.Barcode + "," +                                 // BARCODE
                     sResult + "," +                                        // RESULT

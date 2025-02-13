@@ -122,11 +122,12 @@ namespace Macro
                             m_nStep = 20;
                             return;
                         }
-                        if (gMC.Lot.InlineComplete || gMC.Lot.InlineContinue)
+                        if (gMC.Lot.InlineComplete)
                         {
                             gErr.ErrorMessage(11);
                             return;
                         }
+                        if (gMC.Lot.InlineContinue) return;
                     }
 
                     // Lot이 시작된 상태인지 확인

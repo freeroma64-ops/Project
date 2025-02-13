@@ -109,9 +109,9 @@ namespace Macro
             Revision.Append("MarkingResult 수정 - Modify MarkingResult" + Environment.NewLine);
             Revision.Append("TrayOut 추가 - ADD TrayOut" + Environment.NewLine);
 
+            Revision.Append("Ver.6.3.18 SY Lee" + Environment.NewLine);
+            Revision.Append("2번들 대기 수정 - Modify 2Bundle" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
-
-
             return Revision.ToString();
         }
     }
