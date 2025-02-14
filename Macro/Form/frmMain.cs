@@ -1703,7 +1703,7 @@ namespace Macro
                         if (gMC.Language == eLanguage.Korean)
                             gUtil.MsgBox("트레이를 배출 하시겠습니까?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
                         else
-                            gUtil.MsgBox("Tray Unloading?");
+                            gUtil.MsgBox("Tray Unloading?", 0, TitleType.MsgConfirm, FormType.Modal, BtnType.YesNo);
 
                         if (!gMsg.MsgOk) return;
 
