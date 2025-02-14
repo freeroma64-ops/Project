@@ -93,7 +93,7 @@ namespace Macro
 
             if (!m_bRun) return;
 
-            if (gManu.TrayOut && (m_nStep >= 0 && m_nStep <= 100))
+            if (gManu.TrayOut && (m_nStep >= 1 && m_nStep <= 100))
             {
                 gData.SaveLog($"[Laser] Checked Tray Out  Step {m_nStep}");
 

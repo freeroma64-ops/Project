@@ -119,6 +119,9 @@ namespace Macro
             Revision.Append("LOT 완료 수정 - Modify LOT END" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.20 SY Lee" + Environment.NewLine);
+            Revision.Append("메인 트레이 배출 수정 - Modify Main Tray Out" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
             return Revision.ToString();
         }
     }
