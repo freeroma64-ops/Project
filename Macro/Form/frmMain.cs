@@ -319,12 +319,9 @@ namespace Macro
 
         private void btn_Test_3_Click(object sender, EventArgs e)
         {
-            gManu.Remaining = false;
-            gMC.IgnoreBuzzer = false;
+            gErr.ErrorMessage(41);
+            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 11, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
 
-            gOP.SetStop();
-            gSeq.Manual.OnceBuzzer(true);
-            gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "잔량 체크 완료" : "Remaining Stop", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
         }
 
         public frmMain()

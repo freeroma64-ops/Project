@@ -509,14 +509,14 @@ namespace Macro
 
                         nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} Decode DimensionSpec", nCamID), "0,0,0,0,0,0,0,0,5", sParamsString, 80, FilePath);
                         sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
-                        gVis.TeachInfo[nCamID].DimensionSpecX1Min = Convert.ToDouble(sBufferStr[0]);
-                        gVis.TeachInfo[nCamID].DimensionSpecX1Max = Convert.ToDouble(sBufferStr[1]);
-                        gVis.TeachInfo[nCamID].DimensionSpecY1Min = Convert.ToDouble(sBufferStr[2]);
-                        gVis.TeachInfo[nCamID].DimensionSpecY1Max = Convert.ToDouble(sBufferStr[3]);
-                        gVis.TeachInfo[nCamID].DimensionSpecX2Min = Convert.ToDouble(sBufferStr[4]);
-                        gVis.TeachInfo[nCamID].DimensionSpecX2Max = Convert.ToDouble(sBufferStr[5]);
-                        gVis.TeachInfo[nCamID].DimensionSpecY2Min = Convert.ToDouble(sBufferStr[6]);
-                        gVis.TeachInfo[nCamID].DimensionSpecY2Max = Convert.ToDouble(sBufferStr[7]);
+                        gVis.TeachInfo[nCamID].DimensionSpecXLMin = Convert.ToDouble(sBufferStr[0]);
+                        gVis.TeachInfo[nCamID].DimensionSpecXLMax = Convert.ToDouble(sBufferStr[1]);
+                        gVis.TeachInfo[nCamID].DimensionSpecYTMin = Convert.ToDouble(sBufferStr[2]);
+                        gVis.TeachInfo[nCamID].DimensionSpecYTMax = Convert.ToDouble(sBufferStr[3]);
+                        gVis.TeachInfo[nCamID].DimensionSpecXRMin = Convert.ToDouble(sBufferStr[4]);
+                        gVis.TeachInfo[nCamID].DimensionSpecXRMax = Convert.ToDouble(sBufferStr[5]);
+                        gVis.TeachInfo[nCamID].DimensionSpecYBMin = Convert.ToDouble(sBufferStr[6]);
+                        gVis.TeachInfo[nCamID].DimensionSpecYBMax = Convert.ToDouble(sBufferStr[7]);
                         gVis.TeachInfo[nCamID].DimensionSpecT = Convert.ToDouble(sBufferStr[8]);
 
                         nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset", nCamID), "0,0", sParamsString, 80, FilePath);
@@ -642,6 +642,9 @@ namespace Macro
                 sParamsString = string.Format("{0}", gVis.UseRefMatching2);
                 WritePrivateProfileString(sSection, string.Format("UseRefMatching2"), sParamsString, FilePath);
 
+                sParamsString = string.Format("{0}", gVis.UseXY2LineResult);
+                WritePrivateProfileString(sSection, string.Format("UseXY2LineResult"), sParamsString, FilePath);
+
                 sParamsString = string.Format("{0}", gVis.Use4DirDimensionCalc);
                 WritePrivateProfileString(sSection, string.Format("Use4DirDimensionCalc"), sParamsString, FilePath);
 
@@ -746,14 +749,14 @@ namespace Macro
                         WritePrivateProfileString(sSection, string.Format("Cam {0} Decode Dimension", nCamID), sParamsString, FilePath);
 
                         sParamsString = string.Format("{0},{1},{2},{3},{4},{5},{6},{7},{8}",
-                        gVis.TeachInfo[nCamID].DimensionSpecX1Min,
-                        gVis.TeachInfo[nCamID].DimensionSpecX1Max,
-                        gVis.TeachInfo[nCamID].DimensionSpecY1Min,
-                        gVis.TeachInfo[nCamID].DimensionSpecY1Max,
-                        gVis.TeachInfo[nCamID].DimensionSpecX2Min,
-                        gVis.TeachInfo[nCamID].DimensionSpecX2Max,
-                        gVis.TeachInfo[nCamID].DimensionSpecY2Min,
-                        gVis.TeachInfo[nCamID].DimensionSpecY2Max,
+                        gVis.TeachInfo[nCamID].DimensionSpecXLMin,
+                        gVis.TeachInfo[nCamID].DimensionSpecXLMax,
+                        gVis.TeachInfo[nCamID].DimensionSpecYTMin,
+                        gVis.TeachInfo[nCamID].DimensionSpecYTMax,
+                        gVis.TeachInfo[nCamID].DimensionSpecXRMin,
+                        gVis.TeachInfo[nCamID].DimensionSpecXRMax,
+                        gVis.TeachInfo[nCamID].DimensionSpecYBMin,
+                        gVis.TeachInfo[nCamID].DimensionSpecYBMax,
                         gVis.TeachInfo[nCamID].DimensionSpecT);
                         WritePrivateProfileString(sSection, string.Format("Cam {0} Decode DimensionSpec", nCamID), sParamsString, FilePath);
 

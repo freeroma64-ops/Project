@@ -628,6 +628,11 @@ namespace Macro
                 // ******************************************************
                 for (int i = 0; i < nLineCnt; i++)
                 {
+                    if (!gVis.UseXY2LineResult && (i == 2 || i == 3))
+                    {
+                        nResult[i].Result = 1;
+                        continue;
+                    }
                     RectangleF roi = gVis.TeachInfo[nCamID].EdgeLine[i].SearchROI;
 
                     if (i == 0 || i == 1)
@@ -693,36 +698,6 @@ namespace Macro
                     UnitLineResult.X = pIntersect.X;
                     UnitLineResult.Y = pIntersect.Y;
 
-                    pA1 = new PointF((float)nResult[2].LineStartX, (float)nResult[2].LineStartY);
-                    pA2 = new PointF((float)nResult[2].LineEndX, (float)nResult[2].LineEndY);
-                    pB1 = new PointF((float)nResult[3].LineStartX, (float)nResult[3].LineStartY);
-                    pB2 = new PointF((float)nResult[3].LineEndX, (float)nResult[3].LineEndY);
-                    pIntersect = new PointF();
-
-                    if (GetIntersectPoint(pA1, pA2, pB1, pB2, ref pIntersect) == false && gVis.UseXY2LineResult)
-                    {
-                        UnitLineResult.Result = 2;
-                        goto FailDisplay;
-                    }
-
-                    UnitLineResult.X2 = pIntersect.X;
-                    UnitLineResult.Y2 = pIntersect.Y;
-
-                    if (gMC.Window == WindowID.ID_CAMERA)
-                    {
-                        gFrm.CamView.MarkResult = new stMarkResult { X = UnitLineResult.X, Y = UnitLineResult.Y };
-                    }
-
-                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
-                    {
-                        double x = Math.Abs(UnitLineResult.X2 - UnitLineResult.X);
-                        double y = Math.Abs(UnitLineResult.Y2 - UnitLineResult.Y);
-
-                        UnitLineResult.IntersectPointDist = Math.Abs(Math.Sqrt(Math.Pow(x, 2) + Math.Pow(y, 2)) * gVis.CamInfo[nCamID].ResolutionX);
-
-                        sResultSize = $"Intersections Dist. {UnitLineResult.IntersectPointDist:F3}";
-                    }
-
                     m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
                         (float)UnitLineResult.X - 30,
                         (float)UnitLineResult.Y,
@@ -735,36 +710,65 @@ namespace Macro
                         (float)UnitLineResult.X,
                         (float)UnitLineResult.Y + 30);
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
-                        (float)UnitLineResult.X2 - 30,
-                        (float)UnitLineResult.Y2,
-                        (float)UnitLineResult.X2 + 30,
-                        (float)UnitLineResult.Y2);
+                    if (gMC.Window == WindowID.ID_CAMERA)
+                    {
+                        gFrm.CamView.MarkResult = new stMarkResult { X = UnitLineResult.X, Y = UnitLineResult.Y };
+                    }
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
-                        (float)UnitLineResult.X2,
-                        (float)UnitLineResult.Y2 - 30,
-                        (float)UnitLineResult.X2,
-                        (float)UnitLineResult.Y2 + 30);
+                    if (gVis.UseXY2LineResult)
+                    {
+                        pA1 = new PointF((float)nResult[2].LineStartX, (float)nResult[2].LineStartY);
+                        pA2 = new PointF((float)nResult[2].LineEndX, (float)nResult[2].LineEndY);
+                        pB1 = new PointF((float)nResult[3].LineStartX, (float)nResult[3].LineStartY);
+                        pB2 = new PointF((float)nResult[3].LineEndX, (float)nResult[3].LineEndY);
+                        pIntersect = new PointF();
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Lime, 1),
-                        (float)UnitLineResult.X,
-                        (float)UnitLineResult.Y,
-                        (float)UnitLineResult.X2,
-                        (float)UnitLineResult.Y2);
+                        if (GetIntersectPoint(pA1, pA2, pB1, pB2, ref pIntersect) == false && gVis.UseXY2LineResult)
+                        {
+                            UnitLineResult.Result = 2;
+                            goto FailDisplay;
+                        }
 
-                    float fResultXMin = (float)Math.Min(UnitLineResult.X, UnitLineResult.X2);
-                    float fResultXMax = (float)Math.Max(UnitLineResult.X, UnitLineResult.X2);
-                    float fResultYMin = (float)Math.Min(UnitLineResult.Y, UnitLineResult.Y2);
-                    float fResultYMax = (float)Math.Max(UnitLineResult.Y, UnitLineResult.Y2);
+                        UnitLineResult.X2 = pIntersect.X;
+                        UnitLineResult.Y2 = pIntersect.Y;
 
+                        if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
+                        {
+                            double x = Math.Abs(UnitLineResult.X2 - UnitLineResult.X);
+                            double y = Math.Abs(UnitLineResult.Y2 - UnitLineResult.Y);
+
+                            UnitLineResult.IntersectPointDist = Math.Abs(Math.Sqrt(Math.Pow(x, 2) + Math.Pow(y, 2)) * gVis.CamInfo[nCamID].ResolutionX);
+
+                            sResultSize = $"Intersections Dist. {UnitLineResult.IntersectPointDist:F3}";
+                        }
+
+                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                            (float)UnitLineResult.X2 - 30,
+                            (float)UnitLineResult.Y2,
+                            (float)UnitLineResult.X2 + 30,
+                            (float)UnitLineResult.Y2);
+
+                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                            (float)UnitLineResult.X2,
+                            (float)UnitLineResult.Y2 - 30,
+                            (float)UnitLineResult.X2,
+                            (float)UnitLineResult.Y2 + 30);
+
+                        m_CamView[nCamID].DrawLine(new Pen(Color.Lime, 1),
+                            (float)UnitLineResult.X,
+                            (float)UnitLineResult.Y,
+                            (float)UnitLineResult.X2,
+                            (float)UnitLineResult.Y2);
+
+                        sResultLintT2 = string.Format("X2T {0:F2} Y2T {1:F2}", UnitLineResult.LineResult[2].T + 90, UnitLineResult.LineResult[3].T);
+                    }
+                   
                     sResult = string.Format("X {0:F3} Y {1:F3} T {2:F3}",
                             (gVis.TeachInfo[nCamID].LineOriginPos.X - UnitLineResult.X) * gVis.CamInfo[nCamID].ResolutionX * -1,
                             (gVis.TeachInfo[nCamID].LineOriginPos.Y - UnitLineResult.Y) * gVis.CamInfo[nCamID].ResolutionY,
                             UnitLineResult.T);
 
                     sResultLintT = string.Format("X1T {0:F2} Y1T {1:F2}", UnitLineResult.LineResult[0].T + 90, UnitLineResult.LineResult[1].T);
-                    sResultLintT2 = string.Format("X2T {0:F2} Y2T {1:F2}", UnitLineResult.LineResult[2].T + 90, UnitLineResult.LineResult[3].T);
 
                     UnitLineResult.X = Convert.ToDouble(((gVis.TeachInfo[nCamID].LineOriginPos.X - UnitLineResult.X) * gVis.CamInfo[nCamID].ResolutionX * -1).ToString("F3"));
                     UnitLineResult.Y = Convert.ToDouble(((gVis.TeachInfo[nCamID].LineOriginPos.Y - UnitLineResult.Y) * gVis.CamInfo[nCamID].ResolutionY).ToString("F3"));
@@ -808,7 +812,7 @@ namespace Macro
                         ColorResultText[2] = Color.Red;
                         goto FailDisplay;
                     }
-                    else if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0 && Math.Abs(UnitLineResult.IntersectPointDist - dIntersectPointDist) > gVis.TeachInfo[nCamID].IntersectPointDistSpec)
+                    else if (gVis.UseXY2LineResult && gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0 && Math.Abs(UnitLineResult.IntersectPointDist - dIntersectPointDist) > gVis.TeachInfo[nCamID].IntersectPointDistSpec)
                     {
                         gData.SaveLog(string.Format("IntersectPointDist Spec Over Cam : {0}  Size : {1}", nCamID, UnitLineResult.IntersectPointDist));
                         UnitLineResult.Result = 6;
@@ -843,9 +847,11 @@ namespace Macro
                     if (gVis.TeachInfo[nCamID].LineCompareTSpec != 0)
                     {
                         m_CamView[nCamID].DrawText(sResultLintT, 1, 50, m_nTextSize[nCamID], ColorResultText[1]);
-                        m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
+
+                        if (gVis.UseXY2LineResult)
+                            m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
                     }
-                    if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
+                    if (gVis.UseXY2LineResult && gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
                     {
                         m_CamView[nCamID].DrawText(sResultSize, 1, 150, m_nTextSize[nCamID], ColorResultText[3]);
                     }
@@ -874,9 +880,11 @@ namespace Macro
                 if (gVis.TeachInfo[nCamID].LineCompareTSpec != 0)
                 {
                     m_CamView[nCamID].DrawText(sResultLintT, 1, 50, m_nTextSize[nCamID], ColorResultText[1]);
-                    m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
+
+                    if (gVis.UseXY2LineResult)
+                        m_CamView[nCamID].DrawText(sResultLintT2, 1, 100, m_nTextSize[nCamID], ColorResultText[2]);
                 }
-                if (gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
+                if (gVis.UseXY2LineResult && gVis.TeachInfo[nCamID].IntersectPointDistSpec != 0)
                 {
                     m_CamView[nCamID].DrawText(sResultSize, 1, 150, m_nTextSize[nCamID], ColorResultText[3]);
                 }
@@ -1352,6 +1360,8 @@ namespace Macro
                         roi.Offset((float)(AlignResult.MarkResult[(int)eModelID.Align].X / gVis.CamInfo[nCamID].ResolutionX), (float)(AlignResult.MarkResult[(int)eModelID.Align].Y / gVis.CamInfo[nCamID].ResolutionY));
                     else
                     {
+                        if (!gVis.UseXY2LineResult) continue;
+
                         if (gVis.UseRefMatching2)
                             roi.Offset((float)(AlignResult.MarkResult[(int)eModelID.Align2].X / gVis.CamInfo[nCamID].ResolutionX), (float)(AlignResult.MarkResult[(int)eModelID.Align2].Y / gVis.CamInfo[nCamID].ResolutionY));
                         else
@@ -1451,26 +1461,26 @@ namespace Macro
                         {
                             if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
                             {
-                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecXLMin;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecXLMax;
                             }
                             else
                             {
-                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecXRMin;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecXRMax;
                             }
                         }
                         else  //Y
                         {
                             if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
                             {
-                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecYTMin;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecYTMax;
                             }
                             else
                             {
-                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
-                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                                dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecYBMin;
+                                dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecYBMax;
                             }
                         }
 
@@ -1496,26 +1506,26 @@ namespace Macro
                             {
                                 if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.LeftBottom) //좌측 기준
                                 {
-                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX2Min;
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX2Max;
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecXRMin;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecXRMax;
                                 }
                                 else
                                 {
-                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecX1Min;
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecX1Max;
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecXLMin;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecXLMax;
                                 }
                             }
                             else  //Y
                             {
                                 if (gVis.OriginDir == eOriginDir.LeftTop || gVis.OriginDir == eOriginDir.RightTop) //상단 기준
                                 {
-                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY2Min;
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY2Max;
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecYBMin;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecYBMax;
                                 }
                                 else
                                 {
-                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecY1Min;
-                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecY1Max;
+                                    dSpecMin = gVis.TeachInfo[nCamID].DimensionSpecYTMin;
+                                    dSpecMax = gVis.TeachInfo[nCamID].DimensionSpecYTMax;
                                 }
                             }
 

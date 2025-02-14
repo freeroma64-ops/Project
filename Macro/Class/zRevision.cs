@@ -35,10 +35,6 @@ namespace Macro
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.4" + Environment.NewLine);
-            Revision.Append("Ver.6.3.4 SH Oh" + Environment.NewLine);
-            Revision.Append("Ver.6.3.4 SH Oh" + Environment.NewLine);
-            Revision.Append("Ver.6.3.4" + Environment.NewLine);
-
             Revision.Append("Window7 PLMM 설비 기준(X, Y, XR, YB) 로 수정 예정 - Modified to Window7 PLMM facility standard(X, Y, XR, YB)" + Environment.NewLine);
             Revision.Append("LG 마크 선택 시, Idle 기존 상태 유지▶ When selecting LG mark, maintain existing status of Idle" + Environment.NewLine);
             Revision.Append("Align 진행 시, NG 발생하면 Retry 후 자동시작 / Stop / 트레이 배출 로 수정 예정 - During alignment, if NG occurs, auto start after Retry / Stop / tray discharge path modification" + Environment.NewLine);
@@ -113,7 +109,6 @@ namespace Macro
             Revision.Append("2번들 대기 수정 - Modify 2Bundle" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-
             Revision.Append("Ver.6.3.19 SY Lee" + Environment.NewLine);
             Revision.Append("로그 번들 갯수 수정 - Modify Bundle Count Log" + Environment.NewLine);
             Revision.Append("LOT 완료 수정 - Modify LOT END" + Environment.NewLine);
@@ -121,6 +116,10 @@ namespace Macro
 
             Revision.Append("Ver.6.3.20 SY Lee" + Environment.NewLine);
             Revision.Append("메인 트레이 배출 수정" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.21 Sh OH" + Environment.NewLine);
+            Revision.Append("X2,Y2 옵션 미사용 시 검사 안함" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();
