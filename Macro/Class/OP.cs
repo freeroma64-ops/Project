@@ -54,6 +54,7 @@ namespace Macro
             if (gFrm.Msg != null)
             {
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.BringToFront, "" });
+                gData.SaveLog("[OP Start] There is a message window.");
                 return;
             }
             if (!gUse.DryRun && !gSeq.Laser.m_bJobChangeOK)
