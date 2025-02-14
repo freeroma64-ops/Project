@@ -144,12 +144,6 @@ namespace Macro
                 case 1: ///Program EXIT
                     break;
 
-                case 5: // 메인화면 트레이 배출
-                    gManu.TrayOut = true;
-                    gSt.Shuttle.On = 3;
-                    gData.SaveDeviceInfo();
-                    gOP.SetStart();
-                    break;
 
                 case 9:  //넥 인라인 로더 트레이 감지 실패 - 재투입 대기
                     gMC.Lot.InlineBundleStatus = BundleStatus.Continue;
