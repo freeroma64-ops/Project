@@ -125,6 +125,7 @@ namespace Macro
             Revision.Append("Ver.6.3.22 SY Lee" + Environment.NewLine);
             Revision.Append("LOT END될 경우 셔틀 트레이 로더로 이동 -  Move to shuttle tray loader if LOT END" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }
