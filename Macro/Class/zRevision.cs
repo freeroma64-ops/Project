@@ -119,9 +119,12 @@ namespace Macro
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.21 Sh OH" + Environment.NewLine);
-            Revision.Append("X2,Y2 옵션 미사용 시 검사 안함" + Environment.NewLine);
+            Revision.Append("X2,Y2 옵션 미사용 시 검사 안함 -  X2,Y2 option not checked when not used" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.22 SY Lee" + Environment.NewLine);
+            Revision.Append("LOT END될 경우 셔틀 트레이 로더로 이동 -  Move to shuttle tray loader if LOT END" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
             return Revision.ToString();
         }
     }

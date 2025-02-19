@@ -245,6 +245,15 @@ namespace Macro
                 //  LOT 완료
                 // ******************************************************
                 case 20:
+                    if (gSeq.Shuttle.m_nStep < 10 || gSeq.Shuttle.m_nStep > 14)
+                    {
+                        gSeq.Shuttle.m_nStep = 10;
+                        gData.SaveLog("[Unloader] Shuttle Move to Loader");
+                        return;
+                    }
+
+                    if (gSeq.Shuttle.m_Status != eStatus.LDReady) return;
+
                     gOP.SetStop();
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
 
