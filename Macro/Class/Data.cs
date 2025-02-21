@@ -2607,7 +2607,7 @@ namespace Macro
                 double dHeight = dTop + module.BarcodeSize.Y + dBottom;
 
                 sWriteData =
-                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "," +   // TIME
+                    strSaveDate + "," +                                    // TIME
                     sLotID + "," +                                         // LOT ID
                     module.Barcode + "," +                                 // BARCODE
                     sResult + "," +                                        // RESULT
