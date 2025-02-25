@@ -1849,8 +1849,10 @@ namespace Macro
                 {
                     sUnitResult += (string.Format("<DV NAME=\"POCKETID{0}\" VALUE=\"{1}\" />", nCnt, Unit.DeviceNo + 1)
                                   + string.Format("<DV NAME=\"PRODUCTID{0}\" VALUE=\"{1}\" />", nCnt, Unit.Barcode)
-                                  + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.On == 2 ? "OK" : "EMPTY")
-                                  + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt, Unit.On == 2 ? "" : "")
+                                  + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt,
+                                      Unit.On == 0 ? "EMPTY" : (Unit.On == 2 ? "OK" : "NG"))
+                                  + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt,
+                                      Unit.On == 0 ? "" : (Unit.On == 2 ? "" : "R"))
                                   + string.Format("<DV NAME=\"X_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.X)
                                   + string.Format("<DV NAME=\"Y_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.Y));
                     nCnt++;
