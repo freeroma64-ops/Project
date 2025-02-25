@@ -1734,7 +1734,7 @@ namespace Macro
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.Location = new System.Drawing.Point(4, 64);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(73, 13);
+            this.label6.Size = new System.Drawing.Size(72, 13);
             this.label6.TabIndex = 1731;
             this.label6.Tag = "0";
             this.label6.Text = "Elapse Time :";
@@ -1748,7 +1748,7 @@ namespace Macro
             this.label38.ForeColor = System.Drawing.Color.Black;
             this.label38.Location = new System.Drawing.Point(4, 50);
             this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(60, 13);
+            this.label38.Size = new System.Drawing.Size(59, 13);
             this.label38.TabIndex = 1730;
             this.label38.Tag = "0";
             this.label38.Text = "End Time :";
@@ -1762,7 +1762,7 @@ namespace Macro
             this.label5.ForeColor = System.Drawing.Color.Black;
             this.label5.Location = new System.Drawing.Point(4, 35);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(64, 13);
+            this.label5.Size = new System.Drawing.Size(63, 13);
             this.label5.TabIndex = 1729;
             this.label5.Tag = "0";
             this.label5.Text = "Start Time :";

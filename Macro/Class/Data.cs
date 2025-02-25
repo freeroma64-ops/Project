@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data.OleDb;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -2220,7 +2221,6 @@ namespace Macro
                 if (!Directory.Exists(gDir.LASLOG)) Directory.CreateDirectory(gDir.LASLOG);
 
                 string sWriteData = "";
-                string strSaveDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
                 string sFilePath = gDir.LASTempLOG;
                 sFilePath = sFilePath + "\\" + string.Format("{0}_{1}_LOT_TIME", tray.LotID, DateTime.Now.ToString("yyyyMMddHH")) + ".csv";
 
@@ -2253,6 +2253,8 @@ namespace Macro
                     double dWidth = dLeft + Module.BarcodeSize.X + dRight;
                     double dHeight = dTop + Module.BarcodeSize.Y + dBottom;
                     double dTackTime = Math.Round(gUtil.DateDiff(DateInterval.Quarter, gMC.Lot.StartTime, Module.EndTime) / 1000, 3);
+
+                    string strSaveDate = Module.EndTime.ToString("yyyy-MM-dd HH:mm:ss.fff");
 
                     sWriteData =
                         strSaveDate + "," //Time
@@ -2563,7 +2565,7 @@ namespace Macro
                 string sLotID = gMC.Lot.LotID;
 
                 sFilePath = sFilePath + "\\" + sLotID;
-                if (!Directory.Exists(sFilePath))
+                if (!Directory.Exists(sFilePath))   
                     Directory.CreateDirectory(sFilePath);
 
                 sFilePath = sFilePath + "\\" + "MarkingResult" + ".csv";

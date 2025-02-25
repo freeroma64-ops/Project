@@ -129,6 +129,12 @@ namespace Macro
             Revision.Append("Ver.6.3.23 SY Lee" + Environment.NewLine);
             Revision.Append("Align 이미지 저장 버그 수정 -  Modify Save Align Saveimage" + Environment.NewLine);
             Revision.Append("SaveMarkingResult 저장 시간 수정 -  Modify SaveMarkingResult" + Environment.NewLine);
+            Revision.Append("Offline Lot 작업 후 Online 전환시 자동으로 Offline 작업 LOT 취소 -  Automatically cancel offline job LOT when switching Online after Offline Lot job" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.24 SY Lee" + Environment.NewLine);
+            Revision.Append("LASLOG 모듈 저장 시간 수정 -  Modify LASLOG Save Module Time" + Environment.NewLine);
+            Revision.Append("Tray Pocket ID EMPTY 보고 수정 -  Modify Tray Pocket ID EMPTY" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

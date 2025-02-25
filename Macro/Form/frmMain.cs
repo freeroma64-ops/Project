@@ -2166,6 +2166,11 @@ namespace Macro
                         gUtil.MsgBox("Server TCP disconnected");
                     return;
                 }
+                if (gMC.Lot.Loaded)
+                {
+                    LotAbort();
+                }
+
                 gUse.MES = true;
 
                 if (!gMES.m_bAlive)
@@ -2176,6 +2181,7 @@ namespace Macro
                 gMES.SetControlStateChange(eControlState.Offline);
                 gUse.MES = false;
             }
+
         }
         public void LoadLanguage(eLanguage nLanguage = 0)
         {

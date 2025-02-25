@@ -121,11 +121,13 @@ namespace Macro
                     break;
 
                 case 9:  //넥 인라인 로더 트레이 감지 실패 - LOT 완료
+                    gAlarmInfo.Ok = true;
                     gMC.Lot.InlineComplete = true;
                     gData.SaveLotInfo();
                     break;
 
                 case 12:  //얼라인 검사 실패 - 재시도 및 시작
+                    gAlarmInfo.Ok = true;
                     gOP.SetReset();
                     gOP.SetStart();
                     break;
@@ -159,6 +161,7 @@ namespace Macro
                     break;
 
                 case 11: //셔틀 트레이 ID 검사 실패 - 트레이 배출
+                    gAlarmInfo.TrayOut = true;
                     gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
@@ -167,6 +170,7 @@ namespace Macro
                     break;
 
                 case 12: //얼라인 검사 실패 - 정지
+                    gAlarmInfo.Reject = true;
                     //gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 3;
                     //gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
@@ -182,6 +186,7 @@ namespace Macro
                     break;
 
                 case 13: //레이저 마킹 실패 - NG 처리
+                    gAlarmInfo.Reject = true;
                     gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 5;
                     gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
@@ -198,6 +203,7 @@ namespace Macro
                     break;
 
                 case 14: //바코드 검사 실패 - 트레이 배출
+                    gAlarmInfo.TrayOut = true;
                     gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();
@@ -206,6 +212,7 @@ namespace Macro
                     break;
 
                 case 15: //중복 마킹 검사 실패 - NG 처리
+                    gAlarmInfo.Reject = true;
                     gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On = 6;
                     gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[gSeq.Laser.m_nDeviceNo].On.ToString());
 
@@ -242,6 +249,7 @@ namespace Macro
                 case 13: //레이저 마킹 실패 - 트레이 배출
                 case 14: //바코드 검사 실패 - 트레이 배출
                 case 15: //중복 마킹 검사 실패 - 트레이 배출
+                    gAlarmInfo.TrayOut = true;
                     gManu.TrayOut = true;
                     gSt.Shuttle.On = 3;
                     gData.SaveDeviceInfo();

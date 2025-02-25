@@ -920,4 +920,12 @@ namespace Macro
         public static frmServerMsg ServerMsg;
         public static frmIdleReason IdleReason;
     }
+
+    public class gAlarmInfo
+    {
+        public static bool Ok;
+        public static bool TrayOut;
+        public static bool Retry;
+        public static bool Reject;
+    }
 }

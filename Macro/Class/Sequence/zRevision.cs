@@ -1,0 +1,137 @@
+﻿using System;
+using System.Text;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace Macro
+{
+    public class Revision
+    {
+        public string GetTitle()
+        {
+            StringBuilder Title = new StringBuilder();
+            Title.Append("== Program Revision History ==" + Environment.NewLine);
+
+            return Title.ToString();
+        }
+        public string GetHistory()
+        {
+            StringBuilder Revision = new StringBuilder();
+
+            Revision.Append("Ver.6.3.0 SH Oh" + Environment.NewLine);
+            Revision.Append("Create program - 프로그램 작성" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.1" + Environment.NewLine);
+            Revision.Append("Modifying the Main Screen Tray Module Image - 메인 화면 트레이 모듈 이미지 수정" + Environment.NewLine);
+            Revision.Append("Add LOT ID check pop-up window when Auto Run - 가동 시 LOT ID 체크 팝업 창 추가" + Environment.NewLine);
+
+            Revision.Append("Ver.6.3.2" + Environment.NewLine);
+            Revision.Append("Modifying dry run without MES - 무전산 시 드라이런 수정" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.3" + Environment.NewLine);
+            Revision.Append("Neck Inline Sequence - 넥인라인 수정" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.4" + Environment.NewLine);
+            Revision.Append("Window7 PLMM 설비 기준(X, Y, XR, YB) 로 수정 예정 - Modified to Window7 PLMM facility standard(X, Y, XR, YB)" + Environment.NewLine);
+            Revision.Append("LG 마크 선택 시, Idle 기존 상태 유지▶ When selecting LG mark, maintain existing status of Idle" + Environment.NewLine);
+            Revision.Append("Align 진행 시, NG 발생하면 Retry 후 자동시작 / Stop / 트레이 배출 로 수정 예정 - During alignment, if NG occurs, auto start after Retry / Stop / tray discharge path modification" + Environment.NewLine);
+            Revision.Append("마킹 후 비전검사 진행 시, NG 발생하면 비전 재시도 / 트레이 배출 로 수정 예정 - When conducting vision inspection after marking, if NG occurs, re - attempt vision / modify tray drain path" + Environment.NewLine);
+            Revision.Append("트레이 배출을 누를시, 멈춤이 아니라 다음트레이 끌고 오는 동작 삭제 - When pressing the tray drain, delete the action of dragging the next tray rather than stopping" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.5 SY Lee" + Environment.NewLine);
+            Revision.Append("잔류 체크 사용 후 메세지 팝업 및 부저 1번 발생" + Environment.NewLine);
+            Revision.Append("Main화면 Lot Info 복사 기능 추가" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.6 SY Lee" + Environment.NewLine);
+            Revision.Append("Neck Inline  RECEIVEREADY and Get Tray Modify" + Environment.NewLine);
+            Revision.Append("Already Mark Fail Modify" + Environment.NewLine);
+            Revision.Append("Tray Out Modify" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.7 SY Lee" + Environment.NewLine);
+            Revision.Append("잔량 체크 후 장비 정지 사용 옵션 추가 - Add option to use equipment stop after checking the remaining capacity " + Environment.NewLine);
+            Revision.Append("셔틀 트레이 ID 검사 알람 발생 후 자동 배출 - Automatic eject after Shuttle tray ID alarm is triggered" + Environment.NewLine);
+            Revision.Append("잔량 체크 개별 선택으로 변경 - Change Remaining Check to Individual Selection" + Environment.NewLine);
+            Revision.Append("만재 센서 알람 번호 수정 - Modifying Manjae Sensor Alarm Number" + Environment.NewLine);
+            Revision.Append("Neck Inline 연속 Lot 작업 수정 - Modify Neck Inline Continuous Lot Job" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.8 SY Lee" + Environment.NewLine);
+            Revision.Append("가동 시 LOT ID 비교 사용 오프라인 사용 가능 - Use LOT ID comparison when up and running Off-line enabled" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.9 SY Lee" + Environment.NewLine);
+            Revision.Append("누름바 알람 상시 확인 - Always check the press bar alarm " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.10 SY Lee" + Environment.NewLine);
+            Revision.Append("SaveLASLOG 수정 - Edit SaveLASLOG " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.11 SY Lee" + Environment.NewLine);
+            Revision.Append("모듈 제품 감지 딜레이 추가  - ADD Module Detect Delay" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.12 SY Lee" + Environment.NewLine);
+            Revision.Append("조명 관련 버그 수정  - Edit Light Controller Problems" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.13 SY Lee" + Environment.NewLine);
+            Revision.Append("Tray ID MES 알람 버그 수정  - Edit Tray ID MES TRAY_ID_CONFIRM Alarm" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.14 SY Lee" + Environment.NewLine);
+            Revision.Append("Dry Run일 경우 레이저 사용 안 하도록 수정 - Edit Dry Run Use Laser" + Environment.NewLine);
+            Revision.Append("Neck Inline 사용시 재 가동 불가 수정 - Edit Starting again  Neck Inline Problems" + Environment.NewLine);
+
+            Revision.Append("Ver.6.3.15 SY Lee" + Environment.NewLine);
+            Revision.Append("알람 63번 삭제 - Delete Alaram 63 " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.16 SY Lee" + Environment.NewLine);
+            Revision.Append("알람 발생 후 트레이 배출 시 LOT ID 비교 팝업 삭제 -Delete LOT ID comparison pop-up when tray is discharged after alarm " + Environment.NewLine);
+            Revision.Append("LOT시작 후 미 마킹이 있고, 트레이가 없을 경우 알람 발생 추가(1번들) - If there is unmarked after LOT start, and there is no tray, add alarm (No.1) " + Environment.NewLine);
+            Revision.Append("LOT 작업 중 신규 LOT 받지 않음 - Do not receive new LOT during LOT operation" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.17 SY Lee" + Environment.NewLine);
+            Revision.Append("자재 유/무 검사시 이미지 저장 수정 - Modify image saving when material is present or not inspected " + Environment.NewLine);
+            Revision.Append("2번들 무언 정지 수정 - 2Bundle correct the pause" + Environment.NewLine);
+            Revision.Append("MarkingResult 수정 - Modify MarkingResult" + Environment.NewLine);
+            Revision.Append("TrayOut 추가 - ADD TrayOut" + Environment.NewLine);
+
+            Revision.Append("Ver.6.3.18 SY Lee" + Environment.NewLine);
+            Revision.Append("2번들 대기 수정 - Modify 2Bundle" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.19 SY Lee" + Environment.NewLine);
+            Revision.Append("로그 번들 갯수 수정 - Modify Bundle Count Log" + Environment.NewLine);
+            Revision.Append("LOT 완료 수정 - Modify LOT END" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.20 SY Lee" + Environment.NewLine);
+            Revision.Append("메인 트레이 배출 수정" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.21 Sh OH" + Environment.NewLine);
+            Revision.Append("X2,Y2 옵션 미사용 시 검사 안함 -  X2,Y2 option not checked when not used" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.22 SY Lee" + Environment.NewLine);
+            Revision.Append("LOT END될 경우 셔틀 트레이 로더로 이동 -  Move to shuttle tray loader if LOT END" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.23 SY Lee" + Environment.NewLine);
+            Revision.Append("Align 이미지 저장 버그 수정 -  Modify Save Align Saveimage" + Environment.NewLine);
+            Revision.Append("SaveMarkingResult 저장 시간 수정 -  Modify SaveMarkingResult" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            return Revision.ToString();
+        }
+    }
+}
