@@ -121,13 +121,12 @@ namespace Macro
                     break;
 
                 case 9:  //넥 인라인 로더 트레이 감지 실패 - LOT 완료
-                    gAlarmInfo.Ok = true;
                     gMC.Lot.InlineComplete = true;
                     gData.SaveLotInfo();
                     break;
 
                 case 12:  //얼라인 검사 실패 - 재시도 및 시작
-                    gAlarmInfo.Ok = true;
+                    gAlarmInfo.Retry = true;
                     gOP.SetReset();
                     gOP.SetStart();
                     break;

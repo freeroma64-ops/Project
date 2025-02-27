@@ -42,7 +42,7 @@ namespace Macro
         public stDecodeResult m_DecodeResult = new stDecodeResult();
         public stBlobResult m_MixingResult = new stBlobResult();
 
-        public int[] m_nTextSize = new int[] { 40, 40 };
+        public int[] m_nTextSize = new int[] { 30, 30 };
         public CamView[] m_CamView = new CamView[(int)eCam.Count];
         public bool Initial()
         {

@@ -137,6 +137,10 @@ namespace Macro
             Revision.Append("Tray Pocket ID EMPTY 보고 수정 -  Modify Tray Pocket ID EMPTY" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.25 SY Lee" + Environment.NewLine);
+            Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

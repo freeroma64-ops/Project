@@ -107,15 +107,12 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
-                if (!gManu.TrayOut && !gMC.Lot.LotStarted)
+                if(gMES.nControlState == eControlState.Online)
                 {
-                    if (gUse.AutoRunLotIDCompare)
+                    if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
+                        (gAlarmInfo.TrayOut || gManu.CycleStop || (gUse.InlineMode && gMC.Lot.Loaded)))
                     {
-                        frmCheckLotID form = new frmCheckLotID();
-                        var result = form.ShowDialog();
-                        gData.SaveLog("[OP Start] Online Mode Use AutoRunLotIDCompare");
-
-                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        ShowCheckLotID();
                     }
                 }
 
@@ -140,18 +137,16 @@ namespace Macro
                         gUtil.MsgBox("Inline mode is not available in MES skip.");
                     return;
                 }
-                if (!gManu.TrayOut && !gMC.Lot.LotStarted)
+                if (gMES.nControlState != eControlState.Online)
                 {
-                    if (gUse.AutoRunLotIDCompare)
+                    if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
+                        (gAlarmInfo.TrayOut || gManu.CycleStop))
                     {
-                        frmCheckLotID form = new frmCheckLotID();
-                        var result = form.ShowDialog();
-                        gData.SaveLog("[OP Start] Offline Mode Use AutoRunLotIDCompare");
-
-                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        ShowCheckLotID();
                     }
                 }
             }
+
             if (DoorOpen()) return;
             if (SemiRunCheck(0)) return;
 
@@ -186,6 +181,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Lock, LogUnitName.ALL, (int)LogEfficiencyType.Lock, "Interlock Lock");
             gData.SaveHMErrorLOG(eHMErrorEvent.START);
 
+            gAlarmInfo.Ok = gAlarmInfo.TrayOut = gAlarmInfo.Retry = gAlarmInfo.Reject = false;
             gIO.O_LampOn = false;
             gMC.CurrMode = CurrModeID.ID_AUTO;
         }
@@ -551,6 +547,18 @@ namespace Macro
                 }
             }
             return false;
+        }
+
+        private static void ShowCheckLotID()
+        {
+            string alarmStatusLog = $"[OP Start] AlarmInfo Status - Ok: {gAlarmInfo.Ok}, TrayOut: {gAlarmInfo.TrayOut}, Retry: {gAlarmInfo.Retry}, Reject: {gAlarmInfo.Reject}";
+            gData.SaveLog(alarmStatusLog);
+
+            frmCheckLotID form = new frmCheckLotID();
+            var result = form.ShowDialog();
+            gData.SaveLog("[OP Start] " + (gUse.MES ? "Online" : "Offline") + " Mode Use AutoRunLotIDCompare");
+
+            if (result == System.Windows.Forms.DialogResult.Abort) return;
         }
 
     }

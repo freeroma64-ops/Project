@@ -27,7 +27,7 @@ namespace Macro
 
                 if (txt_LotID.Text == "")
                 {
-                    lbl_Msg.Text = "Please Scan Lot ID";
+                    lbl_Msg.Text = gMC.Language == eLanguage.Korean ? "Lot ID를 입력하세요" : "Please Scan Lot ID";
                     return;
                 }
 
@@ -35,7 +35,9 @@ namespace Macro
 
                 if (LotID != gMC.Lot.LotID)
                 {
-                    lbl_Msg.Text = $"Wrong Lot ID [ {gMC.Lot.LotID} : {LotID} ]";
+                    lbl_Msg.Text = gMC.Language == eLanguage.Korean ?
+                        $"Wrong Lot ID [ {gMC.Lot.LotID} : {LotID} ]\n올바른 ID를 스캔하세요" :
+                        $"Wrong Lot ID [ {gMC.Lot.LotID} : {LotID} ]\nCorrect ID is required, please scan again";
                     return;
                 }
 
@@ -47,7 +49,7 @@ namespace Macro
 
                     if (txt_EEEERCode.Text == "")
                     {
-                        lbl_Msg.Text = "Please Scan EEEERCode";
+                        lbl_Msg.Text = gMC.Language == eLanguage.Korean ? "EEEERCode를 입력하세요" : "Please Scan EEEERCode";
                         return;
                     }
 
@@ -65,12 +67,16 @@ namespace Macro
 
                     if (EEEERCode != gMC.Lot.EEEERCode)
                     {
-                        lbl_Msg.Text = $"Mismatch EEEER Code [ {gMC.Lot.EEEERCode} : {EEEERCode} ]";
+                        lbl_Msg.Text = gMC.Language == eLanguage.Korean ?
+                            $"Mismatch EEEER Code [ {gMC.Lot.EEEERCode} : {EEEERCode} ]\n올바른 ID를 스캔하세요" :
+                            $"Mismatch EEEER Code [ {gMC.Lot.EEEERCode} : {EEEERCode} ]\nCorrect ID is required, please scan again";
                         return;
                     }
                     if (CONFIGCode != "" && CONFIGCode != gMC.Lot.ConfigCode)
                     {
-                        lbl_Msg.Text = $"Mismatch CONFIG Code [ {gMC.Lot.ConfigCode} : {CONFIGCode} ]";
+                        lbl_Msg.Text = gMC.Language == eLanguage.Korean ?
+                            $"Mismatch CONFIG Code [ {gMC.Lot.ConfigCode} : {CONFIGCode} ]\n올바른 ID를 스캔하세요" :
+                            $"Mismatch CONFIG Code [ {gMC.Lot.ConfigCode} : {CONFIGCode} ]\nCorrect ID is required, please scan again";
                         return;
                     }
                 }
