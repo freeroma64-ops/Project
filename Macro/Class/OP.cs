@@ -305,6 +305,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Reset, LogUnitName.ALL, (int)LogEfficiencyType.Reset, "Reset Button");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Yellow, LogUnitName.ALL, (int)LogEfficiencyType.Yellow, "Tower Lamp Yellow");
 
+            InlineNeck.Instance.ResetPopupState();
             gMES.SetAlarmReset();
             gMC.CurrMode = CurrModeID.ID_MANUAL;
         }
@@ -422,6 +423,8 @@ namespace Macro
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ViewStrip, "" });
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.UpdateDisplay, "" });
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
+
+            InlineNeck.Instance.ResetPopupState();
 
             gData.SaveHMErrorLOG(eHMErrorEvent.ORIGN);
             frmLoading mform = new frmLoading();

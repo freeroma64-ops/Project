@@ -352,6 +352,11 @@ namespace Macro
             Assembly assemObj = Assembly.GetExecutingAssembly();
             m_Thread.Start();
 
+            if (gFrm.Msg != null && gFrm.Msg.Visible)
+            {
+                gFrm.Msg.BringToFront();
+            }
+
             this.KeyPreview = true;
         }
 

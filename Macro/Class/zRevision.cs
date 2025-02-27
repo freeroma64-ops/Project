@@ -141,6 +141,10 @@ namespace Macro
             Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.26 SY Lee" + Environment.NewLine);
+            Revision.Append("장비 정지 상태에서 Neck Recieve 수신 시 메세지 팝업 추가 - Add a pop-up message when receiving a Neck Recieve while the equipment is Stop " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -21,6 +22,7 @@ namespace Macro
         }
         public bool m_bOpened = false;
         private bool isInitialized = false;
+        private bool isPopupShown = false; 
         public SerialPort serial = new SerialPort();
         public Response ResponseSTART = new Response();
         public Response ResponseRECEIVE = new Response();
@@ -206,7 +208,7 @@ namespace Macro
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
                     //로더에 트레이가 없고 투입 대기 상태 이면
-                    if (!gIO.I_LDTray && !gIO.I_ShuttleTray &&
+                    if (!gIO.I_LDTray && !gIO.I_ShuttleTray && 
                         gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
                         ResponseRECEIVE.Res = 1;
@@ -214,6 +216,12 @@ namespace Macro
                     else
                     {
                         SendReady(false);
+                        ResponseRECEIVE.Res = 0;
+
+                        if (ShouldShowReceivePopup())
+                        {
+                            gFrm.Main.Invoke(new Action(() => ShowReceivePopup()));
+                        }
                     }
                 }
                 else if (sBuffer[0].ToUpper() == "COMPLETE")
@@ -231,6 +239,67 @@ namespace Macro
             {
                 gData.SaveLog($"[Inline Neck] Received Fail. {ex.Message}");
             }
+        }
+
+        private void ShowReceivePopup()
+        {
+            try
+            {
+                if (gMC.Language == eLanguage.Korean)
+                    gUtil.MsgBox("Neck에서 Lot 완공 되었습니다. 장비 모드를 변환하세요.", 20, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "시작", "취소");
+                else
+                    gUtil.MsgBox("The lot has been completed at Neck. Please switch the equipment mode.", 20, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "Start", "Cancel");
+
+                gMC.IgnoreBuzzer = false;
+                gSeq.Manual.OnceBuzzer(true);
+                isPopupShown = true;
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[Inline Neck] Popup Display Failed: {ex.Message}");
+            }
+        }
+
+        private bool ShouldShowReceivePopup()
+        {
+            if (gMC.Window != WindowID.ID_MAIN && gMC.CurrMode != CurrModeID.ID_MANUAL)
+            {
+                return false;
+            }
+            if (IsRestrictedMode())
+            {
+                return false; // 제한된 모드면 종료
+            }
+
+            if (gMC.Lot.Loaded || gMC.Lot.LotID != null)
+            {
+                return false;
+            }
+
+            if (!gUse.InlineMode)
+            {
+                return false;
+            }
+
+            if (isPopupShown)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool IsRestrictedMode()
+        {
+            return gMC.CurrMode == CurrModeID.ID_AUTO ||
+                   gMC.CurrMode == CurrModeID.ID_ERROR ||
+                   gMC.CurrMode == CurrModeID.ID_ORIGIN ||
+                   gMC.CurrMode == CurrModeID.ID_SEMIORIGIN;
+        }
+
+        public void ResetPopupState()
+        {
+            isPopupShown = false;
         }
     }
 }

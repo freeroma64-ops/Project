@@ -130,6 +130,14 @@ namespace Macro
                     gOP.SetReset();
                     gOP.SetStart();
                     break;
+
+                case 20:  // Neck Receive 신호 수신
+                    InlineNeck.Instance.ResetPopupState();
+                    gData.SaveLog($"[Inline Neck] SelectOK Popup state reset.");
+
+                    gOP.SetReset();
+                    gOP.SetStart();
+                    break;
             }
             gData.SaveLog(string.Format("[Msg Box] Mode - {0}  {1} Click", gMsg.MsgMode, btnName));
 
@@ -224,6 +232,11 @@ namespace Macro
                     gData.SaveLotInfo();
                     gData.SaveThreadDeviceInfo();
                     gFrm.Main.UpdateViewStrip();
+                    break;
+
+                case 20: // Neck Receive 신호 수신
+                    InlineNeck.Instance.ResetPopupState();
+                    gData.SaveLog($"[Inline Neck] SelectCancel Popup state reset.");
                     break;
             }
 
