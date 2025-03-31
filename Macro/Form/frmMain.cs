@@ -289,6 +289,29 @@ namespace Macro
 
                         }
                         break;
+
+                    case SendMsg.ShowTransmissionMessage: // 전송 중 메시지 처리
+                        if (string.IsNullOrEmpty(nMsg))
+                        {
+                            if (gFrm.Msg != null && gFrm.Msg.Visible)
+                            {
+                                gFrm.Msg.Close();
+                                gFrm.Msg = null;
+                            }
+                        }
+                        else
+                        {
+                            if (gFrm.Msg == null || !gFrm.Msg.Visible)
+                            {
+                                gMsg.Title = gMC.Language == eLanguage.Korean ? "Neck DATA 전송 상태" : "Neck DATA Transmission Status";
+                                gMsg.Msg = nMsg;
+                                gMsg.BtnMode = 0; 
+                                gMsg.FormType = FormType.Modal;
+                                gFrm.Msg = new frmMsg();
+                                gFrm.Msg.ShowDialog();
+                            }
+                        }
+                        break;
                 }
             }
             catch

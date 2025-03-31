@@ -991,6 +991,15 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use CheckCTQ", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.CheckCTQ = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Use Params", "Use NeckInlineDataSend", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.NeckInlineDataSend = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use ShowReceivePopup", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.ShowReceivePopup = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use RemoveCoverTray", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.RemoveCoverTray = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
                 // ************************************************************************************************************************
@@ -1245,6 +1254,15 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.CheckCTQ);
                 WritePrivateProfileString("Use Params", "Use CheckCTQ", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.NeckInlineDataSend);
+                WritePrivateProfileString("Use Params", "Use NeckInlineDataSend", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.ShowReceivePopup);
+                WritePrivateProfileString("Use Params", "Use ShowReceivePopup", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.RemoveCoverTray);
+                WritePrivateProfileString("Use Params", "Use RemoveCoverTray", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data

@@ -562,6 +562,9 @@ namespace Macro
             chk_Use_IdleReasonCase_ErrorIdleRun.Checked = gUse.IdleReasonCase_ErrorIdleRun;
             chk_Use_IdleReasonCase_IdleErrorRun.Checked = gUse.IdleReasonCase_IdleErrorRun;
             chk_Use_CheckCTQ.Checked = gUse.CheckCTQ;
+            chk_Use_NeckInlineDataSend.Checked = gUse.NeckInlineDataSend;
+            chk_Use_NeckInlineReceivePopup.Checked = gUse.ShowReceivePopup;
+            chk_Use_RemoveCoverTray.Checked = gUse.RemoveCoverTray;
 
             txt_Delay_Laser.Text = gDelay.Laser.ToString();
             txt_Delay_MES.Text = gDelay.MES.ToString();
@@ -663,6 +666,9 @@ namespace Macro
                 gUse.CodeCompare = chk_Use_EEEERCodeCompare.Checked;
                 gUse.AutoRunLotIDCompare = chk_Use_AutoRunLotIDCompare.Checked;
                 gUse.CheckCTQ = chk_Use_CheckCTQ.Checked;
+                gUse.NeckInlineDataSend = chk_Use_NeckInlineDataSend.Checked;
+                gUse.ShowReceivePopup = chk_Use_NeckInlineReceivePopup.Checked;
+                gUse.RemoveCoverTray = chk_Use_RemoveCoverTray.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);
                 gDelay.MES = Convert.ToInt64(txt_Delay_MES.Text);

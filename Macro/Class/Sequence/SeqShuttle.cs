@@ -11,6 +11,7 @@ namespace Macro
         ULDReady,
         ULDBusy,
         ULDComplete,
+        ULDCompleteReady
     }
     public sealed class SeqShuttle : ISequence
     {
@@ -171,7 +172,6 @@ namespace Macro
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 10, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 없음");
                         return;
                     }
-
                     gData.SaveLog(string.Format("[Shuttle] Move to Loading Finish"));
                     break;
 
@@ -185,6 +185,14 @@ namespace Macro
                     break;
 
                 case 18:
+                    if (gMC.IsFirstTray)
+                    {
+                        gData.SaveLog("[Shuttle] First Tray - Move directly to Unloader");
+                        m_nStep = 50;
+                        gMC.IsFirstTray = false;
+                        return;
+                    }
+
                     m_nStep = 30;
                     return;
 
@@ -450,22 +458,22 @@ namespace Macro
                     break;
 
                 case 32:
-                    if (gSt.Shuttle.On == 0)
-                    {
-                        if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
-                        {
-                            gErr.ErrorMessage(18);
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        if (gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
-                        {
-                            gErr.ErrorMessage(19);
-                            return;
-                        }
-                    }
+                    //if (gSt.Shuttle.On == 0)
+                    //{
+                    //    if (gUse.SensorShuttleTray && gIO.I_ShuttleTray)
+                    //    {
+                    //        gErr.ErrorMessage(18);
+                    //        return;
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    if (gUse.SensorShuttleTray && !gIO.I_ShuttleTray)
+                    //    {
+                    //        gErr.ErrorMessage(19);
+                    //        return;
+                    //    }
+                    //}
                     m_Time.Restart();
                     break;
 

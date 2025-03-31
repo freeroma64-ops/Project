@@ -119,7 +119,8 @@ namespace Macro
         ServerMsg,
         LotStart,
         HandBarcode,
-        UpdateMarkResult
+        UpdateMarkResult,
+        ShowTransmissionMessage
     }
 
     public enum eLanguage
@@ -304,6 +305,8 @@ namespace Macro
         public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
+        public static bool IsFirstTray = false; 
+
     }
     public class gMsg
     {
@@ -739,6 +742,7 @@ namespace Macro
         public bool TrayBCRComplete;
         public bool MixingComplete;
         public bool LastTray;
+        public bool IsFirstTray;
     }
     public class Device  // 자재 정보 파일 저장 용
     {
@@ -801,6 +805,9 @@ namespace Macro
         public static bool IdleReasonCase_ErrorIdleRun;
         public static bool IdleReasonCase_IdleErrorRun;
         public static bool CheckCTQ;
+        public static bool NeckInlineDataSend;
+        public static bool ShowReceivePopup;
+        public static bool RemoveCoverTray;
     }
 
     public class gSet

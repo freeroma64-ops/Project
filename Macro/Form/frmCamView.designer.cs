@@ -126,6 +126,7 @@
             this.lbl_7 = new System.Windows.Forms.Label();
             this.chk_Use_RefMatching = new System.Windows.Forms.CheckBox();
             this.tabPage7 = new System.Windows.Forms.TabPage();
+            this.panIntersect = new System.Windows.Forms.Panel();
             this.lbl_35 = new System.Windows.Forms.Label();
             this.lbl_IntersectPointDist = new System.Windows.Forms.Label();
             this.txt_IntersectPointDistSpec = new System.Windows.Forms.TextBox();
@@ -291,7 +292,6 @@
             this.txt_Light_1 = new System.Windows.Forms.TextBox();
             this.btn_AllOff = new System.Windows.Forms.Button();
             this.chk_Use_DisplayResult = new System.Windows.Forms.CheckBox();
-            this.panIntersect = new System.Windows.Forms.Panel();
             this.tab_TopInspection.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.GroupBox3.SuspendLayout();
@@ -311,6 +311,7 @@
             this.groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_Model)).BeginInit();
             this.tabPage7.SuspendLayout();
+            this.panIntersect.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.tabPage_Marking_1.SuspendLayout();
             this.tabPage_Marking_2.SuspendLayout();
@@ -325,7 +326,6 @@
             this.tabPage5.SuspendLayout();
             this.panel2.SuspendLayout();
             this.pan_Light_2.SuspendLayout();
-            this.panIntersect.SuspendLayout();
             this.SuspendLayout();
             // 
             // pan_Cam_0
@@ -1672,6 +1672,17 @@
             this.tabPage7.Size = new System.Drawing.Size(448, 472);
             this.tabPage7.TabIndex = 10;
             this.tabPage7.Text = "에지 라인";
+            // 
+            // panIntersect
+            // 
+            this.panIntersect.Controls.Add(this.lbl_35);
+            this.panIntersect.Controls.Add(this.lbl_IntersectPointDist);
+            this.panIntersect.Controls.Add(this.txt_IntersectPointDistSpec);
+            this.panIntersect.Controls.Add(this.lbl_36);
+            this.panIntersect.Location = new System.Drawing.Point(195, 374);
+            this.panIntersect.Name = "panIntersect";
+            this.panIntersect.Size = new System.Drawing.Size(250, 88);
+            this.panIntersect.TabIndex = 1629;
             // 
             // lbl_35
             // 
@@ -3968,17 +3979,6 @@
             this.chk_Use_DisplayResult.Text = "검사 결과 표시 사용";
             this.chk_Use_DisplayResult.UseVisualStyleBackColor = true;
             // 
-            // panIntersect
-            // 
-            this.panIntersect.Controls.Add(this.lbl_35);
-            this.panIntersect.Controls.Add(this.lbl_IntersectPointDist);
-            this.panIntersect.Controls.Add(this.txt_IntersectPointDistSpec);
-            this.panIntersect.Controls.Add(this.lbl_36);
-            this.panIntersect.Location = new System.Drawing.Point(195, 374);
-            this.panIntersect.Name = "panIntersect";
-            this.panIntersect.Size = new System.Drawing.Size(250, 88);
-            this.panIntersect.TabIndex = 1629;
-            // 
             // frmCamView
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -4036,6 +4036,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pic_Model)).EndInit();
             this.tabPage7.ResumeLayout(false);
             this.tabPage7.PerformLayout();
+            this.panIntersect.ResumeLayout(false);
+            this.panIntersect.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.tabPage_Marking_1.ResumeLayout(false);
@@ -4056,8 +4058,6 @@
             this.panel2.PerformLayout();
             this.pan_Light_2.ResumeLayout(false);
             this.pan_Light_2.PerformLayout();
-            this.panIntersect.ResumeLayout(false);
-            this.panIntersect.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -1039,6 +1039,11 @@ namespace Macro
                 case 100:
                     gData.SaveLog($"[MES] LotStart Finish  Scan Data : {m_sLotStartScanData}");
                     m_bLotStart = false;
+
+                    if (gUse.InlineMode && gUse.RemoveCoverTray)
+                    {
+                        gMC.IsFirstTray = true;
+                    }
                     return;
             }
             m_nLotStartStep++;

@@ -139,10 +139,12 @@ namespace Macro
 
             Revision.Append("Ver.6.3.25 SY Lee" + Environment.NewLine);
             Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
+            Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.26 SY Lee" + Environment.NewLine);
-            Revision.Append("장비 정지 상태에서 Neck Recieve 수신 시 메세지 팝업 추가 - Add a pop-up message when receiving a Neck Recieve while the equipment is Stop " + Environment.NewLine);
+            Revision.Append("LOT ID 수신 보완 - Modify LOT Recieve " + Environment.NewLine);
+            Revision.Append("메인 화면 프로그램 버전 안 보이도록 수정 - Modify Visible Program Version " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

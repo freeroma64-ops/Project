@@ -253,14 +253,13 @@ namespace Macro
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
 
                     gVis.LightCtrl.SetAllOff();
-
                     gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
                     gMC.Lot.EndTime = DateTime.Now;
 
                     LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
                     Task task = Task.Run(() =>
                     {
-                        gData.MoveLASFile(lot);
+                      gData.MoveLASFile(lot);
                     });
 
                     gData.SaveLotResult();
@@ -275,7 +274,6 @@ namespace Macro
                     gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
 
                     gMC.Lot = new LotInfo();
-
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
