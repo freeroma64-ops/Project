@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
 using System.IO.Ports;
 using System.Text;
-using System.Windows.Forms;
-using System.Threading.Tasks;
 
 namespace Macro
 {
@@ -29,7 +26,11 @@ namespace Macro
         public Response ResponseSTART = new Response();
         public Response ResponseRECEIVE = new Response();
         public Response ResponseBUNDLE = new Response();
-        private string currentLotID = null;
+        public bool DataAckReceived { get; private set; } = false;
+        public bool LotEndAckReceived { get; private set; } = false;
+        private int RetryAttempt = 0;
+        private const int RETRY_MAX = 3;
+        private Stopwatch RetryTimer = new Stopwatch();
 
         private InlineNeck() { }
 
@@ -196,7 +197,6 @@ namespace Macro
                 int endETX = sReadData.IndexOf((char)0x03);
 
                 sReadData = sReadData.Substring(startStx + 1, endETX - startStx - 1);
-
                 string[] sBuffer = sReadData.Split(',');
 
                 if (sBuffer[0].ToUpper() == "START") //START,LOTID,TRAYCOUNT
@@ -235,6 +235,15 @@ namespace Macro
                 {
                     ResponseBUNDLE.Res = 2;
                     gMC.Lot.InlineComplete = false;
+                }
+                else if (sBuffer[0].ToUpper() == "DATAACK")
+                {
+                    DataAckReceived = true;
+                }
+                else if (sBuffer[0].ToUpper() == "LOTENDACK")
+                {
+                    LotEndAckReceived = true;
+                    gData.SaveLog($"[Inline Neck] LOTEND ACK received");
                 }
             }
             catch (Exception ex)
@@ -304,155 +313,109 @@ namespace Macro
             isPopupShown = false;
         }
 
-        public async Task<bool> SendLASLogAsync(string filePath, LotInfo lot)
+        // LotData 전송 메서드
+        public bool SendLotData(string lotID, string barcode, string trayID, string coordinate)
         {
-            if (!File.Exists(filePath))
-            {
-                gData.SaveLog($"[Inline Neck] LAS 로그 파일이 존재하지 않습니다: {filePath}");
-                return false;
-            }
-
             try
             {
-                string message = gMC.Language == eLanguage.Korean ? "Neck으로 LOT DATA 송신 중..." : "Sending LOT DATA to Neck...";
-                gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, message });
-
-                string[] lines = await Task.Run(() => File.ReadAllLines(filePath));
-                if (lines.Length <= 1)
+                if (!serial.IsOpen)
                 {
-                    gData.SaveLog($"[Inline Neck] 전송할 데이터 행이 없습니다: {filePath}");
+                    gData.SaveLog("[Inline Neck] Serial port is not open");
                     return false;
                 }
 
-                currentLotID = lot.LotID;
-                gData.SaveLog($"[Inline Neck] 로트 {lot.LotID}의 LAS 로그 전송 시작 (총 {lines.Length - 1} 행)");
+                string messageContent = $"LOTDATA,{lotID},{barcode},{trayID},{coordinate}";
+                string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
 
-                int retryLimit = 3;
-                int totalRows = lines.Length - 1;
-                bool allRowsSent = true;
+                DataAckReceived = false;
+                serial.Write(dataToSend);
+                gData.SaveLog("[Inline Neck] Send LOTDATA: " + messageContent);
 
-                for (int i = 1; i < lines.Length; i++)
-                {
-                    string line = lines[i].Trim();
-                    if (!string.IsNullOrEmpty(line))
-                    {
-                        int retryCount = 0;
-                        bool success = false;
+                RetryAttempt = 0;
+                RetryTimer.Restart();
 
-                        while (retryCount < retryLimit && !success)
-                        {
-                            string[] fields = line.Split(',');
-                            string tabSeparatedLine = string.Join("\t", fields);
-
-                            string messageContent = $"LOTDATA,{lot.LotID},{tabSeparatedLine}";
-                            string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
-
-                            await Task.Run(() => serial.Write(dataToSend));
-
-                            if (await WaitForDataAckAsync(500))
-                            {
-                                success = true;
-                                if (i % 50 == 0 || i == totalRows)
-                                {
-                                    gData.SaveLog($"[Inline Neck] 행 {i}/{totalRows} 송신 및 DATAACK 성공.");
-                                }
-                            }
-                            else
-                            {
-                                retryCount++;
-                                gData.SaveLog($"[Inline Neck] 행 {i}/{totalRows}에 대한 DATAACK 수신 실패, 재송신 시도 {retryCount}/{retryLimit}");
-                                if (retryCount == retryLimit)
-                                {
-                                    gData.SaveLog($"[Inline Neck] 행 {i} 전송 실패, 최대 재송신 초과.");
-                                    allRowsSent = false;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (!success)
-                        {
-                            gData.SaveLog($"[Inline Neck] 행 {i} 전송 실패 후 중단.");
-                            allRowsSent = false;
-                            break;
-                        }
-                    }
-                }
-
-                if (allRowsSent)
-                {
-                    await SendLotEndAsync(lot);
-                    gData.SaveLog($"[Inline Neck] 로트 {lot.LotID}의 LAS 로그 전송 완료");
-                }
-                else
-                {
-                    gData.SaveLog($"[Inline Neck] 로트 {lot.LotID} 전송 실패: 일부 데이터가 전송되지 않음.");
-                }
-
-                return allRowsSent;
+                return true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] LAS 로그 행 송신 오류: {ex.Message}");
+                gData.SaveLog("[Inline Neck] Send LOTDATA failed: " + ex.Message);
                 return false;
             }
-            finally
-            {
-                gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, "" });
-            }
         }
 
-        private async Task<bool> WaitForDataAckAsync(int timeoutMs)
-        {
-            Stopwatch sw = new Stopwatch();
-            sw.Start();
-
-            StringBuilder responseBuffer = new StringBuilder();
-
-            while (sw.ElapsedMilliseconds < timeoutMs)
-            {
-                if (serial.BytesToRead > 0)
-                {
-                    string response = await Task.Run(() => serial.ReadExisting());
-                    responseBuffer.Append(response);
-
-                    if (responseBuffer.ToString().Contains("DATAACK"))
-                    {
-                        sw.Stop();
-                        return true;
-                    }
-                }
-                await Task.Delay(10);
-            }
-
-            sw.Stop();
-            return false;
-        }
-
-        private async Task SendLotEndAsync(LotInfo lot)
+        // LotEnd 전송 메서드
+        public bool SendLotEnd(string lotID)
         {
             try
             {
-                string columnSchema = "Time\tStation\tEQPID\tTact_Time(Sec)\tLotNum\tBarcode\tSensorID\tSW_VERSION\tResult\tCODE\tERROR\tTray ID\tCoordinate\tLeft\tRight\tTop\tBottom\tWidth\tHeight\tX_Master_Roi\tY_Master_Roi\tDegree\tBarcode Rotation\tBarcode Width\tBarcode Height";
-                string message = $"LOTEND,{lot.LotID},{columnSchema}";
-                string dataToSend = Convert.ToChar(2) + message + Convert.ToChar(3);
-
-                gData.SaveLog($"[Inline Neck] LOTEND 송신: {message}");
-                await Task.Run(() => serial.Write(dataToSend));
-
-                if (await WaitForDataAckAsync(500))
+                if (!serial.IsOpen)
                 {
-                    gData.SaveLog($"[Inline Neck] LOTEND DATAACK 수신 성공.");
+                    gData.SaveLog("[Inline Neck] Serial port is not open");
+                    return false;
                 }
-                else
-                {
-                    gData.SaveLog($"[Inline Neck] LOTEND DATAACK 수신 실패. 타임아웃 초과.");
-                }
+
+                string messageContent = $"LOTEND,{lotID}";
+                string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
+
+                LotEndAckReceived = false; 
+                serial.Write(dataToSend);
+                gData.SaveLog($"[Inline Neck] Send LOTEND: {messageContent}");
+                return true;
             }
             catch (Exception ex)
             {
-                gData.SaveLog($"[Inline Neck] LOTEND 송신 실패: {ex.Message}");
+                gData.SaveLog($"[Inline Neck] Send LOTEND failed: {ex.Message}");
+                return false;
             }
+        }
+
+        public bool CheckAndRetryDataSend(string lotID, string barcode, string trayID, string coordinate)
+        {
+            if (DataAckReceived)
+                return true;
+
+            if (RetryTimer.ElapsedMilliseconds < 200)
+                return false; 
+
+            if (RetryAttempt >= RETRY_MAX)
+            {
+                gData.SaveLog("[Inline Neck] Max retry attempts reached for data send");
+                return false;
+            }
+
+            RetryAttempt++;
+            gData.SaveLog("[Inline Neck] Retrying data send, attempt " + RetryAttempt + "/" + RETRY_MAX);
+
+            try
+            {
+                if (!serial.IsOpen)
+                {
+                    gData.SaveLog("[Inline Neck] Serial port is not open during retry");
+                    return false;
+                }
+
+                string messageContent = $"LOTDATA,{lotID},{barcode},{trayID},{coordinate}";
+                string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
+
+                serial.Write(dataToSend);
+                RetryTimer.Restart();
+                return true; 
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog("[Inline Neck] Retry send LOTDATA failed: " + ex.Message);
+                return false;
+            }
+        }
+
+        public void ResetDataAck()
+        {
+            DataAckReceived = false;
+        }
+
+        public void ResetLotEndAck()
+        {
+            LotEndAckReceived = false;
         }
     }
 }

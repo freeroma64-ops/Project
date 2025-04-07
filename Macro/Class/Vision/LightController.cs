@@ -36,6 +36,10 @@ namespace Macro
         Type nType;
         Thread m_Thread;
         object m_Lock = new object();
+        private int m_CommunicationErrorCount = 0; 
+        private bool m_ConnectionErrorDisplayed = false; 
+
+
         public LightController(int _ID, Type _Type, string _Port, int _BaudRate)
         {
             nID = _ID;
@@ -88,6 +92,7 @@ namespace Macro
 
                     if (serial.IsOpen)
                     {
+                        serial.DataReceived -= DataReceived;
                         serial.DataReceived += new SerialDataReceivedEventHandler(DataReceived);
 
                         if (nType == Type.DAEGON_SPC150_2CH || nType == Type.DAEGON_SPC150_4CH || nType == Type.DAEGON_SPC150_8CH || nType == Type.NOATECH_2CH || nType == Type.NOATECH_4CH)
@@ -97,6 +102,7 @@ namespace Macro
                         }
 
                         m_bOpened = true;
+                        ResetErrorState();
                         return true;
                     }
                     else
@@ -201,6 +207,7 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
+                CheckError();
             }
         }
 
@@ -227,6 +234,7 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog(string.Format("Light {0} Set On Fail. {1}", nID, ex.Message));
+                CheckError();
             }
         }
 
@@ -286,6 +294,7 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog(string.Format("Light {0} Set Fail. {1}", nID, ex.Message));
+                CheckError();
             }
         }
 
@@ -384,6 +393,7 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
+                CheckError();
             }
         }
         public void SetAll(int[] nValue)
@@ -481,6 +491,7 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog(string.Format("Light {0} Set All Fail. {1}", nID, ex.Message));
+                CheckError();
             }
         }
 
@@ -581,31 +592,36 @@ namespace Macro
                     break;
 
                 case 1:
+                    long TimeoutThresholdMs = 10;
+
                     if (nType != Type.DAEGON_SPC150_2CH && nType != Type.DAEGON_SPC150_4CH && nType != Type.DAEGON_SPC150_8CH)
                     {
-                        if (nRes == 0)
-                        {
-                            if (nSetLightTime.ElapsedMilliseconds < 100) return;
-
-                            if (bSetAll)
-                                gData.SaveLog(string.Format("[Set Light] Light {0} Set All Timeover", nID));
-                            else
-                                gData.SaveLog(string.Format("[Set Light] Light {0} Timeover Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
-                        }
-                        else if (nRes == 2)
-                        {
-                            if (bSetAll)
-                                gData.SaveLog(string.Format("[Set Light] Light {0} Set All Fail", nID));
-                            else
-                                gData.SaveLog(string.Format("[Set Light] Light {0} Fail Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
-                        }
+                        TimeoutThresholdMs = 100; 
                     }
-                    else
+
+                    if (nRes == 0) 
                     {
-                        if (nSetLightTime.ElapsedMilliseconds < 10) return;
+                        if (nSetLightTime.ElapsedMilliseconds < TimeoutThresholdMs) return; 
+
+                        if (bSetAll)
+                            gData.SaveLog(string.Format("[Set Light] Light {0} Set All Timeover", nID));
+                        else
+                            gData.SaveLog(string.Format("[Set Light] Light {0} Timeover Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
+
+                        CheckError();
+                    }
+                    else if (nRes == 2) 
+                    {
+                        if (bSetAll)
+                            gData.SaveLog(string.Format("[Set Light] Light {0} Set All Fail", nID));
+                        else
+                            gData.SaveLog(string.Format("[Set Light] Light {0} Fail Channel : {1}  Value : {2}", nID, nSetCh, nSetValue));
+
+                        CheckError();
                     }
 
-                    bSetLight[nSetCh] = true;
+                    if (nSetCh >= 0 && nSetCh < nMaxCh)
+                        bSetLight[nSetCh] = true;
 
                     nSetCh = -1;
                     nSetLightStep = 0;
@@ -699,11 +715,62 @@ namespace Macro
                         }
                     }
                 }
-                //gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { 0, string.Format("[Received Serial Light] Light {0} Data {1}", nID, sReadData) });
+
+                if (nRes == 1)
+                {
+                    ResetErrorState();
+                }
+                else if (nRes == 2)
+                {
+                    CheckError();
+                }
+
             }
-            catch
+            catch (Exception ex)
             {
-                nRes = 2;
+                gData.SaveLog($"Light {nID} DataReceived Error: {ex.Message}");
+
+                lock (m_Lock)
+                {
+                    nRes = 2;
+                }
+
+                CheckError();
+            }
+        }
+        private void CheckError()
+        {
+            lock (m_Lock)
+            {
+                m_CommunicationErrorCount++;
+                gData.SaveLog($"Light {nID} Communication Error Count: {m_CommunicationErrorCount}");
+
+                if (m_CommunicationErrorCount >= 3 && !m_ConnectionErrorDisplayed)
+                {
+                    m_ConnectionErrorDisplayed = true;
+
+                    try
+                    {
+                        gUtil.MsgBox("Light Controller Communication Load Fail", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
+                    }
+                    catch (Exception msgEx)
+                    {
+                        gData.SaveLog($"Light {nID} Connection Error Message Display failed: {msgEx.Message}");
+                    }
+                }
+            }
+        }
+
+        private void ResetErrorState()
+        {
+            lock (m_Lock)
+            {
+                if (m_CommunicationErrorCount > 0 || m_ConnectionErrorDisplayed)
+                {
+                    gData.SaveLog($"Light {nID} Communication Successful. Resetting error state (Count: {m_CommunicationErrorCount}, Displayed: {m_ConnectionErrorDisplayed}).");
+                }
+                m_CommunicationErrorCount = 0;
+                m_ConnectionErrorDisplayed = false;
             }
         }
     }

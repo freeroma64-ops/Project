@@ -31,6 +31,10 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConfig));
             this.Grp_gDelay = new System.Windows.Forms.GroupBox();
+            this.txt_Delay_SendDataTimeOut = new System.Windows.Forms.TextBox();
+            this.lbl_26 = new System.Windows.Forms.Label();
+            this.txt_Delay_NeckDataAck = new System.Windows.Forms.TextBox();
+            this.lbl_27 = new System.Windows.Forms.Label();
             this.txt_Delay_ModuleDetect = new System.Windows.Forms.TextBox();
             this.lbl_25 = new System.Windows.Forms.Label();
             this.txt_Delay_PushBar = new System.Windows.Forms.TextBox();
@@ -238,6 +242,10 @@
             // 
             // Grp_gDelay
             // 
+            this.Grp_gDelay.Controls.Add(this.txt_Delay_SendDataTimeOut);
+            this.Grp_gDelay.Controls.Add(this.lbl_26);
+            this.Grp_gDelay.Controls.Add(this.txt_Delay_NeckDataAck);
+            this.Grp_gDelay.Controls.Add(this.lbl_27);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_ModuleDetect);
             this.Grp_gDelay.Controls.Add(this.lbl_25);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_PushBar);
@@ -266,6 +274,48 @@
             this.Grp_gDelay.Size = new System.Drawing.Size(471, 270);
             this.Grp_gDelay.TabIndex = 10;
             this.Grp_gDelay.TabStop = false;
+            // 
+            // txt_Delay_SendDataTimeOut
+            // 
+            this.txt_Delay_SendDataTimeOut.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_SendDataTimeOut.Location = new System.Drawing.Point(409, 179);
+            this.txt_Delay_SendDataTimeOut.Name = "txt_Delay_SendDataTimeOut";
+            this.txt_Delay_SendDataTimeOut.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_SendDataTimeOut.TabIndex = 395;
+            this.txt_Delay_SendDataTimeOut.Text = "0";
+            this.txt_Delay_SendDataTimeOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lbl_26
+            // 
+            this.lbl_26.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_26.ForeColor = System.Drawing.Color.White;
+            this.lbl_26.Location = new System.Drawing.Point(198, 180);
+            this.lbl_26.Name = "lbl_26";
+            this.lbl_26.Size = new System.Drawing.Size(211, 20);
+            this.lbl_26.TabIndex = 394;
+            this.lbl_26.Text = "바코드 데이타 전송 타임아웃";
+            this.lbl_26.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_Delay_NeckDataAck
+            // 
+            this.txt_Delay_NeckDataAck.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Delay_NeckDataAck.Location = new System.Drawing.Point(408, 208);
+            this.txt_Delay_NeckDataAck.Name = "txt_Delay_NeckDataAck";
+            this.txt_Delay_NeckDataAck.Size = new System.Drawing.Size(55, 25);
+            this.txt_Delay_NeckDataAck.TabIndex = 393;
+            this.txt_Delay_NeckDataAck.Text = "0";
+            this.txt_Delay_NeckDataAck.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lbl_27
+            // 
+            this.lbl_27.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_27.ForeColor = System.Drawing.Color.White;
+            this.lbl_27.Location = new System.Drawing.Point(255, 209);
+            this.lbl_27.Name = "lbl_27";
+            this.lbl_27.Size = new System.Drawing.Size(153, 20);
+            this.lbl_27.TabIndex = 392;
+            this.lbl_27.Text = "DataAck 신호";
+            this.lbl_27.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Delay_ModuleDetect
             // 
@@ -334,7 +384,7 @@
             // 
             this.lbl_21.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_21.ForeColor = System.Drawing.Color.White;
-            this.lbl_21.Location = new System.Drawing.Point(183, 166);
+            this.lbl_21.Location = new System.Drawing.Point(184, 133);
             this.lbl_21.Name = "lbl_21";
             this.lbl_21.Size = new System.Drawing.Size(224, 20);
             this.lbl_21.TabIndex = 385;
@@ -344,7 +394,7 @@
             // txt_Delay_AutoEnableDoor
             // 
             this.txt_Delay_AutoEnableDoor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(408, 166);
+            this.txt_Delay_AutoEnableDoor.Location = new System.Drawing.Point(409, 133);
             this.txt_Delay_AutoEnableDoor.Name = "txt_Delay_AutoEnableDoor";
             this.txt_Delay_AutoEnableDoor.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoEnableDoor.TabIndex = 384;
@@ -439,7 +489,7 @@
             // 
             this.lbl_22.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_22.ForeColor = System.Drawing.Color.White;
-            this.lbl_22.Location = new System.Drawing.Point(183, 140);
+            this.lbl_22.Location = new System.Drawing.Point(184, 107);
             this.lbl_22.Name = "lbl_22";
             this.lbl_22.Size = new System.Drawing.Size(224, 20);
             this.lbl_22.TabIndex = 354;
@@ -449,7 +499,7 @@
             // txt_Delay_AutoLvlDown
             // 
             this.txt_Delay_AutoLvlDown.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(408, 138);
+            this.txt_Delay_AutoLvlDown.Location = new System.Drawing.Point(409, 105);
             this.txt_Delay_AutoLvlDown.Name = "txt_Delay_AutoLvlDown";
             this.txt_Delay_AutoLvlDown.Size = new System.Drawing.Size(55, 25);
             this.txt_Delay_AutoLvlDown.TabIndex = 353;
@@ -873,11 +923,10 @@
             this.chk_Use_RemoveCoverTray.ForeColor = System.Drawing.Color.White;
             this.chk_Use_RemoveCoverTray.Location = new System.Drawing.Point(230, 344);
             this.chk_Use_RemoveCoverTray.Name = "chk_Use_RemoveCoverTray";
-            this.chk_Use_RemoveCoverTray.Size = new System.Drawing.Size(170, 21);
+            this.chk_Use_RemoveCoverTray.Size = new System.Drawing.Size(156, 21);
             this.chk_Use_RemoveCoverTray.TabIndex = 1822;
-            this.chk_Use_RemoveCoverTray.Text = "Use Remove Cover Tray";
+            this.chk_Use_RemoveCoverTray.Text = "커버 트레이 배출 사용";
             this.chk_Use_RemoveCoverTray.UseVisualStyleBackColor = true;
-            this.chk_Use_RemoveCoverTray.Visible = false;
             // 
             // chk_Use_NeckInlineReceivePopup
             // 
@@ -886,11 +935,10 @@
             this.chk_Use_NeckInlineReceivePopup.ForeColor = System.Drawing.Color.White;
             this.chk_Use_NeckInlineReceivePopup.Location = new System.Drawing.Point(230, 367);
             this.chk_Use_NeckInlineReceivePopup.Name = "chk_Use_NeckInlineReceivePopup";
-            this.chk_Use_NeckInlineReceivePopup.Size = new System.Drawing.Size(216, 21);
+            this.chk_Use_NeckInlineReceivePopup.Size = new System.Drawing.Size(196, 21);
             this.chk_Use_NeckInlineReceivePopup.TabIndex = 1821;
-            this.chk_Use_NeckInlineReceivePopup.Text = "Neck Inline ShowReceivePopup";
+            this.chk_Use_NeckInlineReceivePopup.Text = "Neck Receive 확인 팝업 사용";
             this.chk_Use_NeckInlineReceivePopup.UseVisualStyleBackColor = true;
-            this.chk_Use_NeckInlineReceivePopup.Visible = false;
             // 
             // chk_Use_NeckInlineDataSend
             // 
@@ -899,11 +947,10 @@
             this.chk_Use_NeckInlineDataSend.ForeColor = System.Drawing.Color.White;
             this.chk_Use_NeckInlineDataSend.Location = new System.Drawing.Point(230, 390);
             this.chk_Use_NeckInlineDataSend.Name = "chk_Use_NeckInlineDataSend";
-            this.chk_Use_NeckInlineDataSend.Size = new System.Drawing.Size(160, 21);
+            this.chk_Use_NeckInlineDataSend.Size = new System.Drawing.Size(203, 21);
             this.chk_Use_NeckInlineDataSend.TabIndex = 1820;
-            this.chk_Use_NeckInlineDataSend.Text = "Neck Inline Data Send";
+            this.chk_Use_NeckInlineDataSend.Text = "Neck 바코드 데이타 전송 사용";
             this.chk_Use_NeckInlineDataSend.UseVisualStyleBackColor = true;
-            this.chk_Use_NeckInlineDataSend.Visible = false;
             // 
             // chk_Use_CheckCTQ
             // 
@@ -2858,5 +2905,9 @@
         internal System.Windows.Forms.CheckBox chk_Use_NeckInlineDataSend;
         internal System.Windows.Forms.CheckBox chk_Use_NeckInlineReceivePopup;
         internal System.Windows.Forms.CheckBox chk_Use_RemoveCoverTray;
+        internal System.Windows.Forms.TextBox txt_Delay_NeckDataAck;
+        internal System.Windows.Forms.Label lbl_27;
+        internal System.Windows.Forms.TextBox txt_Delay_SendDataTimeOut;
+        internal System.Windows.Forms.Label lbl_26;
     }
 }

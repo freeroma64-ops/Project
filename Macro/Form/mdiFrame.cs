@@ -47,7 +47,7 @@ namespace Macro
             Assembly assemObj = Assembly.GetExecutingAssembly();
             gMC.Version = assemObj.GetName().Version.Major + "." + assemObj.GetName().Version.Minor;
             //this.Text = this.Text + " Ver." + assemObj.GetName().Version.Major + "." + assemObj.GetName().Version.Minor + "." + assemObj.GetName().Version.Revision;
-            //lbl_Version.Text = "Ver." + gMC.Version;
+            lbl_Version.Text = "Ver." + gMC.Version;
 
             Task task = Task.Run(() =>
             {

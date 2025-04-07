@@ -871,6 +871,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("System Params", "Language", "0", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gMC.Language = (eLanguage)Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("System Params", "IsFirstTray", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gMC.IsFirstTray = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    Password
                 // ************************************************************************************************************************
@@ -1042,6 +1045,12 @@ namespace Macro
                 nLen = GetPrivateProfileString("Delay Time Params", "ModuleDetect", "10", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gDelay.ModuleDetect = Convert.ToInt64(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Delay Time Params", "NeckDataAck", "500", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gDelay.NeckDataAck = Convert.ToInt64(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Delay Time Params", "SendDataTimeOut", "180000", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gDelay.SendDataTimeOut = Convert.ToInt64(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    Option Data
                 // ************************************************************************************************************************
@@ -1134,6 +1143,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(Convert.ToInt32(gMC.Language));
                 WritePrivateProfileString("System Params", "Language", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gMC.IsFirstTray);
+                WritePrivateProfileString("System Params", "IsFirstTray", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    Password
@@ -1305,6 +1317,12 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gDelay.ModuleDetect);
                 WritePrivateProfileString("Delay Time Params", "ModuleDetect", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gDelay.NeckDataAck);
+                WritePrivateProfileString("Delay Time Params", "NeckDataAck", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gDelay.SendDataTimeOut);
+                WritePrivateProfileString("Delay Time Params", "SendDataTimeOut", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    Option Data

@@ -656,6 +656,8 @@ namespace Macro
         public string CompanyCode;
         public string ConfigCode;
         public string EEEERCode;
+        public string TrayID;
+        public string Coordinate;
 
         public List<string> MarkingData;
         public List<TrayInfo> Tray;
@@ -841,6 +843,8 @@ namespace Macro
         public static long AutoEnableDoor;
         public static long NeckAck;
         public static long ModuleDetect;
+        public static long NeckDataAck;
+        public static long SendDataTimeOut;
     }
     public class gManu
     {

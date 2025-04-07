@@ -708,6 +708,11 @@ namespace Macro
                     if (!gUse.DryRun && !gManu.MarkingTest)
                     {
                         gMC.Lot.QtyTrayIn++;
+
+                        if (gMC.Lot.QtyTrayIn == 1 && gMES.nControlState == eControlState.Offline && gUse.RemoveCoverTray)
+                        {
+                            gMC.IsFirstTray = true;
+                        }
                     }
                     gSeq.Shuttle.m_Status = eStatus.LDComplete;
 

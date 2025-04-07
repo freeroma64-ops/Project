@@ -177,24 +177,24 @@ namespace Macro
                         break;
 
                     case SendMsg.IniProgress:
-                        if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
-                        {
-                            if (gFrm.Main.progressBar_Ini.Visible == false)
-                            {
-                                gFrm.Main.progressBar_Ini.Value = 0;
-                                gFrm.Main.progressBar_Ini.Visible = true;
-                            }
-                            else
-                            {
-                                if (gFrm.Main.progressBar_Ini.Value < gFrm.Main.progressBar_Ini.Maximum)
-                                    gFrm.Main.progressBar_Ini.Value++;
-                                break;
-                            }
-                        }
-                        else
-                        {
-                            gFrm.Main.progressBar_Ini.Visible = false;
-                        }
+                                if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
+                                {
+                                    if (gFrm.Main.progressBar_Ini.Visible == false)
+                                    {
+                                        gFrm.Main.progressBar_Ini.Value = 0;
+                                        gFrm.Main.progressBar_Ini.Visible = true;
+                                    }
+                                    else
+                                    {
+                                        if (gFrm.Main.progressBar_Ini.Value < gFrm.Main.progressBar_Ini.Maximum)
+                                            gFrm.Main.progressBar_Ini.Value++;
+                                        break;
+                                    }
+                                }
+                                else
+                                {
+                                    gFrm.Main.progressBar_Ini.Visible = false;
+                                }
                         break;
 
 
@@ -290,7 +290,7 @@ namespace Macro
                         }
                         break;
 
-                    case SendMsg.ShowTransmissionMessage: // 전송 중 메시지 처리
+                    case SendMsg.ShowTransmissionMessage:
                         if (string.IsNullOrEmpty(nMsg))
                         {
                             if (gFrm.Msg != null && gFrm.Msg.Visible)
@@ -303,12 +303,27 @@ namespace Macro
                         {
                             if (gFrm.Msg == null || !gFrm.Msg.Visible)
                             {
-                                gMsg.Title = gMC.Language == eLanguage.Korean ? "Neck DATA 전송 상태" : "Neck DATA Transmission Status";
+                                gMsg.Title = gMC.Language == eLanguage.Korean ? "데이터 전송 상태" : "Data Transmission Status";
                                 gMsg.Msg = nMsg;
-                                gMsg.BtnMode = 0; 
-                                gMsg.FormType = FormType.Modal;
+                                gMsg.BtnMode = 0;
+                                gMsg.FormType = FormType.Normal;
+                                gMsg.FormLoad = true;
+
                                 gFrm.Msg = new frmMsg();
                                 gFrm.Msg.ShowDialog();
+                            }
+                            else
+                            {
+                                if (gFrm.Msg.InvokeRequired)
+                                {
+                                    gFrm.Msg.BeginInvoke(new Action(() => {
+                                        gFrm.Msg.lbl_Msg.Text = nMsg;
+                                    }));
+                                }
+                                else
+                                {
+                                    gFrm.Msg.lbl_Msg.Text = nMsg;
+                                }
                             }
                         }
                         break;
