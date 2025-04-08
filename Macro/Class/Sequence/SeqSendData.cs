@@ -347,12 +347,16 @@ namespace Macro
                         else
                             remainingTimeText = $"약 {estimatedSecondsRemaining}초";
 
-                        gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] {
+                        // 전송 중일 때만 화면 업데이트 
+                        if (m_bRun && !TransmissionSuccess)
+                        {
+                            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] {
                             SendMsg.ShowTransmissionMessage,
                             gMC.Language == eLanguage.Korean
                             ? $"바코드 데이터 전송 중...\n\n진행률: {percent}% ({ProcessedRows}/{TotalRows})\n전송 속도: {averageTransferRate:F1} 항목/초\n남은 시간: {remainingTimeText}"
                             : $"Transmitting barcode data...\n\nProgress: {percent}% ({ProcessedRows}/{TotalRows})\nTransfer rate: {averageTransferRate:F1} items/sec\nTime remaining: {remainingTimeText}"
                         });
+                        }
                     }
                     m_nStep = 10; // 다음 데이터로 진행
                     break;
@@ -409,6 +413,7 @@ namespace Macro
             }
             m_nStep++;
         }
+
 
         public void StartSendData(string filePath, LotInfo lot, bool resume = false, int resumeIndex = 0)
         {
