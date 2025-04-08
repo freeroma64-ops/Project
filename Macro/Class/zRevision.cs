@@ -139,12 +139,17 @@ namespace Macro
 
             Revision.Append("Ver.6.3.25 SY Lee" + Environment.NewLine);
             Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
-            Revision.Append("AutoAutoRunLotIDCompare 발생 조건 수정 및 추가 - Modify AutoAutoRunLotIDCompare Pop-Up " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.26 SY Lee" + Environment.NewLine);
             Revision.Append("LOT ID 수신 보완 - Modify LOT Recieve " + Environment.NewLine);
             Revision.Append("메인 화면 프로그램 버전 안 보이도록 수정 - Modify Visible Program Version " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.27 SY Lee" + Environment.NewLine);
+            Revision.Append("LOT END시 NECK에 바코드 데이타 전송 기능 추가 " + Environment.NewLine);
+            Revision.Append("커버 트레이 제거 기능 추가 " + Environment.NewLine);
+            Revision.Append("셔틀 홈 구동시 트레이 감지 삭제 " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

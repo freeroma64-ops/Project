@@ -305,7 +305,6 @@ namespace Macro
         public static Stopwatch LASDoorOpenTime = new Stopwatch();
         public static LotInfo Lot = new LotInfo();
         public static List<CompletedLotInfo> CompletedLot = new List<CompletedLotInfo>();
-        public static bool IsFirstTray = false; 
 
     }
     public class gMsg
@@ -744,7 +743,7 @@ namespace Macro
         public bool TrayBCRComplete;
         public bool MixingComplete;
         public bool LastTray;
-        public bool IsFirstTray;
+        public bool IsCoverTray;
     }
     public class Device  // 자재 정보 파일 저장 용
     {
@@ -844,7 +843,6 @@ namespace Macro
         public static long NeckAck;
         public static long ModuleDetect;
         public static long NeckDataAck;
-        public static long SendDataTimeOut;
     }
     public class gManu
     {

@@ -709,9 +709,9 @@ namespace Macro
                     {
                         gMC.Lot.QtyTrayIn++;
 
-                        if (gMC.Lot.QtyTrayIn == 1 && gMES.nControlState == eControlState.Offline && gUse.RemoveCoverTray)
+                        if (gMC.Lot.QtyTrayIn == 1 && gUse.RemoveCoverTray)
                         {
-                            gMC.IsFirstTray = true;
+                            gSt.Shuttle.IsCoverTray = true;
                         }
                     }
                     gSeq.Shuttle.m_Status = eStatus.LDComplete;
@@ -1044,11 +1044,6 @@ namespace Macro
                 case 100:
                     gData.SaveLog($"[MES] LotStart Finish  Scan Data : {m_sLotStartScanData}");
                     m_bLotStart = false;
-
-                    if (gUse.InlineMode && gUse.RemoveCoverTray)
-                    {
-                        gMC.IsFirstTray = true;
-                    }
                     return;
             }
             m_nLotStartStep++;

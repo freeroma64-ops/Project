@@ -204,7 +204,6 @@
     <Compile Include="Class\MotionBoard\Paix.cs" />
     <Compile Include="Class\Sequence\SeqLaser.cs" />
     <Compile Include="Class\Sequence\ISequenceDeclare.cs" />
-    <Compile Include="Class\Sequence\SeqSendData.cs" />
     <Compile Include="Class\Sequence\SeqUnloader.cs" />
     <Compile Include="Class\Sequence\SeqLoader.cs" />
     <Compile Include="Class\Sequence\SeqShuttle.cs" />

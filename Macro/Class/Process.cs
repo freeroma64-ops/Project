@@ -29,7 +29,6 @@ namespace Macro
                 gSeq.Shuttle.Sequence();
                 gSeq.Laser.Sequence();
                 gSeq.ULD.Sequence();
-                gSeq.SendData.Sequence();
             }
             else if (gMC.HomeFinish //상시 가동
                 && (gMC.CurrMode == CurrModeID.ID_MANUAL
@@ -37,7 +36,6 @@ namespace Macro
             {
                 gSeq.LD.Sequence();
                 gSeq.Laser.Sequence();
-                gSeq.SendData.Sequence();
             }
 
             if (!gMC.HomeFinish && gMC.CurrMode == CurrModeID.ID_ORIGIN

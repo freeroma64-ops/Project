@@ -1,4 +1,8 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Macro
 {
@@ -32,11 +36,28 @@ namespace Macro
         public bool m_bMarkingTestUseLotMarkingData;
         public string m_sMarkingTestMap;
 
+        public bool m_bNeckLotDataSend;
+        public int m_nNeckLotDataSendStep;
+        Stopwatch m_nNeckLotDataSendTime = new Stopwatch();
+        public int m_nNeckLotDataSendTrayCount;
+        public int m_nNeckLotDataSendUnitCount;
+
+        public int TotalRows = 0;
+        public int ProcessedRows = 0;
+        public int RetryCount = 0;
+        private const int RETRY_LIMIT = 3;
+        private const int MAX_TRANSFER_RATE_SAMPLES = 5;
+
+        public double averageTransferRate = 0;
+        public Stopwatch transferRateTimer = new Stopwatch();
+        public Queue<double> transferRates = new Queue<double>();
+
         public void Process()
         {
             OnceBuzzer();
             AutoLevelDown();
             AutoDoorInterlock();
+            NeckLotDataSend();
 
             if (gMC.CurrMode != CurrModeID.ID_TEST) return;
 
@@ -333,5 +354,312 @@ namespace Macro
 
             m_nAutoDoorInterlockStep++;
         }
+
+        public void NeckLotDataSend(bool nRun)
+        {
+            if (nRun)
+            {
+                m_bNeckLotDataSend = true;
+                m_nNeckLotDataSendStep = 0;
+                m_nNeckLotDataSendTrayCount = 0;
+                m_nNeckLotDataSendUnitCount = 0;
+                ProcessedRows = 0;
+                RetryCount = 0;
+                transferRateTimer = new Stopwatch();
+                transferRates.Clear();
+                transferRateTimer.Start();
+
+                // 시작 메시지
+                gData.SaveLog($"[Manual] LOT {gMC.Lot.LotID} 전송 시작");
+                gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, $"바코드 데이터 전송 준비 중..." });
+
+                // 총 데이터 개수 계산
+                TotalRows = 0;
+                for (int trayIdx = 0; trayIdx < gMC.Lot.Tray.Count; trayIdx++)
+                {
+                    for (int unitIdx = 0; unitIdx < gDevice.XTray * gDevice.YTray; unitIdx++)
+                    {
+                        if (gMC.Lot.Tray[trayIdx].Unit[unitIdx].On > 0)
+                        {
+                            TotalRows++;
+                        }
+                    }
+                }
+
+                if (!InlineNeck.Instance.m_bOpened || !InlineNeck.Instance.serial.IsOpen)
+                {
+                    gUtil.MsgBox("Neck 통신 연결이 되어있지 않습니다.", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
+                    m_bNeckLotDataSend = false;
+                }
+            }
+            else
+            {
+                m_bNeckLotDataSend = false;
+            }
+        }
+
+        public void NeckLotDataSend()
+        {
+            if (!m_bNeckLotDataSend) return;
+
+            switch (m_nNeckLotDataSendStep)
+            {
+                // 전송 시작 검증
+                case 0:
+                    if (gMC.Lot.Tray.Count == 0 || TotalRows == 0)
+                    {
+                        gData.SaveLog("[Manual] 전송할 데이터가 없습니다.");
+                        EndDataTransfer();
+                        return;
+                    }
+                    break;
+
+                // 데이터 전송
+                case 1:
+                    // 전송 완료 체크
+                    if (m_nNeckLotDataSendTrayCount >= gMC.Lot.Tray.Count)
+                    {
+                        m_nNeckLotDataSendStep = 5; // LOTEND 단계로
+                        return;
+                    }
+
+                    // 트레이 내 유닛 인덱스 체크
+                    if (m_nNeckLotDataSendUnitCount >= gDevice.XTray * gDevice.YTray)
+                    {
+                        m_nNeckLotDataSendUnitCount = 0;
+                        m_nNeckLotDataSendTrayCount++;
+                        return;
+                    }
+
+                    // 현재 유닛 데이터 가져오기
+                    UnitInfo Module = gMC.Lot.Tray[m_nNeckLotDataSendTrayCount].Unit[m_nNeckLotDataSendUnitCount];
+
+                    // 빈 유닛은 건너뛰기
+                    if (Module.On == 0)
+                    {
+                        m_nNeckLotDataSendUnitCount++;
+                        return;
+                    }
+
+                    // 좌표 계산 및 데이터 전송
+                    string lotID = gMC.Lot.LotID;
+                    string trayID = gMC.Lot.Tray[m_nNeckLotDataSendTrayCount].TrayID;
+                    string barcode = Module.Barcode;
+                    int nX = (int)Math.Truncate((Module.PocketID - 1) / gDevice.YTray) + 1;
+                    int nY = (int)((Module.PocketID - 1) % gDevice.YTray) + 1;
+                    string sCoordinate = $"{nX:D2}_{nY:D2}";
+
+                    InlineNeck.Instance.ResetDataAck();
+
+                    if (!InlineNeck.Instance.SendLotData(lotID, barcode, trayID, sCoordinate))
+                    {
+                        m_nNeckLotDataSendStep = 8; // 전송 실패
+                        return;
+                    }
+
+                    m_nNeckLotDataSendTime.Restart();
+                    break;
+
+                // 응답 대기
+                case 2:
+                    if (InlineNeck.Instance.DataAckReceived)
+                    {
+                        // 전송 성공
+                        RetryCount = 0;
+                        ProcessedRows++;
+
+                        // 전송 속도 업데이트
+                        UpdateTransferRate();
+
+                        // 진행 상황 표시
+                        int updateInterval = Math.Min(Math.Max(TotalRows / 20, 10), 1);
+                        if (ProcessedRows % updateInterval == 0 || ProcessedRows == TotalRows)
+                        {
+                            UpdateProgressDisplay();
+                        }
+
+                        // 다음 유닛으로
+                        m_nNeckLotDataSendUnitCount++;
+                        m_nNeckLotDataSendStep = 1;
+                        return;
+                    }
+                    else if (m_nNeckLotDataSendTime.ElapsedMilliseconds > gDelay.NeckDataAck)
+                    {
+                        // 타임아웃 - 재시도
+                        RetryCount++;
+                        if (RetryCount < RETRY_LIMIT)
+                        {
+                            m_nNeckLotDataSendStep = 1; // 재시도
+                            return;
+                        }
+                        else
+                        {
+                            // 재시도 초과
+                            gErr.ErrorMessage(99);
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode],
+                                    30, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
+                            m_nNeckLotDataSendStep --;
+                            return;
+                        }
+                    }
+                    break;
+
+                // LOTEND 전송
+                case 5:
+                    RetryCount = 0;
+
+                    InlineNeck.Instance.ResetLotEndAck();
+                    if (!InlineNeck.Instance.SendLotEnd(gMC.Lot.LotID))
+                    {
+                        m_nNeckLotDataSendStep = 9; // LOTEND 실패
+                        return;
+                    }
+
+                    m_nNeckLotDataSendTime.Restart();
+                    break;
+
+                // LOTEND 응답 대기
+                case 6:
+                    if (InlineNeck.Instance.LotEndAckReceived) break;
+
+                    else if (m_nNeckLotDataSendTime.ElapsedMilliseconds > gDelay.NeckDataAck)
+                    {
+                        gErr.ErrorMessage(99);
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode],
+                                31, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
+                        m_nNeckLotDataSendStep --;
+                        return;
+                    }
+                    break;
+
+                // 전송 성공 - LOT 완료 처리
+                case 7:
+                    CompleteInlineLot();
+                    EndDataTransfer();
+                    return;
+
+                // 데이터 전송 실패
+                case 8:
+                    gData.SaveLog("[Manual] 바코드 데이터 전송에 실패했습니다");
+                    EndDataTransfer();
+                    return;
+
+                // LOTEND 전송 실패
+                case 9:
+                    gData.SaveLog("[Manual] LOTEND  전송에 실패했습니다");
+                    EndDataTransfer();
+                    return;
+            }
+
+            m_nNeckLotDataSendStep++;
+        }
+
+        // 전송 속도 업데이트
+        private void UpdateTransferRate()
+        {
+            if (transferRateTimer.ElapsedMilliseconds > 0)
+            {
+                double currentRate = 1000.0 / transferRateTimer.ElapsedMilliseconds;
+                transferRateTimer.Restart();
+
+                if (currentRate > 0 && currentRate < 100) 
+                {
+                    transferRates.Enqueue(currentRate);
+                    if (transferRates.Count > MAX_TRANSFER_RATE_SAMPLES)
+                        transferRates.Dequeue();
+                }
+
+                averageTransferRate = transferRates.Count > 0 ? transferRates.Average() : 0;
+            }
+        }
+
+        // 진행 상황 표시
+        private void UpdateProgressDisplay()
+        {
+            int percent = (int)((double)ProcessedRows / TotalRows * 100);
+            int remainingItems = TotalRows - ProcessedRows;
+
+            int estimatedSecondsRemaining = 0;
+            if (averageTransferRate > 0.1) 
+            {
+                estimatedSecondsRemaining = (int)(remainingItems / averageTransferRate);
+            }
+            else if (ProcessedRows > 10 && transferRateTimer.ElapsedMilliseconds > 0)
+            {
+                double elapsedTotalSeconds = transferRateTimer.ElapsedMilliseconds / 1000.0;
+                double secondsPerItem = elapsedTotalSeconds / ProcessedRows;
+                estimatedSecondsRemaining = (int)(secondsPerItem * remainingItems);
+            }
+
+            // 남은 시간 텍스트 생성
+            string remainingTimeText = "";
+            if (estimatedSecondsRemaining > 3600)
+                remainingTimeText = $"약 {estimatedSecondsRemaining / 3600}시간 {(estimatedSecondsRemaining % 3600) / 60}분";
+            else if (estimatedSecondsRemaining > 60)
+                remainingTimeText = $"약 {estimatedSecondsRemaining / 60}분 {estimatedSecondsRemaining % 60}초";
+            else
+                remainingTimeText = $"약 {estimatedSecondsRemaining}초";
+
+            // UI 업데이트
+            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] {
+            SendMsg.ShowTransmissionMessage,
+            gMC.Language == eLanguage.Korean
+            ? $"바코드 데이터 전송 중...\n\n진행률: {percent}% ({ProcessedRows}/{TotalRows})\n전송 속도: {averageTransferRate:F1} 항목/초\n남은 시간: {remainingTimeText}"
+            : $"Transmitting barcode data...\n\nProgress: {percent}% ({ProcessedRows}/{TotalRows})\nTransfer rate: {averageTransferRate:F1} items/sec\nTime remaining: {remainingTimeText}"
+            });
+        }
+
+        // Inline LOT 완료 처리
+        private void CompleteInlineLot()
+        {
+            if (gSeq.Shuttle.Interlock()) return;
+
+            gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
+
+            gOP.SetStop();
+            gMC.CurrMode = CurrModeID.ID_LOTEND;
+
+            gVis.LightCtrl.SetAllOff();
+
+            gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
+            gMC.Lot.EndTime = DateTime.Now;
+
+            LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
+            Task task = Task.Run(() =>
+            {
+                gData.MoveLASFile(lot);
+            });
+
+            gData.SaveLotResult();
+            gFrm.Main.AddLotCompleteInfo(gMC.Lot);
+
+            if (gMC.Language == eLanguage.Korean)
+                gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  전체 수량 : {3}  인쇄 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
+            else
+                gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
+
+            gMES.SetLotProcessingCompleted(gMC.Lot);
+            gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
+
+            gMC.Lot = new LotInfo();
+
+            gSeq.LD.SequenceReset();
+            gSeq.ULD.SequenceReset();
+            gSeq.Shuttle.SequenceReset();
+            gSeq.Laser.SequenceReset();
+
+            gData.SaveThreadLotInfo();
+        }
+
+        // 데이터 전송 종료
+        private void EndDataTransfer()
+        {
+            transferRateTimer.Stop();
+            transferRates.Clear();
+            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, "" });
+            m_bNeckLotDataSend = false;
+            m_nNeckLotDataSendStep = 0;
+        }
+
     }
 }

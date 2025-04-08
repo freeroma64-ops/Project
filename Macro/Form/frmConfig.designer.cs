@@ -31,8 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmConfig));
             this.Grp_gDelay = new System.Windows.Forms.GroupBox();
-            this.txt_Delay_SendDataTimeOut = new System.Windows.Forms.TextBox();
-            this.lbl_26 = new System.Windows.Forms.Label();
             this.txt_Delay_NeckDataAck = new System.Windows.Forms.TextBox();
             this.lbl_27 = new System.Windows.Forms.Label();
             this.txt_Delay_ModuleDetect = new System.Windows.Forms.TextBox();
@@ -57,6 +55,10 @@
             this.txt_Delay_CamMove = new System.Windows.Forms.TextBox();
             this.lbl_19 = new System.Windows.Forms.Label();
             this.Grp_Option = new System.Windows.Forms.GroupBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.chk_Use_InlineMode = new System.Windows.Forms.CheckBox();
+            this.chk_Use_NeckInlineDataSend = new System.Windows.Forms.CheckBox();
+            this.chk_Use_NeckInlineReceivePopup = new System.Windows.Forms.CheckBox();
             this.txt_LASStation = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
@@ -84,13 +86,10 @@
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
             this.chk_Use_RemoveCoverTray = new System.Windows.Forms.CheckBox();
-            this.chk_Use_NeckInlineReceivePopup = new System.Windows.Forms.CheckBox();
-            this.chk_Use_NeckInlineDataSend = new System.Windows.Forms.CheckBox();
             this.chk_Use_CheckCTQ = new System.Windows.Forms.CheckBox();
             this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_EEEERCodeCompare = new System.Windows.Forms.CheckBox();
             this.chk_Use_NewLightController = new System.Windows.Forms.CheckBox();
-            this.chk_Use_InlineMode = new System.Windows.Forms.CheckBox();
             this.chk_Use_LASDoorLog = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorPushBarBType = new System.Windows.Forms.CheckBox();
             this.chk_Use_SensorShuttleTray = new System.Windows.Forms.CheckBox();
@@ -220,6 +219,7 @@
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.Grp_Process.SuspendLayout();
             this.panel1.SuspendLayout();
             this.Grp_Tcp.SuspendLayout();
@@ -242,8 +242,6 @@
             // 
             // Grp_gDelay
             // 
-            this.Grp_gDelay.Controls.Add(this.txt_Delay_SendDataTimeOut);
-            this.Grp_gDelay.Controls.Add(this.lbl_26);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_NeckDataAck);
             this.Grp_gDelay.Controls.Add(this.lbl_27);
             this.Grp_gDelay.Controls.Add(this.txt_Delay_ModuleDetect);
@@ -274,27 +272,6 @@
             this.Grp_gDelay.Size = new System.Drawing.Size(471, 270);
             this.Grp_gDelay.TabIndex = 10;
             this.Grp_gDelay.TabStop = false;
-            // 
-            // txt_Delay_SendDataTimeOut
-            // 
-            this.txt_Delay_SendDataTimeOut.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Delay_SendDataTimeOut.Location = new System.Drawing.Point(409, 179);
-            this.txt_Delay_SendDataTimeOut.Name = "txt_Delay_SendDataTimeOut";
-            this.txt_Delay_SendDataTimeOut.Size = new System.Drawing.Size(55, 25);
-            this.txt_Delay_SendDataTimeOut.TabIndex = 395;
-            this.txt_Delay_SendDataTimeOut.Text = "0";
-            this.txt_Delay_SendDataTimeOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // lbl_26
-            // 
-            this.lbl_26.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_26.ForeColor = System.Drawing.Color.White;
-            this.lbl_26.Location = new System.Drawing.Point(198, 180);
-            this.lbl_26.Name = "lbl_26";
-            this.lbl_26.Size = new System.Drawing.Size(211, 20);
-            this.lbl_26.TabIndex = 394;
-            this.lbl_26.Text = "바코드 데이타 전송 타임아웃";
-            this.lbl_26.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // txt_Delay_NeckDataAck
             // 
@@ -543,6 +520,7 @@
             // 
             // Grp_Option
             // 
+            this.Grp_Option.Controls.Add(this.groupBox2);
             this.Grp_Option.Controls.Add(this.txt_LASStation);
             this.Grp_Option.Controls.Add(this.label2);
             this.Grp_Option.Controls.Add(this.label19);
@@ -575,6 +553,55 @@
             this.Grp_Option.Size = new System.Drawing.Size(454, 800);
             this.Grp_Option.TabIndex = 9;
             this.Grp_Option.TabStop = false;
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.chk_Use_InlineMode);
+            this.groupBox2.Controls.Add(this.chk_Use_NeckInlineDataSend);
+            this.groupBox2.Controls.Add(this.chk_Use_NeckInlineReceivePopup);
+            this.groupBox2.ForeColor = System.Drawing.Color.White;
+            this.groupBox2.Location = new System.Drawing.Point(186, 434);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(262, 100);
+            this.groupBox2.TabIndex = 1927;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Neck Inline";
+            // 
+            // chk_Use_InlineMode
+            // 
+            this.chk_Use_InlineMode.AutoSize = true;
+            this.chk_Use_InlineMode.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_InlineMode.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_InlineMode.Location = new System.Drawing.Point(5, 24);
+            this.chk_Use_InlineMode.Name = "chk_Use_InlineMode";
+            this.chk_Use_InlineMode.Size = new System.Drawing.Size(120, 21);
+            this.chk_Use_InlineMode.TabIndex = 1815;
+            this.chk_Use_InlineMode.Text = "Inline 모드 사용";
+            this.chk_Use_InlineMode.UseVisualStyleBackColor = true;
+            // 
+            // chk_Use_NeckInlineDataSend
+            // 
+            this.chk_Use_NeckInlineDataSend.AutoSize = true;
+            this.chk_Use_NeckInlineDataSend.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_NeckInlineDataSend.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_NeckInlineDataSend.Location = new System.Drawing.Point(5, 72);
+            this.chk_Use_NeckInlineDataSend.Name = "chk_Use_NeckInlineDataSend";
+            this.chk_Use_NeckInlineDataSend.Size = new System.Drawing.Size(203, 21);
+            this.chk_Use_NeckInlineDataSend.TabIndex = 1820;
+            this.chk_Use_NeckInlineDataSend.Text = "Neck 바코드 데이타 전송 사용";
+            this.chk_Use_NeckInlineDataSend.UseVisualStyleBackColor = true;
+            // 
+            // chk_Use_NeckInlineReceivePopup
+            // 
+            this.chk_Use_NeckInlineReceivePopup.AutoSize = true;
+            this.chk_Use_NeckInlineReceivePopup.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_NeckInlineReceivePopup.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_NeckInlineReceivePopup.Location = new System.Drawing.Point(5, 48);
+            this.chk_Use_NeckInlineReceivePopup.Name = "chk_Use_NeckInlineReceivePopup";
+            this.chk_Use_NeckInlineReceivePopup.Size = new System.Drawing.Size(196, 21);
+            this.chk_Use_NeckInlineReceivePopup.TabIndex = 1821;
+            this.chk_Use_NeckInlineReceivePopup.Text = "Neck Receive 확인 팝업 사용";
+            this.chk_Use_NeckInlineReceivePopup.UseVisualStyleBackColor = true;
             // 
             // txt_LASStation
             // 
@@ -867,13 +894,10 @@
             // Grp_Process
             // 
             this.Grp_Process.Controls.Add(this.chk_Use_RemoveCoverTray);
-            this.Grp_Process.Controls.Add(this.chk_Use_NeckInlineReceivePopup);
-            this.Grp_Process.Controls.Add(this.chk_Use_NeckInlineDataSend);
             this.Grp_Process.Controls.Add(this.chk_Use_CheckCTQ);
             this.Grp_Process.Controls.Add(this.chk_Use_AutoRunLotIDCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_EEEERCodeCompare);
             this.Grp_Process.Controls.Add(this.chk_Use_NewLightController);
-            this.Grp_Process.Controls.Add(this.chk_Use_InlineMode);
             this.Grp_Process.Controls.Add(this.chk_Use_LASDoorLog);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorPushBarBType);
             this.Grp_Process.Controls.Add(this.chk_Use_SensorShuttleTray);
@@ -921,36 +945,12 @@
             this.chk_Use_RemoveCoverTray.AutoSize = true;
             this.chk_Use_RemoveCoverTray.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_RemoveCoverTray.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_RemoveCoverTray.Location = new System.Drawing.Point(230, 344);
+            this.chk_Use_RemoveCoverTray.Location = new System.Drawing.Point(230, 385);
             this.chk_Use_RemoveCoverTray.Name = "chk_Use_RemoveCoverTray";
             this.chk_Use_RemoveCoverTray.Size = new System.Drawing.Size(156, 21);
             this.chk_Use_RemoveCoverTray.TabIndex = 1822;
             this.chk_Use_RemoveCoverTray.Text = "커버 트레이 배출 사용";
             this.chk_Use_RemoveCoverTray.UseVisualStyleBackColor = true;
-            // 
-            // chk_Use_NeckInlineReceivePopup
-            // 
-            this.chk_Use_NeckInlineReceivePopup.AutoSize = true;
-            this.chk_Use_NeckInlineReceivePopup.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_NeckInlineReceivePopup.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NeckInlineReceivePopup.Location = new System.Drawing.Point(230, 367);
-            this.chk_Use_NeckInlineReceivePopup.Name = "chk_Use_NeckInlineReceivePopup";
-            this.chk_Use_NeckInlineReceivePopup.Size = new System.Drawing.Size(196, 21);
-            this.chk_Use_NeckInlineReceivePopup.TabIndex = 1821;
-            this.chk_Use_NeckInlineReceivePopup.Text = "Neck Receive 확인 팝업 사용";
-            this.chk_Use_NeckInlineReceivePopup.UseVisualStyleBackColor = true;
-            // 
-            // chk_Use_NeckInlineDataSend
-            // 
-            this.chk_Use_NeckInlineDataSend.AutoSize = true;
-            this.chk_Use_NeckInlineDataSend.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_NeckInlineDataSend.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_NeckInlineDataSend.Location = new System.Drawing.Point(230, 390);
-            this.chk_Use_NeckInlineDataSend.Name = "chk_Use_NeckInlineDataSend";
-            this.chk_Use_NeckInlineDataSend.Size = new System.Drawing.Size(203, 21);
-            this.chk_Use_NeckInlineDataSend.TabIndex = 1820;
-            this.chk_Use_NeckInlineDataSend.Text = "Neck 바코드 데이타 전송 사용";
-            this.chk_Use_NeckInlineDataSend.UseVisualStyleBackColor = true;
             // 
             // chk_Use_CheckCTQ
             // 
@@ -1001,18 +1001,6 @@
             this.chk_Use_NewLightController.TabIndex = 1816;
             this.chk_Use_NewLightController.Text = "New Light Controller 사용";
             this.chk_Use_NewLightController.UseVisualStyleBackColor = true;
-            // 
-            // chk_Use_InlineMode
-            // 
-            this.chk_Use_InlineMode.AutoSize = true;
-            this.chk_Use_InlineMode.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_InlineMode.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_InlineMode.Location = new System.Drawing.Point(229, 288);
-            this.chk_Use_InlineMode.Name = "chk_Use_InlineMode";
-            this.chk_Use_InlineMode.Size = new System.Drawing.Size(120, 21);
-            this.chk_Use_InlineMode.TabIndex = 1815;
-            this.chk_Use_InlineMode.Text = "Inline 모드 사용";
-            this.chk_Use_InlineMode.UseVisualStyleBackColor = true;
             // 
             // chk_Use_LASDoorLog
             // 
@@ -2688,6 +2676,8 @@
             this.Grp_gDelay.PerformLayout();
             this.Grp_Option.ResumeLayout(false);
             this.Grp_Option.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.Grp_Process.ResumeLayout(false);
             this.Grp_Process.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -2907,7 +2897,6 @@
         internal System.Windows.Forms.CheckBox chk_Use_RemoveCoverTray;
         internal System.Windows.Forms.TextBox txt_Delay_NeckDataAck;
         internal System.Windows.Forms.Label lbl_27;
-        internal System.Windows.Forms.TextBox txt_Delay_SendDataTimeOut;
-        internal System.Windows.Forms.Label lbl_26;
+        private System.Windows.Forms.GroupBox groupBox2;
     }
 }

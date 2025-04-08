@@ -9,7 +9,6 @@ namespace Macro
         public static SeqShuttle Shuttle = new SeqShuttle();
         public static SeqLaser Laser = new SeqLaser();
         public static SeqULD ULD = new SeqULD();
-        public static SeqSendData SendData = new SeqSendData();
 
     }
     /// <summary>

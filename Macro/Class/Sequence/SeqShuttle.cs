@@ -185,11 +185,10 @@ namespace Macro
                     break;
 
                 case 18:
-                    if (gMC.IsFirstTray)
+                    if (gSt.Shuttle.IsCoverTray)
                     {
-                        gData.SaveLog("[Shuttle] First Tray - Move directly to Unloader");
+                        gData.SaveLog("[Shuttle] Cover Tray - Move directly to Unloader");
                         m_nStep = 50;
-                        gMC.IsFirstTray = false;
                         return;
                     }
 

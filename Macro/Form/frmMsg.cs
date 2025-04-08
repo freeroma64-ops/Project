@@ -139,20 +139,8 @@ namespace Macro
                     gOP.SetStart();
                     break;
 
-                case 40:  // SendData 타임아웃 - 재시도
-                case 41:  // SendData 실패 - 재시도
-                    gData.SaveLog($"[Unloader] 사용자 선택: LAS 로그 전송 재시도");
-
-                    // 공통 변수 초기화
-                    gSeq.SendData.m_nStep = 0;
-                    gSeq.SendData.m_Time.Reset();
-                    gSeq.SendData.RetryCount = 0;
-                    gSeq.SendData.TransmissionSuccess = false;
-
-                    // 전송 재시작
-                    gSeq.SendData.StartSendData(gSeq.SendData.filePath, gMC.Lot, true, gSeq.SendData.currentRowIndex);
-                    gSeq.SendData.Run();
-                    gSeq.ULD.m_SendDataTimeout.Restart();
+                case 30:
+                case 31:
                     break;
 
             }
@@ -256,26 +244,12 @@ namespace Macro
                     gData.SaveLog($"[Inline Neck] SelectCancel Popup state reset.");
                     break;
 
-                case 30: 
-                    gData.SaveLog($"[Inline Neck] 바코드 데이터 전송 실패, 취소 선택");
-                    gSeq.SendData.m_nStep = 200;
+                case 30:
+                    gSeq.Manual.m_nNeckLotDataSendStep = 8; // 전송 실패 단계로 이동
                     break;
 
-                case 31: 
-                    gData.SaveLog($"[Inline Neck] LOTEND 전송 실패, 취소 선택");
-                    gSeq.SendData.m_nStep = 201;
-                    break;
-
-                case 40:  // SendData 타임아웃 - 건너뛰기
-                    gData.SaveLog($"[Unloader] 사용자 선택: LAS 로그 전송 건너뛰기");
-                    gSeq.ULD.m_bSendDataStarted = false;
-                    gSeq.ULD.m_nStep = 30;
-                    break;
-
-                case 41:  // SendData 실패 - 취소
-                    gData.SaveLog($"[Unloader] 사용자 선택: LAS 로그 전송 취소 및 계속 진행");
-                    gSeq.ULD.m_bSendDataStarted = false;
-                    gSeq.ULD.m_nStep = 30;
+                case 31:
+                    gSeq.Manual.m_nNeckLotDataSendStep = 9; // LOTEND 실패 단계로 이동
                     break;
             }
 

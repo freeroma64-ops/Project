@@ -28,9 +28,6 @@ namespace Macro
         public Response ResponseBUNDLE = new Response();
         public bool DataAckReceived { get; private set; } = false;
         public bool LotEndAckReceived { get; private set; } = false;
-        private int RetryAttempt = 0;
-        private const int RETRY_MAX = 3;
-        private Stopwatch RetryTimer = new Stopwatch();
 
         private InlineNeck() { }
 
@@ -330,10 +327,6 @@ namespace Macro
                 DataAckReceived = false;
                 serial.Write(dataToSend);
                 gData.SaveLog("[Inline Neck] Send LOTDATA: " + messageContent);
-
-                RetryAttempt = 0;
-                RetryTimer.Restart();
-
                 return true;
             }
             catch (Exception ex)
@@ -365,45 +358,6 @@ namespace Macro
             catch (Exception ex)
             {
                 gData.SaveLog($"[Inline Neck] Send LOTEND failed: {ex.Message}");
-                return false;
-            }
-        }
-
-        public bool CheckAndRetryDataSend(string lotID, string barcode, string trayID, string coordinate)
-        {
-            if (DataAckReceived)
-                return true;
-
-            if (RetryTimer.ElapsedMilliseconds < 200)
-                return false; 
-
-            if (RetryAttempt >= RETRY_MAX)
-            {
-                gData.SaveLog("[Inline Neck] Max retry attempts reached for data send");
-                return false;
-            }
-
-            RetryAttempt++;
-            gData.SaveLog("[Inline Neck] Retrying data send, attempt " + RetryAttempt + "/" + RETRY_MAX);
-
-            try
-            {
-                if (!serial.IsOpen)
-                {
-                    gData.SaveLog("[Inline Neck] Serial port is not open during retry");
-                    return false;
-                }
-
-                string messageContent = $"LOTDATA,{lotID},{barcode},{trayID},{coordinate}";
-                string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
-
-                serial.Write(dataToSend);
-                RetryTimer.Restart();
-                return true; 
-            }
-            catch (Exception ex)
-            {
-                gData.SaveLog("[Inline Neck] Retry send LOTDATA failed: " + ex.Message);
                 return false;
             }
         }

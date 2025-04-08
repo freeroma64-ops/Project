@@ -15,9 +15,6 @@ namespace Macro
         public bool m_bAlwaysRunStop { get; set; } = false;
         Stopwatch sw = new Stopwatch();
 
-        public bool m_bSendDataStarted = false;
-        public Stopwatch m_SendDataTimeout = new Stopwatch();
-
         public bool AlwaysRun(bool bStopReset = false)
         {
             if (bStopReset)
@@ -144,7 +141,6 @@ namespace Macro
                     }
                     break;
 
-                // 17: 트레이 배출 완료 처리
                 case 17:
                     sw.Stop();
                     gData.SaveLog(string.Format($"[Unloader] Tray Unloading Finish  Tray ID : {gSt.Shuttle.TrayID} Lot ID : {gSt.Shuttle.LotID} Time : {sw.ElapsedMilliseconds}"));
@@ -181,15 +177,18 @@ namespace Macro
                         gData.SaveLog(string.Format("[Unloader] Cycle Time : {0:F3}  UPH {1:F1}", dCycle, 3600 / dCycle));
                     }
 
-                    gMC.QtyOut += nModuleCnt;
-                    gMC.Lot.QtyOut += nModuleCnt;
-                    gMC.Lot.QtyTrayOut++;
+                    if (!gSt.Shuttle.IsCoverTray)
+                    {
+                        gMC.QtyOut += nModuleCnt;
+                        gMC.Lot.QtyOut += nModuleCnt;
+                        gMC.Lot.QtyTrayOut++;
 
-                    if (gMC.Lot.Tray == null)
-                        gMC.Lot.Tray = new List<TrayInfo>();
+                        if (gMC.Lot.Tray == null)
+                            gMC.Lot.Tray = new List<TrayInfo>();
 
-                    gMC.Lot.Tray.Add(gSt.Shuttle);
-                    gData.SaveLASLOG(gSt.Shuttle);
+                        gMC.Lot.Tray.Add(gSt.Shuttle);
+                        gData.SaveLASLOG(gSt.Shuttle);
+                    }
 
                     gSeq.Shuttle.m_Status = eStatus.ULDComplete;
                     gSt.Shuttle = new TrayInfo();
@@ -197,6 +196,13 @@ namespace Macro
                     gData.SaveThreadLotInfo();
                     gData.SaveThreadDeviceInfo();
                     gVis.DeleteTrayCropImage();
+
+
+                    if (gSt.Shuttle.IsCoverTray)
+                    {
+                        gData.SaveLog("[Unloader] Done Cover Tray ");
+                        gSt.Shuttle.IsCoverTray = false;
+                    }
 
                     if (!gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {
@@ -246,152 +252,65 @@ namespace Macro
                     m_nStep = 0;
                     return;
 
-                //********************************************
-                //LOT 완료
-                //********************************************
+                // ******************************************************
+                //  LOT 완료
+                // ******************************************************
                 case 20:
+                    if (gUse.InlineMode && gUse.NeckInlineDataSend)
+                    {
+                        m_nStep = 30;
+                        return;
+                    }
                     if (gSeq.Shuttle.Interlock()) return;
+
                     gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
+
+                    gOP.SetStop();
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
+
                     gVis.LightCtrl.SetAllOff();
+
                     gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
                     gMC.Lot.EndTime = DateTime.Now;
-                    gData.SaveLog($"[Unloader] LOT 완료 시작: {gMC.Lot.LotID}");
-                    break;
 
-                // LAS 로그 파일 전송 준비
-                case 21:
-                    try
-                    {
-                        if (gUse.LASLog && gUse.NeckInlineDataSend)
-                        {
-                            string LASLogFile = Path.Combine(gDir.LASTempLOG, $"{gMC.Lot.LotID}_LOT_TIME.csv");
-                            try
-                            {
-                                string[] files = Directory.GetFiles(gDir.LASTempLOG, $"{gMC.Lot.LotID}_*_LOT_TIME.csv");
-
-                                if (files.Length > 0)
-                                {
-                                    Array.Sort(files, (a, b) => File.GetLastWriteTime(b).CompareTo(File.GetLastWriteTime(a)));
-                                    LASLogFile = files[0];
-                                    if (File.Exists(LASLogFile))
-                                    {
-                                        string filename = Path.GetFileName(LASLogFile);
-                                        gData.SaveLog($"[Unloader] LAS 전송 시작: {filename}");
-                                        gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, $"LAS 로그 전송 준비 중..." });
-
-                                        gSeq.SendData.StartSendData(LASLogFile, gMC.Lot);
-                                        m_bSendDataStarted = true;
-                                        m_SendDataTimeout.Restart();
-                                        break;
-                                    }
-                                }
-                                gData.SaveLog($"[Unloader] LAS 로그 파일을 찾을 수 없음: {gMC.Lot.LotID}");
-                            }
-                            catch (Exception fileEx)
-                            {
-                                gData.SaveLog($"[Unloader] LAS 로그 파일 검색 중 오류 발생: {fileEx.Message}");
-                            }
-                        }
-
-                        m_nStep = 30;
-                        return;
-                    }
-                    catch (Exception ex)
-                    {
-                        gData.SaveLog($"[Unloader] LAS 전송 준비 중 예외 발생: {ex.Message}");
-                        m_nStep = 30;
-                        return;
-                    }
-
-                // SendData 시퀀스 실행
-                case 22:
-                    if (!m_bSendDataStarted)
-                    {
-                        m_nStep = 30;
-                        return;
-                    }
-
-                    gSeq.SendData.Run();
-                    break;
-
-                //  전송 상태 모니터링
-                case 23:
-                    if (!m_bSendDataStarted)
-                    {
-                        m_nStep = 30;
-                        return;
-                    }
-
-                    if (m_SendDataTimeout.ElapsedMilliseconds > gDelay.SendDataTimeOut)
-                    {
-                        gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, "" });
-
-                        // 현재 진행 상황 정보를 포함한 메시지 표시
-                        int currentPercent = gSeq.SendData.ProgressPercentage;
-                        string timeoutMessage = gMC.Language == eLanguage.Korean
-                            ? $"LAS 로그 전송 시간이 초과되었습니다.\n현재 진행률: {currentPercent}% ({gSeq.SendData.ProcessedRows}/{gSeq.SendData.TotalRows})"
-                            : $"LAS log transmission timeout.\nCurrent progress: {currentPercent}% ({gSeq.SendData.ProcessedRows}/{gSeq.SendData.TotalRows})";
-
-                        gUtil.MsgBox(timeoutMessage, 40, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
-                        return;
-                    }
-
-                    if (gSeq.SendData.TransmissionSuccess)
-                    {
-                        gData.SaveLog($"[Unloader] LAS 전송 완료: {gMC.Lot.LotID}");
-                        m_bSendDataStarted = false;
-                        m_nStep = 30;
-                        return;
-                    }
-
-                    if (gSeq.SendData.m_nStep == 0 && !gSeq.SendData.m_bRun)
-                    {
-                        gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, "" });
-                        gUtil.MsgBox("LAS 로그 전송에 실패했습니다.", 41, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
-                        return;
-                    }
-                    return;
-
-                //********************************************
-                // LOT 완료 처리
-                //********************************************
-                case 30:
-                    gOP.SetStop();
                     LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
-                    Task.Run(() => { gData.MoveLASFile(lot); });
-                    break;
+                    Task task = Task.Run(() =>
+                    {
+                        gData.MoveLASFile(lot);
+                    });
 
-                // LOT 결과 저장
-                case 31:
                     gData.SaveLotResult();
                     gFrm.Main.AddLotCompleteInfo(gMC.Lot);
-                    break;
 
-                // LOT 완료 메시지 표시
-                case 32:
                     if (gMC.Language == eLanguage.Korean)
-                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  전체 수량 : {3}  인쇄 수량 : {4}  불량 수량 : {5}",
-                                     Environment.NewLine, gMC.Lot.LotID, Environment.NewLine,
-                                     gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
+                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  전체 수량 : {3}  인쇄 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
                     else
-                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}",
-                                     Environment.NewLine, gMC.Lot.LotID, Environment.NewLine,
-                                     gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
-                    break;
+                        gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
 
-                case 33:
                     gMES.SetLotProcessingCompleted(gMC.Lot);
                     gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
 
                     gMC.Lot = new LotInfo();
+
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
                     gSeq.Laser.SequenceReset();
 
                     gData.SaveThreadLotInfo();
-                    gData.SaveLog($"[Unloader] LOT 처리 완료");
+                    m_nStep = 0;
+                    return;
+
+                // ******************************************************
+                //  LOT 완료 - Inline Mode
+                // ******************************************************
+                case 30:
+                    gSeq.Manual.NeckLotDataSend(true);
+                    break;
+
+                case 31:
+                    if (gSeq.Manual.m_bNeckLotDataSend) return;
+
                     m_nStep = 0;
                     return;
             }
