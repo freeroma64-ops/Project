@@ -350,7 +350,7 @@ namespace Macro
                 string messageContent = $"LOTEND,{lotID}";
                 string dataToSend = Convert.ToChar(2) + messageContent + Convert.ToChar(3);
 
-                LotEndAckReceived = false; 
+                LotEndAckReceived = false;
                 serial.Write(dataToSend);
                 gData.SaveLog($"[Inline Neck] Send LOTEND: {messageContent}");
                 return true;

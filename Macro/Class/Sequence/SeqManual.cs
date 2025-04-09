@@ -51,14 +51,14 @@ namespace Macro
         public double averageTransferRate = 0;
         public Stopwatch transferRateTimer = new Stopwatch();
         public Queue<double> transferRates = new Queue<double>();
-
+        
         public void Process()
         {
             OnceBuzzer();
             AutoLevelDown();
             AutoDoorInterlock();
             NeckLotDataSend();
-
+            
             if (gMC.CurrMode != CurrModeID.ID_TEST) return;
 
             if (gManu.LDTest)
@@ -195,7 +195,6 @@ namespace Macro
                 m_nULDTestStep = 0;
                 m_bULDTest = false;
                 gManu.ULDTest = true;
-
             }
         }
 
@@ -236,6 +235,7 @@ namespace Macro
             }
             m_nULDTestStep++;
         }
+
         public void OnceBuzzer(bool bRun)
         {
             if (bRun)
@@ -369,9 +369,7 @@ namespace Macro
                 transferRates.Clear();
                 transferRateTimer.Start();
 
-                // 시작 메시지
                 gData.SaveLog($"[Manual] LOT {gMC.Lot.LotID} 전송 시작");
-                gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, $"바코드 데이터 전송 준비 중..." });
 
                 // 총 데이터 개수 계산
                 TotalRows = 0;
@@ -412,6 +410,8 @@ namespace Macro
                         EndDataTransfer();
                         return;
                     }
+
+                    UpdateProgressDisplay(true);
                     break;
 
                 // 데이터 전송
@@ -464,21 +464,22 @@ namespace Macro
                 case 2:
                     if (InlineNeck.Instance.DataAckReceived)
                     {
-                        // 전송 성공
                         RetryCount = 0;
                         ProcessedRows++;
 
-                        // 전송 속도 업데이트
                         UpdateTransferRate();
 
-                        // 진행 상황 표시
-                        int updateInterval = Math.Min(Math.Max(TotalRows / 20, 10), 1);
-                        if (ProcessedRows % updateInterval == 0 || ProcessedRows == TotalRows)
+                        bool shouldUpdate = false;
+                        int updateInterval = TotalRows <= 20 ? 1 : Math.Max(TotalRows / 20, 10);
+                        shouldUpdate = (ProcessedRows % updateInterval == 0) || (ProcessedRows == TotalRows);
+
+                        if (ProcessedRows <= 3) shouldUpdate = true;
+
+                        if (shouldUpdate)
                         {
-                            UpdateProgressDisplay();
+                            UpdateProgressDisplay(false);
                         }
 
-                        // 다음 유닛으로
                         m_nNeckLotDataSendUnitCount++;
                         m_nNeckLotDataSendStep = 1;
                         return;
@@ -498,7 +499,7 @@ namespace Macro
                             gErr.ErrorMessage(99);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode],
                                     30, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
-                            m_nNeckLotDataSendStep --;
+                            m_nNeckLotDataSendStep--;
                             return;
                         }
                     }
@@ -520,14 +521,17 @@ namespace Macro
 
                 // LOTEND 응답 대기
                 case 6:
-                    if (InlineNeck.Instance.LotEndAckReceived) break;
-
+                    if (InlineNeck.Instance.LotEndAckReceived)
+                    {
+                        m_nNeckLotDataSendStep = 7; // 성공 단계로
+                        return;
+                    }
                     else if (m_nNeckLotDataSendTime.ElapsedMilliseconds > gDelay.NeckDataAck)
                     {
                         gErr.ErrorMessage(99);
                         gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode],
                                 31, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
-                        m_nNeckLotDataSendStep --;
+                        m_nNeckLotDataSendStep--;
                         return;
                     }
                     break;
@@ -536,18 +540,21 @@ namespace Macro
                 case 7:
                     CompleteInlineLot();
                     EndDataTransfer();
+                    gData.SaveLog("[Manual] 바코드 데이터 전송에 성공했습니다");
                     return;
 
                 // 데이터 전송 실패
                 case 8:
-                    gData.SaveLog("[Manual] 바코드 데이터 전송에 실패했습니다");
+                    CompleteInlineLot();
                     EndDataTransfer();
+                    gData.SaveLog("[Manual] 바코드 데이터 전송에 실패했습니다");
                     return;
 
                 // LOTEND 전송 실패
                 case 9:
-                    gData.SaveLog("[Manual] LOTEND  전송에 실패했습니다");
+                    CompleteInlineLot();
                     EndDataTransfer();
+                    gData.SaveLog("[Manual] LOTEND  전송에 실패했습니다");
                     return;
             }
 
@@ -562,7 +569,7 @@ namespace Macro
                 double currentRate = 1000.0 / transferRateTimer.ElapsedMilliseconds;
                 transferRateTimer.Restart();
 
-                if (currentRate > 0 && currentRate < 100) 
+                if (currentRate > 0 && currentRate < 100)
                 {
                     transferRates.Enqueue(currentRate);
                     if (transferRates.Count > MAX_TRANSFER_RATE_SAMPLES)
@@ -573,18 +580,18 @@ namespace Macro
             }
         }
 
-        // 진행 상황 표시
-        private void UpdateProgressDisplay()
+        private void UpdateProgressDisplay(bool isFirstUpdate = false)
         {
             int percent = (int)((double)ProcessedRows / TotalRows * 100);
             int remainingItems = TotalRows - ProcessedRows;
 
+            // 남은 시간 계산
             int estimatedSecondsRemaining = 0;
-            if (averageTransferRate > 0.1) 
+            if (!isFirstUpdate && averageTransferRate > 0.1)
             {
                 estimatedSecondsRemaining = (int)(remainingItems / averageTransferRate);
             }
-            else if (ProcessedRows > 10 && transferRateTimer.ElapsedMilliseconds > 0)
+            else if (!isFirstUpdate && ProcessedRows > 10 && transferRateTimer.ElapsedMilliseconds > 0)
             {
                 double elapsedTotalSeconds = transferRateTimer.ElapsedMilliseconds / 1000.0;
                 double secondsPerItem = elapsedTotalSeconds / ProcessedRows;
@@ -597,16 +604,30 @@ namespace Macro
                 remainingTimeText = $"약 {estimatedSecondsRemaining / 3600}시간 {(estimatedSecondsRemaining % 3600) / 60}분";
             else if (estimatedSecondsRemaining > 60)
                 remainingTimeText = $"약 {estimatedSecondsRemaining / 60}분 {estimatedSecondsRemaining % 60}초";
-            else
+            else if (estimatedSecondsRemaining > 0)
                 remainingTimeText = $"약 {estimatedSecondsRemaining}초";
+            else
+                remainingTimeText = "계산 중...";
 
             // UI 업데이트
-            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] {
-            SendMsg.ShowTransmissionMessage,
-            gMC.Language == eLanguage.Korean
-            ? $"바코드 데이터 전송 중...\n\n진행률: {percent}% ({ProcessedRows}/{TotalRows})\n전송 속도: {averageTransferRate:F1} 항목/초\n남은 시간: {remainingTimeText}"
-            : $"Transmitting barcode data...\n\nProgress: {percent}% ({ProcessedRows}/{TotalRows})\nTransfer rate: {averageTransferRate:F1} items/sec\nTime remaining: {remainingTimeText}"
-            });
+            string message;
+
+            if (isFirstUpdate)
+            {
+                // 첫 업데이트는 전송 시작 메시지
+                message = gMC.Language == eLanguage.Korean
+                    ? $"바코드 데이터 전송 중...\n\n총 {TotalRows}개 항목 전송 준비 완료"
+                    : $"Transmitting barcode data...\n\nReady to transfer {TotalRows} items";
+            }
+            else
+            {
+                // 진행 상황 메시지
+                message = gMC.Language == eLanguage.Korean
+                    ? $"바코드 데이터 전송 중...\n\n진행률: {percent}% ({ProcessedRows}/{TotalRows})\n전송 속도: {averageTransferRate:F1} 항목/초\n남은 시간: {remainingTimeText}"
+                    : $"Transmitting barcode data...\n\nProgress: {percent}% ({ProcessedRows}/{TotalRows})\nTransfer rate: {averageTransferRate:F1} items/sec\nTime remaining: {remainingTimeText}";
+            }
+
+            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, message });
         }
 
         // Inline LOT 완료 처리
@@ -652,7 +673,7 @@ namespace Macro
         }
 
         // 데이터 전송 종료
-        private void EndDataTransfer()
+        public void EndDataTransfer()
         {
             transferRateTimer.Stop();
             transferRates.Clear();

@@ -295,13 +295,38 @@ namespace Macro
                         {
                             if (gFrm.Msg != null && gFrm.Msg.Visible)
                             {
-                                gFrm.Msg.Close();
-                                gFrm.Msg = null;
+                                if (gFrm.Msg.InvokeRequired)
+                                {
+                                    gFrm.Msg.Invoke(new Action(() => {
+                                        gFrm.Msg.Close();
+                                        gFrm.Msg = null;
+                                    }));
+                                }
+                                else
+                                {
+                                    gFrm.Msg.Close();
+                                    gFrm.Msg = null;
+                                }
                             }
                         }
                         else
                         {
-                            if (gFrm.Msg == null || !gFrm.Msg.Visible)
+                            if (gFrm.Msg != null && gFrm.Msg.Visible)
+                            {
+                                if (gFrm.Msg.InvokeRequired)
+                                {
+                                    gFrm.Msg.Invoke(new Action(() => {
+                                        gFrm.Msg.lbl_Msg.Text = nMsg;
+                                        gFrm.Msg.BringToFront();
+                                    }));
+                                }
+                                else
+                                {
+                                    gFrm.Msg.lbl_Msg.Text = nMsg;
+                                    gFrm.Msg.BringToFront();
+                                }
+                            }
+                            else
                             {
                                 gMsg.Title = gMC.Language == eLanguage.Korean ? "데이터 전송 상태" : "Data Transmission Status";
                                 gMsg.Msg = nMsg;
@@ -309,20 +334,19 @@ namespace Macro
                                 gMsg.FormType = FormType.Normal;
                                 gMsg.FormLoad = true;
 
-                                gFrm.Msg = new frmMsg();
-                                gFrm.Msg.ShowDialog();
-                            }
-                            else
-                            {
-                                if (gFrm.Msg.InvokeRequired)
+                                gData.SaveLog(string.Format("[Transmission] {0}", nMsg));
+
+                                if (gFrm.Main.InvokeRequired)
                                 {
-                                    gFrm.Msg.BeginInvoke(new Action(() => {
-                                        gFrm.Msg.lbl_Msg.Text = nMsg;
+                                    gFrm.Main.Invoke(new Action(() => {
+                                        gFrm.Msg = new frmMsg();
+                                        gFrm.Msg.Show();
                                     }));
                                 }
                                 else
                                 {
-                                    gFrm.Msg.lbl_Msg.Text = nMsg;
+                                    gFrm.Msg = new frmMsg();
+                                    gFrm.Msg.Show();
                                 }
                             }
                         }
@@ -346,12 +370,9 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            if (gUse.AutoRunLotIDCompare)
+            if (gMsg.MsgOk)
             {
-                frmCheckLotID form = new frmCheckLotID();
-                var result = form.ShowDialog();
-
-                if (result == System.Windows.Forms.DialogResult.Abort) return;
+                gSeq.Manual.ULDTest(true);
             }
         }
 
