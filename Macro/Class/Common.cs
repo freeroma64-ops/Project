@@ -936,5 +936,6 @@ namespace Macro
         public static bool TrayOut;
         public static bool Retry;
         public static bool Reject;
+        public static bool Error;
     }
 }
