@@ -49,6 +49,25 @@ namespace Macro
                     gData.SaveLog($"[Inline Neck] Port {port} initialized at {baudRate} baud.");
                 }
 
+                if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID))
+                {
+                    ResponseSTART.LotID = gMC.Lot.InlineLotID;
+                    ResponseSTART.QtyTray = gMC.Lot.InlineQtyTray;
+                    ResponseSTART.Res = 1;
+                    gData.SaveLog($"[Inline Neck] Restored START data: LotID={gMC.Lot.InlineLotID}, QtyTray={gMC.Lot.InlineQtyTray}");
+
+                    if (gMC.Lot.InlineBundleStatus == BundleStatus.Complete)
+                    {
+                        ResponseBUNDLE.Res = 1;
+                        gData.SaveLog($"[Inline Neck] Restored COMPLETE status");
+                    }
+                    else if (gMC.Lot.InlineBundleStatus == BundleStatus.Continue)
+                    {
+                        ResponseBUNDLE.Res = 2;
+                        gData.SaveLog($"[Inline Neck] Restored CONTINUE status");
+                    }
+                }
+
                 isInitialized = true;
             }
             catch (Exception ex)
@@ -232,11 +251,17 @@ namespace Macro
                 {
                     ResponseBUNDLE.Res = 1;
                     gMC.Lot.InlineComplete = true;
+                    gMC.Lot.InlineBundleStatus = BundleStatus.Complete;
+
+                    gData.SaveThreadLotInfo();
                 }
                 else if (sBuffer[0].ToUpper() == "CONTINUE")
                 {
                     ResponseBUNDLE.Res = 2;
                     gMC.Lot.InlineComplete = false;
+                    gMC.Lot.InlineBundleStatus = BundleStatus.Continue;
+
+                    gData.SaveThreadLotInfo();
                 }
                 else if (sBuffer[0].ToUpper() == "DATAACK")
                 {
