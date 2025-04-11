@@ -927,10 +927,10 @@ namespace Macro
                 MatchResult.X = Convert.ToDouble(((gVis.TeachInfo[nCamID].OriginPos[nModelID].X - result.X) * -1 * gVis.CamInfo[nCamID].ResolutionX).ToString("F3"));
                 MatchResult.Y = Convert.ToDouble(((gVis.TeachInfo[nCamID].OriginPos[nModelID].Y - result.Y) * -1 * gVis.CamInfo[nCamID].ResolutionY).ToString("F3"));
 
-                sResult += string.Format("Match {0} X {1:F2} Y {2:F2} Score {3:F2}", nModelID + 1, MatchResult.X, MatchResult.Y, result.score);
+                sResult += string.Format("Match {0} X {1:F2} Y {2:F2} Score {3:F2}%", nModelID + 1, MatchResult.X, MatchResult.Y, result.score * 100); 
 
                 m_CamView[nCamID].DrawRect(result.rt, Color.Lime);
-
+                
                 if (result.score < gVis.TeachInfo[nCamID].Score)
                 {
                     gData.SaveLog(string.Format("Match Fail   Cam : {0}  Score Fail : {1}", nCamID, result.score));
