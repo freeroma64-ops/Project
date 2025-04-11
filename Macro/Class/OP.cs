@@ -110,7 +110,7 @@ namespace Macro
                 if(gMES.nControlState == eControlState.Online)
                 {
                     if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
-                        (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error || (gUse.InlineMode && gMC.Lot.Loaded)))
+                        (gAlarmInfo.TrayOut || gManu.CycleStop || (gUse.InlineMode && gMC.Lot.Loaded)))
                     {
                         ShowCheckLotID();
                     }
@@ -140,7 +140,7 @@ namespace Macro
                 if (gMES.nControlState != eControlState.Online)
                 {
                     if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
-                        (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error))
+                        (gAlarmInfo.TrayOut || gManu.CycleStop))
                     {
                         ShowCheckLotID();
                     }
@@ -181,7 +181,7 @@ namespace Macro
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Lock, LogUnitName.ALL, (int)LogEfficiencyType.Lock, "Interlock Lock");
             gData.SaveHMErrorLOG(eHMErrorEvent.START);
 
-            gAlarmInfo.Ok = gAlarmInfo.TrayOut = gAlarmInfo.Retry = gAlarmInfo.Reject = gAlarmInfo.Error = false;
+            gAlarmInfo.Ok = gAlarmInfo.TrayOut = gAlarmInfo.Retry = gAlarmInfo.Reject = false;
             gIO.O_LampOn = false;
             gMC.CurrMode = CurrModeID.ID_AUTO;
         }

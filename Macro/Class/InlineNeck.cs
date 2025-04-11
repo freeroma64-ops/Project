@@ -203,13 +203,6 @@ namespace Macro
                         ResponseSTART.LotID = sBuffer[1];
                         ResponseSTART.QtyTray = Convert.ToInt32(sBuffer[2]);
                         ResponseSTART.Res = 1;
-
-                        gMC.Lot.InlineLotID = sBuffer[1];
-                        gMC.Lot.InlineQtyTray = Convert.ToInt32(sBuffer[2]);
-
-                        gData.SaveThreadLotInfo();
-
-                        gData.SaveLog($"[Inline Neck] START data saved to disk: LotID={sBuffer[1]}, QtyTray={sBuffer[2]}");
                     }
                 }
                 else if (sBuffer[0].ToUpper() == "RECEIVE")

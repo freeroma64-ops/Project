@@ -21,8 +21,8 @@ namespace Macro
 
             gMC.IgnoreBuzzer = false;
             gMC.CurrMode = CurrModeID.ID_ERROR;
+
             gMC.ErrorCode = ErrCode;
-            gAlarmInfo.Error = true;
 
             gOP.CurrStepLog();
 
