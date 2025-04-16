@@ -118,6 +118,7 @@ chk_Use_ModuleExist=Use Module Exist Inspection
 chk_Use_RefMatching=Use Reference Matching Inspection
 chk_Use_TrayBarcode=Use Tray Barcode Reading
 chk_Use_XY2LineResult=Use X2,Y2 Line Result Values
+chk_Use_DataMatrixOrientation = Use L Pattern Check
 tabPage_Teach_0=VISION TEACHING
 tabPage_Teach_1=AXIS JOG / POSITION MOVE
 tabPage_Marking_0=ALIGN

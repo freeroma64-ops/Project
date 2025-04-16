@@ -2356,7 +2356,7 @@
             "90°",
             "180°",
             "270°"});
-            this.cob_DataMatrixOrientation.Location = new System.Drawing.Point(127, 450);
+            this.cob_DataMatrixOrientation.Location = new System.Drawing.Point(149, 450);
             this.cob_DataMatrixOrientation.Name = "cob_DataMatrixOrientation";
             this.cob_DataMatrixOrientation.Size = new System.Drawing.Size(100, 23);
             this.cob_DataMatrixOrientation.TabIndex = 1826;
@@ -2659,7 +2659,7 @@
             this.chk_Use_4DirDimensionCalc.AutoSize = true;
             this.chk_Use_4DirDimensionCalc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.chk_Use_4DirDimensionCalc.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_4DirDimensionCalc.Location = new System.Drawing.Point(243, 453);
+            this.chk_Use_4DirDimensionCalc.Location = new System.Drawing.Point(263, 453);
             this.chk_Use_4DirDimensionCalc.Name = "chk_Use_4DirDimensionCalc";
             this.chk_Use_4DirDimensionCalc.Size = new System.Drawing.Size(197, 21);
             this.chk_Use_4DirDimensionCalc.TabIndex = 1653;

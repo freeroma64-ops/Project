@@ -82,7 +82,8 @@ namespace Macro
                                 chk_Use_ModuleExist, 
                                 chk_Use_RefMatching, 
                                 chk_Use_TrayBarcode,
-                                chk_Use_XY2LineResult};
+                                chk_Use_XY2LineResult,
+                                chk_Use_DataMatrixOrientation};
 
             tp = new TabPage[] { tabPage_Teach_0, tabPage_Teach_1,
                                 tabPage_Marking_0, tabPage_Marking_1, tabPage_Marking_2,
@@ -2002,9 +2003,7 @@ namespace Macro
                                 bool isOrientationCorrect = detectedOrientation == gVis.ExpectedDataMatrixOrientation;
                                 Color orientationColor = isOrientationCorrect ? Color.Lime : Color.Red;
 
-                                m_CamView[nCamID].DrawText(
-                                    string.Format("L Pattern: {0}°", (int)detectedOrientation * 90),
-                                    1, 200, 40, orientationColor);
+                                m_CamView[nCamID].DrawText(string.Format("L Pattern: {0}°", (int)detectedOrientation * 90), 1, 200, 40, orientationColor);
                             }
                         }
 

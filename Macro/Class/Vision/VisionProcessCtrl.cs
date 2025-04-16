@@ -1170,6 +1170,12 @@ namespace Macro
                 // ******************************************************
                 result.DecodeResult = Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
 
+                // DataMatrix L 패턴 방향 계산
+                if (result.DecodeResult.Result == 1 && gVis.UseDataMatrixOrientation)
+                {
+                    result.DecodeResult.DataMatrixOrientation = CalculateDataMatrixOrientation(result.DecodeResult.T);
+                }
+
                 if (result.DecodeResult.Result != 1)
                 {
                     nRetryCnt++;
@@ -1354,6 +1360,23 @@ namespace Macro
             return result.Result;
         }
 
+        public static int CalculateDataMatrixOrientation(double angleDegrees)
+        {
+            // 각도를 0~359 범위로 정규화
+            while (angleDegrees < 0) angleDegrees += 360;
+            while (angleDegrees >= 360) angleDegrees -= 360;
+
+            // 방향 판정 (0, 90, 180, 270도 중 하나로)
+            if (angleDegrees >= 315 || angleDegrees < 45)
+                return (int)eDataMatrixOrientation.Orientation0;
+            else if (angleDegrees >= 45 && angleDegrees < 135)
+                return (int)eDataMatrixOrientation.Orientation90;
+            else if (angleDegrees >= 135 && angleDegrees < 225)
+                return (int)eDataMatrixOrientation.Orientation180;
+            else
+                return (int)eDataMatrixOrientation.Orientation270;
+        }
+        
         public stDimensionResult DimensionEdgeToBarcode(int nCamID, stAlignResult AlignResult, stIDResult IDResult)
         {
             int nLineCnt = 2;
