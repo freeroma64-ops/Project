@@ -506,6 +506,14 @@ namespace Macro
         public double OKArea_Min;
         public double OKArea_Max;
     }
+    public enum eDataMatrixOrientation
+    {
+        Orientation0 = 0,    // 0도 (표준 방향, L 패턴이 왼쪽 하단)
+        Orientation90 = 1,   // 90도 회전 (L 패턴이 왼쪽 상단)
+        Orientation180 = 2,  // 180도 회전 (L 패턴이 오른쪽 상단)
+        Orientation270 = 3   // 270도 회전 (L 패턴이 오른쪽 하단)
+    }
+
     public class gVis
     {
         public const double DtoR = Math.PI / 180;
@@ -540,6 +548,9 @@ namespace Macro
         public static eOriginDir OriginDir;
         static object lockUnitView = new object();
         public static Bitmap[] UnitView = new Bitmap[200];
+
+        public static bool UseDataMatrixOrientation; 
+        public static eDataMatrixOrientation ExpectedDataMatrixOrientation = eDataMatrixOrientation.Orientation0;
 
         public static Bitmap GetTrayCropImage(int index)
         {

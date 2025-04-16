@@ -746,6 +746,26 @@ namespace Macro
                         IDResult.CenterX = m_IDTool.Results[0].CenterX;
                         IDResult.CenterY = m_IDTool.Results[0].CenterY;
                         IDResult.T = CogMisc.RadToDeg(m_IDTool.Results[0].Angle);
+
+                        if (gVis.UseDataMatrixOrientation)
+                        {
+                            double angleDegrees = IDResult.T;
+
+                            while (angleDegrees < 0) angleDegrees += 360;
+                            while (angleDegrees >= 360) angleDegrees -= 360;
+
+                            // 방향 판정 (0, 90, 180, 270도 중 하나로)
+                            if (angleDegrees >= 315 || angleDegrees < 45)
+                                IDResult.DataMatrixOrientation = (int)eDataMatrixOrientation.Orientation0;
+                            else if (angleDegrees >= 45 && angleDegrees < 135)
+                                IDResult.DataMatrixOrientation = (int)eDataMatrixOrientation.Orientation90;
+                            else if (angleDegrees >= 135 && angleDegrees < 225)
+                                IDResult.DataMatrixOrientation = (int)eDataMatrixOrientation.Orientation180;
+                            else
+                                IDResult.DataMatrixOrientation = (int)eDataMatrixOrientation.Orientation270;
+
+                        }
+
                         CogPolygon polygon = m_IDTool.Results[0].BoundsPolygon;
                         IDResult.PolygonPoints = new PointF[polygon.NumVertices];
                         List<PointF> p = new List<PointF>();

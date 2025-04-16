@@ -27,7 +27,7 @@ namespace Macro
         public stAlignResult AlignResult;
         public stIDResult DecodeResult;
         /// <summary>
-        ///0 = None  1 = OK  2 = Grab Fail  3 = Decode Fail  4 = Spec Over  5 = Score Fail
+        ///0 = None  1 = OK  2 = Grab Fail  3 = Decode Fail  4 = Spec Over  5 = Score Fail 6 = L Pattern Fail
         /// </summary>
         public int Result;
     }
@@ -1267,6 +1267,20 @@ namespace Macro
                                     m_CamView[nCamID].DrawText(string.Format("Master X {0:F2} Y {1:F2}", result.DecodeResult.MasterROIX, result.DecodeResult.MasterROIY), 1, 100, m_nTextSize[nCamID], Color.Lime);
                                 }
                             }
+
+                            if (gVis.UseDataMatrixOrientation && !gManu.MarkingTest)
+                            {
+                                if (result.DecodeResult.DataMatrixOrientation != (int)gVis.ExpectedDataMatrixOrientation)
+                                {
+                                    result.Result = 6;
+                                }
+                                
+                                if (gVis.UseDisplayResult)
+                                {
+                                    m_CamView[nCamID].DrawText(string.Format("L Pattern{0}: {1}°", result.DecodeResult.DataMatrixOrientation == (int)gVis.ExpectedDataMatrixOrientation ? "" : " NG", result.DecodeResult.DataMatrixOrientation * 90), 1, 150, m_nTextSize[nCamID], result.DecodeResult.DataMatrixOrientation == (int)gVis.ExpectedDataMatrixOrientation ? Color.Lime : Color.Red);
+                                }
+                            }
+
                         }
 
                         if (result.DecodeResult.Result != 1)

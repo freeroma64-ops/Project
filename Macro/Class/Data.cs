@@ -413,6 +413,12 @@ namespace Macro
                 nLen = GetPrivateProfileString(sSection, string.Format("UseDisplayResult"), "true", sParamsString, 80, FilePath);
                 sLoadStr = sParamsString.ToString(); gVis.UseDisplayResult = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString(sSection, string.Format("UseDataMatrixOrientation"), "false", sParamsString, 80, FilePath);
+                sLoadStr = sParamsString.ToString(); gVis.UseDataMatrixOrientation = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString(sSection, string.Format("ExpectedDataMatrixOrientation"), "0", sParamsString, 80, FilePath);
+                sLoadStr = sParamsString.ToString(); gVis.ExpectedDataMatrixOrientation = (eDataMatrixOrientation)Convert.ToInt32(sLoadStr.Substring(0, nLen));
+
                 for (int i = 0; i < (int)eLight.Count; i++)
                 {
                     nLen = GetPrivateProfileString(sSection, string.Format("Light_Ch {0}", i), "0", sParamsString, 80, FilePath);
@@ -663,6 +669,12 @@ namespace Macro
 
                 sParamsString = string.Format("{0}", gVis.UseDisplayResult);
                 WritePrivateProfileString(sSection, string.Format("UseDisplayResult"), sParamsString, FilePath);
+
+                sParamsString = string.Format("{0}", gVis.UseDataMatrixOrientation);
+                WritePrivateProfileString(sSection, string.Format("UseDataMatrixOrientation"), sParamsString, FilePath);
+
+                sParamsString = string.Format("{0}", (int)gVis.ExpectedDataMatrixOrientation);
+                WritePrivateProfileString(sSection, string.Format("ExpectedDataMatrixOrientation"), sParamsString, FilePath);
 
                 for (int i = 0; i < (int)eLight.Count; i++)
                 {

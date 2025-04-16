@@ -171,6 +171,8 @@
             this.btn_LineFind_6 = new System.Windows.Forms.Button();
             this.cob_OriginDir = new System.Windows.Forms.ComboBox();
             this.tabPage_Marking_1 = new System.Windows.Forms.TabPage();
+            this.cob_DataMatrixOrientation = new System.Windows.Forms.ComboBox();
+            this.chk_Use_DataMatrixOrientation = new System.Windows.Forms.CheckBox();
             this.lbl_43 = new System.Windows.Forms.Label();
             this.lbl_44 = new System.Windows.Forms.Label();
             this.txt_DimensionSpecYBMin = new System.Windows.Forms.TextBox();
@@ -2277,6 +2279,8 @@
             // 
             this.tabPage_Marking_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage_Marking_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage_Marking_1.Controls.Add(this.cob_DataMatrixOrientation);
+            this.tabPage_Marking_1.Controls.Add(this.chk_Use_DataMatrixOrientation);
             this.tabPage_Marking_1.Controls.Add(this.lbl_43);
             this.tabPage_Marking_1.Controls.Add(this.lbl_44);
             this.tabPage_Marking_1.Controls.Add(this.txt_DimensionSpecYBMin);
@@ -2341,6 +2345,35 @@
             this.tabPage_Marking_1.Size = new System.Drawing.Size(460, 718);
             this.tabPage_Marking_1.TabIndex = 6;
             this.tabPage_Marking_1.Text = "바코드 검사";
+            // 
+            // cob_DataMatrixOrientation
+            // 
+            this.cob_DataMatrixOrientation.Font = new System.Drawing.Font("맑은 고딕", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.cob_DataMatrixOrientation.ForeColor = System.Drawing.Color.Black;
+            this.cob_DataMatrixOrientation.FormattingEnabled = true;
+            this.cob_DataMatrixOrientation.Items.AddRange(new object[] {
+            "0°",
+            "90°",
+            "180°",
+            "270°"});
+            this.cob_DataMatrixOrientation.Location = new System.Drawing.Point(127, 450);
+            this.cob_DataMatrixOrientation.Name = "cob_DataMatrixOrientation";
+            this.cob_DataMatrixOrientation.Size = new System.Drawing.Size(100, 23);
+            this.cob_DataMatrixOrientation.TabIndex = 1826;
+            this.cob_DataMatrixOrientation.SelectedIndexChanged += new System.EventHandler(this.cob_DataMatrixOrientation_SelectedIndexChanged);
+            // 
+            // chk_Use_DataMatrixOrientation
+            // 
+            this.chk_Use_DataMatrixOrientation.AutoSize = true;
+            this.chk_Use_DataMatrixOrientation.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chk_Use_DataMatrixOrientation.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_DataMatrixOrientation.Location = new System.Drawing.Point(8, 453);
+            this.chk_Use_DataMatrixOrientation.Name = "chk_Use_DataMatrixOrientation";
+            this.chk_Use_DataMatrixOrientation.Size = new System.Drawing.Size(123, 21);
+            this.chk_Use_DataMatrixOrientation.TabIndex = 1825;
+            this.chk_Use_DataMatrixOrientation.Text = "L 패턴 검사 사용";
+            this.chk_Use_DataMatrixOrientation.UseVisualStyleBackColor = true;
+            this.chk_Use_DataMatrixOrientation.CheckedChanged += new System.EventHandler(this.chk_Use_DataMatrixOrientation_CheckedChanged);
             // 
             // lbl_43
             // 
@@ -4326,5 +4359,7 @@
         public System.Windows.Forms.TextBox txt_DimensionSpecXLMin;
         internal System.Windows.Forms.CheckBox chk_Use_DisplayResult;
         private System.Windows.Forms.Panel panIntersect;
+        private System.Windows.Forms.CheckBox chk_Use_DataMatrixOrientation;
+        private System.Windows.Forms.ComboBox cob_DataMatrixOrientation;
     }
 }

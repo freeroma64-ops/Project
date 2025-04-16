@@ -134,6 +134,7 @@ namespace Macro
         /// </summary>
         public int Result;
         public PointF[] PolygonPoints;
+        public int DataMatrixOrientation; // 데이터 매트릭스 방향 (0, 90, 180, 270도)
     }
     public struct stBlobResult
     {

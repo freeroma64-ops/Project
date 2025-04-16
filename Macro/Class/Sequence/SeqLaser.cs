@@ -1386,7 +1386,7 @@ namespace Macro
                         if (gMC.Laser.m_Status != LaserResponse.MARKINGEND)
                         {
                             if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
-                            gErr.ErrorMessage(72);
+                            gErr.ErrorMessage(32);
 
                             gSt.Shuttle.Unit[m_nDeviceNo].On = 5;
                             gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
@@ -1501,11 +1501,20 @@ namespace Macro
                     else if (!gManu.MarkingTest && m_VPC.m_DecodeResult.Result != 1)
                     {
                         if (m_VPC.m_DecodeResult.DecodeResult.Result == 3)
+                        {
                             gErr.ErrorMessage(44);
-                        else
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        }
+                        else if (gVis.UseDataMatrixOrientation && m_VPC.m_DecodeResult.Result == 6)
+                        {
+                            gErr.ErrorMessage(47); // L 패턴 방향 NG
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        }
+                        else 
+                        {
                             gErr.ErrorMessage(48);
-
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        }
 
                         m_bAlwaysRunStop = true;
                         m_nStep = 130;

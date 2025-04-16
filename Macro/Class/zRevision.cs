@@ -152,6 +152,10 @@ namespace Macro
             Revision.Append("셔틀 홈 구동시 트레이 감지 삭제 " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.28 SY Lee" + Environment.NewLine);
+            Revision.Append("레이저 마킹 종료 알람 발생 오류 수정 72 - > 32 " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

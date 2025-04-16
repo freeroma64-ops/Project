@@ -170,8 +170,25 @@ namespace Macro
                 cob_Mixing_Polarity.Items.Add("Dark");
                 cob_Mixing_Polarity.Items.Add("Light");
                 cob_Mixing_Polarity.SelectedIndex = 0;
+
+                cob_DataMatrixOrientation.Items.Clear();
+                cob_DataMatrixOrientation.Items.Add("0° (Bottom Left)");
+                cob_DataMatrixOrientation.Items.Add("90° (Top Left)");
+                cob_DataMatrixOrientation.Items.Add("180° (Top Right)");
+                cob_DataMatrixOrientation.Items.Add("270° (Bottom Right)");
+            }
+            else
+            {
+
+                cob_DataMatrixOrientation.Items.Clear();
+                cob_DataMatrixOrientation.Items.Add("0° (좌측 하단)");
+                cob_DataMatrixOrientation.Items.Add("90° (좌측 상단)");
+                cob_DataMatrixOrientation.Items.Add("180° (우측 상단)");
+                cob_DataMatrixOrientation.Items.Add("270° (우측 하단)");
             }
 
+            cob_DataMatrixOrientation.SelectedIndex = (int)gVis.ExpectedDataMatrixOrientation;
+            chk_Use_DataMatrixOrientation.Checked = gVis.UseDataMatrixOrientation;
 
             m_bImageLoad = false;
             bDataLoading = true;
@@ -649,6 +666,8 @@ namespace Macro
                     // ******************************************************
                     chk_Use_MasterROI.Checked = gVis.UseMasterROI;
                     chk_Use_4DirDimensionCalc.Checked = gVis.Use4DirDimensionCalc;
+                    chk_Use_DataMatrixOrientation.Checked = gVis.UseDataMatrixOrientation;
+                    cob_DataMatrixOrientation.SelectedIndex = (int)gVis.ExpectedDataMatrixOrientation;
 
                     txt_Dimension_X.Text = gVis.TeachInfo[nCamID].Dimension.X.ToString();
                     txt_Dimension_Y.Text = gVis.TeachInfo[nCamID].Dimension.Y.ToString();
@@ -796,6 +815,8 @@ namespace Macro
                     // ******************************************************
                     gVis.Use4DirDimensionCalc = chk_Use_4DirDimensionCalc.Checked;
                     gVis.UseMasterROI = chk_Use_MasterROI.Checked;
+                    gVis.UseDataMatrixOrientation = chk_Use_DataMatrixOrientation.Checked;
+                    gVis.ExpectedDataMatrixOrientation = (eDataMatrixOrientation)cob_DataMatrixOrientation.SelectedIndex;
 
                     gVis.TeachInfo[nCamID].Dimension.X = Convert.ToDouble(txt_Dimension_X.Text);
                     gVis.TeachInfo[nCamID].Dimension.Y = Convert.ToDouble(txt_Dimension_Y.Text);
@@ -922,6 +943,7 @@ namespace Macro
                     // ******************************************************
                     if (gVis.Use4DirDimensionCalc != chk_Use_4DirDimensionCalc.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Use4DirDimensionCalc  : {gVis.Use4DirDimensionCalc} -> {chk_Use_4DirDimensionCalc.Checked}");
                     if (gVis.UseMasterROI != chk_Use_MasterROI.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseMasterROI  : {gVis.UseMasterROI} -> {chk_Use_MasterROI.Checked}");
+                    if (gVis.UseDataMatrixOrientation != chk_Use_DataMatrixOrientation.Checked) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} UseDataMatrixOrientation  : {gVis.UseDataMatrixOrientation} -> {chk_Use_DataMatrixOrientation.Checked}");
 
                     if (gVis.TeachInfo[nCamID].Dimension.X != Convert.ToDouble(txt_Dimension_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.X  : {gVis.TeachInfo[nCamID].Dimension.X} -> {txt_Dimension_X.Text}");
                     if (gVis.TeachInfo[nCamID].Dimension.Y != Convert.ToDouble(txt_Dimension_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} Dimension.Y  : {gVis.TeachInfo[nCamID].Dimension.Y} -> {txt_Dimension_Y.Text}");
@@ -1973,6 +1995,17 @@ namespace Macro
                             var dY = Math.Sqrt(Math.Pow(result.PolygonPoints[0].X - result.PolygonPoints[1].X, 2) + Math.Pow(result.PolygonPoints[0].Y - result.PolygonPoints[1].Y, 2)) * gVis.CamInfo[nCamID].ResolutionY;
 
                             m_CamView[nCamID].DrawText(string.Format("X {0:F3} Y {1:F3} T {2:F1}", Math.Abs(dX), Math.Abs(dY), result.T), 1, 150, 40, Color.Lime);
+
+                            if (gVis.UseDataMatrixOrientation)
+                            {
+                                eDataMatrixOrientation detectedOrientation = (eDataMatrixOrientation)result.DataMatrixOrientation;
+                                bool isOrientationCorrect = detectedOrientation == gVis.ExpectedDataMatrixOrientation;
+                                Color orientationColor = isOrientationCorrect ? Color.Lime : Color.Red;
+
+                                m_CamView[nCamID].DrawText(
+                                    string.Format("L Pattern: {0}°", (int)detectedOrientation * 90),
+                                    1, 200, 40, orientationColor);
+                            }
                         }
 
                         m_CamView[nCamID].Update();
@@ -2955,6 +2988,29 @@ namespace Macro
             if (bDataLoading) return;
 
             LoadData();
+        }
+
+        private void cob_DataMatrixOrientation_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            gVis.ExpectedDataMatrixOrientation = (eDataMatrixOrientation)cob_DataMatrixOrientation.SelectedIndex;
+
+            gData.SaveParameterChangeLog(string.Format("[Vision] Expected DataMatrix Orientation Changed to {0}",
+                cob_DataMatrixOrientation.SelectedIndex * 90));
+        }
+
+        private void chk_Use_DataMatrixOrientation_CheckedChanged(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+
+            gVis.UseDataMatrixOrientation = chk_Use_DataMatrixOrientation.Checked;
+
+            cob_DataMatrixOrientation.Enabled = chk_Use_DataMatrixOrientation.Checked;
+
+            gData.SaveParameterChangeLog(string.Format("[Vision] Use DataMatrix Orientation Changed to {0}",
+                gVis.UseDataMatrixOrientation));
+
         }
     }
 }
