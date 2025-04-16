@@ -1173,7 +1173,7 @@ namespace Macro
                 // DataMatrix L 패턴 방향 계산
                 if (result.DecodeResult.Result == 1 && gVis.UseDataMatrixOrientation)
                 {
-                    result.DecodeResult.DataMatrixOrientation = CalculateDataMatrixOrientation(result.DecodeResult.T * -1);
+                    result.DecodeResult.DataMatrixOrientation = CalculateDataMatrixOrientation(result.DecodeResult.T);
                 }
 
                 if (result.DecodeResult.Result != 1)
