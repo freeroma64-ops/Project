@@ -747,12 +747,6 @@ namespace Macro
                         IDResult.CenterY = m_IDTool.Results[0].CenterY;
                         IDResult.T = CogMisc.RadToDeg(m_IDTool.Results[0].Angle);
 
-                        if (gVis.UseDataMatrixOrientation)
-                        {
-                            double invertedAngle = IDResult.T * -1;
-                            IDResult.DataMatrixOrientation = VisionProcessCtrl.CalculateDataMatrixOrientation(invertedAngle);
-                        }
-
                         CogPolygon polygon = m_IDTool.Results[0].BoundsPolygon;
                         IDResult.PolygonPoints = new PointF[polygon.NumVertices];
                         List<PointF> p = new List<PointF>();

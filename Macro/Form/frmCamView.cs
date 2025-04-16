@@ -1987,8 +1987,6 @@ namespace Macro
 
                         if (result.Result == 1)
                         {
-                            result.T = Math.Atan((result.PolygonPoints[3].Y - result.PolygonPoints[0].Y) / (result.PolygonPoints[3].X - result.PolygonPoints[0].X)) * gVis.RtoD;
-
                             m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
                             m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
 
@@ -1999,11 +1997,13 @@ namespace Macro
 
                             if (gVis.UseDataMatrixOrientation)
                             {
+                                result.DataMatrixOrientation = VisionProcessCtrl.CalculateDataMatrixOrientation(result.T);
+
                                 eDataMatrixOrientation detectedOrientation = (eDataMatrixOrientation)result.DataMatrixOrientation;
                                 bool isOrientationCorrect = detectedOrientation == gVis.ExpectedDataMatrixOrientation;
                                 Color orientationColor = isOrientationCorrect ? Color.Lime : Color.Red;
 
-                                m_CamView[nCamID].DrawText(string.Format("L Pattern: {0}° {1}", (int)detectedOrientation * 90, isOrientationCorrect ? "(OK)" : "(NG)"), 1, 200, 40, orientationColor);
+                                m_CamView[nCamID].DrawText(string.Format("L Pattern: {0}° {1}", result.DataMatrixOrientation * 90, isOrientationCorrect ? "(OK)" : "(NG)"), 1, 200, 40, orientationColor);
                             }
                         }
 
@@ -2014,7 +2014,7 @@ namespace Macro
                     }
                     catch
                     {
-
+                        m_bLive = true;
                     }
                     break;
 
