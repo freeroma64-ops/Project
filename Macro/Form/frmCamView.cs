@@ -1983,7 +1983,7 @@ namespace Macro
                         gFrm.Main.m_CamView[nCamID].Clear();
                         m_CamView[nCamID].Clear();
 
-                        var result = m_VPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
+                        stIDResult result = m_VPC.Cognex[nCamID].Decode(gVis.TeachInfo[nCamID].Decode_SearchROI);
 
                         if (result.Result == 1)
                         {
@@ -2003,7 +2003,7 @@ namespace Macro
                                 bool isOrientationCorrect = detectedOrientation == gVis.ExpectedDataMatrixOrientation;
                                 Color orientationColor = isOrientationCorrect ? Color.Lime : Color.Red;
 
-                                m_CamView[nCamID].DrawText(string.Format("L Pattern: {0}°", (int)detectedOrientation * 90), 1, 200, 40, orientationColor);
+                                m_CamView[nCamID].DrawText(string.Format("L Pattern: {0}° {1}", (int)detectedOrientation * 90, isOrientationCorrect ? "(OK)" : "(NG)"), 1, 200, 40, orientationColor);
                             }
                         }
 
