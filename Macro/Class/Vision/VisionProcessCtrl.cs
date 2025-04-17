@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Linq;
 
 namespace Macro
 {
@@ -1214,8 +1215,28 @@ namespace Macro
                         result.DecodeResult.SizeX += gVis.TeachInfo[nCamID].BarcodeSizeOffset.X;
                         result.DecodeResult.SizeY += gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y;
 
-                        //result.DecodeResult.T = Math.Round(result.AlignResult.UnitResult.T * -1 + gVis.TeachInfo[nCamID].Dimension.T, 3);
-                        result.DecodeResult.T = Math.Atan((result.DecodeResult.PolygonPoints[3].Y - result.DecodeResult.PolygonPoints[0].Y) / (result.DecodeResult.PolygonPoints[3].X - result.DecodeResult.PolygonPoints[0].X)) * gVis.RtoD;
+                        double[] t = new double[4];
+
+                        for (int i = 0; i < 4; i++)
+                        {
+                            var p1 = result.DecodeResult.PolygonPoints[i];
+                            var p2 = result.DecodeResult.PolygonPoints[(i + 1) % 4];
+
+                            t[i] = Math.Atan2(p1.Y - p2.Y, p1.X - p2.X) * gVis.RtoD;
+
+                            while (t[i] <= -180) t[i] += 360;
+                            while (t[i] > 180) t[i] -= 360;
+                            while (t[i] <= -90) t[i] += 180;
+                            while (t[i] > 90) t[i] -= 180;
+                            while (t[i] <= -45) t[i] += 90;
+                            while (t[i] > 45) t[i] -= 90;
+                        }
+
+                        var filtered = t.OrderBy(x => x).Skip(1).Take(2); // 최소, 최대 제거 후 중간 2개만 평균
+                        double avgT = filtered.Average();
+
+                        result.DecodeResult.T = avgT;
+                        //result.DecodeResult.T = Math.Atan((result.DecodeResult.PolygonPoints[3].Y - result.DecodeResult.PolygonPoints[0].Y) / (result.DecodeResult.PolygonPoints[3].X - result.DecodeResult.PolygonPoints[0].X)) * gVis.RtoD;
                         result.DecodeResult.T += result.AlignResult.UnitResult.T;
                         result.DecodeResult.T = Math.Round(result.DecodeResult.T + gVis.TeachInfo[nCamID].Dimension.T, 3);
                         result.DecodeResult.T *= -1;
@@ -1274,7 +1295,7 @@ namespace Macro
                                 }
                             }
 
-                            if (gVis.UseDataMatrixOrientation && !gManu.MarkingTest)
+                            if (gVis.UseDataMatrixOrientation)
                             {
                                 if (result.DecodeResult.DataMatrixOrientation != (int)gVis.ExpectedDataMatrixOrientation)
                                 {
@@ -1360,7 +1381,7 @@ namespace Macro
             return result.Result;
         }
 
-        public static int CalculateDataMatrixOrientation(double angleDegrees)
+        public int CalculateDataMatrixOrientation(double angleDegrees)
         {
             // 각도를 0~359 범위로 정규화
             while (angleDegrees < 0) angleDegrees += 360;

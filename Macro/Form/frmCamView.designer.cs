@@ -2352,28 +2352,28 @@
             this.cob_DataMatrixOrientation.ForeColor = System.Drawing.Color.Black;
             this.cob_DataMatrixOrientation.FormattingEnabled = true;
             this.cob_DataMatrixOrientation.Items.AddRange(new object[] {
-            "0°",
-            "90°",
-            "180°",
-            "270°"});
-            this.cob_DataMatrixOrientation.Location = new System.Drawing.Point(149, 450);
+            "0° (좌측 하단)",
+            "90° (좌측 상단)",
+            "180° (우측 상단)",
+            "270° (우측 하단)"});
+            this.cob_DataMatrixOrientation.Location = new System.Drawing.Point(7, 449);
             this.cob_DataMatrixOrientation.Name = "cob_DataMatrixOrientation";
-            this.cob_DataMatrixOrientation.Size = new System.Drawing.Size(100, 23);
+            this.cob_DataMatrixOrientation.Size = new System.Drawing.Size(189, 23);
             this.cob_DataMatrixOrientation.TabIndex = 1826;
-            this.cob_DataMatrixOrientation.SelectedIndexChanged += new System.EventHandler(this.cob_DataMatrixOrientation_SelectedIndexChanged);
+            this.cob_DataMatrixOrientation.Visible = false;
             // 
             // chk_Use_DataMatrixOrientation
             // 
             this.chk_Use_DataMatrixOrientation.AutoSize = true;
             this.chk_Use_DataMatrixOrientation.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.chk_Use_DataMatrixOrientation.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_DataMatrixOrientation.Location = new System.Drawing.Point(8, 453);
+            this.chk_Use_DataMatrixOrientation.Location = new System.Drawing.Point(9, 424);
             this.chk_Use_DataMatrixOrientation.Name = "chk_Use_DataMatrixOrientation";
             this.chk_Use_DataMatrixOrientation.Size = new System.Drawing.Size(123, 21);
             this.chk_Use_DataMatrixOrientation.TabIndex = 1825;
             this.chk_Use_DataMatrixOrientation.Text = "L 패턴 검사 사용";
             this.chk_Use_DataMatrixOrientation.UseVisualStyleBackColor = true;
-            this.chk_Use_DataMatrixOrientation.CheckedChanged += new System.EventHandler(this.chk_Use_DataMatrixOrientation_CheckedChanged);
+            this.chk_Use_DataMatrixOrientation.Visible = false;
             // 
             // lbl_43
             // 

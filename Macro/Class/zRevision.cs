@@ -156,6 +156,10 @@ namespace Macro
             Revision.Append("레이저 마킹 종료 알람 발생 오류 수정 72 - > 32 " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.29 SY Lee" + Environment.NewLine);
+            Revision.Append("바코드 각도 계산 시 외곽 사각형 라인 기준으로 변경 " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }
