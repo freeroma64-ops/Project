@@ -1505,17 +1505,20 @@ namespace Macro
                             gErr.ErrorMessage(44);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         }
-                        else if (gVis.UseDataMatrixOrientation && m_VPC.m_DecodeResult.Result == 6)
-                        {
-                            gErr.ErrorMessage(47); // L 패턴 방향 NG
-                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
-                        }
                         else 
                         {
                             gErr.ErrorMessage(48);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         }
 
+                        m_bAlwaysRunStop = true;
+                        m_nStep = 130;
+                        return;
+                    }
+                    else if (gVis.UseDataMatrixOrientation && m_VPC.m_DecodeResult.Result == 6)
+                    {
+                        gErr.ErrorMessage(47); // L 패턴 방향 NG
+                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_bAlwaysRunStop = true;
                         m_nStep = 130;
                         return;

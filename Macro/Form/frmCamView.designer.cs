@@ -2360,7 +2360,6 @@
             this.cob_DataMatrixOrientation.Name = "cob_DataMatrixOrientation";
             this.cob_DataMatrixOrientation.Size = new System.Drawing.Size(189, 23);
             this.cob_DataMatrixOrientation.TabIndex = 1826;
-            this.cob_DataMatrixOrientation.Visible = false;
             // 
             // chk_Use_DataMatrixOrientation
             // 
@@ -2373,7 +2372,6 @@
             this.chk_Use_DataMatrixOrientation.TabIndex = 1825;
             this.chk_Use_DataMatrixOrientation.Text = "L 패턴 검사 사용";
             this.chk_Use_DataMatrixOrientation.UseVisualStyleBackColor = true;
-            this.chk_Use_DataMatrixOrientation.Visible = false;
             // 
             // lbl_43
             // 

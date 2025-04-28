@@ -115,7 +115,7 @@ namespace Macro
                         var result = form.ShowDialog();
                         gData.SaveLog("[OP Start] Online Mode Use AutoRunLotIDCompare");
 
-                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        if (result != System.Windows.Forms.DialogResult.OK) return;
                     }
                 }
 
@@ -148,7 +148,7 @@ namespace Macro
                         var result = form.ShowDialog();
                         gData.SaveLog("[OP Start] Offline Mode Use AutoRunLotIDCompare");
 
-                        if (result == System.Windows.Forms.DialogResult.Abort) return;
+                        if (result != System.Windows.Forms.DialogResult.OK) return;
                     }
                 }
             }

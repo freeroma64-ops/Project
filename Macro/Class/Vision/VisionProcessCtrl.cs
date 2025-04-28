@@ -1299,6 +1299,9 @@ namespace Macro
                             {
                                 if (result.DecodeResult.DataMatrixOrientation != (int)gVis.ExpectedDataMatrixOrientation)
                                 {
+                                    gData.SaveLog(string.Format("[Vision] DataMatrix Orientation Mismatch - Expected: {0}, Detected: {1}", 
+                                        gVis.ExpectedDataMatrixOrientation, 
+                                        (eDataMatrixOrientation)result.DecodeResult.DataMatrixOrientation));
                                     result.Result = 6;
                                 }
                                 

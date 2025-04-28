@@ -89,7 +89,7 @@
             this.btn_Stop.Size = new System.Drawing.Size(135, 62);
             this.btn_Stop.TabIndex = 1816;
             this.btn_Stop.TabStop = false;
-            this.btn_Stop.Text = "STOP";
+            this.btn_Stop.Text = "CLOSE";
             this.btn_Stop.UseVisualStyleBackColor = false;
             this.btn_Stop.Click += new System.EventHandler(this.btn_Stop_Click);
             // 
