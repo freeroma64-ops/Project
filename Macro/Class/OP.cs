@@ -554,14 +554,14 @@ namespace Macro
 
         private static void ShowCheckLotID()
         {
-            string alarmStatusLog = $"[OP Start] AlarmInfo Status - Ok: {gAlarmInfo.Ok}, TrayOut: {gAlarmInfo.TrayOut}, Retry: {gAlarmInfo.Retry}, Reject: {gAlarmInfo.Reject}";
+            string alarmStatusLog = $"[OP Start] AlarmInfo Status - Ok: {gAlarmInfo.Ok}, TrayOut: {gAlarmInfo.TrayOut}, Retry: {gAlarmInfo.Retry}, Reject: {gAlarmInfo.Reject}, Error: {gAlarmInfo.Error}";
             gData.SaveLog(alarmStatusLog);
 
             frmCheckLotID form = new frmCheckLotID();
             var result = form.ShowDialog();
-            gData.SaveLog("[OP Start] " + (gUse.MES ? "Online" : "Offline") + " Mode Use AutoRunLotIDCompare");
+            gData.SaveLog("[OP Start] " + (gMES.nControlState == eControlState.Online ? "Online" : "Offline") + " Mode Use AutoRunLotIDCompare");
 
-            if (result == System.Windows.Forms.DialogResult.Abort) return;
+            if (result != System.Windows.Forms.DialogResult.OK) return;
         }
 
     }
