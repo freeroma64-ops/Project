@@ -1430,7 +1430,7 @@ namespace Macro
                 // ******************************************************
                 case 130:
                     gData.SaveLog(string.Format("[Laser] Decode Start Time  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
-
+                    
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
@@ -1505,20 +1505,17 @@ namespace Macro
                             gErr.ErrorMessage(44);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         }
-                        else 
+                        if (gVis.UseDataMatrixOrientation && m_VPC.m_DecodeResult.DecodeResult.Result == 6)
+                        {
+                            gErr.ErrorMessage(47); // L 패턴 방향 NG
+                            gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
+                        }
+                        else
                         {
                             gErr.ErrorMessage(48);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         }
 
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 130;
-                        return;
-                    }
-                    else if (gVis.UseDataMatrixOrientation && m_VPC.m_DecodeResult.Result == 6)
-                    {
-                        gErr.ErrorMessage(47); // L 패턴 방향 NG
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");
                         m_bAlwaysRunStop = true;
                         m_nStep = 130;
                         return;

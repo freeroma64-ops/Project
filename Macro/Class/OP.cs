@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.OleDb;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -107,12 +108,12 @@ namespace Macro
                     gFrm.Main.IdleTimeReset();
                 }
 
-                if(gMES.nControlState == eControlState.Online)
+                if (gMES.nControlState == eControlState.Online)
                 {
                     if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
                         (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error || (gUse.InlineMode && gMC.Lot.Loaded)))
                     {
-                        ShowCheckLotID();
+                        if (ShowCheckLotID() != DialogResult.OK) return;
                     }
                 }
 
@@ -142,7 +143,7 @@ namespace Macro
                     if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
                         (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error))
                     {
-                        ShowCheckLotID();
+                        if (ShowCheckLotID() != DialogResult.OK) return;
                     }
                 }
             }
@@ -552,16 +553,16 @@ namespace Macro
             return false;
         }
 
-        private static void ShowCheckLotID()
+        private static DialogResult ShowCheckLotID()
         {
             string alarmStatusLog = $"[OP Start] AlarmInfo Status - Ok: {gAlarmInfo.Ok}, TrayOut: {gAlarmInfo.TrayOut}, Retry: {gAlarmInfo.Retry}, Reject: {gAlarmInfo.Reject}, Error: {gAlarmInfo.Error}";
             gData.SaveLog(alarmStatusLog);
 
             frmCheckLotID form = new frmCheckLotID();
-            var result = form.ShowDialog();
+            DialogResult result = form.ShowDialog();
             gData.SaveLog("[OP Start] " + (gMES.nControlState == eControlState.Online ? "Online" : "Offline") + " Mode Use AutoRunLotIDCompare");
 
-            if (result != System.Windows.Forms.DialogResult.OK) return;
+            return result;
         }
 
     }

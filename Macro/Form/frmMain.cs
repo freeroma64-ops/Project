@@ -943,7 +943,7 @@ namespace Macro
 
                 try
                 {
-                    if (gMC.Lot.Loaded)
+                    if (gMC.Lot.Loaded && !gMC.Lot.LotStarted)
                     {
                         dgv_LotInfo.Rows[0].Cells[0].Value = gMC.Lot.LotID;
                         dgv_LotInfo.Rows[0].Cells[1].Value = gMC.Lot.CompanyCode;

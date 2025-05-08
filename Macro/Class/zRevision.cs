@@ -162,9 +162,13 @@ namespace Macro
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.30 SY Lee" + Environment.NewLine);
-            Revision.Append("L 패턴 검사 알람 미 발생 수정 " + Environment.NewLine);
-            Revision.Append("CheckLotID 로그 추가 " + Environment.NewLine);
+            Revision.Append("L 패턴 검사 알람 미 발생 수정 - Correct L Pattern Examination Alarm No Occurrence" + Environment.NewLine);
+            Revision.Append("CheckLotID 로그 추가 - Add CheckLotID Logs" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
+
+            //Revision.Append("Ver.6.3.31 SY Lee" + Environment.NewLine);
+            //Revision.Append("LOT 착공 시작시에 LOT 정보 LotInfor에 안 보이도록 수정" + Environment.NewLine);
+            //Revision.Append(Environment.NewLine);
             return Revision.ToString();
         }
     }

@@ -939,6 +939,8 @@ namespace Macro
         public static frmManualInput ManualInput;
         public static frmServerMsg ServerMsg;
         public static frmIdleReason IdleReason;
+
+        public static object CheckLotID { get; internal set; }
     }
 
     public class gAlarmInfo

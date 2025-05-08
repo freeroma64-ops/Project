@@ -1302,7 +1302,7 @@ namespace Macro
                                     gData.SaveLog(string.Format("[Vision] DataMatrix Orientation Mismatch - Expected: {0}, Detected: {1}", 
                                         gVis.ExpectedDataMatrixOrientation, 
                                         (eDataMatrixOrientation)result.DecodeResult.DataMatrixOrientation));
-                                    result.Result = 6;
+                                    result.DecodeResult.Result = 6;
                                 }
                                 
                                 if (gVis.UseDisplayResult)
