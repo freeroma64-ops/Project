@@ -52,9 +52,9 @@ namespace Macro
                     string EEEERCode = "";
                     string CONFIGCode = "";
 
-                    if (txt_EEEERCode.Text == "")
+                    if (string.IsNullOrWhiteSpace(txt_EEEERCode.Text))
                     {
-                        gData.SaveLog("[CheckLotID] Empty EEEER Code");
+                        gData.SaveLog($"[CheckLotID] Empty EEEER Code - Length: {txt_EEEERCode.Text.Length}");
                         lbl_Msg.Text = gMC.Language == eLanguage.Korean ? "EEEERCode를 입력하세요" : "Please Scan EEEERCode";
                         return;
                     }
@@ -79,7 +79,7 @@ namespace Macro
                             $"Mismatch EEEER Code [ {gMC.Lot.EEEERCode} : {EEEERCode} ]\nCorrect ID is required, please scan again";
                         return;
                     }
-                    if (CONFIGCode != "" && CONFIGCode != gMC.Lot.ConfigCode)
+                    if (CONFIGCode != gMC.Lot.ConfigCode)
                     {
                         gData.SaveLog(string.Format("[CheckLotID] CONFIG Code Mismatch: {0} != {1}", gMC.Lot.ConfigCode, CONFIGCode));
                         lbl_Msg.Text = gMC.Language == eLanguage.Korean ?

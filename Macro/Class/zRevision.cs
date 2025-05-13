@@ -166,9 +166,15 @@ namespace Macro
             Revision.Append("CheckLotID 로그 추가 - Add CheckLotID Logs" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            //Revision.Append("Ver.6.3.31 SY Lee" + Environment.NewLine);
-            //Revision.Append("LOT 착공 시작시에 LOT 정보 LotInfor에 안 보이도록 수정" + Environment.NewLine);
-            //Revision.Append(Environment.NewLine);
+            Revision.Append("Ver.6.3.31 SY Lee" + Environment.NewLine);
+            Revision.Append("LOT 완공시 메인화면 모듈 이미지 삭제 - Delete main screen module image when LOT is completed " + Environment.NewLine);
+            Revision.Append("LOT END시 NECK에 바코드 데이타 전송 기능 수정 - Modifying the capability of sending barcode data to NECK during LOT END " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.32 SY Lee" + Environment.NewLine);
+            Revision.Append("바코드 검사 NG 후 Align 측정 재 진행 - Add Re-progress the Align measurement after barcode inspection NG" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

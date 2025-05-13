@@ -2609,7 +2609,7 @@ namespace Macro
                 else
                 {
                     swFile = File.CreateText(sFilePath);
-                    sWriteData = "TIME,LOT ID,BARCODE,RESULT,ALIGN X,ALIGN Y,ALIGN T,DIMENSION X,DIMENSION Y,DIMENSION T";
+                    sWriteData = "TIME,LOT ID,BARCODE,RESULT,ALIGN X,ALIGN Y,ALIGN T,DIMENSION X,DIMENSION Y,DIMENSION T,Barcode Width,Barcode Height";
                     swFile.WriteLine(sWriteData);
                 }
 
@@ -2652,7 +2652,9 @@ namespace Macro
                     module.Align.T.ToString("F2") + "," +                  // ALIGN T
                     dWidth.ToString("F2") + "," +                          // DIMENSION X
                     dHeight.ToString("F2") + "," +                         // DIMENSION Y
-                    module.Dimension.T.ToString("F2");                     // DIMENSION T
+                    module.Dimension.T.ToString("F2") + "," +              // DIMENSION T
+                    module.BarcodeSize.X.ToString("F2") + "," +            // Barcode Width
+                    module.BarcodeSize.Y.ToString("F2");                   // Barcode Height
 
                 swFile.WriteLine(sWriteData);
                 swFile.Close();

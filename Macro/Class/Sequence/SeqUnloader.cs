@@ -292,6 +292,7 @@ namespace Macro
 
                     gMC.Lot = new LotInfo();
 
+                    gVis.DeleteTrayCropImage();
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();

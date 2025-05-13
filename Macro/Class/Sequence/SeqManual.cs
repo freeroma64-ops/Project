@@ -373,13 +373,19 @@ namespace Macro
 
                 // 총 데이터 개수 계산
                 TotalRows = 0;
-                for (int trayIdx = 0; trayIdx < gMC.Lot.Tray.Count; trayIdx++)
+                if (gMC.Lot.Tray != null && gMC.Lot.Tray.Count > 0)
                 {
-                    for (int unitIdx = 0; unitIdx < gDevice.XTray * gDevice.YTray; unitIdx++)
+                    foreach (var tray in gMC.Lot.Tray)
                     {
-                        if (gMC.Lot.Tray[trayIdx].Unit[unitIdx].On > 0)
+                        if (tray.Unit != null)
                         {
-                            TotalRows++;
+                            foreach (var unit in tray.Unit)
+                            {
+                                if (unit.On > 0)
+                                {
+                                    TotalRows++;
+                                }
+                            }
                         }
                     }
                 }
@@ -404,9 +410,10 @@ namespace Macro
             {
                 // 전송 시작 검증
                 case 0:
-                    if (gMC.Lot.Tray.Count == 0 || TotalRows == 0)
+                    if (TotalRows == 0)
                     {
                         gData.SaveLog("[Manual] 전송할 데이터가 없습니다.");
+                        CompleteInlineLot();
                         EndDataTransfer();
                         return;
                     }
@@ -417,9 +424,17 @@ namespace Macro
                 // 데이터 전송
                 case 1:
                     // 전송 완료 체크
-                    if (m_nNeckLotDataSendTrayCount >= gMC.Lot.Tray.Count)
+                    if (ProcessedRows >= TotalRows)
                     {
+                        gData.SaveLog($"[Manual] 모든 데이터 전송 완료 ({ProcessedRows}/{TotalRows})");
                         m_nNeckLotDataSendStep = 5; // LOTEND 단계로
+                        return;
+                    }
+
+                    if (m_nNeckLotDataSendTrayCount >= gMC.Lot.Tray.Count && m_nNeckLotDataSendUnitCount >= gDevice.XTray * gDevice.YTray - 1)
+                    {
+                        gData.SaveLog($"[Manual] 모든 데이터 불일치 발생 ({ProcessedRows}/{TotalRows})");
+                        m_nNeckLotDataSendStep = 5;
                         return;
                     }
 
@@ -664,6 +679,7 @@ namespace Macro
 
             gMC.Lot = new LotInfo();
 
+            gVis.DeleteTrayCropImage();
             gSeq.LD.SequenceReset();
             gSeq.ULD.SequenceReset();
             gSeq.Shuttle.SequenceReset();
