@@ -1751,10 +1751,19 @@ namespace Macro
 
                 case 178:
                     if (m_Time.ElapsedMilliseconds < gDelay.CamMove) return;
-
+                    
+                    sw.Stop();
+                    gData.SaveLog(string.Format("[Laser] Vision Retry Align Time  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
+                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Retry Align End", sw.ElapsedMilliseconds);
+                    gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "Align");
+                    gLogStandard.SaveMSSCLog(LogKeyType.MeasureValue_W, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.None, "", LogCycleIndex.None, string.Format("Result 1 X:{0:F3} Y:{1:F3} T:{2:F3}",
+                              gSt.Shuttle.Unit[m_nDeviceNo].Align.X,
+                              gSt.Shuttle.Unit[m_nDeviceNo].Align.Y,
+                              gSt.Shuttle.Unit[m_nDeviceNo].Align.T));
+                    
                     gData.SaveLog(string.Format("[Laser] Vision Retry Align Complete  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
                     m_bDecodeFailRetryAlign = false; 
-                    m_nStep = 132;
+                    m_nStep = 132; 
                     return;
 
 
