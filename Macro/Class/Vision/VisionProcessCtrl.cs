@@ -1851,7 +1851,6 @@ namespace Macro
             try
             {
                 string[] sBuffer = sDevice.Split('_');
-
                 if (sBuffer.Length < 4) return false;
 
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);

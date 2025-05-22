@@ -13,6 +13,7 @@ namespace Macro
         public int m_nHomeStep { get; set; } = 0;
         public bool m_bSemiHome { get; set; } = false;
         public bool m_bAlwaysRunStop { get; set; } = false;
+        public bool m_bNeckLotDataSendCompleted = false;
         Stopwatch sw = new Stopwatch();
 
         public bool AlwaysRun(bool bStopReset = false)
@@ -256,7 +257,7 @@ namespace Macro
                 //  LOT 완료
                 // ******************************************************
                 case 20:
-                    if (gUse.InlineMode && gUse.NeckInlineDataSend)
+                    if (gUse.InlineMode && gUse.NeckInlineDataSend && !m_bNeckLotDataSendCompleted)
                     {
                         m_nStep = 30;
                         return;
@@ -292,13 +293,13 @@ namespace Macro
 
                     gMC.Lot = new LotInfo();
 
-                    gVis.DeleteTrayCropImage();
                     gSeq.LD.SequenceReset();
                     gSeq.ULD.SequenceReset();
                     gSeq.Shuttle.SequenceReset();
                     gSeq.Laser.SequenceReset();
 
                     gData.SaveThreadLotInfo();
+                    m_bNeckLotDataSendCompleted = false;
                     m_nStep = 0;
                     return;
 
@@ -306,13 +307,14 @@ namespace Macro
                 //  LOT 완료 - Inline Mode
                 // ******************************************************
                 case 30:
-                    gSeq.Manual.NeckLotDataSend(true);
+                    gSeq.Manual.StartNeckLotDataSend(true);
                     break;
 
                 case 31:
                     if (gSeq.Manual.m_bNeckLotDataSend) return;
 
-                    m_nStep = 0;
+                    m_bNeckLotDataSendCompleted = true;
+                    m_nStep = 20;
                     return;
             }
 

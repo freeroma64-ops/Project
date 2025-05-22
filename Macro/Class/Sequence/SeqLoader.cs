@@ -1034,6 +1034,9 @@ namespace Macro
                         gData.SaveThreadLotInfo();
 
                         m_bReceiveDelay = false;
+
+                        if (gMC.CurrMode == CurrModeID.ID_AUTO)
+                            gMES.SetEquipmentStateChange(eEQPState.Executing);
                     }
                     break;
 

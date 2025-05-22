@@ -1301,10 +1301,29 @@ namespace Macro
                                 if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
                                 {
                                     string sTemp = strip.Unit[nIndex].Barcode;
+                                    
+                                    float fontSize = 10.0F;
+                                    if (sTemp.Length > 8)
+                                        fontSize = 9.0F;
+                                    if (sTemp.Length > 12)
+                                        fontSize = 8.0F;
+                                    if (sTemp.Length > 16)
+                                        fontSize = 7.0F;
+                                    if (sTemp.Length > 20)
+                                        fontSize = 6.0F;
+                                    if (sTemp.Length > 25)
+                                        fontSize = 5.0F;
+                                    
+                                    if (sTemp.Length > 25)
+                                    {
+                                        sTemp = sTemp.Substring(0, 20) + "...";
+                                    }
+                                    
+                                    Graphics.DrawString(sTemp, new Font("tahoma", fontSize), Brushes.Lime, 
+                                        (fXPoint + 1), (fYPoint + fUnitHeight - 15));
 
-                                    Graphics.DrawString(sTemp, new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 1), (fYPoint + 1 + fUnitHeight - 15));
-
-                                    Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                    Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", 
+                                        new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
                                 }
                             }
                             else if (strip.Unit[nIndex].On == 3)
@@ -1500,7 +1519,7 @@ namespace Macro
             }
         }
 
-        private void DisplayLotInfo()
+        public void DisplayLotInfo()
         {
             try
             {
@@ -2060,6 +2079,9 @@ namespace Macro
                     }
 
                     gMC.Lot.Loaded = true;
+
+                    gVis.DeleteTrayCropImage();
+                    UpdateViewStrip();
 
                     gData.SaveThreadLotInfo();
                     gData.SaveLog(string.Format($"LOT Receive OK  Lot ID : {gMC.Lot.LotID}  Total Qty : {gMC.Lot.QtyTotal}"));

@@ -355,53 +355,6 @@ namespace Macro
             m_nAutoDoorInterlockStep++;
         }
 
-        public void NeckLotDataSend(bool nRun)
-        {
-            if (nRun)
-            {
-                m_bNeckLotDataSend = true;
-                m_nNeckLotDataSendStep = 0;
-                m_nNeckLotDataSendTrayCount = 0;
-                m_nNeckLotDataSendUnitCount = 0;
-                ProcessedRows = 0;
-                RetryCount = 0;
-                transferRateTimer = new Stopwatch();
-                transferRates.Clear();
-                transferRateTimer.Start();
-
-                gData.SaveLog($"[Manual] LOT {gMC.Lot.LotID} 전송 시작");
-
-                // 총 데이터 개수 계산
-                TotalRows = 0;
-                if (gMC.Lot.Tray != null && gMC.Lot.Tray.Count > 0)
-                {
-                    foreach (var tray in gMC.Lot.Tray)
-                    {
-                        if (tray.Unit != null)
-                        {
-                            foreach (var unit in tray.Unit)
-                            {
-                                if (unit.On > 0)
-                                {
-                                    TotalRows++;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (!InlineNeck.Instance.m_bOpened || !InlineNeck.Instance.serial.IsOpen)
-                {
-                    gUtil.MsgBox("Neck 통신 연결이 되어있지 않습니다.", 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
-                    m_bNeckLotDataSend = false;
-                }
-            }
-            else
-            {
-                m_bNeckLotDataSend = false;
-            }
-        }
-
         public void NeckLotDataSend()
         {
             if (!m_bNeckLotDataSend) return;
@@ -412,8 +365,7 @@ namespace Macro
                 case 0:
                     if (TotalRows == 0)
                     {
-                        gData.SaveLog("[Manual] 전송할 데이터가 없습니다.");
-                        CompleteInlineLot();
+                        gData.SaveLog("[Manual] No data to transfer.");
                         EndDataTransfer();
                         return;
                     }
@@ -426,14 +378,14 @@ namespace Macro
                     // 전송 완료 체크
                     if (ProcessedRows >= TotalRows)
                     {
-                        gData.SaveLog($"[Manual] 모든 데이터 전송 완료 ({ProcessedRows}/{TotalRows})");
+                        gData.SaveLog($"[Manual] All data transfer completed ({ProcessedRows}/{TotalRows})");
                         m_nNeckLotDataSendStep = 5; // LOTEND 단계로
                         return;
                     }
 
                     if (m_nNeckLotDataSendTrayCount >= gMC.Lot.Tray.Count && m_nNeckLotDataSendUnitCount >= gDevice.XTray * gDevice.YTray - 1)
                     {
-                        gData.SaveLog($"[Manual] 모든 데이터 불일치 발생 ({ProcessedRows}/{TotalRows})");
+                        gData.SaveLog($"[Manual] Data mismatch detected ({ProcessedRows}/{TotalRows})");
                         m_nNeckLotDataSendStep = 5;
                         return;
                     }
@@ -518,7 +470,7 @@ namespace Macro
                             return;
                         }
                     }
-                    break;
+                    return;
 
                 // LOTEND 전송
                 case 5:
@@ -553,23 +505,20 @@ namespace Macro
 
                 // 전송 성공 - LOT 완료 처리
                 case 7:
-                    CompleteInlineLot();
                     EndDataTransfer();
-                    gData.SaveLog("[Manual] 바코드 데이터 전송에 성공했습니다");
+                    gData.SaveLog("[Manual] Barcode data transfer completed successfully");
                     return;
 
                 // 데이터 전송 실패
                 case 8:
-                    CompleteInlineLot();
                     EndDataTransfer();
-                    gData.SaveLog("[Manual] 바코드 데이터 전송에 실패했습니다");
+                    gData.SaveLog("[Manual] Barcode data transfer failed");
                     return;
 
                 // LOTEND 전송 실패
                 case 9:
-                    CompleteInlineLot();
                     EndDataTransfer();
-                    gData.SaveLog("[Manual] LOTEND  전송에 실패했습니다");
+                    gData.SaveLog("[Manual] LOTEND transmission failed");
                     return;
             }
 
@@ -616,13 +565,19 @@ namespace Macro
             // 남은 시간 텍스트 생성
             string remainingTimeText = "";
             if (estimatedSecondsRemaining > 3600)
-                remainingTimeText = $"약 {estimatedSecondsRemaining / 3600}시간 {(estimatedSecondsRemaining % 3600) / 60}분";
+                remainingTimeText = gMC.Language == eLanguage.Korean
+                    ? $"약 {estimatedSecondsRemaining / 3600}시간 {(estimatedSecondsRemaining % 3600) / 60}분"
+                    : $"about {estimatedSecondsRemaining / 3600}h {(estimatedSecondsRemaining % 3600) / 60}m";
             else if (estimatedSecondsRemaining > 60)
-                remainingTimeText = $"약 {estimatedSecondsRemaining / 60}분 {estimatedSecondsRemaining % 60}초";
+                remainingTimeText = gMC.Language == eLanguage.Korean
+                    ? $"약 {estimatedSecondsRemaining / 60}분 {estimatedSecondsRemaining % 60}초"
+                    : $"about {estimatedSecondsRemaining / 60}m {estimatedSecondsRemaining % 60}s";
             else if (estimatedSecondsRemaining > 0)
-                remainingTimeText = $"약 {estimatedSecondsRemaining}초";
+                remainingTimeText = gMC.Language == eLanguage.Korean
+                    ? $"약 {estimatedSecondsRemaining}초"
+                    : $"about {estimatedSecondsRemaining}s";
             else
-                remainingTimeText = "계산 중...";
+                remainingTimeText = gMC.Language == eLanguage.Korean ? "계산 중..." : "calculating...";
 
             // UI 업데이트
             string message;
@@ -645,49 +600,6 @@ namespace Macro
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, message });
         }
 
-        // Inline LOT 완료 처리
-        private void CompleteInlineLot()
-        {
-            if (gSeq.Shuttle.Interlock()) return;
-
-            gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
-
-            gOP.SetStop();
-            gMC.CurrMode = CurrModeID.ID_LOTEND;
-
-            gVis.LightCtrl.SetAllOff();
-
-            gMC.Lot.QtyIn = gMC.Lot.QtyMarking + gMC.Lot.QtyAlignNG;
-            gMC.Lot.EndTime = DateTime.Now;
-
-            LotInfo lot = new LotInfo { LotID = gMC.Lot.LotID, StartTime = gMC.Lot.StartTime };
-            Task task = Task.Run(() =>
-            {
-                gData.MoveLASFile(lot);
-            });
-
-            gData.SaveLotResult();
-            gFrm.Main.AddLotCompleteInfo(gMC.Lot);
-
-            if (gMC.Language == eLanguage.Korean)
-                gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  전체 수량 : {3}  인쇄 수량 : {4}  불량 수량 : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
-            else
-                gUtil.MsgBox(string.Format("- LOT END - {0} LOT ID : {1}{2}  TOTAL : {3}  MARKING : {4}  NG : {5}", Environment.NewLine, gMC.Lot.LotID, Environment.NewLine, gMC.Lot.QtyTotal, gMC.Lot.QtyMarking, gMC.Lot.QtyNG), 2);
-
-            gMES.SetLotProcessingCompleted(gMC.Lot);
-            gData.SaveHMErrorLOG(eHMErrorEvent.LOT_END);
-
-            gMC.Lot = new LotInfo();
-
-            gVis.DeleteTrayCropImage();
-            gSeq.LD.SequenceReset();
-            gSeq.ULD.SequenceReset();
-            gSeq.Shuttle.SequenceReset();
-            gSeq.Laser.SequenceReset();
-
-            gData.SaveThreadLotInfo();
-        }
-
         // 데이터 전송 종료
         public void EndDataTransfer()
         {
@@ -696,6 +608,78 @@ namespace Macro
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ShowTransmissionMessage, "" });
             m_bNeckLotDataSend = false;
             m_nNeckLotDataSendStep = 0;
+        }
+
+        public void StartNeckLotDataSend(bool start)
+        {
+            if (start)
+            {
+                gData.SaveLog($"[Manual] Starting LOT {gMC.Lot.LotID} transfer preparation");
+                
+                m_nNeckLotDataSendStep = 0;
+                m_nNeckLotDataSendTrayCount = 0;
+                m_nNeckLotDataSendUnitCount = 0;
+                ProcessedRows = 0;
+                RetryCount = 0;
+                
+                transferRateTimer = new Stopwatch();
+                transferRates.Clear();
+                transferRateTimer.Start();
+
+                TotalRows = 0;
+                if (gMC.Lot.Tray != null && gMC.Lot.Tray.Count > 0)
+                {
+                    foreach (var tray in gMC.Lot.Tray)
+                    {
+                        if (tray.Unit != null)
+                        {
+                            foreach (var unit in tray.Unit)
+                            {
+                                if (unit.On > 0)
+                                {
+                                    TotalRows++;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                int expectedMinRows = Math.Max(1, (int)(gMC.Lot.Tray.Count * gDevice.XTray * gDevice.YTray / 2));
+                if (TotalRows < expectedMinRows)
+                {
+                    gData.SaveLog($"[Warning] TotalRows is less than expected: {TotalRows} < {expectedMinRows}");
+                }
+
+                if (!InlineNeck.Instance.m_bOpened || !InlineNeck.Instance.serial.IsOpen)
+                {
+                    gUtil.MsgBox(gMC.Language == eLanguage.Korean 
+                        ? "Neck 통신 연결이 되어있지 않습니다." 
+                        : "Neck communication is not connected.", 
+                        0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
+                    
+                    gData.SaveLog("[Error] Neck communication connection failed - Transfer canceled");
+                    m_bNeckLotDataSend = false;
+                    return;
+                }
+                
+                if (TotalRows == 0)
+                {
+                    gData.SaveLog("[Warning] No data to transfer - Transfer canceled");
+                    m_bNeckLotDataSend = false;
+                    return;
+                }
+                
+                m_bNeckLotDataSend = true;
+                gData.SaveLog($"[Manual] NeckLotDataSend initialization completed: Number of data to transfer={TotalRows}");
+            }
+            else
+            {
+                if (m_bNeckLotDataSend)
+                {
+                    m_bNeckLotDataSend = false;
+                    gData.SaveLog("[Manual] NeckLotDataSend termination requested");
+                }
+            }
         }
 
     }

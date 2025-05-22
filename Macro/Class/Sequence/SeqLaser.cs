@@ -11,7 +11,6 @@ namespace Macro
         public int m_nHomeStep { get; set; } = 0;
         public bool m_bSemiHome { get; set; } = false;
         public bool m_bAlwaysRunStop { get; set; }
-        public bool m_bDecodeFailRetryAlign { get; set; } = false;
         public int m_nDataSetStep = 0;
         public string m_sMarkingData = string.Empty;
         Stopwatch swDataSetTime = new Stopwatch();
@@ -1227,13 +1226,6 @@ namespace Macro
                 //  Laser Marking
                 // ******************************************************
                 case 100:
-                    if (m_bDecodeFailRetryAlign)
-                    {
-                        m_bDecodeFailRetryAlign = false;
-                        m_nStep = 130;
-                        return;
-                    }
-
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
@@ -1484,14 +1476,7 @@ namespace Macro
                         m_nStep = 150;
                         return;
                     }
-                    
-                    if (m_bDecodeFailRetryAlign)
-                    {
-                        gData.SaveLog(string.Format("[Laser] Re-align before decode due to previous failure"));
-                        m_nStep = 175;
-                        return;
-                    }
-
+                
                     m_VPC.m_DecodeResult = new stDecodeResult();
 
                     if (m_VisionDecode != null && m_VisionDecode.IsAlive) m_VisionDecode.Abort();
@@ -1532,7 +1517,6 @@ namespace Macro
                         }
 
                         m_bAlwaysRunStop = true;
-                        m_bDecodeFailRetryAlign = true;
                         m_nStep = 130;
                         return;
                     }
@@ -1676,97 +1660,6 @@ namespace Macro
                 case 152:
                     m_nStep = 200;
                     return;
-
-
-                // 디코드 실패 시 얼라인 재시도 단계
-                case 175:
-                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
-                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
-
-                    gData.SaveLog(string.Format("[Laser] Vision Retry Align Start  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
-
-                    m_Time.Restart();
-                    break;
-
-                case 176:
-                    if (m_Time.ElapsedMilliseconds < gDelay.CamMove) return;
-
-                    if (Math.Abs(gAxis.GetCPos(AXIS.SHUTTLE_X) - xyPos[m_nDeviceNo].X) > 0.01
-                       || Math.Abs(gAxis.GetCPos(AXIS.LASER_Y) - xyPos[m_nDeviceNo].Y) > 0.01)
-                    {
-                        gData.SaveLog($"[Laser] Re-align Position Check Fail  X : {gAxis.GetCPos(AXIS.SHUTTLE_X)}  Y : {gAxis.GetCPos(AXIS.LASER_Y)}");
-                        m_nStep = 51;
-                        return;
-                    }
-
-                    m_VPC.m_AlignResult = new stAlignResult();
-
-                    if (m_VisionAlign != null && m_VisionAlign.IsAlive) m_VisionAlign.Abort();
-
-                    m_VisionAlign = new Thread(Align);
-                    m_VisionAlign.Start();
-
-                    m_Time.Restart();
-                    break;
-
-                case 177:
-                    if (m_VPC.m_AlignResult.Result == 0)
-                    {
-                        if (m_Time.ElapsedMilliseconds < 5000) return;
-
-                        gErr.ErrorMessage(43);
-                        m_bAlwaysRunStop = true;
-                        m_nStep = 175;
-                        return;
-                    }
-                    else if (m_VPC.m_AlignResult.Result != 1)
-                    {
-                        gErr.ErrorMessage(43);
-                        gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 12, TitleType.MsgChoice, FormType.Normal, BtnType.YesNoOption, "재시도 및 시작", "정지", "트레이 배출");
-                        m_bAlwaysRunStop = true;
-
-                        gIO.O_PushBarDown = false;
-                        m_bPushbarAction = true;
-                        m_nStep = 55;
-                        return;
-                    }
-                    else
-                    {
-                        gSt.Shuttle.Unit[m_nDeviceNo].Align.X = m_VPC.m_AlignResult.UnitResult.X;
-                        gSt.Shuttle.Unit[m_nDeviceNo].Align.Y = m_VPC.m_AlignResult.UnitResult.Y;
-                        gSt.Shuttle.Unit[m_nDeviceNo].Align.T = m_VPC.m_AlignResult.UnitResult.T;
-
-                        gData.SaveLog(string.Format("[Laser] Re-align Result OK  Pocket ID : {0}  Result X : {1:F3}  Y : {2:F3}  T : {3:F3}",
-                          gSt.Shuttle.Unit[m_nDeviceNo].PocketID,
-                          gSt.Shuttle.Unit[m_nDeviceNo].Align.X,
-                          gSt.Shuttle.Unit[m_nDeviceNo].Align.Y,
-                          gSt.Shuttle.Unit[m_nDeviceNo].Align.T));
-                    }
-
-                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
-                    gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
-
-                    m_Time.Restart();
-                    break;
-
-                case 178:
-                    if (m_Time.ElapsedMilliseconds < gDelay.CamMove) return;
-                    
-                    sw.Stop();
-                    gData.SaveLog(string.Format("[Laser] Vision Retry Align Time  Pocket ID : {0}  Tack : {1}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID, sw.ElapsedMilliseconds));
-                    gData.SaveSequenceLog(eSequencePart.LASER, "Vision Retry Align End", sw.ElapsedMilliseconds);
-                    gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.End, "", LogCycleIndex.Cycling, "Align");
-                    gLogStandard.SaveMSSCLog(LogKeyType.MeasureValue_W, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.None, "", LogCycleIndex.None, string.Format("Result 1 X:{0:F3} Y:{1:F3} T:{2:F3}",
-                              gSt.Shuttle.Unit[m_nDeviceNo].Align.X,
-                              gSt.Shuttle.Unit[m_nDeviceNo].Align.Y,
-                              gSt.Shuttle.Unit[m_nDeviceNo].Align.T));
-                    
-                    gData.SaveLog(string.Format("[Laser] Vision Retry Align Complete  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
-                    m_bDecodeFailRetryAlign = false; 
-                    m_nStep = 132; 
-                    return;
-
-
                 // ******************************************************
                 //  Finish
                 // ******************************************************

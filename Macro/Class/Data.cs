@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -2268,7 +2269,7 @@ namespace Macro
                     swFile.WriteLine(sWriteData);
                 }
 
-                IComparer Comparer = new ReverserClass(0);
+                IComparer Comparer = new ReverserClass(2);
                 Array.Sort(tray.Unit, Comparer);
 
                 foreach (var Module in tray.Unit)
@@ -2764,6 +2765,39 @@ namespace Macro
 
             }
         }
+        public static void SaveStateChangeLog(object message)
+        {
+            string sFilePath;
+            StreamWriter log;
+
+            string sMsg = "";
+            string sSaveDate = DateTime.Now.ToString("yyyy-MM-dd");
+
+            try
+            {
+                if (!Directory.Exists(gDir.AppDir)) Directory.CreateDirectory(gDir.AppDir);
+                if (!Directory.Exists(gDir.Log)) Directory.CreateDirectory(gDir.Log);
+
+                sFilePath = (gDir.Log + ("\\" + (sSaveDate + "_StateChange.log")));
+
+                if (File.Exists(sFilePath))
+                {
+                    log = File.AppendText(sFilePath);
+                }
+                else
+                {
+                    log = File.CreateText(sFilePath);
+                }
+                sMsg = "[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] " + message;
+
+                log.WriteLine(sMsg);
+                log.Close();
+            }
+            catch
+            {
+
+            }
+        }
     }
 
     public class ReverserClass : IComparer
@@ -2780,8 +2814,12 @@ namespace Macro
 
             if (_Mode == 0)
                 return x.PocketID.CompareTo(y.PocketID);
-            else
+            else if (_Mode == 1)
                 return x.DeviceNo.CompareTo(y.DeviceNo);
+            else if (_Mode == 2)
+                return x.EndTime.CompareTo(y.EndTime);
+            else
+                return x.PocketID.CompareTo(y.PocketID);
         }
     }
 }

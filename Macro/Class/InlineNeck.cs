@@ -231,7 +231,7 @@ namespace Macro
                 }
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
-                    if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 20) &&
+                    if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
                         !gIO.I_LDTray && !gIO.I_ShuttleTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
                         ResponseRECEIVE.Res = 1;

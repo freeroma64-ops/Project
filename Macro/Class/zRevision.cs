@@ -172,7 +172,15 @@ namespace Macro
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.32 SY Lee" + Environment.NewLine);
-            Revision.Append("바코드 검사 NG 후 Align 측정 재 진행 - Add Re-progress the Align measurement after barcode inspection NG" + Environment.NewLine);
+            Revision.Append("SetEquipmentStateChange 수정 - Modify SetEquipmentStateChange + Environment.NewLine" + Environment.NewLine);
+            Revision.Append("LOT 수신시 메인화면 모듈 이미지 삭제 - Delete main screen module image when LOT is Receive " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.33 SY Lee" + Environment.NewLine);
+            Revision.Append("메인화면 디코딩 문자 짤림 개선(Max 25 문자) - Main screen marking module ID text truncation improvement(Max 25 Text)" + Environment.NewLine);
+            Revision.Append("LAS LOG 저장 순서 변경(Coordinate -> 시간) - Change the order of LAS LOG storage (Cordinate -> Time) " + Environment.NewLine);
+            Revision.Append("트레이 배출 시 미 작업 모듈 EMPTY로 MES 보고 - Report MES to pre-operation module EMPTY at tray Out " + Environment.NewLine);
+
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

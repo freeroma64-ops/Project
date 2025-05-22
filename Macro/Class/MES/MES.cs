@@ -1471,7 +1471,22 @@ namespace Macro
         {
             try
             {
+                if (nEQPState == eEQPState.Init)
+                    gData.SaveStateChangeLog("Init");
+                else if (nEQPState == eEQPState.Idle)
+                    gData.SaveStateChangeLog("Idle");
+                else if (nEQPState == eEQPState.Setup)
+                    gData.SaveStateChangeLog("Setup");
+                else if (nEQPState == eEQPState.Ready)
+                    gData.SaveStateChangeLog("Ready");
+                else if (nEQPState == eEQPState.Executing)
+                    gData.SaveStateChangeLog("Run");
+                else if (nEQPState == eEQPState.Pause)
+                    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
+
                 if (!gUse.MES) return -1;
+
+                nCurrEQPState = nEQPState;
 
                 XDocument doc = new XDocument
                 (
@@ -1484,7 +1499,7 @@ namespace Macro
                             new XElement("DVLIST", new XAttribute("COUNT", "7"),
                                 new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", DateTime.Now.ToString("yyyyMMddHHmms"))),
                                 new XElement("DV", new XAttribute("NAME", "PREVEQPSTATE"), new XAttribute("VALUE", (int)nPrevEQPState)),
-                                new XElement("DV", new XAttribute("NAME", "CONTROLSTATE"), new XAttribute("VALUE", (int)nEQPState)),
+                                new XElement("DV", new XAttribute("NAME", "CONTROLSTATE"), new XAttribute("VALUE", (int)nCurrEQPState)),
                                 new XElement("DV", new XAttribute("NAME", "ALARMID"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorCode.ToString() : ""))),
                                 new XElement("DV", new XAttribute("NAME", "ALARMCODE"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorLevel[gMC.ErrorCode].ToString() : ""))),
                                 new XElement("DV", new XAttribute("NAME", "ALARMTEXT"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorName_Eng[gMC.ErrorCode] : ""))),
@@ -1493,7 +1508,6 @@ namespace Macro
                 );
 
                 nPrevEQPState = nCurrEQPState;
-                nCurrEQPState = nEQPState;
 
                 return AddSendData(eSF.S6F11, "", doc.ToString());
             }
@@ -1847,20 +1861,39 @@ namespace Macro
                 int nCnt = 1;
                 foreach (var Unit in Tray.Unit)
                 {
-                    sUnitResult += (string.Format("<DV NAME=\"POCKETID{0}\" VALUE=\"{1}\" />", nCnt, Unit.DeviceNo + 1)
-                                  + string.Format("<DV NAME=\"PRODUCTID{0}\" VALUE=\"{1}\" />", nCnt, Unit.Barcode)
-                                  + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt,
-                                      Unit.On == 0 ? "EMPTY" : (Unit.On == 2 ? "OK" : "NG"))
-                                  + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt,
-                                      Unit.On == 0 ? "" : (Unit.On == 2 ? "" : "R"))
-                                  + string.Format("<DV NAME=\"X_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.X)
-                                  + string.Format("<DV NAME=\"Y_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.Y));
-                    nCnt++;
-
-                    if (Unit.On == 2)
+                    // 빈 포켓, 바코드 없음, 작업 대기중인 포켓은 EMPTY로 처리
+                    if (Unit.On == 0 || string.IsNullOrEmpty(Unit.Barcode) || Unit.On == 1)
+                    {
+                        sUnitResult += (string.Format("<DV NAME=\"POCKETID{0}\" VALUE=\"{1}\" />", nCnt, Unit.DeviceNo + 1)
+                                      + string.Format("<DV NAME=\"PRODUCTID{0}\" VALUE=\"{1}\" />", nCnt, Unit.Barcode)
+                                      + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt, "EMPTY")
+                                      + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt, "")
+                                      + string.Format("<DV NAME=\"X_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.X)
+                                      + string.Format("<DV NAME=\"Y_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.Y));
+                    }
+                    // 정상 처리된 경우 (Unit.On == 2)
+                    else if (Unit.On == 2)
+                    {
+                        sUnitResult += (string.Format("<DV NAME=\"POCKETID{0}\" VALUE=\"{1}\" />", nCnt, Unit.DeviceNo + 1)
+                                      + string.Format("<DV NAME=\"PRODUCTID{0}\" VALUE=\"{1}\" />", nCnt, Unit.Barcode)
+                                      + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt, "OK")
+                                      + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt, "")
+                                      + string.Format("<DV NAME=\"X_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.X)
+                                      + string.Format("<DV NAME=\"Y_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.Y));
                         nQtyIn++;
-                    else if (Unit.On > 2)
+                    }
+                    // 그 외의 경우 (Unit.On > 2 등)
+                    else
+                    {
+                        sUnitResult += (string.Format("<DV NAME=\"POCKETID{0}\" VALUE=\"{1}\" />", nCnt, Unit.DeviceNo + 1)
+                                      + string.Format("<DV NAME=\"PRODUCTID{0}\" VALUE=\"{1}\" />", nCnt, Unit.Barcode)
+                                      + string.Format("<DV NAME=\"RESULT{0}\" VALUE=\"{1}\" />", nCnt, "NG")
+                                      + string.Format("<DV NAME=\"NGCODE{0}\" VALUE=\"{1}\" />", nCnt, "R")
+                                      + string.Format("<DV NAME=\"X_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.X)
+                                      + string.Format("<DV NAME=\"Y_RESULT{0}\" VALUE=\"{1}\" />", nCnt, Unit.Dimension.Y));
                         nQtyNG++;
+                    }
+                    nCnt++;
                 }
 
                 nQtyOut = nQtyIn + nQtyNG;
