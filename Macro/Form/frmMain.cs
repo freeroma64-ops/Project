@@ -1322,7 +1322,7 @@ namespace Macro
                                     Graphics.DrawString(sTemp, new Font("tahoma", fontSize), Brushes.Lime, 
                                         (fXPoint + 1), (fYPoint + fUnitHeight - 15));
 
-                                    Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.Y:F1}", 
+                                    Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.T:F1}", 
                                         new Font("tahoma", 8.5F), Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
                                 }
                             }
@@ -2080,6 +2080,7 @@ namespace Macro
 
                     gMC.Lot.Loaded = true;
 
+                    gSt.Shuttle = new TrayInfo();
                     gVis.DeleteTrayCropImage();
                     UpdateViewStrip();
 

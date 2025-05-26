@@ -181,6 +181,8 @@ namespace Macro
             Revision.Append("LAS LOG 저장 순서 변경(Coordinate -> 시간) - Change the order of LAS LOG storage (Cordinate -> Time) " + Environment.NewLine);
             Revision.Append("트레이 배출 시 미 작업 모듈 EMPTY로 MES 보고 - Report MES to pre-operation module EMPTY at tray Out " + Environment.NewLine);
 
+            Revision.Append("Ver.6.3.34 SY Lee" + Environment.NewLine);
+            Revision.Append("ADMIN 상태에서도 자동 도어 인터락 동작" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             return Revision.ToString();

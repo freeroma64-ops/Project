@@ -317,13 +317,13 @@ namespace Macro
             switch (m_nAutoDoorInterlockStep)
             {
                 case 0:
-                    if (gUse.Door || gMC.WorkLevel == 3 || gDelay.AutoEnableDoor == 0) return;
+                    if (gUse.Door || gDelay.AutoEnableDoor == 0) return;
 
                     m_nAutoDoorInterlockTime.Restart();
                     break;
 
                 case 1:
-                    if (gUse.Door || gMC.WorkLevel == 3 || gDelay.AutoEnableDoor == 0)
+                    if (gUse.Door || gDelay.AutoEnableDoor == 0)
                     {
                         m_nAutoDoorInterlockStep = 0;
                         return;
