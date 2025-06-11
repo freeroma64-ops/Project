@@ -675,7 +675,6 @@ namespace Macro
             if (!gMC.BoardFail)
             {
                 gAxis.Close();
-                gIO.Close();
             }
 
             if (gScan.m_Thread.IsAlive)

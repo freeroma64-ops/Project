@@ -15,58 +15,6 @@ namespace Macro
         public static int m_nMaxInput = 32;
         public static int m_nMaxOutput = 16;
         public static int m_nStartStNo = 0;
-        public static ushort m_nCARDNO = 1;
-        // AlphaMotion_MotionNet 만 사용
-        public static int m_nBoardSpeed = AlphaMotion_MotionNet.TMC_COMM_SPEED10;
-
-
-        public static bool NetCycleBegin()
-        {
-            bool bRet = true;
-            int nCon = m_nCARDNO; //Device ID가 0번
-
-            AlphaMotion_MotionNet.nmiSetCommSpeed(m_nCARDNO, m_nBoardSpeed);
-            // 시스템 통신 시작
-            int nRet = AlphaMotion_MotionNet.nmiSysComm(nCon);
-
-            if (nRet != AlphaMotion_MotionNet.TMC_RV_OK)
-            {
-                bRet = false;
-            }
-            else
-            {
-                // 사이클릭 통신 시작
-                nRet = AlphaMotion_MotionNet.nmiCyclicBegin(nCon);
-
-                if (nRet == AlphaMotion_MotionNet.TMC_RV_OK)
-                {
-                    AlphaMotion_MotionNet.nmiConParamLoad();
-                }
-                else
-                {
-                    bRet = false;
-                }
-            }
-            return !bRet;
-        }
-
-        public static uint GetCyclicStatus()
-        {
-            uint nStatus = 0;
-            int nCon = m_nCARDNO; //Device ID가 0번
-
-            if (m_nBoardType == eIOBoardType.AlphaMotion_MotionNet)
-                AlphaMotion_MotionNet.nmiGetCyclicStatus(nCon, ref nStatus);
-            else
-                nStatus = 1;
-
-            return nStatus;
-        }
-        public static bool Close()
-        {
-            AlphaMotion_MotionNet.nmiCyclicEnd(m_nCARDNO);
-            return true;
-        }
 
         //*************************************************************
         //'                   GET INPUT
@@ -84,7 +32,7 @@ namespace Macro
                 m_nStNo = PortNo / 16;
                 m_nPortNo = PortNo % 16;
 
-                AlphaMotion_MotionNet.nmiDiGetBit(m_nCARDNO, m_nStartStNo + m_nStNo, m_nPortNo, ref m_npData);
+                AlphaMotion_MotionNet.nmiDiGetBit((ushort)AXIS.CARDNO, m_nStartStNo + m_nStNo, m_nPortNo, ref m_npData);
 
                 if (m_npData == 1)
                     return true;
@@ -145,7 +93,7 @@ namespace Macro
                 m_nStNo = PortNo / 16;
                 m_nPortNo = PortNo % 16;
 
-                AlphaMotion_MotionNet.nmiDoGetBit(m_nCARDNO, m_nStartStNo + m_nStNo, m_nPortNo, ref m_npData);
+                AlphaMotion_MotionNet.nmiDoGetBit((ushort)AXIS.CARDNO, m_nStartStNo + m_nStNo, m_nPortNo, ref m_npData);
 
                 if (m_npData == 1)
                     return true;
@@ -207,7 +155,7 @@ namespace Macro
                 m_nStNo = PortNo / 16;
                 m_nPortNo = PortNo % 16;
 
-                AlphaMotion_MotionNet.nmiDoSetBit(m_nCARDNO, m_nStartStNo + m_nStNo, m_nPortNo, Value ? (uint)1 : (uint)0);
+                AlphaMotion_MotionNet.nmiDoSetBit((ushort)AXIS.CARDNO, m_nStartStNo + m_nStNo, m_nPortNo, Value ? (uint)1 : (uint)0);
             }
             else if (m_nBoardType == eIOBoardType.AlphaMotion_DigitalPro)
             {

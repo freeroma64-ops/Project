@@ -314,7 +314,6 @@ namespace Macro
             {
                 gData.SaveLog(string.Format("GetCyclicStatus Fail"));
                 gAxis.NetCycleBegin();
-                gIO.NetCycleBegin();
                 gAxis.LoadMotionParameter();
                 gAxis.SetParameter();
             }

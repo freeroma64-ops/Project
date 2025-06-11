@@ -714,7 +714,6 @@ namespace Macro
                     if (iRet == AlphaMotion_MotionNet.TMC_RV_OK)
                     {
                         NetCycleBegin();
-                        gIO.NetCycleBegin();
                         m_OverrideThread.Start();
                         return true;
                     }
@@ -853,6 +852,7 @@ namespace Macro
             }
             else if (m_nBoardType == eMotionBoardType.AlphaMotion_MotionComposer)
             {
+                 nStatus = 1;
             }
             else if (m_nBoardType == eMotionBoardType.Paix)
             {
@@ -869,7 +869,6 @@ namespace Macro
                     m_OverrideThread.Abort();
 
                 AlphaMotion_MotionNet.nmiCyclicEnd(AXIS.CARDNO);
-                gIO.Close();
                 AlphaMotion_MotionNet.nmiSysUnload();
             }
             else if (m_nBoardType == eMotionBoardType.AlphaMotion_MotionComposer)
