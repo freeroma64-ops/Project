@@ -309,6 +309,15 @@ namespace Macro
             InlineNeck.Instance.ResetPopupState();
             gMES.SetAlarmReset();
             gMC.CurrMode = CurrModeID.ID_MANUAL;
+
+            if (gAxis.GetCyclicStatus() != 1)
+            {
+                gData.SaveLog(string.Format("GetCyclicStatus Fail"));
+                gAxis.NetCycleBegin();
+                gIO.NetCycleBegin();
+                gAxis.LoadMotionParameter();
+                gAxis.SetParameter();
+            }
         }
 
         private static void InitialSW()

@@ -185,6 +185,10 @@ namespace Macro
             Revision.Append("ADMIN 상태에서도 자동 도어 인터락 동작" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.35 SY Lee" + Environment.NewLine);
+            Revision.Append("AlphaMotion_MotionNet IO 수정 - Modify AlphaMotion_MotionNet I/O" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

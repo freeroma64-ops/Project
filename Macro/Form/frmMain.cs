@@ -672,7 +672,11 @@ namespace Macro
             VisionProcessCtrl.Instance.Dispose();
             Thread.Sleep(500);
 
-            if (!gMC.BoardFail) gAxis.Close();
+            if (!gMC.BoardFail)
+            {
+                gAxis.Close();
+                gIO.Close();
+            }
 
             if (gScan.m_Thread.IsAlive)
                 gScan.m_Thread.Abort();
