@@ -1247,9 +1247,10 @@ namespace Macro
                         result.DecodeResult.MasterROIX = Math.Abs(dMasterCenterX - result.DecodeResult.CenterX) * gVis.CamInfo[nCamID].ResolutionX;
                         result.DecodeResult.MasterROIY = Math.Abs(dMasterCenterY - result.DecodeResult.CenterY) * gVis.CamInfo[nCamID].ResolutionY;
 
-                        if (result.DecodeResult.T > gVis.TeachInfo[nCamID].DimensionSpecT)
+                        // [수정] 각도의 절대값을 사용하여 양수/음수 방향 모두 NG 판정
+                        if (Math.Abs(result.DecodeResult.T) > gVis.TeachInfo[nCamID].DimensionSpecT)
                         {
-                            result.DecodeResult.Result = 3;
+                            result.DecodeResult.Result = 3; // NG 처리
                             m_CamView[nCamID].DrawText(string.Format("BCR Size {0} X {1} Y {2} Angle {3}", "Angle Fail", result.DecodeResult.SizeX, result.DecodeResult.SizeY, result.DecodeResult.T), 1, 50, m_nTextSize[nCamID], Color.Red);
                         }
                         else if (gVis.TeachInfo[nCamID].BarcodeSizeSpec > 0 &&
