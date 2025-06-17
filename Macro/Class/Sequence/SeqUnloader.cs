@@ -76,7 +76,7 @@ namespace Macro
                 //  자재 대기
                 // ******************************************************
                 case 10:
-                    if (gUse.InlineMode && AllDeviceEmpty() && !gIO.I_LDTray && gMC.Lot.InlineComplete && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                    if (gUse.InlineMode && gMC.Lot.LotStarted && AllDeviceEmpty() && !gIO.I_LDTray && gMC.Lot.InlineComplete && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
                     {
                         gData.SaveLog($"[Unloader]Module shortage detected. Inline bundle is complete but QtyMarking({gMC.Lot.QtyMarking}) < QtyTotal({gMC.Lot.QtyTotal}). No tray at loader.");
                         gErr.ErrorMessage(11);
@@ -198,19 +198,18 @@ namespace Macro
                         gData.SaveLASLOG(gSt.Shuttle);
                     }
 
+                    if (gSt.Shuttle.IsCoverTray)
+                    {
+                        gData.SaveLog("[Unloader] Done Cover Tray ");
+                        gSt.Shuttle.IsCoverTray = false;
+                    }
+
                     gSeq.Shuttle.m_Status = eStatus.ULDComplete;
                     gSt.Shuttle = new TrayInfo();
 
                     gData.SaveThreadLotInfo();
                     gData.SaveThreadDeviceInfo();
                     gVis.DeleteTrayCropImage();
-
-
-                    if (gSt.Shuttle.IsCoverTray)
-                    {
-                        gData.SaveLog("[Unloader] Done Cover Tray ");
-                        gSt.Shuttle.IsCoverTray = false;
-                    }
 
                     if (!gUse.DryRun && !gManu.MarkingTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
                     {

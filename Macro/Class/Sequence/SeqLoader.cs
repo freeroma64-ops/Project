@@ -235,6 +235,20 @@ namespace Macro
                     break;
 
                 case 10:
+                    if (gMC.Lot.LotStarted && !string.IsNullOrEmpty(gMC.Lot.LotID) &&
+                        gMC.Lot.LotID != InlineNeck.Instance.ResponseSTART.LotID)
+                    {
+                        gErr.ErrorMessage(90);
+                        gUtil.MsgBox($"Inline LotID Mismatch. Current: {gMC.Lot.LotID}, Received: {InlineNeck.Instance.ResponseSTART.LotID}");
+                        
+                        InlineNeck.Instance.ResponseSTART = new InlineNeck.Response();
+                        InlineNeck.Instance.ResponseBUNDLE = new InlineNeck.Response();
+                        InlineNeck.Instance.SendAck(false);
+                        m_bAlwaysRunStop = true;
+                        m_nStep = 8;
+                        return;
+                    }
+
                     if (string.IsNullOrEmpty(InlineNeck.Instance.ResponseSTART.LotID))
                     {
                         gErr.ErrorMessage(90);

@@ -231,7 +231,13 @@ namespace Macro
                 }
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
-                    if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
+                    if (gMC.Lot.InlineComplete)
+                    {
+                        ResponseRECEIVE.Res = 0;
+                        SendReady(false);
+                        gData.SaveLog("[InlineNeck] Ignored RECEIVE: Lot pending completion");
+                    }
+                    else if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
                         !gIO.I_LDTray && !gIO.I_ShuttleTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)
                     {
                         ResponseRECEIVE.Res = 1;

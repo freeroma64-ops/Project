@@ -194,6 +194,12 @@ namespace Macro
             Revision.Append("InlineComplete 상태 및 로더 트레이 유무 확인하여 LOT 섞임 문제 방지 - Prevents lot mixing by verifying 'InlineComplete' status and tray presence at the loader" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.37 SY Lee" + Environment.NewLine);
+            Revision.Append("커버 트레이 기능 수정- Modify Cover Tray Out" + Environment.NewLine);
+            Revision.Append("치수 결과 오프셋 X2, Y2 저장 오류 수정 - Dimension result offset X2, Y2 storage error correction" + Environment.NewLine);
+            Revision.Append("NECK 인라인 작업시 LOT 섞임 방지- Prevent LOT mixing during NECK inline operation" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

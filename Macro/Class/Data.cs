@@ -532,6 +532,11 @@ namespace Macro
                         gVis.TeachInfo[nCamID].DimensionResultOffset.X = Convert.ToDouble(sBufferStr[0]);
                         gVis.TeachInfo[nCamID].DimensionResultOffset.Y = Convert.ToDouble(sBufferStr[1]);
 
+                        nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset2", nCamID), "0,0", sParamsString, 80, FilePath);
+                        sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
+                        gVis.TeachInfo[nCamID].DimensionResultOffset2.X = Convert.ToDouble(sBufferStr[0]);
+                        gVis.TeachInfo[nCamID].DimensionResultOffset2.Y = Convert.ToDouble(sBufferStr[1]);
+
                         nLen = GetPrivateProfileString(sSection, string.Format("Cam {0} Decode Size", nCamID), "1.8,1.8,0.15", sParamsString, 80, FilePath);
                         sLoadStr = sParamsString.ToString(); sLoadStr = sLoadStr.Substring(0, nLen); sBufferStr = sLoadStr.Split(',');
                         gVis.TeachInfo[nCamID].BarcodeSize.X = Convert.ToDouble(sBufferStr[0]);
@@ -776,6 +781,9 @@ namespace Macro
 
                         sParamsString = string.Format("{0},{1}", gVis.TeachInfo[nCamID].DimensionResultOffset.X, gVis.TeachInfo[nCamID].DimensionResultOffset.Y);
                         WritePrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset", nCamID), sParamsString, FilePath);
+
+                        sParamsString = string.Format("{0},{1}", gVis.TeachInfo[nCamID].DimensionResultOffset2.X, gVis.TeachInfo[nCamID].DimensionResultOffset2.Y);
+                        WritePrivateProfileString(sSection, string.Format("Cam {0} DimensionResultOffset2", nCamID), sParamsString, FilePath);
 
                         sParamsString = string.Format("{0},{1},{2}",
                         gVis.TeachInfo[nCamID].BarcodeSize.X,

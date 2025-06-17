@@ -134,6 +134,15 @@ namespace Macro
                 //  TRAY 바코드 리딩
                 // ******************************************************
                 case 10:
+                    if (gSt.Shuttle.IsCoverTray)
+                    {
+                        gData.SaveLog("[Laser] Cover Tray detected. Skipping all processes.");
+                        gSt.Shuttle.On = 2;
+                        gData.SaveThreadDeviceInfo();
+                        m_nStep = 150;
+                        return;
+                    }
+
                     if (!gVis.UseTrayBarcode)
                     {
                         if (!gManu.MarkingTest)
