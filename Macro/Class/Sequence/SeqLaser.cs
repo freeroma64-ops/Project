@@ -1793,8 +1793,6 @@ namespace Macro
                     break;
 
                 case 2:
-                    if (LaserErrorCheck()) return;
-
                     if (gMC.Laser.m_Status != LaserResponse.NOERROR)
                     {
                         if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;
@@ -1806,8 +1804,6 @@ namespace Macro
                     break;
 
                 case 3:
-                    if (LaserErrorCheck()) return;
-
                     if (!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData))
                     {
                         m_sMarkingData = gMC.Lot.MarkingData[gMC.Lot.QtyMarking];
@@ -1824,8 +1820,6 @@ namespace Macro
                     break;
 
                 case 4:
-                    if (LaserErrorCheck()) return;
-
                     if (gMC.Laser.m_Status != LaserResponse.NOERROR)
                     {
                         if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;
@@ -1844,16 +1838,12 @@ namespace Macro
                         return;
                     }
 
-                    if (LaserErrorCheck()) return;
-
                     gMC.Laser.m_Status = LaserResponse.WAIT;
                     gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserTextSelect);
                     swDataSetTime.Restart();
                     break;
 
                 case 6:
-                    if (LaserErrorCheck()) return;
-
                     if (gMC.Laser.m_Status != LaserResponse.NOERROR)
                     {
                         if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;
@@ -1865,8 +1855,6 @@ namespace Macro
                     break;
 
                 case 7:
-                    if (LaserErrorCheck()) return;
-
                     gMC.Laser.m_Status = LaserResponse.WAIT;
 
                     string sTextData = m_sMarkingData;
@@ -1889,8 +1877,6 @@ namespace Macro
                     break;
 
                 case 8:
-                    if (LaserErrorCheck()) return;
-
                     if (gMC.Laser.m_Status != LaserResponse.NOERROR)
                     {
                         if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;

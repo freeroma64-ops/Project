@@ -189,6 +189,11 @@ namespace Macro
             Revision.Append("AlphaMotion_MotionNet IO 수정 - Modify AlphaMotion_MotionNet I/O" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.36 SY Lee" + Environment.NewLine);
+            Revision.Append("LOT 수신 시 모듈 이미지 삭제 수정 - Modifying module image deletion on LOT reception" + Environment.NewLine);
+            Revision.Append("InlineComplete 상태 및 로더 트레이 유무 확인하여 LOT 섞임 문제 방지 - Prevents lot mixing by verifying 'InlineComplete' status and tray presence at the loader" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

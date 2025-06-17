@@ -76,6 +76,13 @@ namespace Macro
                 //  자재 대기
                 // ******************************************************
                 case 10:
+                    if (gUse.InlineMode && AllDeviceEmpty() && !gIO.I_LDTray && gMC.Lot.InlineComplete && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                    {
+                        gData.SaveLog($"[Unloader]Module shortage detected. Inline bundle is complete but QtyMarking({gMC.Lot.QtyMarking}) < QtyTotal({gMC.Lot.QtyTotal}). No tray at loader.");
+                        gErr.ErrorMessage(11);
+                        return;
+                    }
+
                     if (AllDeviceEmpty() && (!gUse.DryRun && !gManu.MarkingTest && !gManu.ULDTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal))
                     {
                         gData.SaveLog(string.Format("[Unloader] Lot Complete Checked"));
