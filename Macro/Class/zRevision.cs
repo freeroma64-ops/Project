@@ -200,6 +200,14 @@ namespace Macro
             Revision.Append("NECK 인라인 작업시 LOT 섞임 방지- Prevent LOT mixing during NECK inline operation" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
+            Revision.Append("Ver.6.3.38 SY Lee" + Environment.NewLine);
+            Revision.Append("일반 모드 START 시 Lot ID 확인 팝업 추가, 인라인 모드 Lot 혼합 방지 - Add Lot ID popup for normal mode, prevent lot mixing in inline mode" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
+            Revision.Append("Ver.6.3.39 SY Lee" + Environment.NewLine);
+            Revision.Append("인라인 모드 정상 시작 시 Lot ID 팝업 제거 - Remove Lot ID popup during normal start in inline mode" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             return Revision.ToString();
         }
     }

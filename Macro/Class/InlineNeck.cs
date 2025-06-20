@@ -231,11 +231,12 @@ namespace Macro
                 }
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
-                    if (gMC.Lot.InlineComplete)
+                    // Lot 혼합 방지: InlineComplete 상태이거나 현재 작업 중인 Lot이 있는 경우
+                    if (gMC.Lot.InlineComplete || (gMC.Lot.LotStarted && !string.IsNullOrEmpty(gMC.Lot.LotID)))
                     {
                         ResponseRECEIVE.Res = 0;
                         SendReady(false);
-                        gData.SaveLog("[InlineNeck] Ignored RECEIVE: Lot pending completion");
+                        gData.SaveLog($"[InlineNeck] Ignored RECEIVE: {(gMC.Lot.InlineComplete ? "Lot pending completion" : $"Current lot in progress: {gMC.Lot.LotID}")}");
                     }
                     else if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
                         !gIO.I_LDTray && !gIO.I_ShuttleTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)

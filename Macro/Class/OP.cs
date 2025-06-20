@@ -110,8 +110,13 @@ namespace Macro
 
                 if (gMES.nControlState == eControlState.Online)
                 {
-                    if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
-                        (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error || (gUse.InlineMode && gMC.Lot.Loaded)))
+                    if (!gUse.InlineMode && gMC.Lot.Loaded)
+                    {
+                        if (ShowCheckLotID() != DialogResult.OK) return;
+                    }
+                    else if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
+                        ((gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error) && 
+                         (!gUse.InlineMode || (gUse.InlineMode && gMC.Lot.Loaded))))
                     {
                         if (ShowCheckLotID() != DialogResult.OK) return;
                     }
@@ -140,8 +145,13 @@ namespace Macro
                 }
                 if (gMES.nControlState != eControlState.Online)
                 {
-                    if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
-                        (gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error))
+                    if (!gUse.InlineMode && gMC.Lot.Loaded)
+                    {
+                        if (ShowCheckLotID() != DialogResult.OK) return;
+                    }
+                    else if (gUse.AutoRunLotIDCompare && !(gAlarmInfo.Retry || gAlarmInfo.Reject) &&
+                        ((gAlarmInfo.TrayOut || gManu.CycleStop || gAlarmInfo.Error) && 
+                         (!gUse.InlineMode || (gUse.InlineMode && gMC.Lot.Loaded))))
                     {
                         if (ShowCheckLotID() != DialogResult.OK) return;
                     }
