@@ -19,14 +19,17 @@ namespace Macro
     public sealed class MarkedData : SingletonBase<MarkedData>
     {
         object Lock_MarkedData = new object();
-        public List<stMarkedData> ListMarkedData = new List<stMarkedData>();
+        public Dictionary<string, stMarkedData> DictMarkedData = new Dictionary<string, stMarkedData>();
+        private Queue<string> MarkedDataQueue = new Queue<string>();
+
         public void ClearMarkedData()
         {
             lock (Lock_MarkedData)
             {
                 try
                 {
-                    ListMarkedData = new List<stMarkedData>();
+                    DictMarkedData.Clear();
+                    MarkedDataQueue.Clear();
                     SaveData();
                 }
                 catch
@@ -42,14 +45,21 @@ namespace Macro
                 {
                     if (!gUse.MarkedDataCheck) return;
 
-                    if (ListMarkedData == null)
-                        ListMarkedData = new List<stMarkedData>();
+                    if (DictMarkedData == null)
+                        DictMarkedData = new Dictionary<string, stMarkedData>();
+                    if (MarkedDataQueue == null)
+                        MarkedDataQueue = new Queue<string>();
 
-                    ListMarkedData.Add(new stMarkedData() { Barcode = sBarcode, Time = DateTime.Now });
+                    if (DictMarkedData.ContainsKey(sBarcode)) return;
 
-                    if (ListMarkedData.Count > gSet.MarkedDataStorageCnt)
+                    var data = new stMarkedData() { Barcode = sBarcode, Time = DateTime.Now };
+                    DictMarkedData.Add(sBarcode, data);
+                    MarkedDataQueue.Enqueue(sBarcode);
+
+                    while (DictMarkedData.Count > gSet.MarkedDataStorageCnt)
                     {
-                        ListMarkedData.RemoveRange(0, ListMarkedData.Count - gSet.MarkedDataStorageCnt);
+                        string oldestKey = MarkedDataQueue.Dequeue();
+                        DictMarkedData.Remove(oldestKey);
                     }
                 }
                 catch
@@ -65,22 +75,18 @@ namespace Macro
                 {
                     if (!gUse.MarkedDataCheck) return false;
 
-                    if (ListMarkedData == null) return false;
+                    if (DictMarkedData == null) return false;
 
                     var stData = new Stopwatch();
                     stData.Start();
 
-                    Result = ListMarkedData.Find(x => x.Barcode == sBarcode);
+                    bool found = DictMarkedData.TryGetValue(sBarcode, out Result);
 
                     stData.Stop();
                     //1000000 만개에 약 20 msec
-                    gData.SaveLog(string.Format("[MarkedData] FindMarkedData Scan Time {0}  Data Count {1}", stData.ElapsedMilliseconds, ListMarkedData.Count));
+                    gData.SaveLog(string.Format("[MarkedData] FindMarkedData Scan Time {0}  Data Count {1}", stData.ElapsedMilliseconds, DictMarkedData.Count));
 
-                    if (string.IsNullOrEmpty(Result.Barcode))
-                    {
-                        return false;
-                    }
-                    return true;
+                    return found && !string.IsNullOrEmpty(Result.Barcode);
                 }
                 catch
                 {
@@ -103,7 +109,20 @@ namespace Macro
                 CMarkedData MarkedDataLoad = new CMarkedData();
                 MarkedDataLoad = (CMarkedData)reader.Deserialize(file);
 
-                MarkedData.Instance.ListMarkedData = MarkedDataLoad.ListMarkedData;
+                var list = MarkedDataLoad.ListMarkedData;
+                if (list != null)
+                {
+                    DictMarkedData = new Dictionary<string, stMarkedData>(list.Count);
+                    MarkedDataQueue = new Queue<string>(list.Count);
+                    foreach(var item in list)
+                    {
+                        if (!DictMarkedData.ContainsKey(item.Barcode))
+                        {
+                            DictMarkedData.Add(item.Barcode, item);
+                            MarkedDataQueue.Enqueue(item.Barcode);
+                        }
+                    }
+                }
 
                 file.Close();
 
@@ -130,7 +149,7 @@ namespace Macro
             try
             {
                 CMarkedData MarkedDataSave = new CMarkedData();
-                MarkedDataSave.ListMarkedData = ListMarkedData;
+                MarkedDataSave.ListMarkedData = new List<stMarkedData>(DictMarkedData.Values);
 
                 writer.Serialize(file, MarkedDataSave);
                 file.Close();
