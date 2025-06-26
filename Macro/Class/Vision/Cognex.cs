@@ -714,11 +714,11 @@ namespace Macro
             stIDResult IDResult = new stIDResult();
             int nFoundCnt = 0;
 
-            CogImage8Grey CogImage = m_Image.Copy();
-            m_IDTool.InputImage = CogImage;
+            m_IDTool.InputImage = m_Image;
+            
             CogRectangle SearchRegion = new CogRectangle();
             if (rtROI.Width == 0)
-                SearchRegion.SetXYWidthHeight(0, 0, CogImage.Width, CogImage.Height);
+                SearchRegion.SetXYWidthHeight(0, 0, m_Image.Width, m_Image.Height);
             else
                 SearchRegion.SetXYWidthHeight(rtROI.X, rtROI.Y, rtROI.Width, rtROI.Height);
 

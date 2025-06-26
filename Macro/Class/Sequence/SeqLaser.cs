@@ -242,7 +242,11 @@ namespace Macro
                     }
 
                     m_VPC.m_TrayIDResult = new stIDResult();
-                    if (m_VisionTrayID != null && m_VisionTrayID.IsAlive) m_VisionTrayID.Abort();
+                    if (m_VisionTrayID != null && m_VisionTrayID.IsAlive)
+                    {
+                        if (!m_VisionTrayID.Join(10))
+                            m_VisionTrayID.Abort();
+                    }
 
                     m_VisionTrayID = new Thread(TrayID);
                     m_VisionTrayID.Start();
@@ -545,7 +549,11 @@ namespace Macro
 
                     m_VPC.m_MixingResult = new stBlobResult();
 
-                    if (m_VisionMixing != null && m_VisionMixing.IsAlive) m_VisionMixing.Abort();
+                    if (m_VisionMixing != null && m_VisionMixing.IsAlive)
+                    {
+                        if (!m_VisionMixing.Join(10))
+                            m_VisionMixing.Abort();
+                    }
 
                     m_VisionMixing = new Thread(Mixing);
                     m_VisionMixing.Start();
@@ -1041,7 +1049,11 @@ namespace Macro
 
                     m_VPC.m_AlignResult = new stAlignResult();
 
-                    if (m_VisionAlign != null && m_VisionAlign.IsAlive) m_VisionAlign.Abort();
+                    if (m_VisionAlign != null && m_VisionAlign.IsAlive)
+                    {
+                        if (!m_VisionAlign.Join(10))
+                            m_VisionAlign.Abort();
+                    }
 
                     m_VisionAlign = new Thread(Align);
                     m_VisionAlign.Start();
@@ -1175,7 +1187,11 @@ namespace Macro
 
                     m_VPC.m_AlreadyMarkResult = new stAlreadyMarkResult();
 
-                    if (m_VisionAlreadyMark != null && m_VisionAlreadyMark.IsAlive) m_VisionAlreadyMark.Abort();
+                    if (m_VisionAlreadyMark != null && m_VisionAlreadyMark.IsAlive)
+                    {
+                        if (!m_VisionAlreadyMark.Join(10))
+                            m_VisionAlreadyMark.Abort();
+                    }
 
                     m_VisionAlreadyMark = new Thread(AlreadyMark);
                     m_VisionAlreadyMark.Start();
@@ -1488,7 +1504,11 @@ namespace Macro
                 
                     m_VPC.m_DecodeResult = new stDecodeResult();
 
-                    if (m_VisionDecode != null && m_VisionDecode.IsAlive) m_VisionDecode.Abort();
+                    if (m_VisionDecode != null && m_VisionDecode.IsAlive)
+                    {
+                        if (!m_VisionDecode.Join(10))
+                            m_VisionDecode.Abort();
+                    }
 
                     m_VisionDecode = new Thread(Decode);
                     m_VisionDecode.Start();

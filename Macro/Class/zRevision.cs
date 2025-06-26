@@ -18,6 +18,10 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
 
+            Revision.Append("Ver.6.3.41 SY Lee" + Environment.NewLine);
+            Revision.Append("UPH 저하 문제 해결 - 비전 처리 최적화 및 스레드 관리 개선 - Solve UPH degradation issue - Vision processing optimization and thread management improvement" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.40 SY Lee" + Environment.NewLine);
             Revision.Append("마킹 데이터 검색 로직 성능 개선(List -> Dictionary) - Improved marking data search logic performance (List -> Dictionary)" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
