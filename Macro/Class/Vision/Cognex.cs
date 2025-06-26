@@ -439,8 +439,7 @@ namespace Macro
                 Stopwatch nT = new Stopwatch();
                 nT.Start();
 
-                CogImage8Grey CogImage = m_Image.Copy();
-                m_FindLineTool[nUnit].InputImage = CogImage;
+                m_FindLineTool[nUnit].InputImage = m_Image;
 
                 if (eDir == eEdgeLineDir.Left || eDir == eEdgeLineDir.Bottom)
                 {

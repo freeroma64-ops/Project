@@ -19,7 +19,7 @@ namespace Macro
             StringBuilder Revision = new StringBuilder();
 
             Revision.Append("Ver.6.3.41 SY Lee" + Environment.NewLine);
-            Revision.Append("UPH 저하 문제 해결 - 비전 처리 최적화 및 스레드 관리 개선 - Solve UPH degradation issue - Vision processing optimization and thread management improvement" + Environment.NewLine);
+            Revision.Append("UPH 저하 문제 해결 - 비전 처리 최적화 - Solve UPH degradation issue - Vision processing optimization" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.40 SY Lee" + Environment.NewLine);
@@ -57,6 +57,7 @@ namespace Macro
             Revision.Append("메인화면 디코딩 문자 짤림 개선(Max 25 문자) - Main screen marking module ID text truncation improvement(Max 25 Text)" + Environment.NewLine);
             Revision.Append("LAS LOG 저장 순서 변경(Coordinate -> 시간) - Change the order of LAS LOG storage (Cordinate -> Time) " + Environment.NewLine);
             Revision.Append("트레이 배출 시 미 작업 모듈 EMPTY로 MES 보고 - Report MES to pre-operation module EMPTY at tray Out " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.32 SY Lee" + Environment.NewLine);
             Revision.Append("SetEquipmentStateChange 수정 - Modify SetEquipmentStateChange + Environment.NewLine" + Environment.NewLine);
