@@ -171,7 +171,9 @@ namespace Macro
                     }
 
                     swGrab.Stop();
-                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                    var grabResult = gVis.Cam[nCamID].GetGrabResult();
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -289,7 +291,9 @@ namespace Macro
                     }
 
                     swGrab.Stop();
-                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                    var grabResult = gVis.Cam[nCamID].GetGrabResult();
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -391,7 +395,9 @@ namespace Macro
                     }
 
                     swGrab.Stop();
-                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                    var grabResult = gVis.Cam[nCamID].GetGrabResult();
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -499,7 +505,9 @@ namespace Macro
                     }
 
                     swGrab.Stop();
-                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                    var grabResult = gVis.Cam[nCamID].GetGrabResult();
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -1155,7 +1163,9 @@ namespace Macro
                     }
 
                     swGrab.Stop();
-                    Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+
+                    var grabResult = gVis.Cam[nCamID].GetGrabResult();
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {

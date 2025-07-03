@@ -1,10 +1,10 @@
-﻿using System;
-using Basler.Pylon;
+﻿using Basler.Pylon;
+using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using System.Diagnostics;
 using System.Threading;
+using static System.Resources.ResXFileRef;
 
 namespace Macro
 {
@@ -21,6 +21,8 @@ namespace Macro
 
         stGrabResult GrabbedData;
         object m_LockGrabbedData = new object();
+        Bitmap grabbedBitmap;
+        PixelDataConverter converter;
 
         public BaslerCamera(eCam _CamID, string _Serial, long _Width, long _Heigh, int _Flip) : base(_CamID, _Serial, _Width, _Heigh, _Flip)
         {
@@ -48,7 +50,7 @@ namespace Macro
                 Console.WriteLine("Using camera {0}.", camera.CameraInfo[CameraInfoKey.ModelName]);
 
                 // Set the acquisition mode to free running continuous acquisition when the camera is opened.
-                camera.CameraOpened += Configuration.AcquireSingleFrame;
+                camera.CameraOpened += Configuration.SoftwareTrigger;
                 camera.ConnectionLost += OnConnectionLost;
                 camera.CameraOpened += OnCameraOpened;
                 camera.CameraClosed += OnCameraClosed;
@@ -87,6 +89,10 @@ namespace Macro
             if (!m_bOpened) return;
 
             GrabStop();
+
+            if (camera != null && camera.IsOpen)
+                camera.Parameters[PLCamera.TriggerMode].SetValue(PLCamera.TriggerMode.Off);
+
             DestroyCamera();
         }
 
@@ -348,23 +354,77 @@ namespace Macro
             }
         }
 
+        /// <summary>
+        /// 이미지를 한 번 획득(그랩)합니다.
+        /// </summary>
+        /// <returns>그랩 결과 코드(1: 성공, 2: 실패)</returns>
+        public override int GrabOne()
+        {
+            try
+            {
+                if (!m_bOpened) Initial();
+
+                if (!m_bGrabbing)
+                {
+                    Grab();
+                    Stopwatch st = new Stopwatch();
+                    st.Start();
+
+                    while (m_bGrabbing && st.ElapsedMilliseconds < 3000)
+                    {
+                        Thread.Sleep(1);
+                    }
+                }
+
+                if (m_bGrabbing)
+                {
+                    m_bGrabbing = false;
+                    return 2;
+                }
+                return 1;
+            }
+            catch (Exception e)
+            {
+                m_bGrabbing = false;
+                Debug.WriteLine($"{e.Message}");
+                return 2;
+            }
+        }
         // Starts the grabbing of a single image and handles exceptions.
         public override void Grab()
         {
             try
             {
-                m_bGrabbing = true;
-                // Starts the grabbing of one image.
-                camera.StreamGrabber.Stop();
-                camera.Parameters[PLCamera.AcquisitionMode].SetValue(PLCamera.AcquisitionMode.SingleFrame);
-                camera.StreamGrabber.Start(1, GrabStrategy.OneByOne, GrabLoop.ProvidedByStreamGrabber);
+                if (!m_bOpened) Initial();
+
+                if (camera.CanWaitForFrameTriggerReady)
+                {
+                    if (!camera.StreamGrabber.IsGrabbing)
+                        camera.StreamGrabber.Start(GrabStrategy.OneByOne, GrabLoop.ProvidedByStreamGrabber);
+
+                    if (camera.StreamGrabber.IsGrabbing)
+                    {
+                        if (camera.WaitForFrameTriggerReady(1000, TimeoutHandling.ThrowException))
+                        {
+                            m_bGrabbing = true;
+                            camera.ExecuteSoftwareTrigger();
+                        }
+                    }
+                    else
+                        return;
+                }
+                else
+                {
+                    return;
+                }
+                return;
             }
-            catch (Exception exception)
+            catch (Exception e)
             {
-                ShowException(exception);
+                Debug.WriteLine($"{e.Message}");
+                return;
             }
         }
-
 
         // Starts the continuous grabbing of images and handles exceptions.
         public void ContinuousShot()
@@ -413,7 +473,8 @@ namespace Macro
         {
             try
             {
-                PixelDataConverter converter = new PixelDataConverter();
+                if (converter == null) 
+                    converter = new PixelDataConverter();
                 // Acquire the image from the camera. Only show the latest image. The camera may acquire images faster than the images can be displayed.
 
                 // Get the grab result.
@@ -423,25 +484,26 @@ namespace Macro
                 {
                     if (grabResult.GrabSucceeded)
                     {
-                        Bitmap bitmap = new Bitmap(grabResult.Width, grabResult.Height, PixelFormat.Format32bppRgb);
-                        // Lock the bits of the bitmap.
-                        BitmapData bmpData = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadWrite, bitmap.PixelFormat);
-                        // Place the pointer to the buffer of the bitmap.
-                        converter.OutputPixelFormat = PixelType.BGRA8packed;
-                        IntPtr ptrBmp = bmpData.Scan0;
-                        converter.Convert(ptrBmp, bmpData.Stride * bitmap.Height, grabResult);
-                        bitmap.UnlockBits(bmpData);
+                        if (grabbedBitmap == null || grabbedBitmap.Width != grabResult.Width || grabbedBitmap.Height != grabResult.Height)
+                        {
+                            grabbedBitmap?.Dispose();
+                            grabbedBitmap = new Bitmap(grabResult.Width, grabResult.Height, PixelFormat.Format32bppRgb);
+                        }
 
-                        byte[] buffer = grabResult.PixelData as byte[];
+                        BitmapData bmpData = grabbedBitmap.LockBits(new Rectangle(0, 0, grabbedBitmap.Width, grabbedBitmap.Height), ImageLockMode.WriteOnly, grabbedBitmap.PixelFormat);
+
+                        converter.OutputPixelFormat = PixelType.BGRA8packed;
+                        converter.Convert(bmpData.Scan0, bmpData.Stride * grabbedBitmap.Height, grabResult);
+                        
+                        grabbedBitmap.UnlockBits(bmpData);
 
                         lock (m_LockGrabbedData)
                         {
-                            GrabbedData.bitmap = bitmap;
-                            GrabbedData.Width = bitmap.Width;
-                            GrabbedData.Height = bitmap.Height;
-                            GrabbedData.buffer = buffer;
+                            GrabbedData.bitmap = (Bitmap)grabbedBitmap.Clone();
+                            GrabbedData.Width = grabResult.Width;
+                            GrabbedData.Height = grabResult.Height;
+                            GrabbedData.buffer = grabResult.PixelData as byte[];
                         }
-
                         m_bGrabbing = false;
                     }
                 }
@@ -457,6 +519,7 @@ namespace Macro
                 e.DisposeGrabResultIfClone();
             }
         }
+
 
         // Occurs when a camera has stopped grabbing.
         private void OnGrabStopped(object sender, GrabStopEventArgs e)
@@ -477,35 +540,6 @@ namespace Macro
                 return GrabbedData;
             }
         }
-        public override int GrabOne()
-        {
-            try
-            {
-                if (!m_bOpened) Initial();
 
-                if (!m_bGrabbing)
-                {
-                    Grab();
-                    Stopwatch nT = new Stopwatch();
-                    nT.Restart();
-
-                    while (m_bGrabbing && nT.ElapsedMilliseconds < 3000)
-                    {
-                        Thread.Sleep(1);
-                    }
-                }
-
-                if (m_bGrabbing)  //Grab Fail
-                {
-                    m_bGrabbing = false;
-                    return 2;
-                }
-                return 1;
-            }
-            catch
-            {
-                return 2;
-            }
-        }
     }
 }

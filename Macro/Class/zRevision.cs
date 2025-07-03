@@ -18,6 +18,10 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
 
+            Revision.Append("Ver.6.3.42 SY Lee" + Environment.NewLine);
+            Revision.Append("카메라 Grab 이벤트 수신 처리 수정 - Modifying Camera Grab Event Receipt Processing" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.41 SY Lee" + Environment.NewLine);
             Revision.Append("UPH 저하 문제 해결 - 비전 처리 최적화 - Solve UPH degradation issue - Vision processing optimization" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
