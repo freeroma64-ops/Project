@@ -51,6 +51,12 @@ namespace Macro
 
             switch (gMsg.BtnMode)
             {
+                case -1:  // 버튼 없음 (전송 진행 중)
+                    btn_OK.Visible = false;
+                    btn_Cancle.Visible = false;
+                    btn_Option.Visible = false;
+                    break;
+
                 case 0:  //ok 버튼만 있을 경우
                     btn_OK.Visible = true;
                     btn_OK.Location = new Point(198, 116);
@@ -140,7 +146,13 @@ namespace Macro
                     break;
 
                 case 30:
+                    // 데이터 전송 재시도
+                    gSeq.Manual.m_nNeckLotDataSendStep = 1; // 데이터 전송 단계로 재시도
+                    break;
+
                 case 31:
+                    // LOTEND 전송 재시도
+                    gSeq.Manual.m_nNeckLotDataSendStep = 5; // LOTEND 전송 단계로 재시도
                     break;
 
             }

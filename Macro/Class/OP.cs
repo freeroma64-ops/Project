@@ -110,6 +110,15 @@ namespace Macro
 
                 if (gMES.nControlState == eControlState.Online)
                 {
+                    if (!gUse.InlineMode && !gUse.DryRun && !gMC.Lot.Loaded)
+                    {
+                        if (gMC.Language == eLanguage.Korean)
+                            gUtil.MsgBox("착공된 LOT 정보가 없습니다..");
+                        else
+                            gUtil.MsgBox("There's no train in LOT..");
+                        return;
+                    }
+
                     if (gUse.AutoRunLotIDCompare)
                     {
                         if (!gUse.InlineMode && gMC.Lot.Loaded)

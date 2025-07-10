@@ -77,49 +77,11 @@ namespace Macro
                 //  자재 대기
                 // ******************************************************
                 case 10:
-                    if (gUse.InlineMode && gMC.Lot.LotStarted && AllDeviceEmpty() && !gIO.I_LDTray && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                    if (gUse.InlineMode && gMC.Lot.LotStarted && AllDeviceEmpty() && !gIO.I_LDTray && gMC.Lot.InlineComplete && gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
                     {
-                        bool bBundle = InlineNeck.Instance.ResponseBUNDLE.Res == 1;
-                        bool bLDWait = gSeq.LD.m_nStep == 6;
-                        
-                        bool bTimeout = false;
-                        if (m_ModuleShortageCheckTime == null)
-                        {
-                            m_ModuleShortageCheckTime = new Stopwatch();
-                            m_ModuleShortageCheckTime.Start();
-                        }
-                        else if (m_ModuleShortageCheckTime.ElapsedMilliseconds > 5000)
-                        {
-                            bTimeout = true;
-                        }
-                        
-                        if ((bBundle && bLDWait) || bTimeout)
-                        {
-                            gData.SaveLog(string.Format("[Unloader]Module shortage. QtyMarking({0}) < QtyTotal({1}). Bundle:{2}, LDWait:{3}, Timeout:{4}", 
-                                         gMC.Lot.QtyMarking, gMC.Lot.QtyTotal, bBundle, bLDWait, bTimeout));
-                            
-                            // 타임아웃이거나 번들 완료 시 로더를 Step 20으로 이동
-                            if (bLDWait && (bBundle || bTimeout))
-                            {
-                                gSeq.LD.m_nStep = 20;
-                                gData.SaveLog("[Unloader]Force loader to step 20");
-                            }
-                            
-                            if (m_ModuleShortageCheckTime != null)
-                            {
-                                m_ModuleShortageCheckTime.Stop();
-                                m_ModuleShortageCheckTime = null;
-                            }
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        if (m_ModuleShortageCheckTime != null)
-                        {
-                            m_ModuleShortageCheckTime.Stop();
-                            m_ModuleShortageCheckTime = null;
-                        }
+                        gData.SaveLog($"[Unloader]Module shortage detected. Inline bundle is complete but QtyMarking({gMC.Lot.QtyMarking}) < QtyTotal({gMC.Lot.QtyTotal}). No tray at loader.");
+                        gErr.ErrorMessage(11);
+                        return;
                     }
 
                     if (AllDeviceEmpty() && (!gUse.DryRun && !gManu.MarkingTest && !gManu.ULDTest && gMC.Lot.LotStarted && gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal))

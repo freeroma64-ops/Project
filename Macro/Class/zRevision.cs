@@ -18,6 +18,10 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
 
+            Revision.Append("Ver.6.3.43 SY Lee" + Environment.NewLine);
+            Revision.Append("NECK 인라인 작업시 LOT 섞임 방지- Prevent LOT mixing during NECK inline operation" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.42 SY Lee" + Environment.NewLine);
             Revision.Append("카메라 Grab 이벤트 수신 처리 수정 - Modifying Camera Grab Event Receipt Processing" + Environment.NewLine);
             Revision.Append(Environment.NewLine);

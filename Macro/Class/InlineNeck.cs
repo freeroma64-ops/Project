@@ -219,27 +219,71 @@ namespace Macro
                 {
                     if (sBuffer.Length == 3)
                     {
-                        ResponseSTART.LotID = sBuffer[1];
+                        string newLotID = sBuffer[1];
+                        
+                        // LOT 섞임 방지: 현재 작업 중인 LOT와 다른 LOT이면 거부
+                        if (gMC.Lot.Loaded && !string.IsNullOrEmpty(gMC.Lot.LotID) && 
+                            gMC.Lot.LotID != newLotID && 
+                            (gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31))
+                        {
+                            ResponseSTART.Res = 0;
+                            gData.SaveLog($"[InlineNeck] Ignored START: Different LOT detected. Current: {gMC.Lot.LotID}, New: {newLotID}");
+                            return;
+                        }
+                        
+                        ResponseSTART.LotID = newLotID;
                         ResponseSTART.QtyTray = Convert.ToInt32(sBuffer[2]);
                         ResponseSTART.Res = 1;
 
-                        gMC.Lot.InlineLotID = sBuffer[1];
+                        gMC.Lot.InlineLotID = newLotID;
                         gMC.Lot.InlineQtyTray = Convert.ToInt32(sBuffer[2]);
+
+                        // 동일 LOT의 새로운 번들 시작 시 InlineComplete 상태 리셋
+                        if (gMC.Lot.InlineComplete && gMC.Lot.Loaded && 
+                            !string.IsNullOrEmpty(gMC.Lot.LotID) && gMC.Lot.LotID == newLotID)
+                        {
+                            gMC.Lot.InlineComplete = false;
+                            gMC.Lot.InlineBundleStatus = BundleStatus.Wait;
+                            gData.SaveLog($"[InlineNeck] Same LOT new bundle started: InlineComplete reset for LOT {newLotID}");
+                        }
 
                         gData.SaveThreadLotInfo();
                     }
                 }
                 else if (sBuffer[0].ToUpper() == "RECEIVE")
                 {
-                    // Lot 혼합 방지: InlineComplete 상태이거나 현재 작업 중인 Lot이 있는 경우
-                    if (gMC.Lot.InlineComplete || (gMC.Lot.LotStarted && !string.IsNullOrEmpty(gMC.Lot.LotID)))
+                    bool canReceive = false;
+                    
+                    // 기본 조건: 언로더 미동작, 트레이 없음, 로더 준비 상태
+                    bool basicConditions = !(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
+                                         !gIO.I_LDTray && !gIO.I_ShuttleTray;
+                    
+                    if (basicConditions)
                     {
-                        ResponseRECEIVE.Res = 0;
-                        SendReady(false);
-                        gData.SaveLog($"[InlineNeck] Ignored RECEIVE: {(gMC.Lot.InlineComplete ? "Lot pending completion" : $"Current lot in progress: {gMC.Lot.LotID}")}");
+                        // 케이스 1: 로더가 준비 상태 (첫 LOT 또는 완전 초기화 상태)
+                        if (gSeq.LD.m_InlineStatus == eStatus.LDReady)
+                        {
+                            canReceive = true;
+                        }
+                        // 케이스 2: 번들 완료 상태이면서 실제 LOT도 완료된 경우
+                        else if (gMC.Lot.InlineComplete && 
+                                gMC.Lot.LotStarted && 
+                                gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
+                        {
+                            canReceive = true;
+                            gData.SaveLog($"[InlineNeck] RECEIVE accepted: LOT fully completed. QtyMarking: {gMC.Lot.QtyMarking}, QtyTotal: {gMC.Lot.QtyTotal}");
+                        }
+                        // 케이스 3: 번들 완료이지만 LOT 미완료 - 동일 LOT 연속 번들인 경우만 허용
+                        else if (gMC.Lot.InlineComplete && 
+                                gMC.Lot.LotStarted && 
+                                gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
+                        {
+                            canReceive = true;
+                            gData.SaveLog($"[InlineNeck] RECEIVE accepted: Bundle completed, LOT incomplete. Waiting for same LOT continuation. QtyMarking: {gMC.Lot.QtyMarking}, QtyTotal: {gMC.Lot.QtyTotal}");
+                        }
                     }
-                    else if (!(gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31) &&
-                        !gIO.I_LDTray && !gIO.I_ShuttleTray && gSeq.LD.m_InlineStatus == eStatus.LDReady)
+                    
+                    if (canReceive)
                     {
                         ResponseRECEIVE.Res = 1;
                     }

@@ -330,7 +330,7 @@ namespace Macro
                             {
                                 gMsg.Title = gMC.Language == eLanguage.Korean ? "데이터 전송 상태" : "Data Transmission Status";
                                 gMsg.Msg = nMsg;
-                                gMsg.BtnMode = 0;
+                                gMsg.BtnMode = -1;  // 버튼 없음
                                 gMsg.FormType = FormType.Normal;
                                 gMsg.FormLoad = true;
 
