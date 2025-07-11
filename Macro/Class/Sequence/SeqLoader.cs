@@ -813,7 +813,7 @@ namespace Macro
                 case 3:
                     LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.EquipmentStateChange };
 
-                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Setup);
+                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.IdleStarved);
                     m_nLotStartTime.Restart();
                     break;
 
@@ -843,8 +843,8 @@ namespace Macro
                             return;
                         }
 
-                        gData.SaveLog($"[MES] EQP State Change Report event [Setup] Check OK");
-                        gMES.SetEquipmentStateChange(eEQPState.Ready);
+                        gData.SaveLog($"[MES] EQP State Change Report event [IdleStarved] Check OK");
+                        gMES.SetEquipmentStateChange(eEQPState.IdleStarved);
                     }
                     break;
 

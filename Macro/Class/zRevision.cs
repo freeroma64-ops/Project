@@ -18,6 +18,11 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
 
+            Revision.Append("Ver.6.3.44 SY Lee" + Environment.NewLine);
+            Revision.Append("MES 통신 규격 변경 (10102→10108) - Change MES Communication Specification (10102→10108)" + Environment.NewLine);
+            Revision.Append("LOT scan/수신 시 상태 변경 (Idle→IdleStarved) - Change state during LOT scan/receive (Idle→IdleStarved)" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.43 SY Lee" + Environment.NewLine);
             Revision.Append("NECK 인라인 작업시 LOT 섞임 방지- Prevent LOT mixing during NECK inline operation" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
