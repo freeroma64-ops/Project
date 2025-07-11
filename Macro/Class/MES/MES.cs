@@ -1465,22 +1465,38 @@ namespace Macro
             }
         }
         /// <summary>
-        /// EquipmentStateChange = 10108,	Equipment State Change Report       Equipment State 변경되면 보고
+        /// EquipmentStateChange = 10102,	Equipment State Change Report       Equipment State 변경되면 보고
+        /// EquipmentStateChange = 10108,	Equipment State Change Report       Equipment State 변경되면 보고 (TODO: 10108 복원 예정)
         /// </summary>
         public static int SetEquipmentStateChange(eEQPState nEQPState)
         {
             try
             {
-                if (nEQPState == eEQPState.Executing)
-                    gData.SaveStateChangeLog("Run");
-                else if (nEQPState == eEQPState.IdleStarved)
-                    gData.SaveStateChangeLog("Idle Starved");
-                else if (nEQPState == eEQPState.IdleBlocked)
-                    gData.SaveStateChangeLog("Idle Blocked");
+                // 10102 버전 Equipment State
+                if (nEQPState == eEQPState.Init)
+                    gData.SaveStateChangeLog("Init");
                 else if (nEQPState == eEQPState.Idle)
                     gData.SaveStateChangeLog("Idle");
-                else if (nEQPState == eEQPState.Down)
-                    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
+                else if (nEQPState == eEQPState.Setup)
+                    gData.SaveStateChangeLog("Setup");
+                else if (nEQPState == eEQPState.Ready)
+                    gData.SaveStateChangeLog("Ready");
+                else if (nEQPState == eEQPState.Executing)
+                    gData.SaveStateChangeLog("Executing");
+                else if (nEQPState == eEQPState.Pause)
+                    gData.SaveStateChangeLog($"Pause - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
+                    
+                // TODO: 10108 버전으로 복원 시 아래 주석 해제하고 위 코드 삭제
+                //if (nEQPState == eEQPState.Executing)
+                //    gData.SaveStateChangeLog("Run");
+                //else if (nEQPState == eEQPState.IdleStarved)
+                //    gData.SaveStateChangeLog("Idle Starved");
+                //else if (nEQPState == eEQPState.IdleBlocked)
+                //    gData.SaveStateChangeLog("Idle Blocked");
+                //else if (nEQPState == eEQPState.Idle)
+                //    gData.SaveStateChangeLog("Idle");
+                //else if (nEQPState == eEQPState.Down)
+                //    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
 
                 if (!gUse.MES) return -1;
 

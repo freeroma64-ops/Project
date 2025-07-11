@@ -19,8 +19,9 @@ namespace Macro
             StringBuilder Revision = new StringBuilder();
 
             Revision.Append("Ver.6.3.44 SY Lee" + Environment.NewLine);
-            Revision.Append("MES 통신 규격 변경 (10102→10108) - Change MES Communication Specification (10102→10108)" + Environment.NewLine);
-            Revision.Append("LOT scan/수신 시 상태 변경 (Idle→IdleStarved) - Change state during LOT scan/receive (Idle→IdleStarved)" + Environment.NewLine);
+            Revision.Append("NG 이미지 저장 안 되는 문제 수정 - Fix NG image not saving issue" + Environment.NewLine);
+            //Revision.Append("MES 통신 규격 변경 (10102→10108) - Change MES Communication Specification (10102→10108)" + Environment.NewLine); // TODO: 10108 복원 예정
+            //Revision.Append("LOT scan/수신 시 상태 변경 (Idle→IdleStarved) - Change state during LOT scan/receive (Idle→IdleStarved)" + Environment.NewLine); // TODO: 10108 복원 시 적용
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.43 SY Lee" + Environment.NewLine);

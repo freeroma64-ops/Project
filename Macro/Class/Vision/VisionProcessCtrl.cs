@@ -173,7 +173,7 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -293,7 +293,7 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -397,7 +397,7 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -507,7 +507,7 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
@@ -1165,7 +1165,7 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {

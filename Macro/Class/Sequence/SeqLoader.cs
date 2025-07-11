@@ -813,7 +813,7 @@ namespace Macro
                 case 3:
                     LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.EquipmentStateChange };
 
-                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.IdleStarved);
+                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Idle);  // 10102 버전: Idle, 10108 버전: IdleStarved
                     m_nLotStartTime.Restart();
                     break;
 
@@ -843,8 +843,8 @@ namespace Macro
                             return;
                         }
 
-                        gData.SaveLog($"[MES] EQP State Change Report event [IdleStarved] Check OK");
-                        gMES.SetEquipmentStateChange(eEQPState.IdleStarved);
+                        gData.SaveLog($"[MES] EQP State Change Report event [Idle] Check OK");  // 10102 버전: Idle, 10108 버전: IdleStarved
+                        gMES.SetEquipmentStateChange(eEQPState.Idle);  // 10102 버전: Idle, 10108 버전: IdleStarved
                     }
                     break;
 
