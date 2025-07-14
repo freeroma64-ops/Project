@@ -306,6 +306,13 @@ namespace Macro
                     gSeq.Laser.SequenceReset();
 
                     gData.SaveThreadLotInfo();
+
+                    if (gUse.EQPStateReportNew)
+                    {
+                        if (gFrm.Main.GetLotIDScaned())
+                            gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+                    }
+
                     m_bNeckLotDataSendCompleted = false;
                     m_nStep = 0;
                     return;

@@ -59,7 +59,8 @@ namespace Macro
                                 chk_Use_CheckCTQ,
                                 chk_Use_RemoveCoverTray,
                                 chk_Use_NeckInlineReceivePopup,
-                                chk_Use_NeckInlineDataSend
+                                chk_Use_NeckInlineDataSend,
+                                chk_Use_EQPStateReportNew
                                 };
         }
 
@@ -569,6 +570,7 @@ namespace Macro
             chk_Use_NeckInlineDataSend.Checked = gUse.NeckInlineDataSend;
             chk_Use_NeckInlineReceivePopup.Checked = gUse.ShowReceivePopup;
             chk_Use_RemoveCoverTray.Checked = gUse.RemoveCoverTray;
+            chk_Use_EQPStateReportNew.Checked = gUse.EQPStateReportNew;
 
             txt_Delay_Laser.Text = gDelay.Laser.ToString();
             txt_Delay_MES.Text = gDelay.MES.ToString();
@@ -674,6 +676,7 @@ namespace Macro
                 gUse.NeckInlineDataSend = chk_Use_NeckInlineDataSend.Checked;
                 gUse.ShowReceivePopup = chk_Use_NeckInlineReceivePopup.Checked;
                 gUse.RemoveCoverTray = chk_Use_RemoveCoverTray.Checked;
+                gUse.EQPStateReportNew = chk_Use_EQPStateReportNew.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);
                 gDelay.MES = Convert.ToInt64(txt_Delay_MES.Text);

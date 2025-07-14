@@ -154,7 +154,7 @@ namespace Macro
                     if (gIO.I_LDTray)
                     {
                         //Neck 에서 LOT ID 를 이미 받았으면
-                        if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID)) 
+                        if (!string.IsNullOrEmpty(gMC.Lot.InlineLotID))
                         {
                             gData.SaveLog($"[Loader] Neck Inline LDTray InlineLotID Checked  Lot ID {gMC.Lot.InlineLotID} Tray In {gMC.Lot.QtyTrayIn} Total {gMC.Lot.InlineQtyTray} Bundle {gMC.Lot.InlineBundleStatus}");
                             m_nStep = 10;
@@ -240,7 +240,7 @@ namespace Macro
                     {
                         gErr.ErrorMessage(90);
                         gUtil.MsgBox($"Inline LotID Mismatch. Current: {gMC.Lot.LotID}, Received: {InlineNeck.Instance.ResponseSTART.LotID}");
-                        
+
                         InlineNeck.Instance.ResponseSTART = new InlineNeck.Response();
                         InlineNeck.Instance.ResponseBUNDLE = new InlineNeck.Response();
                         InlineNeck.Instance.SendAck(false);
@@ -374,9 +374,17 @@ namespace Macro
                         return;
                     }
 
-                    LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.EquipmentStateChange };
+                    if (gUse.EQPStateReportNew)
+                    {
+                        LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.NewEquipmentStateChange };
+                        LotStartAck.SystemByte = gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                    }
+                    else
+                    {
+                        LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.EquipmentStateChange };
+                        LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Executing);
+                    }
 
-                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Executing);
                     m_Time.Restart();
                     break;
 
@@ -764,6 +772,9 @@ namespace Macro
 
                     m_LotStartLot = new LotInfo();
                     m_LotStartLot.HandScan = m_sLotStartScanData;
+
+                    if (gUse.EQPStateReportNew)
+                        gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
                     break;
 
                 // ******************************************************
@@ -811,9 +822,15 @@ namespace Macro
                 //  EQP State Setup 변경 & 레시피 변경
                 // ******************************************************
                 case 3:
+                    if (gUse.EQPStateReportNew)
+                    {
+                        m_nLotStartStep = 5;
+                        return;
+                    }
+
                     LotStartAck = new Acknowledge { Ack = -1, CEID = (int)eCEID.EquipmentStateChange };
 
-                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Idle);  // 10102 버전: Idle, 10108 버전: IdleStarved
+                    LotStartAck.SystemByte = gMES.SetEquipmentStateChange(eEQPState.Setup);
                     m_nLotStartTime.Restart();
                     break;
 
@@ -843,8 +860,8 @@ namespace Macro
                             return;
                         }
 
-                        gData.SaveLog($"[MES] EQP State Change Report event [Idle] Check OK");  // 10102 버전: Idle, 10108 버전: IdleStarved
-                        gMES.SetEquipmentStateChange(eEQPState.Idle);  // 10102 버전: Idle, 10108 버전: IdleStarved
+                        gData.SaveLog($"[MES] EQP State Change Report event [Setup] Check OK");
+                        gMES.SetEquipmentStateChange(eEQPState.Ready);
                     }
                     break;
 
@@ -1050,7 +1067,12 @@ namespace Macro
                         m_bReceiveDelay = false;
 
                         if (gMC.CurrMode == CurrModeID.ID_AUTO)
-                            gMES.SetEquipmentStateChange(eEQPState.Executing);
+                        {
+                            if (gUse.EQPStateReportNew)
+                                gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                            else
+                                gMES.SetEquipmentStateChange(eEQPState.Executing);
+                        }
                     }
                     break;
 

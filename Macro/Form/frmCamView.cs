@@ -284,22 +284,24 @@ namespace Macro
         {
             while (true)
             {
-                if (gFrm.CamView.m_bLive && gVis.Cam[nCamID] != null && gVis.Cam[nCamID].m_bOpened && !gVis.Cam[nCamID].m_bGrabbing && !gFrm.CamView.m_bImageLoad)
+                int camID = nCamID;
+
+                if (gFrm.CamView.m_bLive && gVis.Cam[camID] != null && gVis.Cam[camID].m_bOpened && !gVis.Cam[camID].m_bGrabbing && !gFrm.CamView.m_bImageLoad)
                 {
-                    gVis.Cam[nCamID].Grab();
+                    gVis.Cam[camID].Grab();
 
                     Stopwatch nT = new Stopwatch();
                     nT.Start();
 
-                    while (gVis.Cam[nCamID].m_bGrabbing && nT.ElapsedMilliseconds < 1000)
+                    while (gVis.Cam[camID].m_bGrabbing && nT.ElapsedMilliseconds < 1000)
                     { }
 
-                    if (!gVis.Cam[nCamID].m_bGrabbing)
+                    if (!gVis.Cam[camID].m_bGrabbing)
                     {
-                        gFrm.CamView.GrabImage();
+                        gFrm.CamView.GrabImage(camID);
                     }
 
-                    gVis.Cam[nCamID].m_bGrabbing = false;
+                    gVis.Cam[camID].m_bGrabbing = false;
 
                     //nT = gMC.GetTickCount() + 1000 - nT;
                     //System.Diagnostics.Debug.Print("Grab Time {0}", nT);
@@ -309,14 +311,16 @@ namespace Macro
             }
         }
 
-        public void GrabImage()
+        public void GrabImage(int camID)
         {
             try
             {
-                m_VPC.Cognex[nCamID].SetImage(gVis.Cam[nCamID].GetGrabResult().bitmap, gVis.Cam[nCamID].GetGrabResult().Width, gVis.Cam[nCamID].GetGrabResult().Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                var grabResult = gVis.Cam[camID].GetGrabResult();
 
-                gFrm.CamView.m_CamView[nCamID].BitmapImage = m_VPC.Cognex[nCamID].GetBitmapImage();
-                gFrm.CamView.m_CamView[nCamID].Update();
+                m_VPC.Cognex[camID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[camID].Flip);
+
+                gFrm.CamView.m_CamView[camID].BitmapImage = m_VPC.Cognex[camID].GetBitmapImage();
+                gFrm.CamView.m_CamView[camID].Update();
             }
             catch
             {
@@ -1062,7 +1066,7 @@ namespace Macro
                     }
                     else
                     {
-                        gFrm.CamView.GrabImage();
+                        gFrm.CamView.GrabImage(nCamID);
                     }
 
                     m_CalResult = new stMarkResult[2];
@@ -1141,7 +1145,7 @@ namespace Macro
                     }
                     else
                     {
-                        gFrm.CamView.GrabImage();
+                        gFrm.CamView.GrabImage(nCamID);
                     }
                     break;
 

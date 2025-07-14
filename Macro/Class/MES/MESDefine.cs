@@ -102,7 +102,7 @@
     {
         ControlStateChange = 10101,       //  Control State Change Report         Control State 변경되면 보고
         EquipmentStateChange = 10102,     //	Equipment State Change Report       Equipment State 변경되면 보고
-        //EquipmentStateChange = 10108,     //	Equipment State Change Report       Equipment State 변경되면 보고 (TODO: 10108 복원 예정)
+        NewEquipmentStateChange = 10108,  //	New Equipment State Change Report   New Equipment State 변경되면 보고 (추가됨)
 
         ProcessProgramChanged = 40101,    //	Process Program Changed Report      Recipe 신규등록 / 삭제 / 변경 시 보고
         PPSelected = 40102,               //	PP-Selected Report	                PP_SELECT 명령 수신 후 설비에서 수행 완료되면 보고
@@ -139,13 +139,15 @@
         Ready = 4,
         Executing = 5,      //(=Run)
         Pause = 6           //(=Down)
-        
-        // 10108 버전 Equipment State (TODO: 10108 복원 시 사용)
-        //Executing = 1,      // Run
-        //IdleStarved = 2,    // Idle Starved
-        //IdleBlocked = 3,    // Idle Blocked
-        //Idle = 4,           // Idle
-        //Down = 5            // Down
+    }
+    public enum eEQPStateNew
+    {
+        NONE = 0,
+        Run,
+        IdleStarved,
+        IdleBlocked,
+        Idle,
+        Down
     }
     public enum eAlarmState
     {

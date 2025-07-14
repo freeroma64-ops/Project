@@ -217,6 +217,7 @@
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+            this.chk_Use_EQPStateReportNew = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -893,6 +894,7 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_Use_EQPStateReportNew);
             this.Grp_Process.Controls.Add(this.chk_Use_RemoveCoverTray);
             this.Grp_Process.Controls.Add(this.chk_Use_CheckCTQ);
             this.Grp_Process.Controls.Add(this.chk_Use_AutoRunLotIDCompare);
@@ -1413,7 +1415,7 @@
             this.chk_Use_DryRun.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chk_Use_DryRun.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chk_Use_DryRun.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_DryRun.Location = new System.Drawing.Point(229, 307);
+            this.chk_Use_DryRun.Location = new System.Drawing.Point(229, 326);
             this.chk_Use_DryRun.Name = "chk_Use_DryRun";
             this.chk_Use_DryRun.Size = new System.Drawing.Size(143, 21);
             this.chk_Use_DryRun.TabIndex = 435;
@@ -2653,6 +2655,20 @@
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
             // 
+            // chk_Use_EQPStateReportNew
+            // 
+            this.chk_Use_EQPStateReportNew.AutoSize = true;
+            this.chk_Use_EQPStateReportNew.Checked = true;
+            this.chk_Use_EQPStateReportNew.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_EQPStateReportNew.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_EQPStateReportNew.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_EQPStateReportNew.Location = new System.Drawing.Point(229, 275);
+            this.chk_Use_EQPStateReportNew.Name = "chk_Use_EQPStateReportNew";
+            this.chk_Use_EQPStateReportNew.Size = new System.Drawing.Size(177, 21);
+            this.chk_Use_EQPStateReportNew.TabIndex = 1856;
+            this.chk_Use_EQPStateReportNew.Text = "NEW 설비 상태 보고 사용";
+            this.chk_Use_EQPStateReportNew.UseVisualStyleBackColor = true;
+            // 
             // frmConfig
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2898,5 +2914,6 @@
         internal System.Windows.Forms.TextBox txt_Delay_NeckDataAck;
         internal System.Windows.Forms.Label lbl_27;
         private System.Windows.Forms.GroupBox groupBox2;
+        internal System.Windows.Forms.CheckBox chk_Use_EQPStateReportNew;
     }
 }

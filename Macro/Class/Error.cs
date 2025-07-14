@@ -30,7 +30,12 @@ namespace Macro
             gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ErrorMsg, "1" });
 
             gMES.SetAlarm();
-            gMES.SetEquipmentStateChange(eEQPState.Pause);  // 10102 버전: Pause, 10108 버전: Down
+            
+            if (gUse.EQPStateReportNew)
+                gMES.SetNewEquipmentStateChange(eEQPStateNew.Down);
+            else
+                gMES.SetEquipmentStateChange(eEQPState.Pause);
+
             gData.SaveLog(string.Format("[Error Code] - {0} [Error Name] - {1}", ErrCode, gMC.ErrorName[ErrCode]));
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Down, LogUnitName.ALL, (int)LogEfficiencyType.Down, "");
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Red, LogUnitName.ALL, (int)LogEfficiencyType.Red, "Tower Lamp Red");

@@ -1397,18 +1397,7 @@ namespace Macro
                             if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
                             gErr.ErrorMessage(32);
 
-                            gSt.Shuttle.Unit[m_nDeviceNo].On = 2;
-                            gSt.Shuttle.Map = gData.UpdateMapData(gSt.Shuttle.Map, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
-
-                            if (gManu.MarkingTest)
-                                gFrm.Teach.m_sTrayMap = gData.UpdateMapData(gFrm.Teach.m_sTrayMap, gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo, gSt.Shuttle.Unit[m_nDeviceNo].On.ToString());
-
-                            gData.SaveThreadLotInfo();
-                            gData.SaveThreadDeviceInfo();
-                            gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ViewStrip, "" });
                             m_bAlwaysRunStop = true;
-                            m_nStep = 55;
-                            return;
                         }
                     }
 

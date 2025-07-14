@@ -135,7 +135,12 @@ namespace Macro
                 }
 
                 if (gMC.Lot.LotStarted)
-                    gMES.SetEquipmentStateChange(eEQPState.Executing);
+                {
+                    if (gUse.EQPStateReportNew)
+                        gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                    else
+                        gMES.SetEquipmentStateChange(eEQPState.Executing);
+                }
             }
             else
             {
@@ -287,7 +292,11 @@ namespace Macro
             if (gMC.Window != WindowID.ID_TEACHING)
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
-            gMES.SetEquipmentStateChange(eEQPState.Idle);
+            if (gUse.EQPStateReportNew)
+                gMES.SetNewEquipmentStateChange(eEQPStateNew.Idle);
+            else
+                gMES.SetEquipmentStateChange(eEQPState.Idle);
+
             gData.SaveDeviceInfo();
 
             gLogStandard.SaveEfficiencyLog(LogEfficiencyType.Stop, LogUnitName.ALL, (int)LogEfficiencyType.Stop, "Stop Button");
@@ -334,6 +343,11 @@ namespace Macro
             InlineNeck.Instance.ResetPopupState();
             gMES.SetAlarmReset();
             gMC.CurrMode = CurrModeID.ID_MANUAL;
+
+            if (gUse.EQPStateReportNew)
+                gMES.SetNewEquipmentStateChange(eEQPStateNew.Idle);
+            else
+                gMES.SetEquipmentStateChange(eEQPState.Idle);
 
             if (gAxis.GetCyclicStatus() != 1)
             {

@@ -1020,6 +1020,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("Use Params", "Use RemoveCoverTray", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.RemoveCoverTray = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("Use Params", "Use EQPStateReportNew", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.EQPStateReportNew = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
                 // ************************************************************************************************************************
@@ -1285,6 +1288,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.RemoveCoverTray);
                 WritePrivateProfileString("Use Params", "Use RemoveCoverTray", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.EQPStateReportNew);
+                WritePrivateProfileString("Use Params", "Use EQPStateReportNew", sParamsString, gDir.Setting + "\\System.cfg");
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data

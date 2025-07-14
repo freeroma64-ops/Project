@@ -820,6 +820,10 @@ namespace Macro
         public static bool NeckInlineDataSend;
         public static bool ShowReceivePopup;
         public static bool RemoveCoverTray;
+        /// <summary>
+        /// New 설비 상태 보고
+        /// </summary>
+        public static bool EQPStateReportNew;
     }
 
     public class gSet

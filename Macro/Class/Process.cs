@@ -80,7 +80,7 @@ namespace Macro
             LogManager.Instance.Add(gDir.Log, "MES");
 
             Assembly assemObj = Assembly.GetExecutingAssembly();
-            gData.SaveLog(string.Format("Macro Machine Program Start Version. {0}.{1}.{2}", assemObj.GetName().Version.Major, assemObj.GetName().Version.Minor, assemObj.GetName().Version.Revision));
+            gData.SaveLog(string.Format("Macro Machine Program Start Version. {0}.{1}.{2}", assemObj.GetName().Version.Major, assemObj.GetName().Version.Minor, assemObj.GetName().Version.Build));
 
             try
             {

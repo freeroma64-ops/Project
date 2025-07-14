@@ -1466,13 +1466,13 @@ namespace Macro
         }
         /// <summary>
         /// EquipmentStateChange = 10102,	Equipment State Change Report       Equipment State 변경되면 보고
-        /// EquipmentStateChange = 10108,	Equipment State Change Report       Equipment State 변경되면 보고 (TODO: 10108 복원 예정)
         /// </summary>
         public static int SetEquipmentStateChange(eEQPState nEQPState)
         {
             try
             {
-                // 10102 버전 Equipment State
+                if (gUse.EQPStateReportNew) return -1;
+
                 if (nEQPState == eEQPState.Init)
                     gData.SaveStateChangeLog("Init");
                 else if (nEQPState == eEQPState.Idle)
@@ -1482,21 +1482,9 @@ namespace Macro
                 else if (nEQPState == eEQPState.Ready)
                     gData.SaveStateChangeLog("Ready");
                 else if (nEQPState == eEQPState.Executing)
-                    gData.SaveStateChangeLog("Executing");
+                    gData.SaveStateChangeLog("Run");
                 else if (nEQPState == eEQPState.Pause)
-                    gData.SaveStateChangeLog($"Pause - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
-                    
-                // TODO: 10108 버전으로 복원 시 아래 주석 해제하고 위 코드 삭제
-                //if (nEQPState == eEQPState.Executing)
-                //    gData.SaveStateChangeLog("Run");
-                //else if (nEQPState == eEQPState.IdleStarved)
-                //    gData.SaveStateChangeLog("Idle Starved");
-                //else if (nEQPState == eEQPState.IdleBlocked)
-                //    gData.SaveStateChangeLog("Idle Blocked");
-                //else if (nEQPState == eEQPState.Idle)
-                //    gData.SaveStateChangeLog("Idle");
-                //else if (nEQPState == eEQPState.Down)
-                //    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
+                    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
 
                 if (!gUse.MES) return -1;
 
@@ -1510,19 +1498,75 @@ namespace Macro
                         new XElement("ITEM",
                             new XElement("CEID", new XAttribute("NAME", "CEID"), new XAttribute("VALUE", (int)eCEID.EquipmentStateChange)),
                             new XElement("RPTID", new XAttribute("NAME", "RPTID"), new XAttribute("VALUE", (int)eCEID.EquipmentStateChange)),
-                            new XElement("DVLIST", new XAttribute("COUNT", "8"),
-                                new XElement("DV", new XAttribute("NAME", "EQPID"), new XAttribute("VALUE", gMC.EQPID)),
-                                new XElement("DV", new XAttribute("NAME", "OPERATORID"), new XAttribute("VALUE", gMC.OPID)),
+                            new XElement("DVLIST", new XAttribute("COUNT", "7"),
                                 new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", DateTime.Now.ToString("yyyyMMddHHmms"))),
-                                new XElement("DV", new XAttribute("NAME", "NEWEQPSTATE"), new XAttribute("VALUE", (int)nCurrEQPState)),
-                                new XElement("DV", new XAttribute("NAME", "DATAQTY"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? "1" : "0"))),
+                                new XElement("DV", new XAttribute("NAME", "PREVEQPSTATE"), new XAttribute("VALUE", (int)nPrevEQPState)),
+                                new XElement("DV", new XAttribute("NAME", "CONTROLSTATE"), new XAttribute("VALUE", (int)nCurrEQPState)),
                                 new XElement("DV", new XAttribute("NAME", "ALARMID"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorCode.ToString() : ""))),
-                                new XElement("DV", new XAttribute("NAME", "ALARMCATEGORY"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? GetAlarmCategoryValue(gMC.ErrorLevel[gMC.ErrorCode]) : ""))),
-                                new XElement("DV", new XAttribute("NAME", "ALARMTEXT"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorName_Eng[gMC.ErrorCode] : "")))))
+                                new XElement("DV", new XAttribute("NAME", "ALARMCODE"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorLevel[gMC.ErrorCode].ToString() : ""))),
+                                new XElement("DV", new XAttribute("NAME", "ALARMTEXT"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorName_Eng[gMC.ErrorCode] : ""))),
+                                new XElement("DV", new XAttribute("NAME", "OPERATORID"), new XAttribute("VALUE", gMC.OPID))))
                     )
                 );
 
                 nPrevEQPState = nCurrEQPState;
+
+                return AddSendData(eSF.S6F11, "", doc.ToString());
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+        /// <summary>
+        /// New EquipmentStateChange = 10108,	New Equipment State Change Report       Equipment State 변경되면 보고 (추가 됨)
+        /// </summary>
+        public static int SetNewEquipmentStateChange(eEQPStateNew eqpState)
+        {
+            try
+            {
+                if (!gUse.EQPStateReportNew) return -1;
+
+                if (eqpState == eEQPStateNew.Down)
+                    gData.SaveStateChangeLog($"DOWN - {gMC.ErrorName_Eng[gMC.ErrorCode]}");
+                else
+                    gData.SaveStateChangeLog((eqpState).ToString());
+
+                if (!gUse.MES) return -1;
+
+                string alarmCatergory = "";
+
+                //Alarm Category
+                //11 = 비가동 중 알람
+                //21 = 경알람(Light Alarm)
+                //31 = 품질 관련 알람(Heavy Alarm)
+                //32 = 생산 관련 알람(Heavy Alarm)
+                //33 = 설비 Trouble(Heavy Alarm)
+
+                if (gMC.ErrorLevel[gMC.ErrorCode] == 1) alarmCatergory = "11";
+                else if (gMC.ErrorLevel[gMC.ErrorCode] == 0) alarmCatergory = "21";
+                else if (gMC.ErrorLevel[gMC.ErrorCode] == 4) alarmCatergory = "31";
+                else if (gMC.ErrorLevel[gMC.ErrorCode] == 2) alarmCatergory = "32";
+                else if (gMC.ErrorLevel[gMC.ErrorCode] == 3) alarmCatergory = "33";
+
+                XDocument doc = new XDocument
+                (
+                    new XElement("EIF", new XAttribute("VERSION", "2.0"), new XAttribute("ID", "S6F11"), new XAttribute("NAME", "Event Report Send"),
+                        new XElement("ELEMENT",
+                            new XElement("EQPID", new XAttribute("VALUE", gMC.EQPID))),
+                        new XElement("ITEM",
+                            new XElement("CEID", new XAttribute("NAME", "CEID"), new XAttribute("VALUE", (int)eCEID.NewEquipmentStateChange)),
+                            new XElement("RPTID", new XAttribute("NAME", "RPTID"), new XAttribute("VALUE", (int)eCEID.NewEquipmentStateChange)),
+                            new XElement("DVLIST", new XAttribute("COUNT", "7"),
+                                new XElement("DV", new XAttribute("NAME", "OPERATORID"), new XAttribute("VALUE", gMC.OPID)),
+                                new XElement("DV", new XAttribute("NAME", "TIME"), new XAttribute("VALUE", DateTime.Now.ToString("yyyyMMddHHmms"))),
+                                new XElement("DV", new XAttribute("NAME", "NEWEQPSTATE"), new XAttribute("VALUE", (int)eqpState)),
+                                new XElement("DV", new XAttribute("NAME", "DATAQTY"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? "1" : "0"))),
+                                new XElement("DV", new XAttribute("NAME", "ALARMID"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorCode.ToString() : ""))),
+                                new XElement("DV", new XAttribute("NAME", "ALARMCATEGORY"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? alarmCatergory : ""))),
+                                new XElement("DV", new XAttribute("NAME", "ALARMTEXT"), new XAttribute("VALUE", (gMC.CurrMode == CurrModeID.ID_ERROR ? gMC.ErrorName_Eng[gMC.ErrorCode] : "")))))
+                    )
+                );
 
                 return AddSendData(eSF.S6F11, "", doc.ToString());
             }
@@ -2118,18 +2162,6 @@ namespace Macro
             {
                 return -1;
             }
-        }
-
-        /// <summary>
-        /// 알람 레벨에 따른 카테고리 값 반환
-        /// </summary>
-        /// <param name="errorLevel">에러 레벨</param>
-        /// <returns>알람 카테고리 값</returns>
-        public static string GetAlarmCategoryValue(int errorLevel)
-        {
-            if (errorLevel == 1) return "11";        // 비가동 중 알람
-            else if (errorLevel == 2) return "21";   // 경알람 (Light Alarm)
-            else return "33";                        // 설비 Trouble (Heavy Alarm)
         }
     }
 } 

@@ -258,6 +258,11 @@ namespace Macro
                         try
                         {
                             gFrm.Main.txt_HandBarcode.Text = nMsg;
+
+                            if (gUse.EQPStateReportNew && !gMC.Lot.Loaded && gMC.CurrMode == CurrModeID.ID_MANUAL)
+                            {
+                                gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+                            }
                         }
                         catch
                         {
@@ -2543,6 +2548,32 @@ namespace Macro
             {
                 dgv.Cursor = Cursors.Default; 
             };
+        }
+
+        /// <summary>
+        /// LOT ID 스캔 해 논 상태 인지 확인
+        /// </summary>
+        /// <returns></returns>
+        public bool GetLotIDScaned()
+        {
+            try
+            {
+                string scanLotID = string.Empty;
+
+                this.Invoke(new Action(delegate ()
+                {
+                    scanLotID = txt_HandBarcode.Text;
+                }));
+
+                if (!string.IsNullOrEmpty(scanLotID))
+                    return true;
+                else
+                    return false;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

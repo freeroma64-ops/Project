@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Threading;
-using static System.Resources.ResXFileRef;
 
 namespace Macro
 {
@@ -473,7 +472,7 @@ namespace Macro
         {
             try
             {
-                if (converter == null) 
+                if (converter == null)
                     converter = new PixelDataConverter();
                 // Acquire the image from the camera. Only show the latest image. The camera may acquire images faster than the images can be displayed.
 
@@ -494,7 +493,7 @@ namespace Macro
 
                         converter.OutputPixelFormat = PixelType.BGRA8packed;
                         converter.Convert(bmpData.Scan0, bmpData.Stride * grabbedBitmap.Height, grabResult);
-                        
+
                         grabbedBitmap.UnlockBits(bmpData);
 
                         lock (m_LockGrabbedData)
