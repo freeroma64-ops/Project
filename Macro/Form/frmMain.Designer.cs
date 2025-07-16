@@ -185,6 +185,7 @@ namespace Macro
             this.progressBarC = new System.Windows.Forms.ProgressBar();
             this.btn_Manu_2 = new System.Windows.Forms.Button();
             this.timer_CheckHarkDisk = new System.Windows.Forms.Timer(this.components);
+            this.lbl_Build = new System.Windows.Forms.Label();
             this.pan_Side.SuspendLayout();
             this.pan_Bottom.SuspendLayout();
             this.pan_Main.SuspendLayout();
@@ -2027,7 +2028,7 @@ namespace Macro
             this.pan_InlineMode.Controls.Add(this.lbl_Serial_InlineNeck);
             this.pan_InlineMode.Location = new System.Drawing.Point(504, 151);
             this.pan_InlineMode.Name = "pan_InlineMode";
-            this.pan_InlineMode.Size = new System.Drawing.Size(232, 273);
+            this.pan_InlineMode.Size = new System.Drawing.Size(232, 255);
             this.pan_InlineMode.TabIndex = 1820;
             // 
             // btn_Reset_InlineMode
@@ -2172,9 +2173,9 @@ namespace Macro
             this.labelD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelD.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.labelD.ForeColor = System.Drawing.Color.White;
-            this.labelD.Location = new System.Drawing.Point(266, 783);
+            this.labelD.Location = new System.Drawing.Point(276, 783);
             this.labelD.Name = "labelD";
-            this.labelD.Size = new System.Drawing.Size(119, 20);
+            this.labelD.Size = new System.Drawing.Size(116, 20);
             this.labelD.TabIndex = 1822;
             this.labelD.Text = "-";
             this.labelD.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2184,25 +2185,25 @@ namespace Macro
             this.labelC.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.labelC.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.labelC.ForeColor = System.Drawing.Color.White;
-            this.labelC.Location = new System.Drawing.Point(6, 783);
+            this.labelC.Location = new System.Drawing.Point(29, 783);
             this.labelC.Name = "labelC";
-            this.labelC.Size = new System.Drawing.Size(119, 20);
+            this.labelC.Size = new System.Drawing.Size(116, 20);
             this.labelC.TabIndex = 1821;
             this.labelC.Text = "-";
             this.labelC.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // progressBarD
             // 
-            this.progressBarD.Location = new System.Drawing.Point(388, 783);
+            this.progressBarD.Location = new System.Drawing.Point(395, 783);
             this.progressBarD.Name = "progressBarD";
-            this.progressBarD.Size = new System.Drawing.Size(134, 20);
+            this.progressBarD.Size = new System.Drawing.Size(126, 20);
             this.progressBarD.TabIndex = 1819;
             // 
             // progressBarC
             // 
-            this.progressBarC.Location = new System.Drawing.Point(127, 783);
+            this.progressBarC.Location = new System.Drawing.Point(147, 783);
             this.progressBarC.Name = "progressBarC";
-            this.progressBarC.Size = new System.Drawing.Size(134, 20);
+            this.progressBarC.Size = new System.Drawing.Size(126, 20);
             this.progressBarC.TabIndex = 1818;
             // 
             // btn_Manu_2
@@ -2226,12 +2227,25 @@ namespace Macro
             this.timer_CheckHarkDisk.Interval = 60000;
             this.timer_CheckHarkDisk.Tick += new System.EventHandler(this.timer_CheckHarkDisk_Tick);
             // 
+            // lbl_Build
+            // 
+            this.lbl_Build.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Build.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lbl_Build.ForeColor = System.Drawing.Color.White;
+            this.lbl_Build.Location = new System.Drawing.Point(7, 783);
+            this.lbl_Build.Name = "lbl_Build";
+            this.lbl_Build.Size = new System.Drawing.Size(21, 20);
+            this.lbl_Build.TabIndex = 1823;
+            this.lbl_Build.Text = "44";
+            this.lbl_Build.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // frmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(82)))), ((int)(((byte)(109)))), ((int)(((byte)(168)))));
             this.ClientSize = new System.Drawing.Size(1274, 875);
             this.ControlBox = false;
+            this.Controls.Add(this.lbl_Build);
             this.Controls.Add(this.labelD);
             this.Controls.Add(this.lbl_Shuttle);
             this.Controls.Add(this.labelC);
@@ -2441,5 +2455,6 @@ namespace Macro
         public Label lbl_InlineMode_BundleStatus;
         public Label lbl_20;
         private Button btn_Reset_InlineMode;
+        public Label lbl_Build;
     }
 }

@@ -317,9 +317,9 @@ namespace Macro
             {
                 var grabResult = gVis.Cam[camID].GetGrabResult();
 
-                m_VPC.Cognex[camID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[camID].Flip);
+                m_VPC.Cognex[camID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[camID].Flip);
 
-                gFrm.CamView.m_CamView[camID].BitmapImage = m_VPC.Cognex[camID].GetBitmapImage();
+                gFrm.CamView.m_CamView[camID].BitmapImage = (Bitmap)m_VPC.Cognex[camID].GetBitmapImage().Clone();
                 gFrm.CamView.m_CamView[camID].Update();
             }
             catch

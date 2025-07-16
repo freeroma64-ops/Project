@@ -436,6 +436,9 @@ namespace Macro
                 m_CamView[i].ZoomRatioY = (float)pan_Cam[i].Height / (float)gVis.CamInfo[i].Height;
             }
 
+            Assembly assemObj = Assembly.GetExecutingAssembly();
+            lbl_Build.Text = assemObj.GetName().Version.Build.ToString();
+
             LoadLanguage(gMC.Language);
 
             DisplayAlarmList();

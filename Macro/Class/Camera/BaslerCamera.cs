@@ -20,8 +20,6 @@ namespace Macro
 
         stGrabResult GrabbedData;
         object m_LockGrabbedData = new object();
-        Bitmap grabbedBitmap;
-        PixelDataConverter converter;
 
         public BaslerCamera(eCam _CamID, string _Serial, long _Width, long _Heigh, int _Flip) : base(_CamID, _Serial, _Width, _Heigh, _Flip)
         {
@@ -405,6 +403,7 @@ namespace Macro
                     {
                         if (camera.WaitForFrameTriggerReady(1000, TimeoutHandling.ThrowException))
                         {
+                            Thread.Sleep(10);
                             m_bGrabbing = true;
                             camera.ExecuteSoftwareTrigger();
                         }
@@ -472,33 +471,14 @@ namespace Macro
         {
             try
             {
-                if (converter == null)
-                    converter = new PixelDataConverter();
-                // Acquire the image from the camera. Only show the latest image. The camera may acquire images faster than the images can be displayed.
-
-                // Get the grab result.
                 IGrabResult grabResult = e.GrabResult;
                 // Check if the image can be displayed.
                 if (grabResult.IsValid)
                 {
                     if (grabResult.GrabSucceeded)
                     {
-                        if (grabbedBitmap == null || grabbedBitmap.Width != grabResult.Width || grabbedBitmap.Height != grabResult.Height)
-                        {
-                            grabbedBitmap?.Dispose();
-                            grabbedBitmap = new Bitmap(grabResult.Width, grabResult.Height, PixelFormat.Format32bppRgb);
-                        }
-
-                        BitmapData bmpData = grabbedBitmap.LockBits(new Rectangle(0, 0, grabbedBitmap.Width, grabbedBitmap.Height), ImageLockMode.WriteOnly, grabbedBitmap.PixelFormat);
-
-                        converter.OutputPixelFormat = PixelType.BGRA8packed;
-                        converter.Convert(bmpData.Scan0, bmpData.Stride * grabbedBitmap.Height, grabResult);
-
-                        grabbedBitmap.UnlockBits(bmpData);
-
                         lock (m_LockGrabbedData)
                         {
-                            GrabbedData.bitmap = (Bitmap)grabbedBitmap.Clone();
                             GrabbedData.Width = grabResult.Width;
                             GrabbedData.Height = grabResult.Height;
                             GrabbedData.buffer = grabResult.PixelData as byte[];

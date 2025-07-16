@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Text;
-using static System.Net.Mime.MediaTypeNames;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Macro
 {
@@ -19,9 +17,10 @@ namespace Macro
             StringBuilder Revision = new StringBuilder();
 
             Revision.Append("Ver.6.3.44 SY Lee" + Environment.NewLine);
-            Revision.Append("MES 통신 규격 변경 (10102→10108) - Change MES Communication Specification (10102→10108)" + Environment.NewLine); 
+            Revision.Append("MES 통신 규격 변경 (10102→10108) - Change MES Communication Specification (10102→10108)" + Environment.NewLine);
             Revision.Append("LOT scan/수신 시 상태 변경 (Idle→IdleStarved) - Change state during LOT scan/receive (Idle→IdleStarved)" + Environment.NewLine);
             Revision.Append("마킹 완료 신호 NG 시 NG 보고 없이 에러 만 발생 - Marked signal NG causes only error without NG report" + Environment.NewLine);
+            Revision.Append("카메라 Grab 이벤트 수신 처리 수정 - Modifying Camera Grab Event Receipt Processing" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.43 SY Lee" + Environment.NewLine);
@@ -88,7 +87,7 @@ namespace Macro
             Revision.Append("CheckLotID 로그 추가 - Add CheckLotID Logs" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
-            Revision.Append("Ver.6.3.29 SY Lee" + Environment.NewLine); 
+            Revision.Append("Ver.6.3.29 SY Lee" + Environment.NewLine);
             Revision.Append("LOT END시 NECK에 바코드 데이타 전송 기능 수정 - Modifying the capability of sending barcode data to NECK during LOT END " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 

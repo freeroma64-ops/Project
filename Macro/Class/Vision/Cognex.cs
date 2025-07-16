@@ -151,6 +151,7 @@ namespace Macro
                     src.RotateFlip(flip);
 
                 m_Image = new CogImage8Grey(src);
+                src.Dispose();
                 return true;
             }
             catch

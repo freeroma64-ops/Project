@@ -157,7 +157,7 @@ namespace Macro
                     if (nResult != 1)
                     {
                         nRetryCnt++;
-                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        if (nRetryCnt < 3)
                         {
                             gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
@@ -173,14 +173,14 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
 
                 swInspection.Restart();
 
@@ -277,7 +277,7 @@ namespace Macro
                     if (nResult != 1)
                     {
                         nRetryCnt++;
-                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        if (nRetryCnt < 3)
                         {
                             gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
@@ -293,14 +293,14 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
 
                 swInspection.Restart();
 
@@ -381,7 +381,7 @@ namespace Macro
                     if (nResult != 1)
                     {
                         nRetryCnt++;
-                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        if (nRetryCnt < 3)
                         {
                             gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
@@ -397,14 +397,14 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
 
                 swInspection.Restart();
 
@@ -491,7 +491,7 @@ namespace Macro
                     if (nResult != 1)
                     {
                         nRetryCnt++;
-                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        if (nRetryCnt < 3)
                         {
                             gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
@@ -507,14 +507,14 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
 
                 swInspection.Restart();
                 // ******************************************************
@@ -1149,7 +1149,7 @@ namespace Macro
                     if (nResult != 1)
                     {
                         nRetryCnt++;
-                        if (gSet.Retry_Vision != 0 && nRetryCnt < gSet.Retry_Vision)
+                        if (nRetryCnt < 3)
                         {
                             gData.SaveLog(string.Format("Camera Grab Fail   Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
                             goto StartSequence;
@@ -1165,14 +1165,14 @@ namespace Macro
                     swGrab.Stop();
 
                     var grabResult = gVis.Cam[nCamID].GetGrabResult();
-                    Cognex[nCamID].SetImage(grabResult.bitmap, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
+                    Cognex[nCamID].SetImage(grabResult.buffer, grabResult.Width, grabResult.Height, (RotateFlipType)gVis.CamInfo[nCamID].Flip);
                 }
                 else
                 {
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
+                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
 
                 swInspection.Restart();
 
