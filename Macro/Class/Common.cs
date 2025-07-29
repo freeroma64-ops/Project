@@ -595,6 +595,17 @@ namespace Macro
             {
                 try
                 {
+                    if (UnitView != null)
+                    {
+                        for (int i = 0; i < UnitView.Length; i++)
+                        {
+                            if (UnitView[i] != null)
+                            {
+                                UnitView[i].Dispose();
+                                UnitView[i] = null;
+                            }
+                        }
+                    }
                     UnitView = new Bitmap[200];
                 }
                 catch

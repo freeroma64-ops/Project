@@ -144,7 +144,7 @@ namespace Macro
             }
             else
             {
-                if (!gUse.DryRun && !gMC.Lot.Loaded)
+                if (!gUse.InlineMode && !gUse.DryRun && !gMC.Lot.Loaded)
                 {
                     if (gMC.Language == eLanguage.Korean)
                         gUtil.MsgBox("착공된 LOT 정보가 없습니다..");

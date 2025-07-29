@@ -2093,7 +2093,7 @@ namespace Macro
 
                     gSt.Shuttle = new TrayInfo();
                     gVis.DeleteTrayCropImage();
-                    gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.ViewStrip, "" });
+                    gFrm.Main.UpdateViewStrip();
 
                     gData.SaveThreadLotInfo();
                     gData.SaveLog(string.Format($"LOT Receive OK  Lot ID : {gMC.Lot.LotID}  Total Qty : {gMC.Lot.QtyTotal}"));

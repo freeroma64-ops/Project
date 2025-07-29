@@ -14,6 +14,7 @@ namespace Macro
         public bool m_bSemiHome { get; set; } = false;
         public bool m_bAlwaysRunStop { get; set; } = false;
         public bool m_bNeckLotDataSendCompleted = false;
+        public bool m_bLotEndMotionStarted = false;
         Stopwatch sw = new Stopwatch();
         Stopwatch m_ModuleShortageCheckTime = null;
 
@@ -271,8 +272,25 @@ namespace Macro
                     }
                     if (gSeq.Shuttle.Interlock()) return;
 
-                    gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
+                    if (!m_bLotEndMotionStarted)
+                    {
+                        gAxis.MoveAbs(AXIS.SHUTTLE_X, gPos.ShuttleXLD, gVel.ShuttleXLD, gAcl.ShuttleXLD);
+                        m_bLotEndMotionStarted = true;
+                    }
 
+                    int nMotionStatus = gAxis.MotionDone(AXIS.SHUTTLE_X);
+                    if (nMotionStatus == 1) 
+                    {
+                        return;
+                    }
+                    else if (nMotionStatus == 2) 
+                    {
+                        gErr.ErrorMessage(AXIS.SHUTTLE_X + 1);
+                        m_bLotEndMotionStarted = false;
+                        return;
+                    }
+                    
+                    m_bLotEndMotionStarted = false;
                     gOP.SetStop();
                     gMC.CurrMode = CurrModeID.ID_LOTEND;
 
@@ -318,7 +336,7 @@ namespace Macro
                     return;
 
                 // ******************************************************
-                //  LOT 완료 - Inline Mode
+                //  LOT 완료 - Inline Mode  
                 // ******************************************************
                 case 30:
                     gSeq.Manual.StartNeckLotDataSend(true);
