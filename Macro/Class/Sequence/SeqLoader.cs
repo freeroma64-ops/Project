@@ -123,8 +123,10 @@ namespace Macro
                         }
 
                         //번들 완료 및 트레이가 없으면
-                        if (!gIO.I_LDTray && gMC.Lot.InlineComplete)
+                        if (!gIO.I_LDTray && (gMC.Lot.InlineComplete || gMC.Lot.InlineBundleStatus == BundleStatus.Complete))
                         {
+                            gData.SaveLog($"[Loader] No tray detected - InlineComplete: {gMC.Lot.InlineComplete}, BundleStatus: {gMC.Lot.InlineBundleStatus}, ShuttleStatus: {gSeq.Shuttle.m_Status}");
+                            
                             //로더 셔틀 투입 준비 중이면 알람
                             if (gSeq.Shuttle.m_Status == eStatus.LDReady)
                             {

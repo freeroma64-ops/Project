@@ -223,8 +223,7 @@ namespace Macro
                         
                         // LOT 섞임 방지: 현재 작업 중인 LOT와 다른 LOT이면 거부
                         if (gMC.Lot.Loaded && !string.IsNullOrEmpty(gMC.Lot.LotID) && 
-                            gMC.Lot.LotID != newLotID && 
-                            (gSeq.ULD.m_nStep >= 11 && gSeq.ULD.m_nStep <= 31))
+                            gMC.Lot.LotID != newLotID)
                         {
                             ResponseSTART.Res = 0;
                             gData.SaveLog($"[InlineNeck] Ignored START: Different LOT detected. Current: {gMC.Lot.LotID}, New: {newLotID}");
@@ -260,26 +259,18 @@ namespace Macro
                     
                     if (basicConditions)
                     {
-                        // 케이스 1: 로더가 준비 상태 (첫 LOT 또는 완전 초기화 상태)
-                        if (gSeq.LD.m_InlineStatus == eStatus.LDReady)
+                        // 케이스 1: 연속 번들 작업 - 번들이 계속 상태이고 LOT이 진행 중일 때
+                        if (!gMC.Lot.InlineComplete && 
+                            gMC.Lot.LotStarted && 
+                            gMC.Lot.InlineBundleStatus == BundleStatus.Continue)
                         {
                             canReceive = true;
+                            gData.SaveLog($"[InlineNeck] RECEIVE accepted: Continue bundle. Current QtyMarking: {gMC.Lot.QtyMarking}, QtyTotal: {gMC.Lot.QtyTotal}");
                         }
-                        // 케이스 2: 번들 완료 상태이면서 실제 LOT도 완료된 경우
-                        else if (gMC.Lot.InlineComplete && 
-                                gMC.Lot.LotStarted && 
-                                gMC.Lot.QtyMarking >= gMC.Lot.QtyTotal)
+                        // 케이스 2: 로더가 준비 상태이고 현재 LOT이 없을 때 (첫 번들)
+                        else if (gSeq.LD.m_InlineStatus == eStatus.LDReady && !gMC.Lot.Loaded)
                         {
                             canReceive = true;
-                            gData.SaveLog($"[InlineNeck] RECEIVE accepted: LOT fully completed. QtyMarking: {gMC.Lot.QtyMarking}, QtyTotal: {gMC.Lot.QtyTotal}");
-                        }
-                        // 케이스 3: 번들 완료이지만 LOT 미완료 - 동일 LOT 연속 번들인 경우만 허용
-                        else if (gMC.Lot.InlineComplete && 
-                                gMC.Lot.LotStarted && 
-                                gMC.Lot.QtyMarking < gMC.Lot.QtyTotal)
-                        {
-                            canReceive = true;
-                            gData.SaveLog($"[InlineNeck] RECEIVE accepted: Bundle completed, LOT incomplete. Waiting for same LOT continuation. QtyMarking: {gMC.Lot.QtyMarking}, QtyTotal: {gMC.Lot.QtyTotal}");
                         }
                     }
                     
