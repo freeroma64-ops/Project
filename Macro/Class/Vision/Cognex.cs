@@ -1,18 +1,17 @@
-﻿using System;
-using System.IO;
-using System.Collections.Generic;
-using System.Linq;
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using System.Diagnostics;
-using Cognex.VisionPro;
+﻿using Cognex.VisionPro;
 using Cognex.VisionPro.Blob;
 using Cognex.VisionPro.Caliper;
-using Cognex.VisionPro.Dimensioning;
 using Cognex.VisionPro.ID;
 using Cognex.VisionPro.ImageFile;
 using Cognex.VisionPro.PMAlign;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Macro
 {
@@ -20,11 +19,9 @@ namespace Macro
     {
         int nCamID = 0;
         public CogPMAlignTool[] m_PatMaxTool = new CogPMAlignTool[(int)eModelID.Count];
-        public CogFindLineTool[] m_FindLineTool = new CogFindLineTool[4];
+        public CogFindLineTool m_FindLineTool = new CogFindLineTool();
         public CogBlobTool m_BlobTool = new CogBlobTool();
         public CogIDTool m_IDTool = new CogIDTool();
-        public CogDistanceSegmentSegmentTool[] m_DistanceSegmentSegmentTool = new CogDistanceSegmentSegmentTool[2];
-        public CogDistancePointLineTool m_DistancePointLineTool = new CogDistancePointLineTool();
         public CogImage8Grey m_Image = new CogImage8Grey();
         public CogImage8Grey[] m_ModelImage = new CogImage8Grey[(int)eModelID.Count];
         public bool[] m_bModelChanged = new bool[(int)eModelID.Count];
@@ -44,20 +41,9 @@ namespace Macro
                     m_IDTool.Name = string.Format("ID_{0}", nCamID);
 
                     m_PatMaxTool[nModelID] = new CogPMAlignTool();
-
-                    for (int i = 0; i < 4; i++)
-                    {
-                        m_FindLineTool[i] = new CogFindLineTool();
-                    }
+                    
+                    m_FindLineTool = new CogFindLineTool();
                 }
-
-                for (int i = 0; i < 2; i++)
-                {
-                    m_DistanceSegmentSegmentTool[i] = new CogDistanceSegmentSegmentTool();
-                }
-
-                CogVisionToolMultiThreading.Enable = true;
-                CogVisionToolMultiThreading.ThreadCountMode = CogVisionToolMultiThreadingThreadCountModeConstants.HardwareDefined;
                 return true;
             }
             catch
@@ -116,17 +102,8 @@ namespace Macro
                     catch { }
                 }
 
-                for (int i = 0; i < 4; i++)
-                {
-                    if (m_FindLineTool[i] != null)
-                        m_FindLineTool[i].Dispose();
-                }
-
-                for (int i = 0; i < 2; i++)
-                {
-                    if (m_DistanceSegmentSegmentTool[i] != null)
-                        m_DistanceSegmentSegmentTool[i].Dispose();
-                }
+                if (m_FindLineTool != null)
+                    m_FindLineTool.Dispose();
                 return;
             }
             catch
@@ -431,7 +408,7 @@ namespace Macro
             }
         }
 
-        public stLineResult FindLine(int nUnit, eEdgeLineDir eDir, int nCaliperCnt, eEdgePolarity ePolarity, RectangleF rtROI, int nContrastThreshold = 10, int nIgnorePercent = 10, double x0Thresh = 255)
+        public stLineResult FindLine(eEdgeLineDir eDir, int nCaliperCnt, eEdgePolarity ePolarity, RectangleF rtROI, int nContrastThreshold = 10, int nIgnorePercent = 10, double x0Thresh = 255)
         {
             stLineResult LineResult = new stLineResult();
 
@@ -440,68 +417,67 @@ namespace Macro
                 Stopwatch nT = new Stopwatch();
                 nT.Start();
 
-                m_FindLineTool[nUnit].InputImage = m_Image;
+                m_FindLineTool.InputImage = m_Image;
 
                 if (eDir == eEdgeLineDir.Left || eDir == eEdgeLineDir.Bottom)
                 {
-                    m_FindLineTool[nUnit].RunParams.CaliperSearchDirection = CogMisc.DegToRad(90);
+                    m_FindLineTool.RunParams.CaliperSearchDirection = CogMisc.DegToRad(90);
                 }
                 else if (eDir == eEdgeLineDir.Right || eDir == eEdgeLineDir.Top)
                 {
-                    m_FindLineTool[nUnit].RunParams.CaliperSearchDirection = CogMisc.DegToRad(-90);
+                    m_FindLineTool.RunParams.CaliperSearchDirection = CogMisc.DegToRad(-90);
                 }
 
                 if (eDir == eEdgeLineDir.Left || eDir == eEdgeLineDir.Right)
                 {
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.StartX = rtROI.X + (rtROI.Width / 2);
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.StartY = rtROI.Y;
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.EndX = rtROI.X + (rtROI.Width / 2);
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.EndY = rtROI.Y + rtROI.Height;
+                    m_FindLineTool.RunParams.ExpectedLineSegment.StartX = rtROI.X + (rtROI.Width / 2);
+                    m_FindLineTool.RunParams.ExpectedLineSegment.StartY = rtROI.Y;
+                    m_FindLineTool.RunParams.ExpectedLineSegment.EndX = rtROI.X + (rtROI.Width / 2);
+                    m_FindLineTool.RunParams.ExpectedLineSegment.EndY = rtROI.Y + rtROI.Height;
 
                     if (nCaliperCnt > (int)rtROI.Height)
                         nCaliperCnt = (int)rtROI.Height;
 
-                    m_FindLineTool[nUnit].RunParams.NumCalipers = nCaliperCnt;
-                    m_FindLineTool[nUnit].RunParams.CaliperSearchLength = rtROI.Width;
-                    m_FindLineTool[nUnit].RunParams.CaliperProjectionLength = rtROI.Height / nCaliperCnt;
+                    m_FindLineTool.RunParams.NumCalipers = nCaliperCnt;
+                    m_FindLineTool.RunParams.CaliperSearchLength = rtROI.Width;
+                    m_FindLineTool.RunParams.CaliperProjectionLength = rtROI.Height / nCaliperCnt;
                 }
                 else if (eDir == eEdgeLineDir.Top || eDir == eEdgeLineDir.Bottom)
                 {
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.StartX = rtROI.X;
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.StartY = rtROI.Y + (rtROI.Height / 2);
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.EndX = rtROI.X + rtROI.Width;
-                    m_FindLineTool[nUnit].RunParams.ExpectedLineSegment.EndY = rtROI.Y + (rtROI.Height / 2);
+                    m_FindLineTool.RunParams.ExpectedLineSegment.StartX = rtROI.X;
+                    m_FindLineTool.RunParams.ExpectedLineSegment.StartY = rtROI.Y + (rtROI.Height / 2);
+                    m_FindLineTool.RunParams.ExpectedLineSegment.EndX = rtROI.X + rtROI.Width;
+                    m_FindLineTool.RunParams.ExpectedLineSegment.EndY = rtROI.Y + (rtROI.Height / 2);
 
                     if (nCaliperCnt > (int)rtROI.Width)
                         nCaliperCnt = (int)rtROI.Width;
 
-                    m_FindLineTool[nUnit].RunParams.NumCalipers = nCaliperCnt;
-                    m_FindLineTool[nUnit].RunParams.CaliperSearchLength = rtROI.Height;
-                    m_FindLineTool[nUnit].RunParams.CaliperProjectionLength = rtROI.Width / nCaliperCnt;
+                    m_FindLineTool.RunParams.NumCalipers = nCaliperCnt;
+                    m_FindLineTool.RunParams.CaliperSearchLength = rtROI.Height;
+                    m_FindLineTool.RunParams.CaliperProjectionLength = rtROI.Width / nCaliperCnt;
                 }
 
-                m_FindLineTool[nUnit].RunParams.CaliperRunParams.EdgeMode = CogCaliperEdgeModeConstants.SingleEdge;
-                m_FindLineTool[nUnit].RunParams.CaliperRunParams.Edge0Polarity = (CogCaliperPolarityConstants)((int)ePolarity + 1);
-                m_FindLineTool[nUnit].RunParams.CaliperRunParams.ContrastThreshold = nContrastThreshold;
-                m_FindLineTool[nUnit].RunParams.NumToIgnore = (int)(nCaliperCnt * ((double)nIgnorePercent / 100));
+                m_FindLineTool.RunParams.CaliperRunParams.EdgeMode = CogCaliperEdgeModeConstants.SingleEdge;
+                m_FindLineTool.RunParams.CaliperRunParams.Edge0Polarity = (CogCaliperPolarityConstants)((int)ePolarity + 1);
+                m_FindLineTool.RunParams.CaliperRunParams.ContrastThreshold = nContrastThreshold;
+                m_FindLineTool.RunParams.NumToIgnore = (int)(nCaliperCnt * ((double)nIgnorePercent / 100));
 
                 CogCaliperScorerContrast myScorer = new CogCaliperScorerContrast();
 
                 myScorer.SetXYParameters(x0Thresh, 0.0, 0.0, 1.0, 0.0);
                 myScorer.Enabled = true;
-                m_FindLineTool[nUnit].RunParams.CaliperRunParams.SingleEdgeScorers.Clear();
-                m_FindLineTool[nUnit].RunParams.CaliperRunParams.SingleEdgeScorers.Add(myScorer);
+                m_FindLineTool.RunParams.CaliperRunParams.SingleEdgeScorers.Clear();
+                m_FindLineTool.RunParams.CaliperRunParams.SingleEdgeScorers.Add(myScorer);
 
-                m_FindLineTool[nUnit].Run();
+                m_FindLineTool.Run();
 
-                if (m_FindLineTool[nUnit].Results != null)
+                if (m_FindLineTool.Results != null)
                 {
-                    CogLine line = m_FindLineTool[nUnit].Results.GetLine();
-                    CogLineSegment lineSegment = m_FindLineTool[nUnit].Results.GetLineSegment();
+                    CogLine line = m_FindLineTool.Results.GetLine();
+                    CogLineSegment lineSegment = m_FindLineTool.Results.GetLineSegment();
 
                     if (line != null && lineSegment != null)
                     {
-                        LineResult.Line = line;
                         LineResult.X = line.X;
                         LineResult.Y = line.Y;
                         LineResult.T = CogMisc.RadToDeg(line.Rotation);
@@ -509,21 +485,24 @@ namespace Macro
                         LineResult.LineStartY = lineSegment.StartY;
                         LineResult.LineEndX = lineSegment.EndX;
                         LineResult.LineEndY = lineSegment.EndY;
-                        LineResult.LineSegment = lineSegment;
-                        LineResult.Points = new List<LinePointResult>();
 
-                        for (int i = 0; i < m_FindLineTool[nUnit].Results.Count; i++)
+                        if (gMC.Window == WindowID.ID_CAMERA)
                         {
-                            if (m_FindLineTool[nUnit].Results[i].Found)
+                            LineResult.Points = new List<LinePointResult>();
+
+                            for (int i = 0; i < m_FindLineTool.Results.Count; i++)
                             {
-                                LinePointResult r = new LinePointResult();
-                                r.Used = m_FindLineTool[nUnit].Results[i].Used;
+                                if (m_FindLineTool.Results[i].Found)
+                                {
+                                    LinePointResult r = new LinePointResult();
+                                    r.Used = m_FindLineTool.Results[i].Used;
 
-                                r.X = (float)m_FindLineTool[nUnit].Results[i].X;
-                                r.Y = (float)m_FindLineTool[nUnit].Results[i].Y;
-                                r.Contrast = m_FindLineTool[nUnit].Results[i].CaliperResults[0].Edge0.Contrast;
+                                    r.X = (float)m_FindLineTool.Results[i].X;
+                                    r.Y = (float)m_FindLineTool.Results[i].Y;
+                                    r.Contrast = m_FindLineTool.Results[i].CaliperResults[0].Edge0.Contrast;
 
-                                LineResult.Points.Add(r);
+                                    LineResult.Points.Add(r);
+                                }
                             }
                         }
 
@@ -532,10 +511,10 @@ namespace Macro
                 }
                 else
                 {
-
                 }
+
                 nT.Stop();
-                Debug.WriteLine("Cam {0} Line {1}  Find Line Time : {2}ms", nCamID, nUnit, nT.ElapsedMilliseconds);
+                Debug.WriteLine("Cam {0} Find Line Time : {1}ms", nCamID, nT.ElapsedMilliseconds);
             }
             catch
             {
@@ -610,6 +589,7 @@ namespace Macro
                         BlobResult.Results[n].rt = RectangleF.FromLTRB(fLeft, fTop, fRight, fBottom);
                     }
 
+                    result.Dispose();
                     BlobResult.Result = 1;
                 }
                 else
@@ -623,41 +603,6 @@ namespace Macro
                 return BlobResult;
             }
         }
-        public stDimensionResult DistanceLineToLine(int nUnit, stLineResult source, stLineResult Dest, eEdgeLineDir eDir)
-        {
-            stDimensionResult DimensionResult = new stDimensionResult();
-
-            try
-            {
-                if (m_DistanceSegmentSegmentTool[nUnit] == null)
-                    m_DistanceSegmentSegmentTool[nUnit] = new CogDistanceSegmentSegmentTool();
-
-                m_DistanceSegmentSegmentTool[nUnit].InputImage = m_Image;
-
-                m_DistanceSegmentSegmentTool[nUnit].SegmentA = source.LineSegment;
-                m_DistanceSegmentSegmentTool[nUnit].SegmentB = Dest.LineSegment;
-                m_DistanceSegmentSegmentTool[nUnit].Run();
-
-                if (eDir == eEdgeLineDir.Left || eDir == eEdgeLineDir.Right)
-                    DimensionResult.DistanceResult = Math.Round(m_DistanceSegmentSegmentTool[nUnit].Distance * gVis.CamInfo[nCamID].ResolutionX, 3);
-                else if (eDir == eEdgeLineDir.Top || eDir == eEdgeLineDir.Bottom)
-                    DimensionResult.DistanceResult = Math.Round(m_DistanceSegmentSegmentTool[nUnit].Distance * gVis.CamInfo[nCamID].ResolutionY, 3);
-
-                DimensionResult.AX = m_DistanceSegmentSegmentTool[nUnit].SegmentAX;
-                DimensionResult.AY = m_DistanceSegmentSegmentTool[nUnit].SegmentAY;
-                DimensionResult.BX = m_DistanceSegmentSegmentTool[nUnit].SegmentBX;
-                DimensionResult.BY = m_DistanceSegmentSegmentTool[nUnit].SegmentBY;
-
-                DimensionResult.Result = 1;
-            }
-            catch
-            {
-                DimensionResult.Result = 2;
-            }
-
-            return DimensionResult;
-        }
-
         public stDimensionResult DistanceLineToPoint(stLineResult source, stLineResult Dest, eEdgeLineDir eDir)
         {
             stDimensionResult DimensionResult = new stDimensionResult();
@@ -715,7 +660,7 @@ namespace Macro
             int nFoundCnt = 0;
 
             m_IDTool.InputImage = m_Image;
-            
+
             CogRectangle SearchRegion = new CogRectangle();
             if (rtROI.Width == 0)
                 SearchRegion.SetXYWidthHeight(0, 0, m_Image.Width, m_Image.Height);

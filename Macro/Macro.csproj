@@ -139,10 +139,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Cognex.VisionPro.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Cognex.VisionPro.Dimensioning, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Cognex.VisionPro.Dimensioning.dll</HintPath>
-    </Reference>
     <Reference Include="Cognex.VisionPro.ID, Version=53.2.0.0, Culture=neutral, PublicKeyToken=ef0f902af9dee505, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Cognex.VisionPro.ID.dll</HintPath>

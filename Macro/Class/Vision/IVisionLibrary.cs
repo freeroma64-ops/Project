@@ -84,8 +84,6 @@ namespace Macro
         public double LineStartY;
         public double LineEndX;
         public double LineEndY;
-        public CogLine Line;
-        public CogLineSegment LineSegment;
         public List<LinePointResult> Points;
     }
 

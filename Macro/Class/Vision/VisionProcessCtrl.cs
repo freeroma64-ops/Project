@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Macro
 {
@@ -436,6 +438,9 @@ namespace Macro
             }
 
         FinishSequence:
+            if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
+                SetModuleImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
+
             m_AlreadyMarkResult = result;
 
             m_CamView[nCamID].Update();
@@ -445,7 +450,6 @@ namespace Macro
             if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
-                SetModuleImage(sDeviceNo, gVis.TeachInfo[nCamID].Model_CropROI);
             }
 
             swSave.Stop();
@@ -657,7 +661,6 @@ namespace Macro
                     m_CamView[nCamID].DrawRect(roi, Color.Magenta);
 
                     nResult[i] = Cognex[nCamID].FindLine(
-                          i,
                           gVis.TeachInfo[nCamID].EdgeLine[i].EdgeDir,
                           gVis.TeachInfo[nCamID].EdgeLine[i].CaliperCount,
                           gVis.TeachInfo[nCamID].EdgeLine[i].EdgePolarity,
@@ -1866,8 +1869,50 @@ namespace Macro
 
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);
 
-                Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking].BitmapImage.Clone(new RectangleF(roi.X, roi.Y, roi.Width, roi.Height), System.Drawing.Imaging.PixelFormat.DontCare);
-                gVis.SetTrayCropImage(nDeviceNo, new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight));
+                var grabResult = gVis.Cam[(int)eCam.Marking].GetGrabResult();
+                if (grabResult.buffer == null || grabResult.buffer.Length == 0)
+                    return false;
+
+                int srcWidth = grabResult.Width;
+                int srcHeight = grabResult.Height;
+                byte[] srcBuffer = grabResult.buffer;
+
+                Rectangle roiRect = Rectangle.Round(roi);
+                roiRect.Intersect(new Rectangle(0, 0, srcWidth, srcHeight));
+
+                Bitmap roiBitmap = new Bitmap(roiRect.Width, roiRect.Height, PixelFormat.Format8bppIndexed);
+
+                ColorPalette palette = roiBitmap.Palette;
+                for (int i = 0; i < 256; i++) palette.Entries[i] = Color.FromArgb(i, i, i);
+                roiBitmap.Palette = palette;
+
+                BitmapData bmpData = roiBitmap.LockBits(
+                    new Rectangle(0, 0, roiRect.Width, roiRect.Height),
+                    ImageLockMode.WriteOnly,
+                    PixelFormat.Format8bppIndexed);
+
+                unsafe
+                {
+                    byte* dst = (byte*)bmpData.Scan0;
+                    int dstStride = bmpData.Stride;
+
+                    for (int y = 0; y < roiRect.Height; y++)
+                    {
+                        int srcY = roiRect.Y + y;
+                        int srcOffset = srcY * srcWidth + roiRect.X;
+
+                        Marshal.Copy(srcBuffer, srcOffset, (IntPtr)(dst + y * dstStride), roiRect.Width);
+                    }
+                }
+
+                roiBitmap.UnlockBits(bmpData);
+
+                using (Bitmap resized = new Bitmap(roiBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight))
+                {
+                    gVis.SetTrayCropImage(nDeviceNo, new Bitmap(resized));
+                }
+
+                roiBitmap.Dispose();
                 return true;
             }
             catch

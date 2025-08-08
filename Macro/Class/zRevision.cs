@@ -16,6 +16,10 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
 
+            Revision.Append("Ver.6.3.46 SH Oh" + Environment.NewLine);
+            Revision.Append("UPH 저하 문제. 코그넥스 에지 라인 검사 메모리 누수 해결 - Cognex Edge Line Inspection Memory Leak Resolution" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.45 SY Lee" + Environment.NewLine);
             Revision.Append("셔틀 로딩 위치 확인 후 LOT END" + Environment.NewLine);
             Revision.Append(Environment.NewLine);

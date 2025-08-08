@@ -1628,7 +1628,6 @@ namespace Macro
                         stLineResult result = new stLineResult();
 
                         result = m_VPC.Cognex[nCamID].FindLine(
-                            nLineID,
                             (eEdgeLineDir)cob_FindLine_Dir.SelectedIndex,
                             Convert.ToInt32(txt_FindLine_CaliperCnt.Text),
                             (eEdgePolarity)cob_FindLine_Polarity.SelectedIndex,
