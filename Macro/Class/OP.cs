@@ -293,7 +293,14 @@ namespace Macro
                 gFrm.Main.Invoke(gFrm.Main.SendMessage, new object[] { SendMsg.IniProgress, "" });
 
             if (gUse.EQPStateReportNew)
-                gMES.SetNewEquipmentStateChange(eEQPStateNew.Idle);
+            {
+                if (gMC.Lot.LotStarted)
+                {
+                    gMES.SetEquipmentStateChange(eEQPState.Idle);
+                }
+                else
+                    gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+            }
             else
                 gMES.SetEquipmentStateChange(eEQPState.Idle);
 
@@ -345,7 +352,14 @@ namespace Macro
             gMC.CurrMode = CurrModeID.ID_MANUAL;
 
             if (gUse.EQPStateReportNew)
-                gMES.SetNewEquipmentStateChange(eEQPStateNew.Idle);
+            {
+                if (gMC.Lot.LotStarted)
+                {
+                    gMES.SetEquipmentStateChange(eEQPState.Idle);
+                }
+                else
+                    gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+            }
             else
                 gMES.SetEquipmentStateChange(eEQPState.Idle);
 

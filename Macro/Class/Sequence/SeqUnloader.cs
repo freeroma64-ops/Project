@@ -327,8 +327,7 @@ namespace Macro
 
                     if (gUse.EQPStateReportNew)
                     {
-                        if (gFrm.Main.GetLotIDScaned())
-                            gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+                        gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
                     }
 
                     m_bNeckLotDataSendCompleted = false;

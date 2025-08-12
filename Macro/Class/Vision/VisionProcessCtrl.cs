@@ -1909,7 +1909,12 @@ namespace Macro
 
                 using (Bitmap resized = new Bitmap(roiBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight))
                 {
-                    gVis.SetTrayCropImage(nDeviceNo, new Bitmap(resized));
+                    Bitmap finalImage = new Bitmap(resized);
+                    if (gVis.CamInfo[(int)eCam.Marking].Flip != 0)
+                    {
+                        finalImage.RotateFlip((RotateFlipType)gVis.CamInfo[(int)eCam.Marking].Flip);
+                    }
+                    gVis.SetTrayCropImage(nDeviceNo, finalImage);
                 }
 
                 roiBitmap.Dispose();

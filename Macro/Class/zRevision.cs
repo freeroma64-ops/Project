@@ -18,10 +18,11 @@ namespace Macro
 
             Revision.Append("Ver.6.3.46 SH Oh" + Environment.NewLine);
             Revision.Append("UPH 저하 문제. 코그넥스 에지 라인 검사 메모리 누수 해결 - Cognex Edge Line Inspection Memory Leak Resolution" + Environment.NewLine);
+            Revision.Append("NEW 설비 상태 보고 사용시 LOT END IdleStarved MES 보고 - New facility status report LOT END IdleStarved MES report when using " + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.45 SY Lee" + Environment.NewLine);
-            Revision.Append("셔틀 로딩 위치 확인 후 LOT END" + Environment.NewLine);
+            Revision.Append("셔틀 로딩 위치 확인 후 LOT END - LOT END after checking shuttle loading location" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.44 SY Lee" + Environment.NewLine);
