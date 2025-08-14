@@ -242,6 +242,9 @@ namespace Macro
                     if (gManu.TrayOut)
                     {
                         gManu.TrayOut = false;
+                        gManu.Remaining = false;
+                        gManu.RemainingMap = string.Empty;
+                        gFrm.Main.UpdateViewStrip();
                         gOP.SetStop();
                         gUtil.MsgBox(gMC.Language == eLanguage.Korean ? "트레이 배출 완료" : "Complete Tray Out");
                     }

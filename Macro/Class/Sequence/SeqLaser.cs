@@ -1493,7 +1493,7 @@ namespace Macro
                     }
                     else if (!gManu.MarkingTest && m_VPC.m_DecodeResult.Result != 1)
                     {
-                        if (m_VPC.m_DecodeResult.DecodeResult.Result == 3)
+                        if (m_VPC.m_DecodeResult.Result == 3)
                         {
                             gErr.ErrorMessage(44);
                             gUtil.MsgBox(gMC.ErrorCode.ToString() + " - " + gMC.ErrorName[gMC.ErrorCode], 14, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "트레이 배출");

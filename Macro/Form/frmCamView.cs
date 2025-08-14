@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -7,6 +8,8 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using DrawDisplayLib;
+using Cognex.VisionPro;
+using Cognex.VisionPro.Blob;
 
 namespace Macro
 {
@@ -2360,6 +2363,55 @@ namespace Macro
                         {
                             m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
                             m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
+                            
+                            float centerX = 0, centerY = 0;
+                            foreach (var point in result.PolygonPoints)
+                            {
+                                centerX += point.X;
+                                centerY += point.Y;
+                            }
+                            centerX /= result.PolygonPoints.Length;
+                            centerY /= result.PolygonPoints.Length;
+                            
+                            float minX = result.PolygonPoints[0].X, maxX = result.PolygonPoints[0].X;
+                            float minY = result.PolygonPoints[0].Y, maxY = result.PolygonPoints[0].Y;
+                            
+                            foreach (var point in result.PolygonPoints)
+                            {
+                                if (point.X < minX) minX = point.X;
+                                if (point.X > maxX) maxX = point.X;
+                                if (point.Y < minY) minY = point.Y;
+                                if (point.Y > maxY) maxY = point.Y;
+                            }
+                            
+                            var crossPen = new Pen(Color.Red, 2);
+                            m_CamView[nCamID].DrawLine(crossPen, minX, centerY, maxX, centerY); 
+                            m_CamView[nCamID].DrawLine(crossPen, centerX, minY, centerX, maxY); 
+                            
+                            var brightnesses = CalculateRegionBrightness(nCamID, minX, maxX, minY, maxY, centerX, centerY);
+                            
+                            // 영역 번호와 밝기 값을 바코드 위쪽에 표시
+                            var textColor = Color.Yellow;
+                            var brightnessColor = Color.Cyan;
+                            int textSize = 16;
+                            float textY_Top = minY - 25; 
+                            float textY_Bottom = maxY + 10; 
+                            
+                            // 영역표시
+                            m_CamView[nCamID].DrawText("1", minX + 5, textY_Top - 20, 18, textColor);
+                            m_CamView[nCamID].DrawText($"B: {brightnesses[0]:F1}", minX + 5, textY_Top, textSize, brightnessColor);
+                            
+                            m_CamView[nCamID].DrawText("2", maxX - 30, textY_Top - 20, 18, textColor);
+                            m_CamView[nCamID].DrawText($"B: {brightnesses[1]:F1}", maxX - 60, textY_Top, textSize, brightnessColor);
+                            
+                            m_CamView[nCamID].DrawText("3", minX + 5, textY_Bottom, 18, textColor);
+                            m_CamView[nCamID].DrawText($"B: {brightnesses[2]:F1}", minX + 5, textY_Bottom + 20, textSize, brightnessColor);
+                            
+                            m_CamView[nCamID].DrawText("4", maxX - 30, textY_Bottom, 18, textColor);
+                            m_CamView[nCamID].DrawText($"B: {brightnesses[3]:F1}", maxX - 60, textY_Bottom + 20, textSize, brightnessColor);
+                            
+                            float avgBrightness = (brightnesses[0] + brightnesses[1] + brightnesses[2] + brightnesses[3]) / 4;
+                            m_CamView[nCamID].DrawText($"Avg: {avgBrightness:F1}", centerX - 30, maxY + 50, 18, Color.White);
                         }
 
                         m_CamView[nCamID].Update();
@@ -2373,6 +2425,182 @@ namespace Macro
                     }
                     break;
             }
+        }
+
+        private float[] CalculateRegionBrightness(int nCamID, float minX, float maxX, float minY, float maxY, float centerX, float centerY, int percentileThreshold = 75)
+        {
+            float[] brightnesses = new float[4];
+            
+            try
+            {
+                var greyImage = m_VPC.Cognex[nCamID].m_Image;
+                if (greyImage == null) return brightnesses;
+                
+                // 각 사분면의 중앙 부분만 측정 (전체의 50% 영역)
+                float quarterWidth = (centerX - minX) * 0.5f;
+                float quarterHeight = (centerY - minY) * 0.5f;
+                float offsetX = quarterWidth * 0.25f;
+                float offsetY = quarterHeight * 0.25f;
+                
+                // 각 영역의 중앙 부분만 측정
+                brightnesses[0] = CalculateAreaBrightnessSimple(greyImage, 
+                    (int)(minX + offsetX), (int)(centerX - offsetX), 
+                    (int)(minY + offsetY), (int)(centerY - offsetY)); // 영역 1
+                    
+                brightnesses[1] = CalculateAreaBrightnessSimple(greyImage, 
+                    (int)(centerX + offsetX), (int)(maxX - offsetX), 
+                    (int)(minY + offsetY), (int)(centerY - offsetY)); // 영역 2
+                    
+                brightnesses[2] = CalculateAreaBrightnessSimple(greyImage, 
+                    (int)(minX + offsetX), (int)(centerX - offsetX), 
+                    (int)(centerY + offsetY), (int)(maxY - offsetY)); // 영역 3
+                    
+                brightnesses[3] = CalculateAreaBrightnessSimple(greyImage, 
+                    (int)(centerX + offsetX), (int)(maxX - offsetX), 
+                    (int)(centerY + offsetY), (int)(maxY - offsetY)); // 영역 4
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[CalculateRegionBrightness] Error: {ex.Message}");
+            }
+            
+            return brightnesses;
+        }
+        
+        private float CalculateAreaBrightness(CogImage8Grey image, int startX, int endX, int startY, int endY, int percentileThreshold = 75)
+        {
+            try
+            {
+                // 에지 검출을 통해 데이터매트릭스 경계가 아닌 부분만 측정
+                List<byte> smoothPixels = new List<byte>();
+                
+                for (int y = startY + 2; y < endY - 2 && y < image.Height - 2; y++)
+                {
+                    for (int x = startX + 2; x < endX - 2 && x < image.Width - 2; x++)
+                    {
+                        if (x >= 2 && y >= 2)
+                        {
+                            // 주변 픽셀과의 차이 계산 (간단한 에지 검출)
+                            byte center = image.GetPixel(x, y);
+                            byte left = image.GetPixel(x - 1, y);
+                            byte right = image.GetPixel(x + 1, y);
+                            byte top = image.GetPixel(x, y - 1);
+                            byte bottom = image.GetPixel(x, y + 1);
+                            
+                            // 주변과의 최대 차이
+                            int maxDiff = Math.Max(
+                                Math.Max(Math.Abs(center - left), Math.Abs(center - right)),
+                                Math.Max(Math.Abs(center - top), Math.Abs(center - bottom))
+                            );
+                            
+                            // 에지가 아닌 부드러운 영역만 수집 (차이가 30 미만)
+                            if (maxDiff < 30)
+                            {
+                                smoothPixels.Add(center);
+                            }
+                        }
+                    }
+                }
+                
+                if (smoothPixels.Count == 0)
+                    return CalculateAreaBrightnessSimple(image, startX, endX, startY, endY);
+                
+                // 부드러운 영역의 평균
+                long sum = 0;
+                foreach (byte pixel in smoothPixels)
+                {
+                    sum += pixel;
+                }
+                
+                return (float)sum / smoothPixels.Count;
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[CalculateAreaBrightness] Error: {ex.Message}");
+                return CalculateAreaBrightnessSimple(image, startX, endX, startY, endY);
+            }
+        }
+        
+        private float[,] CreateGaussianKernel(int size, float sigma)
+        {
+            float[,] kernel = new float[size, size];
+            int halfSize = size / 2;
+            float sum = 0;
+            
+            for (int y = -halfSize; y <= halfSize; y++)
+            {
+                for (int x = -halfSize; x <= halfSize; x++)
+                {
+                    float value = (float)(1 / (2 * Math.PI * sigma * sigma) * 
+                                        Math.Exp(-(x * x + y * y) / (2 * sigma * sigma)));
+                    kernel[y + halfSize, x + halfSize] = value;
+                    sum += value;
+                }
+            }
+            
+            // 정규화
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    kernel[y, x] /= sum;
+                }
+            }
+            
+            return kernel;
+        }
+        
+        private float ApplyGaussianKernel(CogImage8Grey image, int centerX, int centerY, float[,] kernel, int kernelSize)
+        {
+            float sum = 0;
+            int halfSize = kernelSize / 2;
+            
+            for (int ky = 0; ky < kernelSize; ky++)
+            {
+                for (int kx = 0; kx < kernelSize; kx++)
+                {
+                    int pixelX = centerX + kx - halfSize;
+                    int pixelY = centerY + ky - halfSize;
+                    
+                    if (pixelX >= 0 && pixelX < image.Width && pixelY >= 0 && pixelY < image.Height)
+                    {
+                        sum += image.GetPixel(pixelX, pixelY) * kernel[ky, kx];
+                    }
+                }
+            }
+            
+            return sum;
+        }
+        
+        
+        private float CalculateAreaBrightnessSimple(CogImage8Grey image, int startX, int endX, int startY, int endY)
+        {
+            long totalBrightness = 0;
+            int pixelCount = 0;
+            
+            try
+            {
+                for (int y = startY; y < endY && y < image.Height; y++)
+                {
+                    for (int x = startX; x < endX && x < image.Width; x++)
+                    {
+                        if (x >= 0 && y >= 0)
+                        {
+                            totalBrightness += image.GetPixel(x, y);
+                            pixelCount++;
+                        }
+                    }
+                }
+                
+                if (pixelCount > 0)
+                    return (float)totalBrightness / pixelCount;
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[CalculateAreaBrightnessSimple] Error: {ex.Message}");
+            }
+            
+            return 0;
         }
 
         private void btn_MKSELECT_Click(object sender, EventArgs e)

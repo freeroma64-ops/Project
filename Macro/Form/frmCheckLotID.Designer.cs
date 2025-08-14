@@ -48,6 +48,7 @@
             this.txt_LotID.Name = "txt_LotID";
             this.txt_LotID.Size = new System.Drawing.Size(363, 34);
             this.txt_LotID.TabIndex = 54;
+            this.txt_LotID.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txt_LotID_KeyPress);
             // 
             // btn_OK
             // 

@@ -112,5 +112,26 @@ namespace Macro
             this.DialogResult = DialogResult.Abort;
             this.Close();
         }
+
+        private void txt_LotID_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == (char)Keys.Enter || e.KeyChar == (char)Keys.Tab || e.KeyChar == '\r')
+            {
+                e.Handled = true;
+                
+                if (string.IsNullOrEmpty(txt_LotID.Text.Trim()))
+                    return;
+                
+                if (gUse.CodeCompare && txt_EEEERCode.Visible)
+                {
+                    txt_EEEERCode.Focus();
+                    txt_EEEERCode.SelectAll();
+                }
+                else
+                {
+                    btn_OK.Focus();
+                }
+            }
+        }
     }
 }
