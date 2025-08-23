@@ -56,6 +56,10 @@ namespace Macro
 
         static object Lock_SaveDeviceInfo = new object();
         static object Lock_SaveLotInfo = new object();
+
+        private static readonly XmlSerializer mDeviceInfoSerializer = new XmlSerializer(typeof(Device));
+        private static readonly XmlSerializer mLotInfoSerializer = new XmlSerializer(typeof(LotSaveInfo));
+
         static Stopwatch swHMError = new Stopwatch();
         public static void ApplyDevice(string JobName)
         {
@@ -1703,74 +1707,63 @@ namespace Macro
         }
         public static void LoadDeviceInfo()
         {
-
-            var path = gDir.Setting + "\\DeviceInfo.xml";
+            var path = Path.Combine(gDir.Setting, "DeviceInfo.xml");
 
             try
             {
-                XmlSerializer reader = new XmlSerializer(typeof(Device));
-                StreamReader file = new StreamReader(path);
+                using (var file = new StreamReader(path))
+                {
+                    Device device = (Device)mDeviceInfoSerializer.Deserialize(file);
 
-                Device device = new Device();
-                device = (Device)reader.Deserialize(file);
-
-                gSt.Shuttle = device.Shuttle;
-
-                gMC.QtyTrayIn = device.QtyTrayIn;
-                gMC.QtyTrayOut = device.QtyTrayOut;
-                gMC.QtyIn = device.QtyIn;
-                gMC.QtyOut = device.QtyOut;
-                file.Close();
-                return;
+                    gSt.Shuttle = device.Shuttle;
+                    gMC.QtyTrayIn = device.QtyTrayIn;
+                    gMC.QtyTrayOut = device.QtyTrayOut;
+                    gMC.QtyIn = device.QtyIn;
+                    gMC.QtyOut = device.QtyOut;
+                }
             }
             catch (Exception ex)
             {
-                gUtil.MsgBox("Device Info Load Fail : " + ex.Message, 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
-                return;
+                gUtil.MsgBox("Device Info Load Fail : " + ex.Message);
             }
         }
+
         public static void SaveThreadDeviceInfo()
         {
-            Task.Factory.StartNew(() => { SaveDeviceInfo(); });
+            Task.Run(() => SaveDeviceInfo());
         }
+
         public static void SaveDeviceInfo()
         {
             lock (Lock_SaveDeviceInfo)
             {
-                Stopwatch sw = new Stopwatch();
-                sw.Restart();
-
-                XmlSerializer writer = new XmlSerializer(typeof(Device));
-
-                var path = gDir.Setting + "\\DeviceInfo.xml";
-
-                FileStream file = File.Create(path);
+                var path = Path.Combine(gDir.Setting, "DeviceInfo.xml");
+                Stopwatch sw = Stopwatch.StartNew();
 
                 try
                 {
-                    Device device = new Device();
-                    device.Shuttle = gSt.Shuttle;
+                    using (var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+                    {
+                        Device device = new Device();
 
-                    device.QtyTrayIn = gMC.QtyTrayIn;
-                    device.QtyTrayOut = gMC.QtyTrayOut;
-                    device.QtyIn = gMC.QtyIn;
-                    device.QtyOut = gMC.QtyOut;
-                    writer.Serialize(file, device);
-                    file.Close();
+                        device.Shuttle = gSt.Shuttle;
+                        device.QtyTrayIn = gMC.QtyTrayIn;
+                        device.QtyTrayOut = gMC.QtyTrayOut;
+                        device.QtyIn = gMC.QtyIn;
+                        device.QtyOut = gMC.QtyOut;
+
+                        mDeviceInfoSerializer.Serialize(file, device);
+                    }
 
                     sw.Stop();
                     Debug.Print("Device Info Save Time : {0}ms", sw.ElapsedMilliseconds);
-                    return;
                 }
                 catch (Exception ex)
                 {
-                    file.Close();
-                    gUtil.MsgBox("Device Info Save Fail : " + ex.Message, 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly);
-                    return;
+                    gUtil.MsgBox("Device Info Save Fail : " + ex.Message);
                 }
             }
         }
-
 
         public static bool LoadLotFile(string sLotDataFile, ref List<string> ListMarkData)
         {
@@ -1820,64 +1813,53 @@ namespace Macro
         }
         public static void LoadLotInfo()
         {
-            var path = gDir.Setting + "\\LotInfo.xml";
+            var path = Path.Combine(gDir.Setting, "LotInfo.xml");
 
             try
             {
-                XmlSerializer reader = new XmlSerializer(typeof(LotSaveInfo));
-                StreamReader file = new StreamReader(path);
-
-                LotSaveInfo LotLoad = new LotSaveInfo();
-                LotLoad = (LotSaveInfo)reader.Deserialize(file);
-
-                gMC.Lot = LotLoad.Lot;
-
-                file.Close();
-                return;
+                using (var file = new StreamReader(path))
+                {
+                    LotSaveInfo lotLoad = (LotSaveInfo)mLotInfoSerializer.Deserialize(file);
+                    gMC.Lot = lotLoad.Lot;
+                }
             }
             catch (Exception ex)
             {
-                gUtil.MsgBox("Lot Info Load Fail : " + ex.Message, 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly, "", "", "");
-                return;
+                gUtil.MsgBox("Lot Info Load Fail : " + ex.Message);
             }
         }
+
         public static void SaveThreadLotInfo()
         {
-            Task.Factory.StartNew(() => { SaveLotInfo(); });
+            Task.Run(() => SaveLotInfo());
         }
+
         public static void SaveLotInfo()
         {
             lock (Lock_SaveLotInfo)
             {
-                Stopwatch sw = new Stopwatch();
-                sw.Restart();
+                var path = Path.Combine(gDir.Setting, "LotInfo.xml");
+                Stopwatch sw = Stopwatch.StartNew();
 
                 try
                 {
-                    XmlSerializer writer = new XmlSerializer(typeof(LotSaveInfo));
+                    using (var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+                    {
+                        LotSaveInfo lotSave = new LotSaveInfo();
+                        lotSave.Lot = gMC.Lot;
 
-                    var path = gDir.Setting + "\\LotInfo.xml";
-                    FileStream file = File.Create(path);
-
-                    LotSaveInfo LotSave = new LotSaveInfo();
-
-                    LotSave.Lot = gMC.Lot;
-
-                    writer.Serialize(file, LotSave);
-                    file.Close();
+                        mLotInfoSerializer.Serialize(file, lotSave);
+                    }
 
                     sw.Stop();
                     Debug.Print("Lot Info Save Time : {0}ms", sw.ElapsedMilliseconds);
-                    return;
                 }
                 catch (Exception ex)
                 {
-                    gUtil.MsgBox("Lot Info Save Fail : " + ex.Message, 0, TitleType.MsgCaution, FormType.Normal, BtnType.OkOnly, "", "", "");
-                    return;
+                    gUtil.MsgBox("Lot Info Save Fail : " + ex.Message);
                 }
             }
         }
-
         public static void LoadCompletedLotInfo()
         {
             var path = gDir.Setting + "\\CompletedLotInfo.xml";

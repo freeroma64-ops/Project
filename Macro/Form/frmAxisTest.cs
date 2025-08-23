@@ -606,18 +606,17 @@ namespace Macro
             Panel m_sender = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
 
-            LinearGradientBrush br = new LinearGradientBrush(rect
-                , Color.Black, Color.Black, 0, false);
+            using (LinearGradientBrush br = new LinearGradientBrush(rect, Color.Black, Color.Black, 0, false))
+            using (Pen pen = new Pen(Color.White, 2))
+            {
+                ColorBlend cb = new ColorBlend();
+                cb.Positions = new[] { 0f, 0.5f, 1f };
+                cb.Colors = new[] { startColor, middleColor, endColor };
+                br.InterpolationColors = cb;
 
-            ColorBlend cb = new ColorBlend();
-            cb.Positions = new[] { 0, 1 / 2f, 1 };
-            cb.Colors = new[] { startColor, middleColor, endColor };
-            br.InterpolationColors = cb;
-
-            //br.RotateTransform(45);
-
-            e.Graphics.FillRectangle(br, rect);
-            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+                e.Graphics.FillRectangle(br, rect);
+                e.Graphics.DrawRectangle(pen, 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+            }
         }
 
         private void frmAxisTest_FormClosing(object sender, FormClosingEventArgs e)

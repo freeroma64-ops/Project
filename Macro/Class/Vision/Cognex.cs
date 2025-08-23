@@ -1,17 +1,17 @@
-﻿using Cognex.VisionPro;
+﻿using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+using System.Diagnostics;
+using Cognex.VisionPro;
 using Cognex.VisionPro.Blob;
 using Cognex.VisionPro.Caliper;
 using Cognex.VisionPro.ID;
 using Cognex.VisionPro.ImageFile;
 using Cognex.VisionPro.PMAlign;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
 
 namespace Macro
 {
@@ -41,8 +41,11 @@ namespace Macro
                     m_IDTool.Name = string.Format("ID_{0}", nCamID);
 
                     m_PatMaxTool[nModelID] = new CogPMAlignTool();
-                    
-                    m_FindLineTool = new CogFindLineTool();
+
+                    for (int i = 0; i < 4; i++)
+                    {
+                        m_FindLineTool = new CogFindLineTool();
+                    }
                 }
                 return true;
             }
@@ -102,8 +105,11 @@ namespace Macro
                     catch { }
                 }
 
-                if (m_FindLineTool != null)
-                    m_FindLineTool.Dispose();
+                for (int i = 0; i < 4; i++)
+                {
+                    if (m_FindLineTool != null)
+                        m_FindLineTool.Dispose();
+                }
                 return;
             }
             catch
@@ -127,25 +133,9 @@ namespace Macro
                 if (flip != RotateFlipType.RotateNoneFlipNone)
                     src.RotateFlip(flip);
 
+                m_Image = null;
                 m_Image = new CogImage8Grey(src);
                 src.Dispose();
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-        public bool SetImage(Bitmap bitmap, int Width, int Height, RotateFlipType flip = RotateFlipType.RotateNoneFlipNone)
-        {
-            try
-            {
-                Bitmap _bitmap = new Bitmap(bitmap);
-
-                if (flip != RotateFlipType.RotateNoneFlipNone)
-                    _bitmap.RotateFlip(flip);
-
-                m_Image = new CogImage8Grey(_bitmap);
                 return true;
             }
             catch
@@ -170,7 +160,10 @@ namespace Macro
         {
             try
             {
-                return m_Image.ToBitmap();
+                using (var bmp = m_Image.ToBitmap())
+                {
+                    return (Bitmap)bmp.Clone();
+                }
             }
             catch
             {
@@ -195,7 +188,7 @@ namespace Macro
             {
                 CogImageFileBMP file = new CogImageFileBMP();
                 CogImage8Grey b = new CogImage8Grey();
-                b = m_Image.Copy();
+                b = m_Image;
                 file.Open(sPath, CogImageFileModeConstants.Write);
                 file.Append(b);
                 file.Close();
@@ -397,6 +390,8 @@ namespace Macro
                 {
 
                 }
+
+                m_PatMaxTool[nModelID].InputImage = null;
                 nT.Stop();
                 Debug.WriteLine("Cam {0} Matching Time : {1}ms", nCamID, nT.ElapsedMilliseconds);
                 return Result;
@@ -473,38 +468,31 @@ namespace Macro
 
                 if (m_FindLineTool.Results != null)
                 {
-                    CogLine line = m_FindLineTool.Results.GetLine();
-                    CogLineSegment lineSegment = m_FindLineTool.Results.GetLineSegment();
-
-                    if (line != null && lineSegment != null)
+                    if (m_FindLineTool.Results.GetLine() != null && m_FindLineTool.Results.GetLineSegment() != null)
                     {
-                        LineResult.X = line.X;
-                        LineResult.Y = line.Y;
-                        LineResult.T = CogMisc.RadToDeg(line.Rotation);
-                        LineResult.LineStartX = lineSegment.StartX;
-                        LineResult.LineStartY = lineSegment.StartY;
-                        LineResult.LineEndX = lineSegment.EndX;
-                        LineResult.LineEndY = lineSegment.EndY;
+                        LineResult.X = m_FindLineTool.Results.GetLine().X;
+                        LineResult.Y = m_FindLineTool.Results.GetLine().Y;
+                        LineResult.T = CogMisc.RadToDeg(m_FindLineTool.Results.GetLine().Rotation);
+                        LineResult.LineStartX = m_FindLineTool.Results.GetLineSegment().StartX;
+                        LineResult.LineStartY = m_FindLineTool.Results.GetLineSegment().StartY;
+                        LineResult.LineEndX = m_FindLineTool.Results.GetLineSegment().EndX;
+                        LineResult.LineEndY = m_FindLineTool.Results.GetLineSegment().EndY;
+                        //LineResult.Points = new List<LinePointResult>();
 
-                        if (gMC.Window == WindowID.ID_CAMERA)
-                        {
-                            LineResult.Points = new List<LinePointResult>();
+                        //for (int i = 0; i < m_FindLineTool.Results.Count; i++)
+                        //{
+                        //    if (m_FindLineTool.Results[i].Found)
+                        //    {
+                        //        LinePointResult r = new LinePointResult();
+                        //        r.Used = m_FindLineTool.Results[i].Used;
 
-                            for (int i = 0; i < m_FindLineTool.Results.Count; i++)
-                            {
-                                if (m_FindLineTool.Results[i].Found)
-                                {
-                                    LinePointResult r = new LinePointResult();
-                                    r.Used = m_FindLineTool.Results[i].Used;
+                        //        r.X = (float)m_FindLineTool.Results[i].X;
+                        //        r.Y = (float)m_FindLineTool.Results[i].Y;
+                        //        r.Contrast = m_FindLineTool.Results[i].CaliperResults[0].Edge0.Contrast;
 
-                                    r.X = (float)m_FindLineTool.Results[i].X;
-                                    r.Y = (float)m_FindLineTool.Results[i].Y;
-                                    r.Contrast = m_FindLineTool.Results[i].CaliperResults[0].Edge0.Contrast;
-
-                                    LineResult.Points.Add(r);
-                                }
-                            }
-                        }
+                        //        LineResult.Points.Add(r);
+                        //    }
+                        //}
 
                         LineResult.Result = 1;
                     }
@@ -513,6 +501,7 @@ namespace Macro
                 {
                 }
 
+                m_FindLineTool.InputImage = null;
                 nT.Stop();
                 Debug.WriteLine("Cam {0} Find Line Time : {1}ms", nCamID, nT.ElapsedMilliseconds);
             }
@@ -596,6 +585,8 @@ namespace Macro
                 {
                     BlobResult.Result = 3;
                 }
+
+                m_BlobTool.InputImage = null;
                 return BlobResult;
             }
             catch
@@ -749,6 +740,7 @@ namespace Macro
                 }
             }
 
+            m_IDTool.InputImage = null;
             nT.Stop();
             Debug.WriteLine("Decode Time : {0}ms", nT.ElapsedMilliseconds);
             return IDResult;

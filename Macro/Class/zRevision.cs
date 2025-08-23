@@ -15,6 +15,10 @@ namespace Macro
         public string GetHistory()
         {
             StringBuilder Revision = new StringBuilder();
+            Revision.Append("Ver.6.3.48 SH Oh" + Environment.NewLine);
+            Revision.Append("UPH 저하 문제. 메모리 누수 수정 - fix Memory Leak" + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.47 SY Lee" + Environment.NewLine);       
             Revision.Append("CheckLotID 화면 바코드 스캔 후 자동 커서 이동 - Auto cursor movement after barcode scan in CheckLotID screen" + Environment.NewLine);
             Revision.Append("마킹 비전 바코드 검사 실패 알람 조건 수정 - Fix marking vision barcode inspection fail alarm condition" + Environment.NewLine);

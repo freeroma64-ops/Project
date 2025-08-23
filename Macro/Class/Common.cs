@@ -547,69 +547,45 @@ namespace Macro
         public static bool UseDisplayResult;
         public static eOriginDir OriginDir;
         static object lockUnitView = new object();
-        public static Bitmap[] UnitView = new Bitmap[200];
+        public static Bitmap[] UnitView = new Bitmap[100];
 
-        public static bool UseDataMatrixOrientation; 
+        public static bool UseDataMatrixOrientation;
         public static eDataMatrixOrientation ExpectedDataMatrixOrientation = eDataMatrixOrientation.Orientation0;
 
         public static Bitmap GetTrayCropImage(int index)
         {
+            if ((uint)index >= (uint)100) return null;
+
             lock (lockUnitView)
             {
-                try
-                {
-                    if (UnitView == null)
-                        UnitView = new Bitmap[200];
-
-                    if (UnitView[index] != null)
-                        return (Bitmap)UnitView[index].Clone();
-                    else
-                        return null;
-                }
-                catch
-                {
-                    return null;
-                }
+                var src = UnitView[index];
+                return src == null ? null : (Bitmap)src.Clone();
             }
         }
         public static void SetTrayCropImage(int index, Bitmap bitmap)
         {
+            if ((uint)index >= (uint)100)
+                return;
+
+            Bitmap newCopy = null;
+            if (bitmap != null)
+                newCopy = (Bitmap)bitmap.Clone();
+
             lock (lockUnitView)
             {
-                try
-                {
-                    if (UnitView == null)
-                        UnitView = new Bitmap[200];
-
-                    UnitView[index] = bitmap;
-                }
-                catch
-                {
-                    return;
-                }
+                var old = UnitView[index];
+                UnitView[index] = newCopy;
+                old?.Dispose();
             }
         }
         public static void DeleteTrayCropImage()
         {
             lock (lockUnitView)
             {
-                try
+                for (int i = 0; i < UnitView.Length; i++)
                 {
-                    if (UnitView != null)
-                    {
-                        for (int i = 0; i < UnitView.Length; i++)
-                        {
-                            if (UnitView[i] != null)
-                            {
-                                UnitView[i].Dispose();
-                                UnitView[i] = null;
-                            }
-                        }
-                    }
-                    UnitView = new Bitmap[200];
-                }
-                catch
-                {
+                    UnitView[i]?.Dispose();
+                    UnitView[i] = null;
                 }
             }
         }

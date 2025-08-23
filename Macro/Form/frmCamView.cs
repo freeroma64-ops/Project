@@ -366,64 +366,58 @@ namespace Macro
 
         private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
         {
-            Font fntTab;
-            Brush bshBack;
-            Brush bshFore;
-
             TabControl m_tabControl = (TabControl)sender;
 
-            Rectangle rct = this.ClientRectangle;
-            if (e.Index == m_tabControl.SelectedIndex)
-            {
-                fntTab = new Font(e.Font, FontStyle.Bold);
-                bshBack = new LinearGradientBrush(e.Bounds, Color.DodgerBlue, Color.RoyalBlue, LinearGradientMode.Horizontal);
-                //bshBack = new LinearGradientBrush(e.Bounds, Color.Lime, Color.Black, LinearGradientMode.Horizontal);
-                bshFore = Brushes.White;
-            }
-            else
-            {
-                fntTab = e.Font;
-                bshBack = new SolidBrush(Color.FromArgb(64, 64, 64));
-                bshFore = new SolidBrush(Color.White);
-            }
-
             string tabName = m_tabControl.TabPages[e.Index].Text;
-            StringFormat sftTab = new StringFormat();
-            sftTab.Alignment = StringAlignment.Center;
-            sftTab.LineAlignment = StringAlignment.Center;
-
             Rectangle recTab = e.Bounds;
 
-            if (e.Index == m_tabControl.SelectedIndex)
-                e.Graphics.FillRectangle(bshBack, recTab);
-            else
-                e.Graphics.FillRectangle(bshBack, recTab.X - 2, recTab.Y - 2, recTab.Width + 4, recTab.Height + 4);
-
-            SolidBrush sb = new SolidBrush(Color.FromArgb(64, 64, 64));
-
-            if (m_tabControl.SelectedIndex > 0)
-                e.Graphics.FillRectangle(sb, 0, 0, 2, m_tabControl.ItemSize.Height + 4);
-
-            e.Graphics.DrawString(tabName, fntTab, bshFore, recTab, sftTab);
-
-            Rectangle LastTabRect = m_tabControl.GetTabRect(m_tabControl.TabPages.Count - 1);
-            Rectangle background = new Rectangle();
-            background.Location = new Point(LastTabRect.Right, 0);
-            background.Size = new Size(m_tabControl.Right - background.Left, LastTabRect.Height + 1);
-
-            e.Graphics.FillRectangle(sb, background);
-
-            sb.Dispose();
-            sftTab.Dispose();
-            if (e.Index == m_tabControl.SelectedIndex)
+            using (StringFormat sftTab = new StringFormat()
             {
-                fntTab.Dispose();
-                bshBack.Dispose();
-            }
-            else
+                Alignment = StringAlignment.Center,
+                LineAlignment = StringAlignment.Center
+            })
+            using (SolidBrush sb = new SolidBrush(Color.FromArgb(64, 64, 64)))
             {
-                bshBack.Dispose();
-                bshFore.Dispose();
+                Font fntTab = e.Font;
+                Brush bshBack;
+                Brush bshFore;
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                {
+                    fntTab = new Font(e.Font, FontStyle.Bold);
+                    bshBack = new LinearGradientBrush(e.Bounds, Color.DodgerBlue, Color.RoyalBlue, LinearGradientMode.Horizontal);
+                    bshFore = Brushes.White;
+                }
+                else
+                {
+                    bshBack = new SolidBrush(Color.FromArgb(64, 64, 64));
+                    bshFore = new SolidBrush(Color.White);
+                }
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                    e.Graphics.FillRectangle(bshBack, recTab);
+                else
+                    e.Graphics.FillRectangle(bshBack, recTab.X - 2, recTab.Y - 2, recTab.Width + 4, recTab.Height + 4);
+
+                if (m_tabControl.SelectedIndex > 0)
+                    e.Graphics.FillRectangle(sb, 0, 0, 2, m_tabControl.ItemSize.Height + 4);
+
+                e.Graphics.DrawString(tabName, fntTab, bshFore, recTab, sftTab);
+
+                Rectangle lastTabRect = m_tabControl.GetTabRect(m_tabControl.TabPages.Count - 1);
+                Rectangle background = new Rectangle(lastTabRect.Right, 0, m_tabControl.Right - lastTabRect.Right, lastTabRect.Height + 1);
+                e.Graphics.FillRectangle(sb, background);
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                {
+                    fntTab.Dispose();
+                    bshBack.Dispose();
+                }
+                else
+                {
+                    bshBack.Dispose();
+                    bshFore.Dispose();
+                }
             }
         }
 
@@ -436,18 +430,17 @@ namespace Macro
             Panel m_sender = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
 
-            LinearGradientBrush br = new LinearGradientBrush(rect
-                , Color.Black, Color.Black, 0, false);
+            using (LinearGradientBrush br = new LinearGradientBrush(rect, Color.Black, Color.Black, 0, false))
+            using (Pen pen = new Pen(Color.White, 2))
+            {
+                ColorBlend cb = new ColorBlend();
+                cb.Positions = new[] { 0f, 0.5f, 1f };
+                cb.Colors = new[] { startColor, middleColor, endColor };
+                br.InterpolationColors = cb;
 
-            ColorBlend cb = new ColorBlend();
-            cb.Positions = new[] { 0, 1 / 2f, 1 };
-            cb.Colors = new[] { startColor, middleColor, endColor };
-            br.InterpolationColors = cb;
-
-            //br.RotateTransform(45);
-
-            e.Graphics.FillRectangle(br, rect);
-            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+                e.Graphics.FillRectangle(br, rect);
+                e.Graphics.DrawRectangle(pen, 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+            }
         }
 
         private void txt_Click(object sender, EventArgs e)
@@ -1641,12 +1634,12 @@ namespace Macro
 
                         if (result.Result == 1)
                         {
-                            m_CamView[nCamID].DrawLine(new Pen(Color.Lime), (float)result.LineStartX, (float)result.LineStartY, (float)result.LineEndX, (float)result.LineEndY);
+                            m_CamView[nCamID].DrawLine(Color.Lime, (float)result.LineStartX, (float)result.LineStartY, (float)result.LineEndX, (float)result.LineEndY);
 
                             for (int i = 0; i < result.Points.Count; i++)
                             {
-                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? new Pen(Color.Lime) : new Pen(Color.Red), result.Points[i].X - 2, result.Points[i].Y, result.Points[i].X + 2, result.Points[i].Y);
-                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? new Pen(Color.Lime) : new Pen(Color.Red), result.Points[i].X, result.Points[i].Y - 2, result.Points[i].X, result.Points[i].Y + 2);
+                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? Color.Lime : Color.Red, result.Points[i].X - 2, result.Points[i].Y, result.Points[i].X + 2, result.Points[i].Y);
+                                m_CamView[nCamID].DrawLine(result.Points[i].Used ? Color.Lime : Color.Red, result.Points[i].X, result.Points[i].Y - 2, result.Points[i].X, result.Points[i].Y + 2);
                             }
 
                             m_CamView[nCamID].Update();
@@ -2003,7 +1996,7 @@ namespace Macro
                             var filtered = t.OrderBy(x => x).Skip(1).Take(2); // 최소, 최대 제거 후 중간 2개만 평균
                             double avgT = filtered.Average();
 
-                            m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
+                            m_CamView[nCamID].DrawPoligon(Color.Lime, result.PolygonPoints);
                             m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
 
                             var dX = Math.Sqrt(Math.Pow(result.PolygonPoints[0].X - result.PolygonPoints[3].X, 2) + Math.Pow(result.PolygonPoints[0].Y - result.PolygonPoints[3].Y, 2)) * gVis.CamInfo[nCamID].ResolutionX;
@@ -2361,7 +2354,7 @@ namespace Macro
 
                         if (result.Result == 1)
                         {
-                            m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
+                            m_CamView[nCamID].DrawPoligon(Color.Lime, result.PolygonPoints);
                             m_CamView[nCamID].DrawText(result.Decode, 1, 100, 40, Color.Lime);
                             
                             float centerX = 0, centerY = 0;
@@ -2384,9 +2377,8 @@ namespace Macro
                                 if (point.Y > maxY) maxY = point.Y;
                             }
                             
-                            var crossPen = new Pen(Color.Red, 2);
-                            m_CamView[nCamID].DrawLine(crossPen, minX, centerY, maxX, centerY); 
-                            m_CamView[nCamID].DrawLine(crossPen, centerX, minY, centerX, maxY); 
+                            m_CamView[nCamID].DrawLine(Color.Red, minX, centerY, maxX, centerY); 
+                            m_CamView[nCamID].DrawLine(Color.Red, centerX, minY, centerX, maxY); 
                             
                             var brightnesses = CalculateRegionBrightness(nCamID, minX, maxX, minY, maxY, centerX, centerY);
                             
@@ -2871,67 +2863,86 @@ namespace Macro
                 string sMap = m_sTrayMap;
 
                 Bitmap oImage = new Bitmap(picStrip.Width, picStrip.Height);
-                Graphics Graphics = Graphics.FromImage(oImage);
-
-                fUnitWidth = (float)Math.Truncate(picStrip.Width / fXNum);
-                fXEmptyGap = (picStrip.Width % fXNum) / 2;
-
-                fXUnitGap = (float)(fUnitWidth * 0.1);
-                fUnitWidth = (float)(fUnitWidth - fXUnitGap);
-
-                fUnitHeight = (float)Math.Truncate(picStrip.Height / fYNum);
-                fYEmptyGap = (picStrip.Height % fYNum) / 2;
-
-                fYUnitGap = (float)(fUnitHeight * 0.1);
-                fUnitHeight = (float)(fUnitHeight - fYUnitGap);
-
-                nIndex = 0;
-
-                if (sMap == null || sMap == "")
+                using (Graphics Graphics = Graphics.FromImage(oImage))
                 {
-                    for (int i = 0; i < fXNum * fYNum; i++)
+
+                    fUnitWidth = (float)Math.Truncate(picStrip.Width / fXNum);
+                    fXEmptyGap = (picStrip.Width % fXNum) / 2;
+
+                    fXUnitGap = (float)(fUnitWidth * 0.1);
+                    fUnitWidth = (float)(fUnitWidth - fXUnitGap);
+
+                    fUnitHeight = (float)Math.Truncate(picStrip.Height / fYNum);
+                    fYEmptyGap = (picStrip.Height % fYNum) / 2;
+
+                    fYUnitGap = (float)(fUnitHeight * 0.1);
+                    fUnitHeight = (float)(fUnitHeight - fYUnitGap);
+
+                    nIndex = 0;
+
+                    if (sMap == null || sMap == "")
                     {
-                        sMap = sMap + "2";
-                    }
-
-                    m_sTrayMap = sMap;
-                }
-
-                for (float fYUnit = 0; fYUnit < fYNum; fYUnit++)
-                {
-                    for (float fXUnit = 0; fXUnit < fXNum; fXUnit++)
-                    {
-                        fXPoint = fXEmptyGap + ((fUnitWidth + fXUnitGap) * fXUnit);
-                        fYPoint = fYEmptyGap + ((fUnitHeight + fYUnitGap) * fYUnit);
-
-                        Graphics.DrawRectangle(new Pen(Color.Black, 1), fXPoint, fYPoint, Convert.ToSingle(fUnitWidth), Convert.ToSingle(fUnitHeight));
-
-                        RectangleF rect = new RectangleF(Convert.ToSingle(fXPoint + 1), Convert.ToSingle(fYPoint + 1), Convert.ToSingle(fUnitWidth - 2), Convert.ToSingle(fUnitHeight - 2));
-
-                        if (sMap.Substring(nIndex, 1) == "0")
+                        for (int i = 0; i < fXNum * fYNum; i++)
                         {
-                            Brush bsh = new LinearGradientBrush(rect, Color.White, Color.White, LinearGradientMode.Horizontal);
-                            Graphics.FillRectangle(bsh, rect);
-                        }
-                        else if (sMap.Substring(nIndex, 1) == "1")
-                        {
-                            Brush bsh = new LinearGradientBrush(rect, Color.Yellow, Color.Yellow, LinearGradientMode.Horizontal);
-                            Graphics.FillRectangle(bsh, rect);
+                            sMap = sMap + "2";
                         }
 
-                        int nSeqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
-                        Graphics.DrawString(nSeqUnit.ToString(), new Font("tahoma", 8.5F), Brushes.Blue, (fXPoint + 1), (fYPoint + 1));
-
-                        m_UnitArea[nIndex].x1 = fXPoint;
-                        m_UnitArea[nIndex].x2 = fXPoint + fUnitWidth;
-                        m_UnitArea[nIndex].y1 = fYPoint;
-                        m_UnitArea[nIndex].y2 = fYPoint + fUnitHeight;
-
-                        nIndex++;
+                        m_sTrayMap = sMap;
                     }
+
+                    Font font = new Font("Segoe UI", 8.5F);
+
+                    for (float fYUnit = 0; fYUnit < fYNum; fYUnit++)
+                    {
+                        for (float fXUnit = 0; fXUnit < fXNum; fXUnit++)
+                        {
+                            fXPoint = fXEmptyGap + ((fUnitWidth + fXUnitGap) * fXUnit);
+                            fYPoint = fYEmptyGap + ((fUnitHeight + fYUnitGap) * fYUnit);
+
+                            using (Pen pen = new Pen(Color.DimGray, 1))
+                            {
+                                Graphics.DrawRectangle(pen, fXPoint, fYPoint, Convert.ToSingle(fUnitWidth), Convert.ToSingle(fUnitHeight));
+                            }
+
+                            RectangleF rect = new RectangleF(Convert.ToSingle(fXPoint + 1), Convert.ToSingle(fYPoint + 1), Convert.ToSingle(fUnitWidth - 2), Convert.ToSingle(fUnitHeight - 2));
+
+                            if (sMap.Substring(nIndex, 1) == "0")
+                            {
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.White, Color.White, LinearGradientMode.Horizontal))
+                                {
+                                    Graphics.FillRectangle(bsh, rect);
+                                }
+                            }
+                            else if (sMap.Substring(nIndex, 1) == "1")
+                            {
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.Yellow, Color.Yellow, LinearGradientMode.Horizontal))
+                                {
+                                    Graphics.FillRectangle(bsh, rect);
+                                }
+                            }
+
+                            int nSeqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
+                            Graphics.DrawString(nSeqUnit.ToString(), font, Brushes.Blue, (fXPoint + 1), (fYPoint + 1));
+
+                            m_UnitArea[nIndex].x1 = fXPoint;
+                            m_UnitArea[nIndex].x2 = fXPoint + fUnitWidth;
+                            m_UnitArea[nIndex].y1 = fYPoint;
+                            m_UnitArea[nIndex].y2 = fYPoint + fUnitHeight;
+
+                            nIndex++;
+                        }
+                    }
+                    font.Dispose();
+
+                    if (picStrip.Image != null)
+                    {
+                        var old = picStrip.Image;
+                        picStrip.Image = null;
+                        old.Dispose();
+                    }
+                    picStrip.Image = oImage;
+                    picStrip.Refresh();
                 }
-                picStrip.Image = oImage;
-                picStrip.Refresh();
             }
             catch
             {
@@ -3011,22 +3022,22 @@ namespace Macro
         }
         private void Label_Paint(object sender, PaintEventArgs e)
         {
-            Brush bshFore;
-            Brush bshBack;
             Label m_Sender = (Label)sender;
             Rectangle rect = new Rectangle(0, 0, m_Sender.Width, m_Sender.Height);
 
-            bshBack = new LinearGradientBrush(rect, Color.DimGray, Color.Black, LinearGradientMode.Horizontal);
-            bshFore = Brushes.White;
+            using (LinearGradientBrush bshBack = new LinearGradientBrush(rect, Color.DimGray, Color.Black, LinearGradientMode.Horizontal))
+            using (Pen borderPen = new Pen(Color.White, 1))
+            using (StringFormat sf = new StringFormat())
+            {
+                e.Graphics.FillRectangle(bshBack, rect);
 
-            e.Graphics.FillRectangle(bshBack, rect);
+                e.Graphics.DrawRectangle(borderPen, 0, 0, m_Sender.Width - 1, m_Sender.Height - 1);
 
-            e.Graphics.DrawRectangle(new Pen(Color.White, 1), 0, 0, m_Sender.Width - 1, m_Sender.Height - 1);
+                sf.Alignment = StringAlignment.Center;
+                sf.LineAlignment = StringAlignment.Center;
 
-            StringFormat sf = new StringFormat();
-            sf.Alignment = StringAlignment.Center;
-            sf.LineAlignment = StringAlignment.Center;
-            e.Graphics.DrawString(m_Sender.Text, m_Sender.Font, bshFore, rect, sf);
+                e.Graphics.DrawString(m_Sender.Text, m_Sender.Font, Brushes.White, rect, sf);
+            }
         }
         public void LoadLanguage(eLanguage nLanguage = 0)
         {

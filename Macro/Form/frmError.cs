@@ -1,12 +1,13 @@
 ﻿using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Data.OleDb;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Drawing.Drawing2D;
 using System.Collections.Generic;
+using System.Data.OleDb;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
+using System.Windows.Forms;
 
 namespace Macro
 {
@@ -202,17 +203,14 @@ namespace Macro
             tab_Error.SelectedIndex = 0;
             
         }
-        private void pan_Error_Paint(object sender, PaintEventArgs e)
-        {
-            Panel m_sender = (Panel)sender;
-            
-            e.Graphics.DrawRectangle(new Pen(Color.Red, 3), 1, 1, m_sender.Width - 5, m_sender.Height - 5);
-        }
         private void lbl_Error_Paint(object sender, PaintEventArgs e)
         {
             Label m_sender = (Label)sender;
 
-            e.Graphics.DrawRectangle(new Pen(Color.Red, 3), 1, 1, m_sender.Width - 5, m_sender.Height - 5);
+            using (Pen pen = new Pen(Color.Red, 3))
+            {
+                e.Graphics.DrawRectangle(new Pen(Color.Red, 3), 1, 1, m_sender.Width - 5, m_sender.Height - 5);
+            }
         }
         private void timer1_Tick(object sender, EventArgs e)
         {
@@ -220,7 +218,6 @@ namespace Macro
 
             lbl_ErrorPos[nErrorCode].Visible = !lbl_ErrorPos[nErrorCode].Visible;
         }
-
 
         private void Panel_Paint(object sender, PaintEventArgs e)
         {
@@ -231,18 +228,17 @@ namespace Macro
             Panel m_sender = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
 
-            LinearGradientBrush br = new LinearGradientBrush(rect
-                , Color.Black, Color.Black, 0, false);
+            using (LinearGradientBrush br = new LinearGradientBrush(rect, Color.Black, Color.Black, 0, false))
+            using (Pen pen = new Pen(Color.White, 2))
+            {
+                ColorBlend cb = new ColorBlend();
+                cb.Positions = new[] { 0f, 0.5f, 1f };
+                cb.Colors = new[] { startColor, middleColor, endColor };
+                br.InterpolationColors = cb;
 
-            ColorBlend cb = new ColorBlend();
-            cb.Positions = new[] { 0, 1 / 2f, 1 };
-            cb.Colors = new[] { startColor, middleColor, endColor };
-            br.InterpolationColors = cb;
-
-            //br.RotateTransform(45);
-
-            e.Graphics.FillRectangle(br, rect);
-            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+                e.Graphics.FillRectangle(br, rect);
+                e.Graphics.DrawRectangle(pen, 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+            }
         }
 
         private void frmError_FormClosed(object sender, FormClosedEventArgs e)

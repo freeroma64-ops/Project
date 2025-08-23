@@ -137,6 +137,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
+            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -182,7 +183,7 @@ namespace Macro
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
 
                 swInspection.Restart();
 
@@ -211,7 +212,7 @@ namespace Macro
                 }
                 else
                 {
-                    m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.PolygonPoints);
+                    m_CamView[nCamID].DrawPoligon(Color.Lime, result.PolygonPoints);
                     m_CamView[nCamID].DrawText(string.Format("{0}", result.Decode), 1, 1, m_nTextSize[nCamID], Color.Lime);
                 }
 
@@ -230,6 +231,8 @@ namespace Macro
             m_CamView[nCamID].Update();
 
             swSave.Restart();
+
+            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -257,6 +260,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
+            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -302,7 +306,7 @@ namespace Macro
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
 
                 swInspection.Restart();
 
@@ -336,6 +340,8 @@ namespace Macro
 
             swSave.Restart();
 
+            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Top, sDeviceNo, result.Result);
@@ -361,6 +367,8 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
+            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+
             m_CamView[nCamID].Clear();
 
             gData.SaveLog(string.Format("AlreadyMark Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
@@ -406,7 +414,7 @@ namespace Macro
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
 
                 swInspection.Restart();
 
@@ -423,7 +431,7 @@ namespace Macro
                 }
                 else
                 {
-                    m_CamView[nCamID].DrawPoligon(new Pen(Color.Red), result.DecodeResult.PolygonPoints);
+                    m_CamView[nCamID].DrawPoligon(Color.Red, result.DecodeResult.PolygonPoints);
                     m_CamView[nCamID].DrawText(string.Format("Already Marked {0}", result.DecodeResult.Decode), 1, 1, m_nTextSize[nCamID], Color.Red);
                     result.Result = 3;
                 }
@@ -446,6 +454,8 @@ namespace Macro
             m_CamView[nCamID].Update();
 
             swSave.Restart();
+
+            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
             {
@@ -471,6 +481,8 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
+            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+
             m_CamView[nCamID].Clear();
 
             gData.SaveLog(string.Format("EdgeAlign Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
@@ -518,7 +530,7 @@ namespace Macro
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
 
                 swInspection.Restart();
                 // ******************************************************
@@ -613,6 +625,8 @@ namespace Macro
 
             swSave.Restart();
 
+            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+
             if (!bWithOutGrab && !gManu.MarkingTest && (result.Result != 2 && result.Result != 6))
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Align, sDeviceNo, result.Result);
@@ -671,7 +685,7 @@ namespace Macro
 
                     if (nResult[i].Result == 1)
                     {
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta), (float)nResult[i].LineStartX, (float)nResult[i].LineStartY, (float)nResult[i].LineEndX, (float)nResult[i].LineEndY);
+                        m_CamView[nCamID].DrawLine(Color.Magenta, (float)nResult[i].LineStartX, (float)nResult[i].LineStartY, (float)nResult[i].LineEndX, (float)nResult[i].LineEndY);
                     }
                 }
 
@@ -710,17 +724,17 @@ namespace Macro
                     UnitLineResult.X = pIntersect.X;
                     UnitLineResult.Y = pIntersect.Y;
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                    m_CamView[nCamID].DrawLine(Color.Magenta,
                         (float)UnitLineResult.X - 30,
                         (float)UnitLineResult.Y,
                         (float)UnitLineResult.X + 30,
-                        (float)UnitLineResult.Y);
+                        (float)UnitLineResult.Y, 2);
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                    m_CamView[nCamID].DrawLine(Color.Magenta,
                         (float)UnitLineResult.X,
                         (float)UnitLineResult.Y - 30,
                         (float)UnitLineResult.X,
-                        (float)UnitLineResult.Y + 30);
+                        (float)UnitLineResult.Y + 30, 2);
 
                     if (gMC.Window == WindowID.ID_CAMERA)
                     {
@@ -754,19 +768,19 @@ namespace Macro
                             sResultSize = $"Intersections Dist. {UnitLineResult.IntersectPointDist:F3}";
                         }
 
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                        m_CamView[nCamID].DrawLine(Color.Magenta,
                             (float)UnitLineResult.X2 - 30,
                             (float)UnitLineResult.Y2,
                             (float)UnitLineResult.X2 + 30,
-                            (float)UnitLineResult.Y2);
+                            (float)UnitLineResult.Y2, 2);
 
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta, 2),
+                        m_CamView[nCamID].DrawLine(Color.Magenta,
                             (float)UnitLineResult.X2,
                             (float)UnitLineResult.Y2 - 30,
                             (float)UnitLineResult.X2,
-                            (float)UnitLineResult.Y2 + 30);
+                            (float)UnitLineResult.Y2 + 30, 2);
 
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Lime, 1),
+                        m_CamView[nCamID].DrawLine(Color.Lime,
                             (float)UnitLineResult.X,
                             (float)UnitLineResult.Y,
                             (float)UnitLineResult.X2,
@@ -774,7 +788,7 @@ namespace Macro
 
                         sResultLintT2 = string.Format("X2T {0:F2} Y2T {1:F2}", UnitLineResult.LineResult[2].T + 90, UnitLineResult.LineResult[3].T);
                     }
-                   
+
                     sResult = string.Format("X {0:F3} Y {1:F3} T {2:F3}",
                             (gVis.TeachInfo[nCamID].LineOriginPos.X - UnitLineResult.X) * gVis.CamInfo[nCamID].ResolutionX * -1,
                             (gVis.TeachInfo[nCamID].LineOriginPos.Y - UnitLineResult.Y) * gVis.CamInfo[nCamID].ResolutionY,
@@ -939,10 +953,10 @@ namespace Macro
                 MatchResult.X = Convert.ToDouble(((gVis.TeachInfo[nCamID].OriginPos[nModelID].X - result.X) * -1 * gVis.CamInfo[nCamID].ResolutionX).ToString("F3"));
                 MatchResult.Y = Convert.ToDouble(((gVis.TeachInfo[nCamID].OriginPos[nModelID].Y - result.Y) * -1 * gVis.CamInfo[nCamID].ResolutionY).ToString("F3"));
 
-                sResult += string.Format("Match {0} X {1:F2} Y {2:F2} Score {3:F2}%", nModelID + 1, MatchResult.X, MatchResult.Y, result.score * 100); 
+                sResult += string.Format("Match {0} X {1:F2} Y {2:F2} Score {3:F2}%", nModelID + 1, MatchResult.X, MatchResult.Y, result.score * 100);
 
                 m_CamView[nCamID].DrawRect(result.rt, Color.Lime);
-                
+
                 if (result.score < gVis.TeachInfo[nCamID].Score)
                 {
                     gData.SaveLog(string.Format("Match Fail   Cam : {0}  Score Fail : {1}", nCamID, result.score));
@@ -975,17 +989,17 @@ namespace Macro
                 //******************************************************
                 if (gVis.UseDisplayResult && gMC.Window == WindowID.ID_CAMERA)
                 {
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Cyan, 2),
+                    m_CamView[nCamID].DrawLine(Color.Cyan,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].X - 20,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].X + 20,
-                        (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y);
+                        (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y, 2);
 
-                    m_CamView[nCamID].DrawLine(new Pen(Color.Cyan, 2),
+                    m_CamView[nCamID].DrawLine(Color.Cyan,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].X,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y - 20,
                         (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].X,
-                        (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y + 20);
+                        (float)gVis.TeachInfo[nCamID].OriginPos[nModelID].Y + 20, 2);
 
                     m_CamView[nCamID].DrawText(sResult, gVis.CamInfo[nCamID].Width / 2 - 130, 50 + nModelID * 50, m_nTextSize[nCamID], Color.Lime);
                 }
@@ -1097,7 +1111,7 @@ namespace Macro
                         (BlobResult.Results[0].Area < gVis.TeachInfo[nCamID].Blob.OKArea_Min || BlobResult.Results[0].Area > gVis.TeachInfo[nCamID].Blob.OKArea_Max))
                         BlobResult.Result = 4;
 
-                    m_CamView[nCamID].DrawPoligon(new Pen(BlobResult.Result == 1 ? Color.Lime : Color.Red), BlobResult.Results[0].PolygonPoints);
+                    m_CamView[nCamID].DrawPoligon(BlobResult.Result == 1 ? Color.Lime : Color.Red, BlobResult.Results[0].PolygonPoints);
 
                     if (gVis.UseDisplayResult)
                         m_CamView[nCamID].DrawText(sResult, (float)BlobResult.Results[0].X, (float)BlobResult.Results[0].Y - 150, m_nTextSize[nCamID], BlobResult.Result == 1 ? Color.Lime : Color.Red);
@@ -1128,6 +1142,8 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
+            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+
             m_CamView[nCamID].Clear();
 
             gData.SaveLog(string.Format("Decode Start  Cam : {0} Retry Count : {1}", nCamID, nRetryCnt));
@@ -1175,7 +1191,7 @@ namespace Macro
                     nResult = 1;
                 }
 
-                m_CamView[nCamID].BitmapImage = (Bitmap)Cognex[nCamID].GetBitmapImage().Clone();
+                m_CamView[nCamID].BitmapImage = Cognex[nCamID].GetBitmapImage();
 
                 swInspection.Restart();
 
@@ -1210,7 +1226,7 @@ namespace Macro
                 }
                 else
                 {
-                    m_CamView[nCamID].DrawPoligon(new Pen(Color.Lime), result.DecodeResult.PolygonPoints);
+                    m_CamView[nCamID].DrawPoligon(Color.Lime, result.DecodeResult.PolygonPoints);
 
                     if (gVis.UseDisplayResult)
                     {
@@ -1313,12 +1329,12 @@ namespace Macro
                             {
                                 if (result.DecodeResult.DataMatrixOrientation != (int)gVis.ExpectedDataMatrixOrientation)
                                 {
-                                    gData.SaveLog(string.Format("[Vision] DataMatrix Orientation Mismatch - Expected: {0}, Detected: {1}", 
-                                        gVis.ExpectedDataMatrixOrientation, 
+                                    gData.SaveLog(string.Format("[Vision] DataMatrix Orientation Mismatch - Expected: {0}, Detected: {1}",
+                                        gVis.ExpectedDataMatrixOrientation,
                                         (eDataMatrixOrientation)result.DecodeResult.DataMatrixOrientation));
                                     result.DecodeResult.Result = 6;
                                 }
-                                
+
                                 if (gVis.UseDisplayResult)
                                 {
                                     m_CamView[nCamID].DrawText(string.Format("L Pattern{0}: {1}°", result.DecodeResult.DataMatrixOrientation == (int)gVis.ExpectedDataMatrixOrientation ? "" : " NG", result.DecodeResult.DataMatrixOrientation * 90), 1, 150, m_nTextSize[nCamID], result.DecodeResult.DataMatrixOrientation == (int)gVis.ExpectedDataMatrixOrientation ? Color.Lime : Color.Red);
@@ -1385,6 +1401,8 @@ namespace Macro
 
             swSave.Restart();
 
+            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
                 m_CamView[nCamID].SaveImage((int)eInspType.Decode, sDeviceNo, result.Result);
@@ -1414,7 +1432,7 @@ namespace Macro
             else
                 return (int)eDataMatrixOrientation.Orientation270;
         }
-        
+
         public stDimensionResult DimensionEdgeToBarcode(int nCamID, stAlignResult AlignResult, stIDResult IDResult)
         {
             int nLineCnt = 2;
@@ -1520,9 +1538,9 @@ namespace Macro
 
                     if (nBarcodeLineResult[i].Result == 1)
                     {
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta), (float)AlignResult.UnitResult.LineResult[i].LineStartX, (float)AlignResult.UnitResult.LineResult[i].LineStartY, (float)AlignResult.UnitResult.LineResult[i].LineEndX, (float)AlignResult.UnitResult.LineResult[i].LineEndY);
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta), (float)nBarcodeLineResult[i].LineStartX, (float)nBarcodeLineResult[i].LineStartY, (float)nBarcodeLineResult[i].LineEndX, (float)nBarcodeLineResult[i].LineEndY);
-                        m_CamView[nCamID].DrawLine(new Pen(Color.Magenta), (float)AlignResult.UnitResult.LineResult[i + 2].LineStartX, (float)AlignResult.UnitResult.LineResult[i + 2].LineStartY, (float)AlignResult.UnitResult.LineResult[i + 2].LineEndX, (float)AlignResult.UnitResult.LineResult[i + 2].LineEndY);
+                        m_CamView[nCamID].DrawLine(Color.Magenta, (float)AlignResult.UnitResult.LineResult[i].LineStartX, (float)AlignResult.UnitResult.LineResult[i].LineStartY, (float)AlignResult.UnitResult.LineResult[i].LineEndX, (float)AlignResult.UnitResult.LineResult[i].LineEndY);
+                        m_CamView[nCamID].DrawLine(Color.Magenta, (float)nBarcodeLineResult[i].LineStartX, (float)nBarcodeLineResult[i].LineStartY, (float)nBarcodeLineResult[i].LineEndX, (float)nBarcodeLineResult[i].LineEndY);
+                        m_CamView[nCamID].DrawLine(Color.Magenta, (float)AlignResult.UnitResult.LineResult[i + 2].LineStartX, (float)AlignResult.UnitResult.LineResult[i + 2].LineStartY, (float)AlignResult.UnitResult.LineResult[i + 2].LineEndX, (float)AlignResult.UnitResult.LineResult[i + 2].LineEndY);
 
                         DimensionResult[i] = Cognex[nCamID].DistanceLineToPoint(AlignResult.UnitResult.LineResult[i], nBarcodeLineResult[i], gVis.TeachInfo[nCamID].EdgeLine[i].EdgeDir);
                         DimensionResult[i].Result = 2;
@@ -1694,21 +1712,21 @@ namespace Macro
                                     if (fStartLine[0].X != 0 && fStartLine[1].X != 0)
                                     {
                                         //치수 선 1
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[0].X, fStartLine[0].Y);
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[0].X, fStartLine[0].Y);
                                         //치수 선 2
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[1].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[1].X, fStartLine[1].Y);
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[1].X, fStartLine[0].Y + fDimensionLineLength, fStartLine[1].X, fStartLine[1].Y);
                                         //치수 선 1-2 잇는 선
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
                                             fStartLine[1].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle));
                                         //치수 1 삼각형
-                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
+                                        m_CamView[nCamID].DrawPoligon(DimensionLineColor, fDimensionTriangle1, true);
                                         //치수 2 삼각형
-                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
+                                        m_CamView[nCamID].DrawPoligon(DimensionLineColor, fDimensionTriangle2, true);
 
                                         if (fDimensionExtensionLine != 0)
                                         {
                                             //치수 연장 선
-                                            m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
+                                            m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X, fStartLine[0].Y + (fDimensionLineLength + fDimensionTriangle),
                                                 fStartLine[1].X + fDimensionExtensionLine, fStartLine[1].Y + (fDimensionLineLength + fDimensionTriangle));
                                         }
                                     }
@@ -1795,21 +1813,21 @@ namespace Macro
                                     if (fStartLine[0].Y != 0 && fStartLine[1].Y != 0)
                                     {
                                         //치수 선 1
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[0].Y, fStartLine[0].X, fStartLine[0].Y);
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X + fDimensionLineLength, fStartLine[0].Y, fStartLine[0].X, fStartLine[0].Y);
                                         //치수 선 2
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + fDimensionLineLength, fStartLine[1].Y, fStartLine[1].X, fStartLine[1].Y);
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X + fDimensionLineLength, fStartLine[1].Y, fStartLine[1].X, fStartLine[1].Y);
                                         //치수 선 1-2 잇는 선
-                                        m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
+                                        m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
                                             fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y);
                                         //치수 1 삼각형
-                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle1, true);
+                                        m_CamView[nCamID].DrawPoligon(DimensionLineColor, fDimensionTriangle1, true);
                                         //치수 2 삼각형
-                                        m_CamView[nCamID].DrawPoligon(new Pen(DimensionLineColor), fDimensionTriangle2, true);
+                                        m_CamView[nCamID].DrawPoligon(DimensionLineColor, fDimensionTriangle2, true);
 
                                         if (fDimensionExtensionLine != 0)
                                         {
                                             //치수 연장 선
-                                            m_CamView[nCamID].DrawLine(new Pen(DimensionLineColor), fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
+                                            m_CamView[nCamID].DrawLine(DimensionLineColor, fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[0].Y,
                                                 fStartLine[0].X + (fDimensionLineLength + fDimensionTriangle), fStartLine[1].Y + fDimensionExtensionLine);
                                         }
                                     }
@@ -1859,7 +1877,6 @@ namespace Macro
                 return UnitDimensionResult;
             }
         }
-
         public bool SetModuleImage(string sDevice, RectangleF roi)
         {
             try
@@ -1869,55 +1886,13 @@ namespace Macro
 
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);
 
-                var grabResult = gVis.Cam[(int)eCam.Marking].GetGrabResult();
-                if (grabResult.buffer == null || grabResult.buffer.Length == 0)
-                    return false;
-
-                int srcWidth = grabResult.Width;
-                int srcHeight = grabResult.Height;
-                byte[] srcBuffer = grabResult.buffer;
-
-                Rectangle roiRect = Rectangle.Round(roi);
-                roiRect.Intersect(new Rectangle(0, 0, srcWidth, srcHeight));
-
-                Bitmap roiBitmap = new Bitmap(roiRect.Width, roiRect.Height, PixelFormat.Format8bppIndexed);
-
-                ColorPalette palette = roiBitmap.Palette;
-                for (int i = 0; i < 256; i++) palette.Entries[i] = Color.FromArgb(i, i, i);
-                roiBitmap.Palette = palette;
-
-                BitmapData bmpData = roiBitmap.LockBits(
-                    new Rectangle(0, 0, roiRect.Width, roiRect.Height),
-                    ImageLockMode.WriteOnly,
-                    PixelFormat.Format8bppIndexed);
-
-                unsafe
+                using (Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking].BitmapImage.Clone(new Rectangle((int)roi.X, (int)roi.Y, (int)roi.Width, (int)roi.Height), PixelFormat.DontCare))
                 {
-                    byte* dst = (byte*)bmpData.Scan0;
-                    int dstStride = bmpData.Stride;
-
-                    for (int y = 0; y < roiRect.Height; y++)
+                    using (Bitmap resized = new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight))
                     {
-                        int srcY = roiRect.Y + y;
-                        int srcOffset = srcY * srcWidth + roiRect.X;
-
-                        Marshal.Copy(srcBuffer, srcOffset, (IntPtr)(dst + y * dstStride), roiRect.Width);
+                        gVis.SetTrayCropImage(nDeviceNo, (Bitmap)resized.Clone());
                     }
                 }
-
-                roiBitmap.UnlockBits(bmpData);
-
-                using (Bitmap resized = new Bitmap(roiBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight))
-                {
-                    Bitmap finalImage = new Bitmap(resized);
-                    if (gVis.CamInfo[(int)eCam.Marking].Flip != 0)
-                    {
-                        finalImage.RotateFlip((RotateFlipType)gVis.CamInfo[(int)eCam.Marking].Flip);
-                    }
-                    gVis.SetTrayCropImage(nDeviceNo, finalImage);
-                }
-
-                roiBitmap.Dispose();
                 return true;
             }
             catch

@@ -266,80 +266,73 @@ namespace Macro
             Panel m_sender = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
 
-            LinearGradientBrush br = new LinearGradientBrush(rect
-                , Color.Black, Color.Black, 0, false);
+            using (LinearGradientBrush br = new LinearGradientBrush(rect, Color.Black, Color.Black, 0, false))
+            using (Pen pen = new Pen(Color.White, 2))
+            {
+                ColorBlend cb = new ColorBlend();
+                cb.Positions = new[] { 0f, 0.5f, 1f };
+                cb.Colors = new[] { startColor, middleColor, endColor };
+                br.InterpolationColors = cb;
 
-            ColorBlend cb = new ColorBlend();
-            cb.Positions = new[] { 0, 1 / 2f, 1 };
-            cb.Colors = new[] { startColor, middleColor, endColor };
-            br.InterpolationColors = cb;
-
-            //br.RotateTransform(45);
-
-            e.Graphics.FillRectangle(br, rect);
-            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+                e.Graphics.FillRectangle(br, rect);
+                e.Graphics.DrawRectangle(pen, 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+            }
         }
 
         private void TabControl_DrawItem(object sender, DrawItemEventArgs e)
         {
-            Font fntTab;
-            Brush bshBack;
-            Brush bshFore;
-
             TabControl m_tabControl = (TabControl)sender;
 
-            Rectangle rct = this.ClientRectangle;
-            if (e.Index == m_tabControl.SelectedIndex)
-            {
-                fntTab = new Font(e.Font, FontStyle.Bold);
-                bshBack = new LinearGradientBrush(e.Bounds, Color.DodgerBlue, Color.RoyalBlue, LinearGradientMode.Horizontal);
-                //bshBack = new LinearGradientBrush(e.Bounds, Color.Lime, Color.Black, LinearGradientMode.Horizontal);
-                bshFore = Brushes.White;
-            }
-            else
-            {
-                fntTab = e.Font;
-                bshBack = new SolidBrush(Color.FromArgb(64, 64, 64));
-                bshFore = new SolidBrush(Color.White);
-            }
-
             string tabName = m_tabControl.TabPages[e.Index].Text;
-            StringFormat sftTab = new StringFormat();
-            sftTab.Alignment = StringAlignment.Center;
-            sftTab.LineAlignment = StringAlignment.Center;
-
             Rectangle recTab = e.Bounds;
 
-            if (e.Index == m_tabControl.SelectedIndex)
-                e.Graphics.FillRectangle(bshBack, recTab);
-            else
-                e.Graphics.FillRectangle(bshBack, recTab.X - 2, recTab.Y - 2, recTab.Width + 4, recTab.Height + 4);
-
-            SolidBrush sb = new SolidBrush(Color.FromArgb(64, 64, 64));
-
-            if (m_tabControl.SelectedIndex > 0)
-                e.Graphics.FillRectangle(sb, 0, 0, 2, m_tabControl.ItemSize.Height + 4);
-
-            e.Graphics.DrawString(tabName, fntTab, bshFore, recTab, sftTab);
-
-            Rectangle LastTabRect = m_tabControl.GetTabRect(m_tabControl.TabPages.Count - 1);
-            Rectangle background = new Rectangle();
-            background.Location = new Point(LastTabRect.Right, 0);
-            background.Size = new Size(m_tabControl.Right - background.Left, LastTabRect.Height + 1);
-
-            e.Graphics.FillRectangle(sb, background);
-
-            sb.Dispose();
-            sftTab.Dispose();
-            if (e.Index == m_tabControl.SelectedIndex)
+            using (StringFormat sftTab = new StringFormat()
             {
-                fntTab.Dispose();
-                bshBack.Dispose();
-            }
-            else
+                Alignment = StringAlignment.Center,
+                LineAlignment = StringAlignment.Center
+            })
+            using (SolidBrush sb = new SolidBrush(Color.FromArgb(64, 64, 64)))
             {
-                bshBack.Dispose();
-                bshFore.Dispose();
+                Font fntTab = e.Font;
+                Brush bshBack;
+                Brush bshFore;
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                {
+                    fntTab = new Font(e.Font, FontStyle.Bold);
+                    bshBack = new LinearGradientBrush(e.Bounds, Color.DodgerBlue, Color.RoyalBlue, LinearGradientMode.Horizontal);
+                    bshFore = Brushes.White;
+                }
+                else
+                {
+                    bshBack = new SolidBrush(Color.FromArgb(64, 64, 64));
+                    bshFore = new SolidBrush(Color.White);
+                }
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                    e.Graphics.FillRectangle(bshBack, recTab);
+                else
+                    e.Graphics.FillRectangle(bshBack, recTab.X - 2, recTab.Y - 2, recTab.Width + 4, recTab.Height + 4);
+
+                if (m_tabControl.SelectedIndex > 0)
+                    e.Graphics.FillRectangle(sb, 0, 0, 2, m_tabControl.ItemSize.Height + 4);
+
+                e.Graphics.DrawString(tabName, fntTab, bshFore, recTab, sftTab);
+
+                Rectangle lastTabRect = m_tabControl.GetTabRect(m_tabControl.TabPages.Count - 1);
+                Rectangle background = new Rectangle(lastTabRect.Right, 0, m_tabControl.Right - lastTabRect.Right, lastTabRect.Height + 1);
+                e.Graphics.FillRectangle(sb, background);
+
+                if (e.Index == m_tabControl.SelectedIndex)
+                {
+                    fntTab.Dispose();
+                    bshBack.Dispose();
+                }
+                else
+                {
+                    bshBack.Dispose();
+                    bshFore.Dispose();
+                }
             }
         }
     }

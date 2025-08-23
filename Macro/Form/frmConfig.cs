@@ -768,38 +768,37 @@ namespace Macro
             Panel m_sender = (Panel)sender;
             Rectangle rect = new Rectangle(0, 0, m_sender.Width, m_sender.Height);
 
-            LinearGradientBrush br = new LinearGradientBrush(rect
-                , Color.Black, Color.Black, 0, false);
+            using (LinearGradientBrush br = new LinearGradientBrush(rect, Color.Black, Color.Black, 0, false))
+            using (Pen pen = new Pen(Color.White, 2))
+            {
+                ColorBlend cb = new ColorBlend();
+                cb.Positions = new[] { 0f, 0.5f, 1f };
+                cb.Colors = new[] { startColor, middleColor, endColor };
+                br.InterpolationColors = cb;
 
-            ColorBlend cb = new ColorBlend();
-            cb.Positions = new[] { 0, 1 / 2f, 1 };
-            cb.Colors = new[] { startColor, middleColor, endColor };
-            br.InterpolationColors = cb;
-
-            //br.RotateTransform(45);
-
-            e.Graphics.FillRectangle(br, rect);
-            e.Graphics.DrawRectangle(new Pen(Color.White, 2), 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+                e.Graphics.FillRectangle(br, rect);
+                e.Graphics.DrawRectangle(pen, 0, 0, m_sender.Width - 2, m_sender.Height - 2);
+            }
         }
 
         private void Label_Paint(object sender, PaintEventArgs e)
         {
-            Brush bshFore;
-            Brush bshBack;
             Label m_Sender = (Label)sender;
             Rectangle rect = new Rectangle(0, 0, m_Sender.Width, m_Sender.Height);
 
-            bshBack = new LinearGradientBrush(rect, Color.DimGray, Color.Black, LinearGradientMode.Horizontal);
-            bshFore = Brushes.White;
+            using (LinearGradientBrush bshBack = new LinearGradientBrush(rect, Color.DimGray, Color.Black, LinearGradientMode.Horizontal))
+            using (Pen borderPen = new Pen(Color.White, 1))
+            using (StringFormat sf = new StringFormat())
+            {
+                e.Graphics.FillRectangle(bshBack, rect);
 
-            e.Graphics.FillRectangle(bshBack, rect);
+                e.Graphics.DrawRectangle(borderPen, 0, 0, m_Sender.Width - 1, m_Sender.Height - 1);
 
-            e.Graphics.DrawRectangle(new Pen(Color.White, 1), 0, 0, m_Sender.Width - 1, m_Sender.Height - 1);
+                sf.Alignment = StringAlignment.Center;
+                sf.LineAlignment = StringAlignment.Center;
 
-            StringFormat sf = new StringFormat();
-            sf.Alignment = StringAlignment.Center;
-            sf.LineAlignment = StringAlignment.Center;
-            e.Graphics.DrawString(m_Sender.Text, m_Sender.Font, bshFore, rect, sf);
+                e.Graphics.DrawString(m_Sender.Text, m_Sender.Font, Brushes.White, rect, sf);
+            }
         }
 
         private void btn_RS232PortOpen_0_Click(object sender, EventArgs e)

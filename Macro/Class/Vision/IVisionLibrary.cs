@@ -20,7 +20,6 @@ namespace Macro
         Bitmap GetBitmapImage();
         bool BitmapToImage(Bitmap Image);
         bool SetImage(byte[] buffer, int Width, int Height, RotateFlipType flip = RotateFlipType.RotateNoneFlipNone);
-        bool SetImage(Bitmap bitmap, int Width, int Height, RotateFlipType flip = RotateFlipType.RotateNoneFlipNone);
     }
 
 
