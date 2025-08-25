@@ -56,36 +56,36 @@ namespace Macro
 
             }
         }
-        public void DrawArc(float _x, float _y, float _width, float _height, float _startAngle, float _sweepAngle, Color _color, float _lineWidth = 1)
+        public void DrawArc(float x, float y, float width, float height, float startAngle, float sweepAngle, Color color, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawArc(_x, _y, _width, _height, _startAngle, _sweepAngle, _color, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawArc(x, y, width, height, startAngle, sweepAngle, color, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawArc(_x, _y, _width, _height, _startAngle, _sweepAngle, _color, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawArc(x, y, width, height, startAngle, sweepAngle, color, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawArc(_x, _y, _width, _height, _startAngle, _sweepAngle, _color, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawArc(x, y, width, height, startAngle, sweepAngle, color, lineWidth);
             }
             catch
             {
 
             }
         }
-        public void DrawCircle(RectangleF _rt, Color _color, float _lineWidth = 1)
+        public void DrawCircle(RectangleF rect, Color color, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawCircle(_rt, _color, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawCircle(rect, color, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawCircle(_rt, _color, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawCircle(rect, color, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawCircle(_rt, _color, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawCircle(rect, color, lineWidth);
             }
             catch
             {
@@ -93,108 +93,108 @@ namespace Macro
             }
         }
 
-        public void DrawLine(Color _color, float _x1, float _y1, float _x2, float _y2, float _lineWidth = 1)
+        public void DrawLine(Color color, float x1, float y1, float x2, float y2, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawLine(_color, _x1, _y1, _x2, _y2, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawLine(color, x1, y1, x2, y2, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawLine(_color, _x1, _y1, _x2, _y2, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawLine(color, x1, y1, x2, y2, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawLine(_color, _x1, _y1, _x2, _y2, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawLine(color, x1, y1, x2, y2, lineWidth);
             }
             catch
             {
 
             }
         }
-        public void DrawPoligon(Color _color, PointF[] _point, bool _fill = false, float _lineWidth = 1)
+        public void DrawPoligon(Color color, PointF[] points, bool fill = false, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawPoligon(_color, _point, _fill, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawPoligon(color, points, fill, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawPoligon(_color, _point, _fill, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawPoligon(color, points, fill, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawPoligon(_color, _point, _fill, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawPoligon(color, points, fill, lineWidth);
             }
             catch
             {
 
             }
         }
-        public void DrawRect(RectangleF _rt, Color _color, float _lineWidth = 1)
+        public void DrawRect(RectangleF rect, Color color, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawRect(_rt, _color, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawRect(rect, color, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawRect(_rt, _color, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawRect(rect, color, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawRect(_rt, _color, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawRect(rect, color, lineWidth);
             }
             catch
             {
 
             }
         }
-        public void DrawRotateRect(RectangleF _rt, float _angle, Color _color, float _lineWidth = 1)
+        public void DrawRotateRect(RectangleF rect, float angle, Color color, float lineWidth = 1)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawRotateRect(_rt, _angle, _color, _lineWidth);
+                    gFrm.Main.m_CamView[nCamID].DrawRotateRect(rect, angle, color, lineWidth);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawRotateRect(_rt, _angle, _color, _lineWidth);
+                    gFrm.Teach.m_CamView[nCamID].DrawRotateRect(rect, angle, color, lineWidth);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawRotateRect(_rt, _angle, _color, _lineWidth);
+                    gFrm.CamView.m_CamView[nCamID].DrawRotateRect(rect, angle, color, lineWidth);
             }
             catch
             {
 
             }
         }
-        public void DrawRotateText(string _s, float _x, float _y, int _size, float _angle, Color _color)
+        public void DrawRotateText(string text, float x, float y, int size, float angle, Color color)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawRotateText(_s, _x, _y, _size, _angle, _color);
+                    gFrm.Main.m_CamView[nCamID].DrawRotateText(text, x, y, size, angle, color);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawRotateText(_s, _x, _y, _size, _angle, _color);
+                    gFrm.Teach.m_CamView[nCamID].DrawRotateText(text, x, y, size, angle, color);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawRotateText(_s, _x, _y, _size, _angle, _color);
+                    gFrm.CamView.m_CamView[nCamID].DrawRotateText(text, x, y, size, angle, color);
             }
             catch
             {
 
             }
         }
-        public void DrawText(string _s, float _x, float _y, int _size, Color _color)
+        public void DrawText(string text, float x, float y, int size, Color color)
         {
             try
             {
                 if (gFrm.Main.m_CamView[nCamID] != null)
-                    gFrm.Main.m_CamView[nCamID].DrawText(_s, _x, _y, _size, _color);
+                    gFrm.Main.m_CamView[nCamID].DrawText(text, x, y, size, color);
 
                 if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_TEACHING)
-                    gFrm.Teach.m_CamView[nCamID].DrawText(_s, _x, _y, _size, _color);
+                    gFrm.Teach.m_CamView[nCamID].DrawText(text, x, y, size, color);
 
                 if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null && gMC.Window == WindowID.ID_CAMERA)
-                    gFrm.CamView.m_CamView[nCamID].DrawText(_s, _x, _y, _size, _color);
+                    gFrm.CamView.m_CamView[nCamID].DrawText(text, x, y, size, color);
             }
             catch
             {
@@ -216,6 +216,32 @@ namespace Macro
                     gFrm.CamView.m_CamView[nCamID].Update();
 
                 Thread.Sleep(30);
+            }
+            catch
+            {
+
+            }
+        }
+
+        public void WaitForUpdateComplete()
+        {
+            try
+            {
+                if (gFrm.Main.m_CamView[nCamID] != null)
+                    gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            }
+            catch
+            {
+
+            }
+        }
+
+        public void WaitForSaveComplete()
+        {
+            try
+            {
+                if (gFrm.Main.m_CamView[nCamID] != null)
+                    gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
             }
             catch
             {

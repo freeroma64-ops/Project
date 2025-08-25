@@ -160,10 +160,7 @@ namespace Macro
         {
             try
             {
-                using (var bmp = m_Image.ToBitmap())
-                {
-                    return (Bitmap)bmp.Clone();
-                }
+                return m_Image.ToBitmap();
             }
             catch
             {

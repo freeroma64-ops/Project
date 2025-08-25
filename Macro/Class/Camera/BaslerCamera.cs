@@ -1,8 +1,6 @@
 ﻿using Basler.Pylon;
 using System;
 using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.Threading;
 
 namespace Macro
@@ -20,7 +18,6 @@ namespace Macro
 
         stGrabResult GrabbedData;
         object m_LockGrabbedData = new object();
-
         public BaslerCamera(eCam _CamID, string _Serial, long _Width, long _Heigh, int _Flip) : base(_CamID, _Serial, _Width, _Heigh, _Flip)
         {
             CamID = _CamID;
@@ -471,19 +468,46 @@ namespace Macro
         {
             try
             {
-                IGrabResult grabResult = e.GrabResult;
-                // Check if the image can be displayed.
-                if (grabResult.IsValid)
+                using (IGrabResult grabResult = e.GrabResult)
                 {
-                    if (grabResult.GrabSucceeded)
+                    if (grabResult.IsValid && grabResult.GrabSucceeded)
                     {
+                        int size = (int)grabResult.PayloadSize;
+
                         lock (m_LockGrabbedData)
                         {
                             GrabbedData.Width = grabResult.Width;
                             GrabbedData.Height = grabResult.Height;
-                            GrabbedData.buffer = grabResult.PixelData as byte[];
+
+                            if (GrabbedData.buffer == null || GrabbedData.buffer.Length != size)
+                                GrabbedData.buffer = new byte[size];
+
+                            // ---------------------------
+                            // [1] 신버전 SDK (PixelDataPointer 존재 시)
+                            // ---------------------------
+                            var prop = grabResult.GetType().GetProperty("PixelDataPointer");
+                            if (prop != null)
+                            {
+                                IntPtr srcPtr = (IntPtr)prop.GetValue(grabResult);
+                                if (srcPtr != IntPtr.Zero)
+                                {
+                                    System.Runtime.InteropServices.Marshal.Copy(srcPtr, GrabbedData.buffer, 0, size);
+                                    m_bGrabbing = false;
+                                }
+                            }
+                            else
+                            {
+                                // ---------------------------
+                                // [2] 구버전 SDK (PixelData → byte[])
+                                // ---------------------------
+                                byte[] src = grabResult.GetType().GetProperty("PixelData")?.GetValue(grabResult) as byte[];
+                                if (src != null)
+                                {
+                                    Buffer.BlockCopy(src, 0, GrabbedData.buffer, 0, src.Length);
+                                    m_bGrabbing = false;
+                                }
+                            }
                         }
-                        m_bGrabbing = false;
                     }
                 }
             }
@@ -491,11 +515,6 @@ namespace Macro
             {
                 ShowException(exception);
                 m_bGrabbing = false;
-            }
-            finally
-            {
-                // Dispose the grab result if needed for returning it to the grab loop.
-                e.DisposeGrabResultIfClone();
             }
         }
 

@@ -137,7 +137,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
-            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+            m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -232,7 +232,7 @@ namespace Macro
 
             swSave.Restart();
 
-            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -260,7 +260,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
-            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+            m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -340,7 +340,7 @@ namespace Macro
 
             swSave.Restart();
 
-            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -367,7 +367,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
-            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+            m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -455,7 +455,7 @@ namespace Macro
 
             swSave.Restart();
 
-            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
             {
@@ -481,7 +481,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
-            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+            m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -625,7 +625,7 @@ namespace Macro
 
             swSave.Restart();
 
-            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && !gManu.MarkingTest && (result.Result != 2 && result.Result != 6))
             {
@@ -1142,7 +1142,7 @@ namespace Macro
             swTotal.Start();
 
         StartSequence:
-            gFrm.Main.m_CamView[nCamID].WaitForSaveComplete();
+            m_CamView[nCamID].WaitForSaveComplete();
 
             m_CamView[nCamID].Clear();
 
@@ -1401,7 +1401,7 @@ namespace Macro
 
             swSave.Restart();
 
-            gFrm.Main.m_CamView[nCamID].WaitForUpdateComplete();
+            m_CamView[nCamID].WaitForUpdateComplete();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
