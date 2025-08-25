@@ -1,16 +1,17 @@
 ﻿using DrawDisplayLib;
+using Macro;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Linq;
-using System.Text;
 
 namespace Macro
 {
@@ -177,24 +178,24 @@ namespace Macro
                         break;
 
                     case SendMsg.IniProgress:
-                                if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
-                                {
-                                    if (gFrm.Main.progressBar_Ini.Visible == false)
-                                    {
-                                        gFrm.Main.progressBar_Ini.Value = 0;
-                                        gFrm.Main.progressBar_Ini.Visible = true;
-                                    }
-                                    else
-                                    {
-                                        if (gFrm.Main.progressBar_Ini.Value < gFrm.Main.progressBar_Ini.Maximum)
-                                            gFrm.Main.progressBar_Ini.Value++;
-                                        break;
-                                    }
-                                }
-                                else
-                                {
-                                    gFrm.Main.progressBar_Ini.Visible = false;
-                                }
+                        if (gMC.CurrMode == CurrModeID.ID_ORIGIN)
+                        {
+                            if (gFrm.Main.progressBar_Ini.Visible == false)
+                            {
+                                gFrm.Main.progressBar_Ini.Value = 0;
+                                gFrm.Main.progressBar_Ini.Visible = true;
+                            }
+                            else
+                            {
+                                if (gFrm.Main.progressBar_Ini.Value < gFrm.Main.progressBar_Ini.Maximum)
+                                    gFrm.Main.progressBar_Ini.Value++;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            gFrm.Main.progressBar_Ini.Visible = false;
+                        }
                         break;
 
 
@@ -375,10 +376,57 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            if (gMsg.MsgOk)
+            gSt.Shuttle = new TrayInfo();
+            gSt.Shuttle.StartTime = DateTime.Now;
+            gSt.Shuttle.Unit = new UnitInfo[(int)gDevice.XTray * (int)gDevice.YTray];
+
+            if (!gUse.DryRun && !gManu.MarkingTest)
             {
-                gSeq.Manual.ULDTest(true);
+                gSt.Shuttle.LotID = gMC.Lot.LotID;
             }
+            else if (gUse.DryRun || gManu.MarkingTest)
+            {
+                if (gSeq.Manual.m_bMarkingTestUseLotMarkingData)
+                    gSt.Shuttle.LotID = gMC.Lot.LotID;
+                else
+                    gSt.Shuttle.LotID = string.Format("TEST{0}", DateTime.Now.ToString("yyHHmmss"));
+            }
+
+            int i = 0;
+
+            for (int y = 0; y < (int)gDevice.YTray; y++)
+            {
+                for (int x = 0; x < (int)gDevice.XTray; x++)
+                {
+                    if (!gUse.DryRun)
+                        gSt.Shuttle.Unit[i].LotID = gSt.Shuttle.LotID;
+
+                    gSt.Shuttle.Unit[i].PocketID = gData.DirectionPocketID(i, PocketDir.RightTopY, (int)gDevice.XTray, (int)gDevice.YTray);
+                    gSt.Shuttle.Unit[i].DeviceNo = i;
+
+                    if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
+                    {
+                        if (gManu.RemainingMap.Substring(i, 1) == "1")
+                        {
+                            gSt.Shuttle.Unit[i].On = 1;
+                            gSt.Shuttle.Map += "1";
+                        }
+                        else
+                        {
+                            gSt.Shuttle.Unit[i].On = 0;
+                            gSt.Shuttle.Map += "0";
+                        }
+                    }
+                    else
+                    {
+                        gSt.Shuttle.Map += "1";
+                        gSt.Shuttle.Unit[i].On = 1;
+                    }
+
+                    i++;
+                }
+            }
+            gFrm.Main.UpdateViewStrip();
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)
@@ -1011,7 +1059,7 @@ namespace Macro
 
                 lbl_Serial_HandBarcode.BackColor = gMC.HandBarcode.m_bOpened ? Color.Lime : Color.Red;
                 lbl_Serial_HandBarcode.Text = gMC.HandBarcode.m_bOpened ? "OPEN" : "CLOSE";
-                
+
                 pan_InlineMode.Visible = gUse.InlineMode;
 
                 if (gUse.InlineMode)
@@ -1111,7 +1159,7 @@ namespace Macro
             }
             catch
             {
-          
+
             }
         }
 
@@ -1129,7 +1177,7 @@ namespace Macro
             lbl_HomeStep_2.Text = gSeq.Laser.m_nHomeStep.ToString();
             lbl_HomeStep_3.Text = gSeq.ULD.m_nHomeStep.ToString();
         }
-       
+
         private void SocketStatus()
         {
             if (gMC.IniRun) return;
@@ -1190,21 +1238,15 @@ namespace Macro
                 {
                     ViewStrip(Mode);
 
-                    if (gFrm.Main != null)
-                        gFrm.Main.ViewStrip(Mode);
-
                     if (gMC.CurrMode != CurrModeID.ID_AUTO && gMC.Window == WindowID.ID_TEACHING)
                     {
                         gFrm.Teach.ViewStrip();
-                    }                    
+                    }
                 });
             }
             else
             {
                 ViewStrip(Mode);
-
-                if (gFrm.Main != null)
-                    gFrm.Main.ViewStrip(Mode);
 
                 if (gMC.CurrMode != CurrModeID.ID_AUTO && gMC.Window == WindowID.ID_TEACHING)
                 {
@@ -1212,134 +1254,207 @@ namespace Macro
                 }
             }
         }
-
-        private readonly Pen _blackPen = new Pen(Color.Black, 1);
-        private readonly Pen _redPenThick = new Pen(Color.Red, 3);
-        private readonly Font _defaultFont = new Font("Tahoma", 8.5F);
-        private readonly Brush _limeBrush = Brushes.Lime;
-        private readonly Brush _redBrush = Brushes.Red;
-        private readonly Brush _magentaBrush = Brushes.Magenta;
-
         public void ViewStrip(ViewStripMode Mode = ViewStripMode.All)
         {
-            PictureBox picStrip = gFrm.Main.pic_Tray;
+            short nIndex = 0;
+            float fXUnitGap = 0;
+            float fYUnitGap = 0;
+            float fXEmptyGap = 0;
+            float fYEmptyGap = 0;
+            float fXPoint = 0;
+            float fYPoint = 0;
+            float fXNum = 1;
+            float fYNum = 1;
+
+            fXNum = (float)gDevice.XTray;
+            fYNum = (float)gDevice.YTray;
+
+            PictureBox picStrip = new PictureBox();
+            string sMap = null;
+
+            picStrip = gFrm.Main.pic_Tray;
             TrayInfo strip = gSt.Shuttle;
-            string sMap = strip.Map ?? new string('0', (int)(gDevice.XTray * gDevice.YTray));
+
+            sMap = strip.Map;
 
             Bitmap oImage = new Bitmap(picStrip.Width, picStrip.Height);
-            try
+            using (Graphics Graphics = Graphics.FromImage(oImage))
             {
-                using (Graphics g = Graphics.FromImage(oImage))
+                try
                 {
-                    int nIndex = 0;
-                    float fXNum = (float)gDevice.XTray;
-                    float fYNum = (float)gDevice.YTray;
+                    fUnitWidth = (float)Math.Truncate(picStrip.Width / fXNum);
+                    fXEmptyGap = (picStrip.Width % fXNum) / 2;
 
-                    float unitWidth = picStrip.Width / fXNum;
-                    float unitHeight = picStrip.Height / fYNum;
-                    float xGap = unitWidth * 0.05f;
-                    float yGap = unitHeight * 0.05f;
-                    unitWidth -= xGap;
-                    unitHeight -= yGap;
+                    fXUnitGap = (float)(fUnitWidth * 0.05);
+                    fUnitWidth = (float)(fUnitWidth - fXUnitGap);
 
-                    if (fUnitWidth != unitWidth)
+                    fUnitHeight = (float)Math.Truncate(picStrip.Height / fYNum);
+                    fYEmptyGap = (picStrip.Height % fYNum) / 2;
+
+                    fYUnitGap = (float)(fUnitHeight * 0.05);
+                    fUnitHeight = (float)(fUnitHeight - fYUnitGap);
+
+                    nIndex = 0;
+
+                    if (sMap == null)
                     {
-                        fUnitWidth = unitWidth;
-                        fUnitHeight = unitHeight;
+                        for (int i = 0; (i < fXNum * fYNum); i++)
+                            sMap += "0";
                     }
 
-                    float xEmpty = (picStrip.Width % fXNum) / 2;
-                    float yEmpty = (picStrip.Height % fYNum) / 2;
+                    Font font = new Font("Segoe UI", 8.5F);
 
-                    for (int y = 0; y < fYNum; y++)
+                    for (float fYUnit = 0; fYUnit < fYNum; fYUnit++)
                     {
-                        for (int x = 0; x < fXNum; x++)
+                        for (float nXUnit = 0; nXUnit < fXNum; nXUnit++)
                         {
-                            float px = xEmpty + ((unitWidth + xGap) * x);
-                            float py = yEmpty + ((unitHeight + yGap) * y);
+                            fXPoint = fXEmptyGap + ((fUnitWidth + fXUnitGap) * nXUnit);
+                            fYPoint = fYEmptyGap + ((fUnitHeight + fYUnitGap) * fYUnit);
 
-                            g.DrawRectangle(_blackPen, px, py, unitWidth, unitHeight);
-
-                            RectangleF rect = new RectangleF(px + 1, py + 1, unitWidth - 2, unitHeight - 2);
-
-                            Color fillColor = Color.Silver;
-                            switch (sMap[nIndex])
+                            using (Pen pen = new Pen(Color.Black, 1))
                             {
-                                case '1': fillColor = Color.Green; break;
-                                case '2': fillColor = Color.Lime; break;
+                                Graphics.DrawRectangle(pen, fXPoint, fYPoint, Convert.ToSingle(fUnitWidth), Convert.ToSingle(fUnitHeight));
                             }
-                            using (Brush bsh = new SolidBrush(fillColor))
-                                g.FillRectangle(bsh, rect);
 
-                            Bitmap unitView = gVis.GetTrayCropImage(nIndex);
-                            if (unitView != null)
+                            RectangleF rect = new RectangleF(Convert.ToSingle(fXPoint + 1), Convert.ToSingle(fYPoint + 1), Convert.ToSingle(fUnitWidth - 2), Convert.ToSingle(fUnitHeight - 2));
+
+                            if (sMap.Substring(nIndex, 1) == "0")
                             {
-                                g.DrawImage(unitView, px, py);
-                                unitView.Dispose();
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.Silver, Color.Silver, LinearGradientMode.Horizontal))
+                                    Graphics.FillRectangle(bsh, rect);
+                            }
+                            else if (sMap.Substring(nIndex, 1) == "1")
+                            {
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.Green, Color.Green, LinearGradientMode.Horizontal))
+                                    Graphics.FillRectangle(bsh, rect);
+                            }
+                            else if (sMap.Substring(nIndex, 1) == "2")
+                            {
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.Lime, Color.Lime, LinearGradientMode.Horizontal))
+                                    Graphics.FillRectangle(bsh, rect);
+                            }
+                            else
+                            {
+                                using (Brush bsh = new LinearGradientBrush(rect, Color.Red, Color.Red, LinearGradientMode.Horizontal))
+                                    Graphics.FillRectangle(bsh, rect);
                             }
 
                             if (strip.Unit != null)
                             {
-                                if (strip.Unit[nIndex].On == 0)
-                                    g.DrawString("Empty", _defaultFont, _limeBrush, px + 16, py + 1);
-                                else if (strip.Unit[nIndex].On == 3)
-                                    g.DrawString("Align NG", _defaultFont, _redBrush, px + 16, py + 1);
-                                else if (strip.Unit[nIndex].On == 4)
-                                    g.DrawString("Decode NG", _defaultFont, _redBrush, px + 16, py + 1);
-                                else if (strip.Unit[nIndex].On == 5)
-                                    g.DrawString("Mark Fail", _defaultFont, _redBrush, px + 16, py + 1);
-                                else if (strip.Unit[nIndex].On == 6)
-                                    g.DrawString("Already Mark", _defaultFont, _redBrush, px + 16, py + 1);
+                                Bitmap unitView = gVis.GetTrayCropImage(nIndex);
 
-                                if (strip.Unit[nIndex].On == 2 && !string.IsNullOrEmpty(strip.Unit[nIndex].Barcode))
+                                if (unitView != null)
                                 {
-                                    string sTemp = strip.Unit[nIndex].Barcode;
-                                    float fontSize = 10.0F;
-                                    if (sTemp.Length > 8) fontSize = 9.0F;
-                                    if (sTemp.Length > 12) fontSize = 8.0F;
-                                    if (sTemp.Length > 16) fontSize = 7.0F;
-                                    if (sTemp.Length > 20) fontSize = 6.0F;
-                                    if (sTemp.Length > 25) { fontSize = 5.0F; sTemp = sTemp.Substring(0, 20) + "..."; }
+                                    Graphics.DrawImage(unitView, fXPoint, fYPoint);
+                                    unitView.Dispose();
+                                }
 
-                                    using (Font fontBarcode = new Font("Tahoma", fontSize))
-                                        g.DrawString(sTemp, fontBarcode, _limeBrush, px + 1, py + unitHeight - 15);
+                                if (strip.Unit[nIndex].On == 0)
+                                {
+                                    Graphics.DrawString($"Empty", font, Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                }
+                                else if (strip.Unit[nIndex].On == 2)
+                                {
+                                    if (strip.Unit.Length > 0 && string.IsNullOrEmpty(strip.Unit[nIndex].Barcode) == false)
+                                    {
+                                        string sTemp = strip.Unit[nIndex].Barcode;
 
-                                    g.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.T:F1}",
-                                        _defaultFont, _limeBrush, px + 16, py + 1);
+                                        float fontSize = 10.0F;
+                                        if (sTemp.Length > 8)
+                                            fontSize = 9.0F;
+                                        if (sTemp.Length > 12)
+                                            fontSize = 8.0F;
+                                        if (sTemp.Length > 16)
+                                            fontSize = 7.0F;
+                                        if (sTemp.Length > 20)
+                                            fontSize = 6.0F;
+                                        if (sTemp.Length > 25)
+                                            fontSize = 5.0F;
+
+                                        if (sTemp.Length > 25)
+                                        {
+                                            sTemp = sTemp.Substring(0, 20) + "...";
+                                        }
+
+                                        using (Font fontBarcode = new Font("Tahoma", fontSize))
+                                            Graphics.DrawString(sTemp, fontBarcode, Brushes.Lime, (fXPoint + 1), (fYPoint + fUnitHeight - 15));
+
+                                        Graphics.DrawString($"X:{strip.Unit[nIndex].Align.X:F1} Y:{strip.Unit[nIndex].Align.Y:F1} T:{strip.Unit[nIndex].Align.T:F1}",
+                                            font, Brushes.Lime, (fXPoint + 16), (fYPoint + 1));
+                                    }
+                                }
+                                else if (strip.Unit[nIndex].On == 3)
+                                {
+                                    Graphics.DrawString($"Align NG", font, Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                                }
+                                else if (strip.Unit[nIndex].On == 4)
+                                {
+                                    Graphics.DrawString($"Decode NG", font, Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                                }
+                                else if (strip.Unit[nIndex].On == 5)
+                                {
+                                    Graphics.DrawString($"Mark Fail", font, Brushes.Red, (fXPoint + 16), (fYPoint + 1));
+                                }
+                                else if (strip.Unit[nIndex].On == 6)
+                                {
+                                    Graphics.DrawString($"Already Mark", font, Brushes.Red, (fXPoint + 16), (fYPoint + 1));
                                 }
                             }
 
-                            int seqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
-                            g.DrawString(seqUnit.ToString(), _defaultFont, _magentaBrush, px + 1, py + 1);
+                            int nSeqUnit = gData.DirectionPocketID(nIndex, PocketDir.RightTopYZigZag, (int)gDevice.XTray, (int)gDevice.YTray);
 
-                            if (gManu.Remaining && gManu.RemainingMap[nIndex] == '1')
-                                g.DrawRectangle(_redPenThick, px + 2, py + 2, unitWidth - 4, unitHeight - 4);
+                            Graphics.DrawString(nSeqUnit.ToString(), font, Brushes.Magenta, (fXPoint + 1), (fYPoint + 1));
+
+                            if (gManu.Remaining && gManu.RemainingMap.Substring(nIndex, 1) == "1")
+                            {
+                                using (Pen pen = new Pen(Color.Red, 3))
+                                {
+                                    Graphics.DrawRectangle(pen, fXPoint + 2, fYPoint + 2, Convert.ToSingle(fUnitWidth - 4), Convert.ToSingle(fUnitHeight - 4));
+                                }
+                            }
+
+                            m_UnitArea[nIndex].x1 = fXPoint;
+                            m_UnitArea[nIndex].x2 = fXPoint + fUnitWidth;
+                            m_UnitArea[nIndex].y1 = fYPoint;
+                            m_UnitArea[nIndex].y2 = fYPoint + fUnitHeight;
+                            m_UnitArea[nIndex].Index = nIndex;
 
                             nIndex++;
                         }
                     }
-                }
 
-                if (picStrip.InvokeRequired)
-                {
-                    picStrip.Invoke(new Action(() =>
+                    font.Dispose();
+
+                    if (picStrip.InvokeRequired)
                     {
-                        picStrip.Image?.Dispose();
+                        this.Invoke(new Action(delegate ()
+                        {
+                            if (picStrip.Image != null)
+                            {
+                                var old = picStrip.Image;
+                                picStrip.Image = null;
+                                old.Dispose();
+                            }
+                            picStrip.Image = oImage;
+                            picStrip.Refresh();
+                        }));
+                    }
+                    else
+                    {
+                        if (picStrip.Image != null)
+                        {
+                            var old = picStrip.Image;
+                            picStrip.Image = null;
+                            old.Dispose();
+                        }
                         picStrip.Image = oImage;
                         picStrip.Refresh();
-                    }));
+                    }
                 }
-                else
+                catch
                 {
-                    picStrip.Image?.Dispose();
-                    picStrip.Image = oImage;
-                    picStrip.Refresh();
+
                 }
-            }
-            catch
-            {
-                oImage.Dispose();
-                throw;
             }
         }
 
@@ -1860,7 +1975,7 @@ namespace Macro
                         if (gMC.Language == eLanguage.Korean)
                             gUtil.MsgBox("Lot 파일이 없습니다.");
                         else
-                            gUtil.MsgBox("Can not find LOT file.");                                                                             
+                            gUtil.MsgBox("Can not find LOT file.");
 
                         return;
                     }
@@ -2453,9 +2568,9 @@ namespace Macro
 
         private void ConfigureDataGridViewForCopy(DataGridView dgv)
         {
-            dgv.SelectionMode = DataGridViewSelectionMode.CellSelect; 
+            dgv.SelectionMode = DataGridViewSelectionMode.CellSelect;
             dgv.MultiSelect = false;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.DarkBlue; 
+            dgv.DefaultCellStyle.SelectionBackColor = Color.DarkBlue;
             dgv.DefaultCellStyle.SelectionForeColor = Color.White;
 
             ContextMenuStrip contextMenu = new ContextMenuStrip();
@@ -2479,7 +2594,7 @@ namespace Macro
 
             dgv.CellMouseLeave += (s, e) =>
             {
-                dgv.Cursor = Cursors.Default; 
+                dgv.Cursor = Cursors.Default;
             };
         }
 
