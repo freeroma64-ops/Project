@@ -17,7 +17,7 @@ namespace Macro
         public bool m_bLotEndMotionStarted = false;
         Stopwatch sw = new Stopwatch();
         Stopwatch m_ModuleShortageCheckTime = null;
-
+        DateTime mExcuteWorkingSetDate = DateTime.Now;
         public bool AlwaysRun(bool bStopReset = false)
         {
             if (bStopReset)
@@ -335,6 +335,14 @@ namespace Macro
 
                     m_bNeckLotDataSendCompleted = false;
                     m_nStep = 0;
+
+                    gUtil.ExecuteGCCollect();
+
+                    if (gUtil.DateDiff(DateInterval.Day, mExcuteWorkingSetDate, DateTime.Now) > 0)
+                    {
+                        gUtil.ExecuteWorkingSet();
+                        mExcuteWorkingSetDate = DateTime.Now;
+                    }
                     return;
 
                 // ******************************************************

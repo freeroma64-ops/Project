@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Threading;
 
 namespace Macro
 {
@@ -25,11 +24,6 @@ namespace Macro
         public int m_nWorkCnt = 0;
         public bool m_bPushbarAction = false;
         public bool m_bAlreadyMarkInsp = false;
-        public Thread m_VisionTrayID;
-        public Thread m_VisionMixing;
-        public Thread m_VisionAlreadyMark;
-        public Thread m_VisionAlign;
-        public Thread m_VisionDecode;
         public Acknowledge TrayAck;
         Stopwatch sw = new Stopwatch();
         Stopwatch swUnit = new Stopwatch();
@@ -37,26 +31,7 @@ namespace Macro
         bool bFirstMove = false;
         public int m_nLastColNum = -1;
         VisionProcessCtrl m_VPC = VisionProcessCtrl.Instance;
-        public void TrayID()
-        {
-            m_VPC.TrayIDRun((int)eCam.Marking, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayNo.ToString());
-        }
-        public void Mixing()
-        {
-            m_VPC.MixingRun((int)eCam.Top, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayNo.ToString() + "_" + gSt.Shuttle.TrayID);
-        }
-        public void AlreadyMark()
-        {
-            m_VPC.AlreadyMarkRun((int)eCam.Marking, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" + gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" + m_sMarkingData);
-        }
-        public void Align()
-        {
-            m_VPC.EdgeAlignRun((int)eCam.Marking, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" + gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" + m_sMarkingData);
-        }
-        public void Decode()
-        {
-            m_VPC.DecodeRun((int)eCam.Marking, m_VPC.m_AlignResult, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" + gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" + gSt.Shuttle.Unit[m_nDeviceNo].Barcode);
-        }
+
         public void Run()
         {
             m_nDeviceNo = 0;
@@ -241,11 +216,7 @@ namespace Macro
                         return;
                     }
 
-                    m_VPC.m_TrayIDResult = new stIDResult();
-                    if (m_VisionTrayID != null && m_VisionTrayID.IsAlive) m_VisionTrayID.Abort();
-
-                    m_VisionTrayID = new Thread(TrayID);
-                    m_VisionTrayID.Start();
+                    m_VPC.StartTrayIDRun((int)eCam.Marking, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayNo.ToString());
 
                     m_Time.Restart();
                     break;
@@ -543,12 +514,7 @@ namespace Macro
                         return;
                     }
 
-                    m_VPC.m_MixingResult = new stBlobResult();
-
-                    if (m_VisionMixing != null && m_VisionMixing.IsAlive) m_VisionMixing.Abort();
-
-                    m_VisionMixing = new Thread(Mixing);
-                    m_VisionMixing.Start();
+                    m_VPC.StartMixingRun((int)eCam.Top, gSt.Shuttle.LotID + "_" + gSt.Shuttle.TrayNo.ToString() + "_" + gSt.Shuttle.TrayID);
 
                     m_Time.Restart();
                     break;
@@ -1039,12 +1005,12 @@ namespace Macro
                         return;
                     }
 
-                    m_VPC.m_AlignResult = new stAlignResult();
-
-                    if (m_VisionAlign != null && m_VisionAlign.IsAlive) m_VisionAlign.Abort();
-
-                    m_VisionAlign = new Thread(Align);
-                    m_VisionAlign.Start();
+                    m_VPC.StartEdgeAlignRun((int)eCam.Marking,
+                        gSt.Shuttle.LotID + "_" +
+                        gSt.Shuttle.TrayID + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" +
+                        m_sMarkingData);
 
                     gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Cycling, "Align");
                     m_Time.Restart();
@@ -1173,12 +1139,12 @@ namespace Macro
                         return;
                     }
 
-                    m_VPC.m_AlreadyMarkResult = new stAlreadyMarkResult();
-
-                    if (m_VisionAlreadyMark != null && m_VisionAlreadyMark.IsAlive) m_VisionAlreadyMark.Abort();
-
-                    m_VisionAlreadyMark = new Thread(AlreadyMark);
-                    m_VisionAlreadyMark.Start();
+                    m_VPC.StartAlreadyMarkRun((int)eCam.Marking,
+                        gSt.Shuttle.LotID + "_" +
+                        gSt.Shuttle.TrayID + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" +
+                        m_sMarkingData);
 
                     gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Cycling, "AlreadyMark");
                     m_Time.Restart();
@@ -1423,7 +1389,7 @@ namespace Macro
                 // ******************************************************
                 case 130:
                     gData.SaveLog(string.Format("[Laser] Decode Start Time  Pocket ID : {0}", gSt.Shuttle.Unit[m_nDeviceNo].PocketID));
-                    
+
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Decode]);
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Decode]);
 
@@ -1469,13 +1435,13 @@ namespace Macro
                         m_nStep = 150;
                         return;
                     }
-                
-                    m_VPC.m_DecodeResult = new stDecodeResult();
 
-                    if (m_VisionDecode != null && m_VisionDecode.IsAlive) m_VisionDecode.Abort();
-
-                    m_VisionDecode = new Thread(Decode);
-                    m_VisionDecode.Start();
+                    m_VPC.StartDecodeRun((int)eCam.Marking, m_VPC.m_AlignResult,
+                        gSt.Shuttle.LotID + "_" +
+                        gSt.Shuttle.TrayID + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].DeviceNo + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].PocketID + "_" +
+                        gSt.Shuttle.Unit[m_nDeviceNo].Barcode);
 
                     gLogStandard.SaveMSSCLog(LogKeyType.Inspection_M, (int)eCam.Marking, LogPosIndex.None, LogStartEnd.Start, "", LogCycleIndex.Cycling, "Decode");
                     m_Time.Restart();

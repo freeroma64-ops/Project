@@ -8,7 +8,7 @@ namespace Macro
     /// <summary>
     /// Main, Teaching, CamView 폼의 Drawing 동시 설정
     /// </summary>
-    public class CamView
+    public class CamView : IDisposable
     {
         int nCamID = 0;
 
@@ -248,7 +248,24 @@ namespace Macro
 
             }
         }
+        public void Dispose()
+        {
+            try
+            {
+                if (gFrm.Main.m_CamView[nCamID] != null)
+                    gFrm.Main.m_CamView[nCamID].Dispose();
 
+                if (gFrm.Teach != null && gFrm.Teach.m_CamView[nCamID] != null)
+                    gFrm.Teach.m_CamView[nCamID].Dispose();
+
+                if (gFrm.CamView != null && gFrm.CamView.m_CamView[nCamID] != null)
+                    gFrm.CamView.m_CamView[nCamID].Dispose();
+            }
+            catch
+            {
+
+            }
+        }
         public bool SaveImage(int nInsType, string sDevice, int nResult)
         {
             try

@@ -7,12 +7,9 @@ namespace Macro
 {
     public struct stGrabResult
     {
-        public IntPtr pImage;
-        public Bitmap bitmap;
         public byte[] buffer;
         public int Width;
         public int Height;
-        public PixelFormat PixelFormat;
     }
 
     public enum eCameraType

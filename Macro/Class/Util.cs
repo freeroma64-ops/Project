@@ -1,12 +1,15 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
-using System.Linq;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace Macro
 {
     public class gUtil
     {
+        [DllImport("kernel32.dll")]
+        private static extern bool SetProcessWorkingSetSize(IntPtr proc, int min, int max);
+
         public static void MsgBox(object Msg, ushort mode = 0, TitleType nTitle = TitleType.MsgInfo, FormType formType = FormType.Normal, BtnType Buttonmode = BtnType.OkOnly,
            string ButtonName1 = "",
            string ButtonName2 = "",
@@ -362,6 +365,52 @@ namespace Macro
 
                 foreach (var directory in Directory.GetDirectories(sourceDir))
                     CopyAllFile(directory, Path.Combine(targetDir, Path.GetFileName(directory)));
+            }
+            catch
+            {
+
+            }
+        }
+        public static void ExecuteGCCollect()
+        {
+            try
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                GC.Collect();
+
+                Process proc = Process.GetCurrentProcess();
+
+                long privateBytes = proc.PrivateMemorySize64;   // 프로세스가 사용하는 실제 메모리
+                long workingSet = proc.WorkingSet64;            // OS에서 잡고 있는 물리 메모리
+                long gcMemory = GC.GetTotalMemory(false);       // .NET GC가 관리하는 메모리
+
+                gData.SaveLog($"[ExecuteGCCollect] " +
+                                  $"PrivateBytes={privateBytes / 1024 / 1024} MB, " +
+                                  $"WorkingSet={workingSet / 1024 / 1024} MB, " +
+                                  $"GCMemory={gcMemory / 1024 / 1024} MB");
+            }
+            catch
+            {
+
+            }
+        }
+        public static void ExecuteWorkingSet()
+        {
+            try
+            {
+                Process proc = Process.GetCurrentProcess();
+
+                SetProcessWorkingSetSize(proc.Handle, -1, -1);
+
+                long privateBytes = proc.PrivateMemorySize64;   // 프로세스가 사용하는 실제 메모리
+                long workingSet = proc.WorkingSet64;            // OS에서 잡고 있는 물리 메모리
+                long gcMemory = GC.GetTotalMemory(false);       // .NET GC가 관리하는 메모리
+
+                gData.SaveLog($"[ExecuteWorkingSet] " +
+                                  $"PrivateBytes={privateBytes / 1024 / 1024} MB, " +
+                                  $"WorkingSet={workingSet / 1024 / 1024} MB, " +
+                                  $"GCMemory={gcMemory / 1024 / 1024} MB");
             }
             catch
             {

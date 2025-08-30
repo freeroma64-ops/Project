@@ -1,9 +1,10 @@
-﻿using System;
+﻿using DrawDisplayLib;
+using System;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Linq;
-using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace Macro
 {
@@ -34,9 +35,33 @@ namespace Macro
         /// </summary>
         public int Result;
     }
-
+    /// <summary>
+    /// 비전 검사 프로세싱 ID
+    /// </summary>
+    public enum EProcessingID
+    {
+        TrayID,
+        Mixing,
+        EdgeAlign,
+        AlreadyMark,
+        Decode,
+        Count
+    }
+    public class ProcessingParam
+    {
+        public int CamID { get; set; }
+        public string DeviceID { get; set; } = string.Empty;
+        public bool IsWithOutGrab { get; set; } = false;
+        public stAlignResult AlignResult { get; set; }
+    }
     public sealed class VisionProcessCtrl : SingletonBase<VisionProcessCtrl>
     {
+        private class Worker
+        {
+            public Thread Thread { get; set; }
+            public BlockingCollection<ProcessingParam> Queue { get; } = new BlockingCollection<ProcessingParam>();
+            public volatile bool Running = true;
+        }
         public bool m_bLicense = false;
         public Cognex[] Cognex = new Cognex[(int)eCam.Count];
         public stAlreadyMarkResult m_AlreadyMarkResult = new stAlreadyMarkResult();
@@ -47,6 +72,8 @@ namespace Macro
 
         public int[] m_nTextSize = new int[] { 30, 30 };
         public CamView[] m_CamView = new CamView[(int)eCam.Count];
+        private readonly ConcurrentDictionary<EProcessingID, Worker> mThreadWorkers = new ConcurrentDictionary<EProcessingID, Worker>();
+
         public bool Initial()
         {
             try
@@ -63,11 +90,59 @@ namespace Macro
                 {
                     gUtil.MsgBox("Cognex License Fail ");
                 }
+
+                // enum 값별로 worker 스레드 생성
+                foreach (EProcessingID id in Enum.GetValues(typeof(EProcessingID)))
+                {
+                    var worker = new Worker();
+                    worker.Thread = new Thread(() => WorkerLoop(id, worker))
+                    {
+                        IsBackground = true,
+                        Name = $"Worker_{id}"
+                    };
+                    mThreadWorkers[id] = worker;
+                    worker.Thread.Start();
+                }
                 return true;
             }
             catch
             {
                 return false;
+            }
+        }
+
+
+        private void WorkerLoop(EProcessingID id, Worker worker)
+        {
+            foreach (var request in worker.Queue.GetConsumingEnumerable())
+            {
+                if (!worker.Running) break;
+
+                try
+                {
+                    switch (id)
+                    {
+                        case EProcessingID.TrayID:
+                            TrayIDRun(request.CamID, request.DeviceID, request.IsWithOutGrab);
+                            break;
+                        case EProcessingID.Mixing:
+                            MixingRun(request.CamID, request.DeviceID, request.IsWithOutGrab);
+                            break;
+                        case EProcessingID.AlreadyMark:
+                            AlreadyMarkRun(request.CamID, request.DeviceID, request.IsWithOutGrab);
+                            break;
+                        case EProcessingID.EdgeAlign:
+                            EdgeAlignRun(request.CamID, request.DeviceID, request.IsWithOutGrab);
+                            break;
+                        case EProcessingID.Decode:
+                            DecodeRun(request.CamID, request.AlignResult, request.DeviceID, request.IsWithOutGrab);
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"{id} Error: {ex.Message}");
+                }
             }
         }
 
@@ -77,8 +152,18 @@ namespace Macro
             {
                 for (int nCamID = 0; nCamID < (int)eCam.Count; nCamID++)
                 {
-                    Cognex[nCamID].Dispose();
+                    Cognex[nCamID]?.Dispose();
+                    m_CamView[nCamID]?.Dispose();
                 }
+
+                foreach (var kv in mThreadWorkers)
+                {
+                    kv.Value.Running = false;
+                    kv.Value.Queue.CompleteAdding();
+                    kv.Value.Thread.Join();
+                    kv.Value.Queue.Dispose();
+                }
+                mThreadWorkers.Clear();
                 return true;
             }
             catch
@@ -124,7 +209,23 @@ namespace Macro
                 return false;
             }
         }
+        /// <summary>
+        /// TrayIDRun 검사 쓰레드 시작
+        /// </summary>
+        /// <param name="camID"></param>
+        /// <param name="deviceID"></param>
+        /// <param name="isWithOutGrab"></param>
+        /// <returns></returns>
+        public bool StartTrayIDRun(int camID, string deviceID = "", bool isWithOutGrab = false)
+        {
+            m_TrayIDResult = new stIDResult();
 
+            if (mThreadWorkers.TryGetValue(EProcessingID.TrayID, out var worker))
+            {
+                worker.Queue.Add(new ProcessingParam { CamID = camID, DeviceID = deviceID, IsWithOutGrab = isWithOutGrab });
+            }
+            return true;
+        }
         public int TrayIDRun(int nCamID, string sDeviceNo = "", bool bWithOutGrab = false)
         {
             int nRetryCnt = 0;
@@ -230,9 +331,9 @@ namespace Macro
 
             m_CamView[nCamID].Update();
 
-            swSave.Restart();
-
             m_CamView[nCamID].WaitForUpdateComplete();
+
+            swSave.Restart();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -247,7 +348,23 @@ namespace Macro
 
             return result.Result;
         }
+        /// <summary>
+        /// MixingRun 검사 쓰레드 시작
+        /// </summary>
+        /// <param name="camID"></param>
+        /// <param name="deviceID"></param>
+        /// <param name="isWithOutGrab"></param>
+        /// <returns></returns>
+        public bool StartMixingRun(int camID, string deviceID = "", bool isWithOutGrab = false)
+        {
+            m_MixingResult = new stBlobResult();
 
+            if (mThreadWorkers.TryGetValue(EProcessingID.Mixing, out var worker))
+            {
+                worker.Queue.Add(new ProcessingParam { CamID = camID, DeviceID = deviceID, IsWithOutGrab = isWithOutGrab });
+            }
+            return true;
+        }
         public int MixingRun(int nCamID, string sDeviceNo = "", bool bWithOutGrab = false)
         {
             int nRetryCnt = 0;
@@ -338,9 +455,9 @@ namespace Macro
 
             m_CamView[nCamID].Update();
 
-            swSave.Restart();
-
             m_CamView[nCamID].WaitForUpdateComplete();
+
+            swSave.Restart();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -354,7 +471,23 @@ namespace Macro
 
             return result.Result;
         }
+        /// <summary>
+        /// AlreadyMarkRun 검사 쓰레드 시작
+        /// </summary>
+        /// <param name="camID"></param>
+        /// <param name="deviceID"></param>
+        /// <param name="isWithOutGrab"></param>
+        /// <returns></returns>
+        public bool StartAlreadyMarkRun(int camID, string deviceID = "", bool isWithOutGrab = false)
+        {
+            m_AlreadyMarkResult = new stAlreadyMarkResult();
 
+            if (mThreadWorkers.TryGetValue(EProcessingID.AlreadyMark, out var worker))
+            {
+                worker.Queue.Add(new ProcessingParam { CamID = camID, DeviceID = deviceID, IsWithOutGrab = isWithOutGrab });
+            }
+            return true;
+        }
         public int AlreadyMarkRun(int nCamID, string sDeviceNo = "", bool bWithOutGrab = false)
         {
             int nRetryCnt = 0;
@@ -453,9 +586,9 @@ namespace Macro
 
             m_CamView[nCamID].Update();
 
-            swSave.Restart();
-
             m_CamView[nCamID].WaitForUpdateComplete();
+
+            swSave.Restart();
 
             if (!bWithOutGrab && result.Result == 3 && gMC.Window != WindowID.ID_CAMERA)
             {
@@ -468,6 +601,23 @@ namespace Macro
             gData.SaveLog($"AlreadyMark Result {result.Result} Time : {swTotal.ElapsedMilliseconds}  Grab {swGrab.ElapsedMilliseconds}  Inspection {swInspection.ElapsedMilliseconds}  Save {swSave.ElapsedMilliseconds}");
 
             return result.Result;
+        }
+        /// <summary>
+        /// EdgeAlignRun 검사 쓰레드 시작
+        /// </summary>
+        /// <param name="camID"></param>
+        /// <param name="deviceID"></param>
+        /// <param name="isWithOutGrab"></param>
+        /// <returns></returns>
+        public bool StartEdgeAlignRun(int camID, string deviceID = "", bool isWithOutGrab = false)
+        {
+            m_AlignResult = new stAlignResult();
+
+            if (mThreadWorkers.TryGetValue(EProcessingID.EdgeAlign, out var worker))
+            {
+                worker.Queue.Add(new ProcessingParam { CamID = camID, DeviceID = deviceID, IsWithOutGrab = isWithOutGrab });
+            }
+            return true;
         }
         public int EdgeAlignRun(int nCamID, string sDeviceNo = "", bool bWithOutGrab = false)
         {
@@ -623,9 +773,9 @@ namespace Macro
 
             m_CamView[nCamID].Update();
 
-            swSave.Restart();
-
             m_CamView[nCamID].WaitForUpdateComplete();
+
+            swSave.Restart();
 
             if (!bWithOutGrab && !gManu.MarkingTest && (result.Result != 2 && result.Result != 6))
             {
@@ -1129,7 +1279,24 @@ namespace Macro
                 return BlobResult;
             }
         }
+        /// <summary>
+        /// DecodeRun 검사 쓰레드 시작
+        /// </summary>
+        /// <param name="camID"></param>
+        /// <param name="alignResult"></param>
+        /// <param name="deviceID"></param>
+        /// <param name="isWithOutGrab"></param>
+        /// <returns></returns>
+        public bool StartDecodeRun(int camID, stAlignResult alignResult, string deviceID = "", bool isWithOutGrab = false)
+        {
+            m_DecodeResult = new stDecodeResult();
 
+            if (mThreadWorkers.TryGetValue(EProcessingID.Decode, out var worker))
+            {
+                worker.Queue.Add(new ProcessingParam { CamID = camID, AlignResult = alignResult, DeviceID = deviceID, IsWithOutGrab = isWithOutGrab });
+            }
+            return true;
+        }
         public int DecodeRun(int nCamID, stAlignResult AlignResult, string sDeviceNo = "", bool bWithOutGrab = false)
         {
             int nRetryCnt = 0;
@@ -1399,9 +1566,9 @@ namespace Macro
 
             m_CamView[nCamID].Update();
 
-            swSave.Restart();
-
             m_CamView[nCamID].WaitForUpdateComplete();
+
+            swSave.Restart();
 
             if (!bWithOutGrab && result.Result != 2 && !gManu.MarkingTest)
             {
@@ -1886,13 +2053,17 @@ namespace Macro
 
                 int nDeviceNo = Convert.ToInt32(sBuffer[2]);
 
-                using (Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking].BitmapImage.Clone(new Rectangle((int)roi.X, (int)roi.Y, (int)roi.Width, (int)roi.Height), PixelFormat.DontCare))
+                using (Bitmap croppedBitmap = gFrm.Main.m_CamView[(int)eCam.Marking]
+                                                .BitmapImage
+                                                .Clone(new Rectangle((int)roi.X, (int)roi.Y, (int)roi.Width, (int)roi.Height),
+                                                       System.Drawing.Imaging.PixelFormat.DontCare))
                 {
                     using (Bitmap resized = new Bitmap(croppedBitmap, (int)gFrm.Main.fUnitWidth, (int)gFrm.Main.fUnitHeight))
                     {
                         gVis.SetTrayCropImage(nDeviceNo, (Bitmap)resized.Clone());
                     }
                 }
+
                 return true;
             }
             catch
