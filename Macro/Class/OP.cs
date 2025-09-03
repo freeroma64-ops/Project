@@ -137,7 +137,16 @@ namespace Macro
                 if (gMC.Lot.LotStarted)
                 {
                     if (gUse.EQPStateReportNew)
-                        gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                    {
+                        if (gUse.RemoveCoverTray && (gMC.Lot.QtyTrayIn == 0 || gSt.Shuttle.IsCoverTray))
+                        {
+                            gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
+                        }
+                        else
+                        {
+                            gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                        }
+                    }
                     else
                         gMES.SetEquipmentStateChange(eEQPState.Executing);
                 }

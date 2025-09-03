@@ -204,6 +204,11 @@ namespace Macro
                     {
                         gData.SaveLog("[Unloader] Done Cover Tray ");
                         gSt.Shuttle.IsCoverTray = false;
+                        
+                        if (gUse.EQPStateReportNew)
+                        {
+                            gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
+                        }
                     }
 
                     gSeq.Shuttle.m_Status = eStatus.ULDComplete;
