@@ -138,14 +138,7 @@ namespace Macro
                 {
                     if (gUse.EQPStateReportNew)
                     {
-                        if (gUse.RemoveCoverTray && (gMC.Lot.QtyTrayIn == 0 || gSt.Shuttle.IsCoverTray))
-                        {
-                            gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);
-                        }
-                        else
-                        {
-                            gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
-                        }
+                        gMES.SetNewEquipmentStateChange(eEQPStateNew.Run);
                     }
                     else
                         gMES.SetEquipmentStateChange(eEQPState.Executing);
@@ -305,7 +298,7 @@ namespace Macro
             {
                 if (gMC.Lot.LotStarted)
                 {
-                    gMES.SetEquipmentStateChange(eEQPState.Idle);
+                    gMES.SetNewEquipmentStateChange(eEQPStateNew.Idle);
                 }
                 else
                     gMES.SetNewEquipmentStateChange(eEQPStateNew.IdleStarved);

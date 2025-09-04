@@ -16,7 +16,7 @@ namespace Macro
         {
             StringBuilder Revision = new StringBuilder();
             Revision.Append("Ver.6.3.49 SY Lee" + Environment.NewLine);
-            Revision.Append("덮개 사용 시 첫 트레이 배출 동안 Idle-starved 상태 보고 수정 - Fix Idle-starved status report during first tray (cover) discharge when using cover" + Environment.NewLine);
+            Revision.Append("설비 정지 IDLE 보고 수정 - Modifying Facility Stop IDLE Reporting" + Environment.NewLine);
             Revision.Append(Environment.NewLine);
 
             Revision.Append("Ver.6.3.48 SH Oh" + Environment.NewLine);
