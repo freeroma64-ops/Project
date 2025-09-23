@@ -1865,7 +1865,7 @@ namespace Macro
                 case 5:
                     if (gDevice.LaserTextCnt == 0)
                     {
-                        m_nDataSetStep = 10;
+                        m_nDataSetStep = 20;
                         return;
                     }
 
@@ -2137,7 +2137,7 @@ namespace Macro
                     }
                     else if (gMC.Laser.m_Status != LaserResponse.OK)
                     {
-                        gErr.ErrorMessage(3);
+                        gErr.ErrorMessage(34);
                         m_bJobChange = false;
                         return;
                     }
