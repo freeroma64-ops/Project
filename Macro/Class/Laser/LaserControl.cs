@@ -8,6 +8,11 @@ namespace Macro
         public double Speed;
         public double Frequency;
     }
+    public enum LaserType
+    {
+        Rayxion = 0,
+        Keyence = 1
+    }
     public enum KeyenceSWType
     {
         MarkingBuilderV3, MarkingBuilderPlus

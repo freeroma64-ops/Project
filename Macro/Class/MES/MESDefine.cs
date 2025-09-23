@@ -185,6 +185,12 @@
         public string EEEERCODE;
         public string COMPANYCODE;
         public string OPERATORID;
+        public string LENSID;
+        public string VCMID;
+        public string FILTERID;
+        public string FLEXID;
+        public string STIFFENERID;
+
         /// <summary>
         /// 전체 Product ID (모듈ID별 ':'로 구분)
         /// </summary>

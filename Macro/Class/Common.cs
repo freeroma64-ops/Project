@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Data.OleDb;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Reflection;
+using System.Xml.Serialization;
 
 namespace Macro
 {
@@ -74,6 +76,28 @@ namespace Macro
         public long Height;
         public long CX;
         public long CY;
+    }
+
+    public struct MBOM
+    {
+        public bool Use;
+        public string ConfigCode;
+        public string[] LENSID;
+        public string[] VCMID;
+        public string[] FILTERID;
+        public string[] FLEXID;
+        public string[] STIFFENERID;
+
+        public MBOM(bool dummy = false)
+        {
+            Use = false;
+            ConfigCode = string.Empty;
+            LENSID = new string[2];
+            VCMID = new string[2];
+            FILTERID = new string[2];
+            FLEXID = new string[2];
+            STIFFENERID = new string[2];
+        }
     }
 
     public enum CurrModeID
@@ -655,6 +679,11 @@ namespace Macro
         public string EEEERCode;
         public string TrayID;
         public string Coordinate;
+        public string LENSID;
+        public string VCMID;
+        public string FILTERID;
+        public string FLEXID;
+        public string STIFFENERID;
 
         public List<string> MarkingData;
         public List<TrayInfo> Tray;
@@ -767,6 +796,7 @@ namespace Macro
         public static string[] LaserAdd = new string[1];
         public static string[] LaserPort = new string[1];
         public static int[] LaserMode = new int[1];
+        public static LaserType LaserType;
     }
     public class gSerial
     {
@@ -807,6 +837,7 @@ namespace Macro
         public static bool NeckInlineDataSend;
         public static bool ShowReceivePopup;
         public static bool RemoveCoverTray;
+        public static bool MBOMCheck;
         /// <summary>
         /// New 설비 상태 보고
         /// </summary>
@@ -901,6 +932,7 @@ namespace Macro
         public static string Result = @"D:\LOT";
         public static string Lot = @"C:\LaserPrint\Work";
         public static string MESLog = AppDir + @"\MESLog";
+        public static string MBOM = AppDir + @"\MBOM\MBOM.xml";
         public static string SequenceLog = @"D:\EVMS\TP\Sequence";
         public static string LotLog = @"D:\EVMS\TP\LOT";
         public static string ErrorLog = @"D:\EVMS\TP\Error";

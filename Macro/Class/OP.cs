@@ -66,6 +66,14 @@ namespace Macro
                     gUtil.MsgBox("Laser Recipe check fail", 3, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
                 return;
             }
+            if (!gUse.DryRun && gTCPIP.LaserType == LaserType.Keyence && !gIO.I_KeyenceLaserReady)
+            {
+                if (gMC.Language == eLanguage.Korean)
+                    gUtil.MsgBox("레이저 Ready 상태 확인 실패", 30, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
+                else
+                    gUtil.MsgBox("Laser Ready status check fail", 30, TitleType.MsgChoice, FormType.Normal, BtnType.YesNo, "재시도", "취소");
+                return;
+            }
             if (gUse.MES)
             {
                 if (gMES.nControlState != eControlState.Online)

@@ -82,6 +82,7 @@
             this.lbl_ErrorPos_90 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_91 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_92 = new System.Windows.Forms.Label();
+            this.lbl_ErrorPos_94 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_65 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_66 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_67 = new System.Windows.Forms.Label();
@@ -103,6 +104,7 @@
             this.lbl_ErrorPos_58 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_57 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_56 = new System.Windows.Forms.Label();
+            this.lbl_ErrorPos_95 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_55 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_54 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_53 = new System.Windows.Forms.Label();
@@ -143,8 +145,6 @@
             this.lbl_ErrorPos_98 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_97 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_96 = new System.Windows.Forms.Label();
-            this.lbl_ErrorPos_95 = new System.Windows.Forms.Label();
-            this.lbl_ErrorPos_94 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_89 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_88 = new System.Windows.Forms.Label();
             this.lbl_ErrorPos_87 = new System.Windows.Forms.Label();
@@ -628,6 +628,7 @@
             this.panel1.Controls.Add(this.lbl_ErrorPos_91);
             this.panel1.Controls.Add(this.lbl_ErrorPos_92);
             this.panel1.Controls.Add(this.lbl_ErrorPos_94);
+            this.panel1.Controls.Add(this.lbl_ErrorPos_30);
             this.panel1.Location = new System.Drawing.Point(0, 1);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(382, 344);
@@ -867,6 +868,19 @@
             this.lbl_ErrorPos_92.Text = "92";
             this.lbl_ErrorPos_92.Visible = false;
             // 
+            // lbl_ErrorPos_94
+            // 
+            this.lbl_ErrorPos_94.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_ErrorPos_94.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_ErrorPos_94.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_ErrorPos_94.ForeColor = System.Drawing.Color.Red;
+            this.lbl_ErrorPos_94.Location = new System.Drawing.Point(50, 85);
+            this.lbl_ErrorPos_94.Name = "lbl_ErrorPos_94";
+            this.lbl_ErrorPos_94.Size = new System.Drawing.Size(68, 64);
+            this.lbl_ErrorPos_94.TabIndex = 199;
+            this.lbl_ErrorPos_94.Text = "94";
+            this.lbl_ErrorPos_94.Visible = false;
+            // 
             // lbl_ErrorPos_65
             // 
             this.lbl_ErrorPos_65.BackColor = System.Drawing.Color.Transparent;
@@ -1050,7 +1064,6 @@
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_33);
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_32);
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_31);
-            this.pan_Error.Controls.Add(this.lbl_ErrorPos_30);
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_29);
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_28);
             this.pan_Error.Controls.Add(this.lbl_ErrorPos_24);
@@ -1196,6 +1209,19 @@
             this.lbl_ErrorPos_56.TabIndex = 159;
             this.lbl_ErrorPos_56.Text = "56";
             this.lbl_ErrorPos_56.Visible = false;
+            // 
+            // lbl_ErrorPos_95
+            // 
+            this.lbl_ErrorPos_95.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_ErrorPos_95.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_ErrorPos_95.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_ErrorPos_95.ForeColor = System.Drawing.Color.Red;
+            this.lbl_ErrorPos_95.Location = new System.Drawing.Point(141, 235);
+            this.lbl_ErrorPos_95.Name = "lbl_ErrorPos_95";
+            this.lbl_ErrorPos_95.Size = new System.Drawing.Size(30, 21);
+            this.lbl_ErrorPos_95.TabIndex = 200;
+            this.lbl_ErrorPos_95.Text = "95";
+            this.lbl_ErrorPos_95.Visible = false;
             // 
             // lbl_ErrorPos_55
             // 
@@ -1528,9 +1554,9 @@
             this.lbl_ErrorPos_30.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_ErrorPos_30.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_ErrorPos_30.ForeColor = System.Drawing.Color.Red;
-            this.lbl_ErrorPos_30.Location = new System.Drawing.Point(318, 56);
+            this.lbl_ErrorPos_30.Location = new System.Drawing.Point(191, 208);
             this.lbl_ErrorPos_30.Name = "lbl_ErrorPos_30";
-            this.lbl_ErrorPos_30.Size = new System.Drawing.Size(30, 21);
+            this.lbl_ErrorPos_30.Size = new System.Drawing.Size(123, 133);
             this.lbl_ErrorPos_30.TabIndex = 133;
             this.lbl_ErrorPos_30.Text = "30";
             this.lbl_ErrorPos_30.Visible = false;
@@ -1716,32 +1742,6 @@
             this.lbl_ErrorPos_96.TabIndex = 201;
             this.lbl_ErrorPos_96.Text = "96";
             this.lbl_ErrorPos_96.Visible = false;
-            // 
-            // lbl_ErrorPos_95
-            // 
-            this.lbl_ErrorPos_95.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_ErrorPos_95.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_ErrorPos_95.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_ErrorPos_95.ForeColor = System.Drawing.Color.Red;
-            this.lbl_ErrorPos_95.Location = new System.Drawing.Point(141, 235);
-            this.lbl_ErrorPos_95.Name = "lbl_ErrorPos_95";
-            this.lbl_ErrorPos_95.Size = new System.Drawing.Size(30, 21);
-            this.lbl_ErrorPos_95.TabIndex = 200;
-            this.lbl_ErrorPos_95.Text = "95";
-            this.lbl_ErrorPos_95.Visible = false;
-            // 
-            // lbl_ErrorPos_94
-            // 
-            this.lbl_ErrorPos_94.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_ErrorPos_94.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_ErrorPos_94.Font = new System.Drawing.Font("Segoe UI Emoji", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_ErrorPos_94.ForeColor = System.Drawing.Color.Red;
-            this.lbl_ErrorPos_94.Location = new System.Drawing.Point(50, 85);
-            this.lbl_ErrorPos_94.Name = "lbl_ErrorPos_94";
-            this.lbl_ErrorPos_94.Size = new System.Drawing.Size(68, 64);
-            this.lbl_ErrorPos_94.TabIndex = 199;
-            this.lbl_ErrorPos_94.Text = "94";
-            this.lbl_ErrorPos_94.Visible = false;
             // 
             // lbl_ErrorPos_89
             // 

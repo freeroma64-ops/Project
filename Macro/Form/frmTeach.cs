@@ -210,6 +210,35 @@ namespace Macro
                 }
             }
 
+            if(gTCPIP.LaserType == LaserType.Keyence)
+            {
+                lbl_15.Visible = false;
+                lbl_16.Visible = false;
+                lbl_17.Visible = false;
+                lbl_18.Visible = false;
+                lbl_20.Visible = false;
+                cob_LaserTextCnt.Visible = false;
+                txt_LaserTextLength_0.Visible = false;
+                txt_LaserTextLength_1.Visible = false;
+                txt_LaserTextLength_2.Visible = false;
+                txt_LaserTextSelect.Visible = false;
+                groupBox1.Visible = false;
+            }
+            else
+            {
+                lbl_15.Visible = true;
+                lbl_16.Visible = true;
+                lbl_17.Visible = true;
+                lbl_18.Visible = true;
+                lbl_20.Visible = true;
+                cob_LaserTextCnt.Visible = true;
+                txt_LaserTextLength_0.Visible = true;
+                txt_LaserTextLength_1.Visible = true;
+                txt_LaserTextLength_2.Visible = true;
+                txt_LaserTextSelect.Visible = true;
+                groupBox1.Visible = true;
+            }
+
             txt_EEEERCode.Enabled = gUse.CodeCompare;
             txt_ConfigCode.Enabled = gUse.CodeCompare;
 
@@ -1575,7 +1604,10 @@ namespace Macro
                         gFrm.Main.UpdateViewStrip();
                         gData.SaveDeviceInfo();
 
-                        gMC.Laser.SendData(LaserCommand.MKSTOP);
+                        if(gTCPIP.LaserType == LaserType.Rayxion)
+                        {
+                            gMC.Laser.SendData(LaserCommand.MKSTOP);
+                        }
 
                         gSeq.LD.SequenceReset();
                         gSeq.Shuttle.SequenceReset();

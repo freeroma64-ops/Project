@@ -961,7 +961,10 @@ namespace Macro
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingTop], gVis.Light[(int)eLight.MarkingTop, (int)eInspType.Align]);
                     gVis.LightCtrl.AddLightQueue(gVis.Light_Ch[(int)eLight.MarkingBottom], gVis.Light[(int)eLight.MarkingBottom, (int)eInspType.Align]);
 
-                    gMC.Laser.SendData(LaserCommand.MKSHOW, "0");
+                    if (gTCPIP.LaserType == LaserType.Rayxion)
+                    {
+                        gMC.Laser.SendData(LaserCommand.MKSHOW, "0");
+                    }
 
                     sw.Restart();
                     gData.SaveSequenceLog(eSequencePart.LASER, "Vision Align Start", sw.ElapsedMilliseconds);
@@ -1261,24 +1264,56 @@ namespace Macro
 
                     if (LaserErrorCheck()) return;
 
-                    if (gDevice.LaserTextCnt == 0)
-                        gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
-                    else
-                        gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect + "," + gDevice.LaserTextSelect);
+                    if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        XYT keyenceOffset = new XYT();
+                        keyenceOffset.X = gDevice.LaserOffset.X + gSt.Shuttle.Unit[m_nDeviceNo].Align.X;
+                        keyenceOffset.Y = gDevice.LaserOffset.Y + gSt.Shuttle.Unit[m_nDeviceNo].Align.Y;
+                        keyenceOffset.T = gDevice.LaserOffset.T + gSt.Shuttle.Unit[m_nDeviceNo].Align.T;
+
+                        string sAlignData = string.Format("{0:F3},{1:F3},{2:F3},{3}", keyenceOffset.X, keyenceOffset.Y, keyenceOffset.T, 1);
+                        gMC.Laser.SendData(LaserCommand.GroupOffset, string.Format($"{gDevice.LaserRecipe},{gDevice.LaserBarcodeSelect},{sAlignData}"));
+                    }
+                    else if (gTCPIP.LaserType == LaserType.Rayxion)
+                    {
+                        if (gDevice.LaserTextCnt == 0)
+                            gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
+                        else
+                            gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect + "," + gDevice.LaserTextSelect);
+                    }
 
                     m_Time.Restart();
                     break;
 
                 case 102:
-                    if (gMC.Laser.m_Status != LaserResponse.MARKINGEND && gMC.Laser.m_Status != LaserResponse.NOERROR)
+                    if (gTCPIP.LaserType == LaserType.Rayxion)
                     {
-                        if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
-
-                        gErr.ErrorMessage(36);
-
-                        m_bAlwaysRunStop = true;
-                        m_nStep--;
-                        return;
+                        if (gMC.Laser.m_Status != LaserResponse.MARKINGEND && gMC.Laser.m_Status != LaserResponse.NOERROR)
+                        {
+                            if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
+                            gErr.ErrorMessage(36);
+                            m_bAlwaysRunStop = true;
+                            m_nStep--;
+                            return;
+                        }
+                    }
+                    else if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                        {
+                            if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
+                            gErr.ErrorMessage(36);
+                            m_bAlwaysRunStop = true;
+                            m_nStep--;
+                            return;
+                        }
+                        else if (gMC.Laser.m_Status != LaserResponse.OK)
+                        {
+                            gErr.ErrorMessage(36);
+                            m_bAlwaysRunStop = true;
+                            m_nStep--;
+                            return;
+                        }
                     }
 
                     m_Time.Restart();
@@ -1300,40 +1335,47 @@ namespace Macro
 
                     gMC.Laser.m_Status = LaserResponse.WAIT;
 
-                    XYT xytOffset = new XYT();
-                    xytOffset.X = gDevice.LaserOffset.X + gSt.Shuttle.Unit[m_nDeviceNo].Align.X;
-                    xytOffset.Y = gDevice.LaserOffset.Y + gSt.Shuttle.Unit[m_nDeviceNo].Align.Y;
-                    xytOffset.T = gDevice.LaserOffset.T + gSt.Shuttle.Unit[m_nDeviceNo].Align.T;
+                    if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        gMC.Laser.SendData(LaserCommand.StartMarking);
+                    }
+                    else if (gTCPIP.LaserType == LaserType.Rayxion)
+                    {
+                        XYT xytOffset = new XYT();
+                        xytOffset.X = gDevice.LaserOffset.X + gSt.Shuttle.Unit[m_nDeviceNo].Align.X;
+                        xytOffset.Y = gDevice.LaserOffset.Y + gSt.Shuttle.Unit[m_nDeviceNo].Align.Y;
+                        xytOffset.T = gDevice.LaserOffset.T + gSt.Shuttle.Unit[m_nDeviceNo].Align.T;
 
-                    XY xyRotateRefPos = new XY();
+                        XY xyRotateRefPos = new XY();
 
-                    if (gVis.OriginDir == eOriginDir.LeftTop)
-                    {
-                        xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
-                        xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
-                    }
-                    else if (gVis.OriginDir == eOriginDir.LeftBottom)
-                    {
-                        xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
-                        xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
-                    }
-                    else if (gVis.OriginDir == eOriginDir.RightTop)
-                    {
-                        xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
-                        xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
-                    }
-                    else if (gVis.OriginDir == eOriginDir.RightBottom)
-                    {
-                        xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
-                        xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
-                    }
+                        if (gVis.OriginDir == eOriginDir.LeftTop)
+                        {
+                            xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
+                            xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
+                        }
+                        else if (gVis.OriginDir == eOriginDir.LeftBottom)
+                        {
+                            xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X) * -1;
+                            xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
+                        }
+                        else if (gVis.OriginDir == eOriginDir.RightTop)
+                        {
+                            xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
+                            xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y);
+                        }
+                        else if (gVis.OriginDir == eOriginDir.RightBottom)
+                        {
+                            xyRotateRefPos.X = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.X / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.X);
+                            xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
+                        }
 
-                    gMC.Laser.SendData(LaserCommand.MKMSTART, string.Format("1,{0:F3},{1:F3},{2:F3},{3:F3},{4:F3}",
-                        xyRotateRefPos.X,
-                        xyRotateRefPos.Y,
-                        xytOffset.T,
-                        xytOffset.X,
-                        xytOffset.Y));
+                        gMC.Laser.SendData(LaserCommand.MKMSTART, string.Format("1,{0:F3},{1:F3},{2:F3},{3:F3},{4:F3}",
+                            xyRotateRefPos.X,
+                            xyRotateRefPos.Y,
+                            xytOffset.T,
+                            xytOffset.X,
+                            xytOffset.Y));
+                    }
 
                     gSt.Shuttle.Unit[m_nDeviceNo].Barcode = m_sMarkingData;
 
@@ -1354,7 +1396,23 @@ namespace Macro
                     {
                         if (m_Time.ElapsedMilliseconds < gDelay.DryRun_Marking) return;
                     }
-                    else
+                    else if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                        {
+                            if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
+                            gErr.ErrorMessage(32);
+                            m_bAlwaysRunStop = true;
+                            return;
+                        }
+                        else if (gMC.Laser.m_Status != LaserResponse.OK)
+                        {
+                            gErr.ErrorMessage(32);
+                            m_bAlwaysRunStop = true;
+                            return;
+                        }
+                    }
+                    else if (gTCPIP.LaserType == LaserType.Rayxion)
                     {
                         if (LaserErrorCheck()) return;
 
@@ -1362,7 +1420,6 @@ namespace Macro
                         {
                             if (m_Time.ElapsedMilliseconds < gDelay.Laser) return;
                             gErr.ErrorMessage(32);
-
                             m_bAlwaysRunStop = true;
                         }
                     }
@@ -1699,6 +1756,16 @@ namespace Macro
 
         public bool LaserErrorCheck()
         {
+            if (gTCPIP.LaserType == LaserType.Keyence)
+            {
+                if (!gIO.I_KeyenceLaserReady)
+                {
+                    gErr.ErrorMessage(30);
+                    return true;
+                }
+                return false;
+            }
+
             switch (gMC.Laser.m_Status)
             {
                 case LaserResponse.MARKINGERROR:
@@ -1738,6 +1805,11 @@ namespace Macro
                     gData.SaveLog("[Laser] Data Set Start");
 
                     if (gUse.DryRun)
+                    {
+                        m_nDataSetStep = 20;
+                        return;
+                    }
+                    if (gTCPIP.LaserType == LaserType.Keyence)
                     {
                         m_nDataSetStep = 10;
                         return;
@@ -1847,9 +1919,73 @@ namespace Macro
                     break;
 
                 case 9:
+                    m_nDataSetStep = 20;
+                    return;
+
+                // ******************************************************
+                //  Keyence Laser
+                // ******************************************************
+                case 10:
+                    gMC.Laser.SendData(LaserCommand.Ready);
+                    swDataSetTime.Restart();
                     break;
 
-                case 10:
+                case 11:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;
+                        gErr.ErrorMessage(36);
+                        m_nDataSetStep--;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(36);
+                        m_nDataSetStep--;
+                        return;
+                    }
+                    break;
+
+                case 12:
+                    if (!gManu.MarkingTest || (gManu.MarkingTest && gSeq.Manual.m_bMarkingTestUseLotMarkingData))
+                    {
+                        m_sMarkingData = gMC.Lot.MarkingData[gMC.Lot.QtyMarking];
+                    }
+                    else
+                    {
+                        string sLength = string.Format("D{0}", gDevice.LaserTextLength - 11);
+                        m_sMarkingData = "MARKINGTEST" + m_nWorkCnt.ToString(sLength);
+                    }
+                    break;
+
+                case 13:
+                    gMC.Laser.m_Status = LaserResponse.WAIT;
+                    gMC.Laser.SendData(LaserCommand.CharacterString, string.Format("{0},{1},{2}", gDevice.LaserRecipe, gDevice.LaserBarcodeSelect, m_sMarkingData));
+
+                    swDataSetTime.Restart();
+                    break;
+
+                case 14:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (swDataSetTime.ElapsedMilliseconds < gDelay.Laser) return;
+                        gErr.ErrorMessage(35);
+                        m_nDataSetStep--;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(35);
+                        m_nDataSetStep--;
+                        return;
+                    }
+                    break;
+
+                case 15:
+                    m_nDataSetStep = 20;
+                    return;
+
+                case 20:
                     gData.SaveLog(string.Format("[Laser] Data Set Success {0}", m_sMarkingData));
                     m_bDataSet = false;
                     return;
@@ -1878,8 +2014,11 @@ namespace Macro
                 case 0:
                     gData.SaveLog("[Manual] Laser Job Change Start");
 
-                    gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
-                    swJobChangeTime.Restart();
+                    if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        m_nJobChangeStep = 10;
+                        return;
+                    }
                     break;
 
                 case 1:
@@ -1925,7 +2064,7 @@ namespace Macro
                     break;
 
                 case 5:
-                    if (gSeq.Laser.LaserErrorCheck())
+                    if (LaserErrorCheck())
                     {
                         m_bJobChange = false;
                         return;
@@ -1938,11 +2077,75 @@ namespace Macro
                         m_bJobChange = false;
                         return;
                     }
+                    m_nJobChangeStep = 20;
+                    return;
+
+                // ******************************************************
+                //  Keyence Laser
+                // ******************************************************
+                case 10:
+                    if (LaserErrorCheck())
+                    {
+                        m_bJobChange = false;
+                        return;
+                    }
+
+                    gMC.Laser.SendData(LaserCommand.ProgramNo, gDevice.LaserRecipe.ToString());
+                    swJobChangeTime.Restart();
                     break;
 
-                case 10:
-                    gData.SaveLog("[Manual] Laser Job Change Finish");
+                case 11:
+                    if (LaserErrorCheck())
+                    {
+                        m_bJobChange = false;
+                        return;
+                    }
 
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (swJobChangeTime.ElapsedMilliseconds < 3000) return;
+                        gErr.ErrorMessage(34);
+                        m_bJobChange = false;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(34);
+                        m_bJobChange = false;
+                        return;
+                    }
+                    break;
+
+                case 12:
+                    if (LaserErrorCheck())
+                    {
+                        m_bJobChange = false;
+                        return;
+                    }
+
+                    gMC.Laser.SendData(LaserCommand.MarkingParameter, string.Format($"{gDevice.LaserRecipe},{gDevice.LaserBarcodeSelect}"));
+                    swJobChangeTime.Restart();
+                    break;
+
+                case 13:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (swJobChangeTime.ElapsedMilliseconds < 3000) return;
+                        gErr.ErrorMessage(34);
+                        m_bJobChange = false;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(3);
+                        m_bJobChange = false;
+                        return;
+                    }
+                    m_nJobChangeStep = 20;
+                    return;
+
+                case 20:
+                    gData.SaveLog("[Manual] Laser Job Change Success");
                     m_bJobChangeOK = true;
                     m_bJobChange = false;
                     return;

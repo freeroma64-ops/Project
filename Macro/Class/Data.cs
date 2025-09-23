@@ -921,6 +921,9 @@ namespace Macro
                 nLen = GetPrivateProfileString("TCP/IP Params", "Laser TCP/IP Server Type 0-Server 1-Client", "1", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gTCPIP.LaserMode[0] = Convert.ToInt32(sLoadStr.Substring(0, nLen));
 
+                nLen = GetPrivateProfileString("TCP/IP Params", "Laser Type", "0", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gTCPIP.LaserType = (LaserType)Convert.ToInt32(sLoadStr.Substring(0, nLen));
+
                 // ************************************************************************************************************************
                 //                                                    RS232 SETTING
                 // ************************************************************************************************************************
@@ -1022,6 +1025,9 @@ namespace Macro
 
                 nLen = GetPrivateProfileString("Use Params", "Use EQPStateReportNew", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
                 sLoadStr = sParamsString.ToString(); gUse.EQPStateReportNew = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
+
+                nLen = GetPrivateProfileString("Use Params", "Use MBOMCheck", "false", sParamsString, 80, gDir.Setting + "\\System.cfg");
+                sLoadStr = sParamsString.ToString(); gUse.MBOMCheck = Convert.ToBoolean(sLoadStr.Substring(0, nLen));
 
                 // ************************************************************************************************************************
                 //                                                    System Delay Time Data
@@ -1190,6 +1196,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gTCPIP.LaserMode[0]);
                 WritePrivateProfileString("TCP/IP Params", "Laser TCP/IP Server Type 0-Server 1-Client", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString((int)gTCPIP.LaserType);
+                WritePrivateProfileString("TCP/IP Params", "Laser Type", sParamsString, gDir.Setting + "\\System.cfg");
                 // ************************************************************************************************************************
                 //                                                    RS 232
                 // ************************************************************************************************************************
@@ -1288,6 +1297,9 @@ namespace Macro
 
                 sParamsString = Convert.ToString(gUse.RemoveCoverTray);
                 WritePrivateProfileString("Use Params", "Use RemoveCoverTray", sParamsString, gDir.Setting + "\\System.cfg");
+
+                sParamsString = Convert.ToString(gUse.MBOMCheck);
+                WritePrivateProfileString("Use Params", "Use MBOMCheck", sParamsString, gDir.Setting + "\\System.cfg");
 
                 sParamsString = Convert.ToString(gUse.EQPStateReportNew);
                 WritePrivateProfileString("Use Params", "Use EQPStateReportNew", sParamsString, gDir.Setting + "\\System.cfg");

@@ -84,3 +84,4 @@ chk_Use_RemoveCoverTray= Use Remove Cover Tray
 chk_Use_NeckInlineReceivePopup=Use Inline Receive Popup
 chk_Use_NeckInlineDataSend=Use Neck Barcode DataSend
 chk_Use_EQPStateReportNew=Use New EQP State Report
+chk_UseMBOMCheck=Use MBOM Check

@@ -261,9 +261,14 @@ namespace Macro
 
                 try
                 {
-                    gMC.Laser = new Laser_Rayxion(0);
+                    if (gTCPIP.LaserType == LaserType.Rayxion)
+                        gMC.Laser = new Laser_Rayxion(0);
+                    else if (gTCPIP.LaserType == LaserType.Keyence)
+                        gMC.Laser = new Laser_Keyence(0);
+                    else
+                        gMC.Laser = new Laser_Rayxion(0);
 
-                    if (!gMC.BoardFail)
+                    if (!gMC.BoardFail && gTCPIP.LaserType == LaserType.Rayxion)
                         gMC.Laser.Connect();
 
                     gData.SaveLog(string.Format("Laser {0} OK", 0));

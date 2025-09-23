@@ -436,6 +436,46 @@ namespace Macro
 
         }
 
+
+        private void btn_MBOMTest_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (gMBOM.Items == null || gMBOM.Items.Count == 0)
+                {
+                    MessageBox.Show("MBOM 데이터가 없습니다.\nMBOM 관리에서 데이터를 추가하세요.", "MBOM Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                LotInfo tempLot = new LotInfo();
+                tempLot.ConfigCode = txt_MBOMTestConfig.Text.Trim();
+                tempLot.LENSID = txt_MBOMTestLENS1.Text.Trim();
+                tempLot.VCMID = txt_MBOMTestVCM1.Text.Trim();
+                tempLot.FILTERID = txt_MBOMTestFILTER1.Text.Trim();
+                tempLot.FLEXID = txt_MBOMTestFLEX1.Text.Trim();
+                tempLot.STIFFENERID = txt_MBOMTestSTIFFENER1.Text.Trim();
+
+                LotInfo originalLot = gSeq.LD.m_LotStartLot;
+                gSeq.LD.m_LotStartLot = tempLot;
+
+                bool bResult = gSeq.LD.CheckLotMBOM();
+
+                gSeq.LD.m_LotStartLot = originalLot;
+
+                string sResult = bResult
+                    ? string.Format("PASS\n{0}", tempLot.ConfigCode)
+                    : string.Format("FAIL\n{0}", tempLot.ConfigCode);
+
+                MessageBox.Show(sResult, "MBOM Test", MessageBoxButtons.OK,
+                    bResult ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
         public frmMain()
         {
             InitializeComponent();
@@ -1077,6 +1117,17 @@ namespace Macro
 
                 lbl_MarkingData.Text = gSeq.Laser.m_sMarkingData;
 
+                if (gTCPIP.LaserType == LaserType.Rayxion)
+                {
+                    lbl_Tcp_Laser.Visible = false;
+                    lbl_22.Visible = false;
+                }
+                else
+                {
+                    lbl_Tcp_Laser.Visible = true;
+                    lbl_22.Visible = true;
+                }
+
                 switch (gMC.Laser.m_Status)
                 {
                     case LaserResponse.NOERROR:
@@ -1214,6 +1265,53 @@ namespace Macro
                             if (lbl_Tcp_Server.BackColor != Color.Lime)
                             {
                                 lbl_Tcp_Server.BackColor = Color.Lime;
+                            }
+                        }
+                        break;
+
+                    case 2:
+                        if (gTCPIP.LaserType == LaserType.Rayxion)
+                        {
+                            m_nSocketStep = 0;
+                            return;
+                        }
+
+                        if (gMC.Laser.SocketState != SocketControlLib.States.Connected)
+                        {
+                            gMC.Laser.Connect();
+
+                            if (gFrm.Main.lbl_Tcp_Laser.BackColor != Color.Red)
+                            {
+                                gFrm.Main.lbl_Tcp_Laser.BackColor = Color.Red;
+                            }
+                        }
+                        m_nSocketTime.Restart();
+
+                        break;
+
+                    case 3:
+                        if (gMC.Laser.SocketState != SocketControlLib.States.Connected)
+                        {
+                            if (m_nSocketTime.ElapsedMilliseconds < 1000) return;
+
+                            if (gFrm.Main.lbl_Tcp_Laser.Text != "Disonnect")
+                            {
+                                gFrm.Main.lbl_Tcp_Laser.Text = "Disonnect";
+                            }
+                            if (gFrm.Main.lbl_Tcp_Laser.BackColor != Color.Red)
+                            {
+                                gFrm.Main.lbl_Tcp_Laser.BackColor = Color.Red;
+                            }
+                        }
+                        else
+                        {
+                            if (gFrm.Main.lbl_Tcp_Laser.Text != "Connected")
+                            {
+                                gFrm.Main.lbl_Tcp_Laser.Text = "Connected";
+                            }
+                            if (gFrm.Main.lbl_Tcp_Laser.BackColor != Color.Lime)
+                            {
+                                gFrm.Main.lbl_Tcp_Laser.BackColor = Color.Lime;
                             }
                         }
                         break;

@@ -93,6 +93,20 @@ namespace Macro
             this.btn_Test_2 = new System.Windows.Forms.Button();
             this.btn_Test_1 = new System.Windows.Forms.Button();
             this.btn_Test_3 = new System.Windows.Forms.Button();
+            this.grp_MBOMTest = new System.Windows.Forms.GroupBox();
+            this.lbl_MBOMTestConfig = new System.Windows.Forms.Label();
+            this.txt_MBOMTestConfig = new System.Windows.Forms.TextBox();
+            this.lbl_MBOMTestLENS1 = new System.Windows.Forms.Label();
+            this.txt_MBOMTestLENS1 = new System.Windows.Forms.TextBox();
+            this.lbl_MBOMTestVCM1 = new System.Windows.Forms.Label();
+            this.txt_MBOMTestVCM1 = new System.Windows.Forms.TextBox();
+            this.lbl_MBOMTestFILTER1 = new System.Windows.Forms.Label();
+            this.txt_MBOMTestFILTER1 = new System.Windows.Forms.TextBox();
+            this.lbl_MBOMTestFLEX1 = new System.Windows.Forms.Label();
+            this.txt_MBOMTestFLEX1 = new System.Windows.Forms.TextBox();
+            this.lbl_MBOMTestSTIFFENER1 = new System.Windows.Forms.Label();
+            this.txt_MBOMTestSTIFFENER1 = new System.Windows.Forms.TextBox();
+            this.btn_MBOMTest = new System.Windows.Forms.Button();
             this.pan_Debug = new System.Windows.Forms.Panel();
             this.lbl_DoorOpen = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -167,6 +181,8 @@ namespace Macro
             this.tab_Main = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.lbl_22 = new System.Windows.Forms.Label();
+            this.lbl_Tcp_Laser = new System.Windows.Forms.Label();
             this.pan_InlineMode = new System.Windows.Forms.Panel();
             this.btn_Reset_InlineMode = new System.Windows.Forms.Button();
             this.lbl_InlineMode_BundleStatus = new System.Windows.Forms.Label();
@@ -192,6 +208,7 @@ namespace Macro
             ((System.ComponentModel.ISupportInitialize)(this.pic_Tray)).BeginInit();
             this.groupBox7.SuspendLayout();
             this.grbTest.SuspendLayout();
+            this.grp_MBOMTest.SuspendLayout();
             this.pan_Debug.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tab_Camera.SuspendLayout();
@@ -603,9 +620,9 @@ namespace Macro
             this.lst_Log.ForeColor = System.Drawing.Color.Yellow;
             this.lst_Log.FormattingEnabled = true;
             this.lst_Log.ItemHeight = 17;
-            this.lst_Log.Location = new System.Drawing.Point(5, 233);
+            this.lst_Log.Location = new System.Drawing.Point(5, 267);
             this.lst_Log.Name = "lst_Log";
-            this.lst_Log.Size = new System.Drawing.Size(729, 191);
+            this.lst_Log.Size = new System.Drawing.Size(729, 157);
             this.lst_Log.TabIndex = 112;
             // 
             // btn_Reset_Time
@@ -937,7 +954,7 @@ namespace Macro
             this.grbTest.Controls.Add(this.btn_Test_2);
             this.grbTest.Controls.Add(this.btn_Test_1);
             this.grbTest.Controls.Add(this.btn_Test_3);
-            this.grbTest.Location = new System.Drawing.Point(11, 144);
+            this.grbTest.Location = new System.Drawing.Point(5, 140);
             this.grbTest.Name = "grbTest";
             this.grbTest.Size = new System.Drawing.Size(252, 71);
             this.grbTest.TabIndex = 86;
@@ -1036,6 +1053,134 @@ namespace Macro
             this.btn_Test_3.UseVisualStyleBackColor = true;
             this.btn_Test_3.Click += new System.EventHandler(this.btn_Test_3_Click);
             // 
+            // grp_MBOMTest
+            // 
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestConfig);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestConfig);
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestLENS1);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestLENS1);
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestVCM1);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestVCM1);
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestFILTER1);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestFILTER1);
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestFLEX1);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestFLEX1);
+            this.grp_MBOMTest.Controls.Add(this.lbl_MBOMTestSTIFFENER1);
+            this.grp_MBOMTest.Controls.Add(this.txt_MBOMTestSTIFFENER1);
+            this.grp_MBOMTest.Controls.Add(this.btn_MBOMTest);
+            this.grp_MBOMTest.Location = new System.Drawing.Point(535, 11);
+            this.grp_MBOMTest.Name = "grp_MBOMTest";
+            this.grp_MBOMTest.Size = new System.Drawing.Size(195, 200);
+            this.grp_MBOMTest.TabIndex = 100;
+            this.grp_MBOMTest.TabStop = false;
+            this.grp_MBOMTest.Text = "MBOM Test";
+            // 
+            // lbl_MBOMTestConfig
+            // 
+            this.lbl_MBOMTestConfig.AutoSize = true;
+            this.lbl_MBOMTestConfig.Location = new System.Drawing.Point(14, 18);
+            this.lbl_MBOMTestConfig.Name = "lbl_MBOMTestConfig";
+            this.lbl_MBOMTestConfig.Size = new System.Drawing.Size(88, 17);
+            this.lbl_MBOMTestConfig.TabIndex = 101;
+            this.lbl_MBOMTestConfig.Text = "Config Code:";
+            // 
+            // txt_MBOMTestConfig
+            // 
+            this.txt_MBOMTestConfig.Location = new System.Drawing.Point(102, 15);
+            this.txt_MBOMTestConfig.Name = "txt_MBOMTestConfig";
+            this.txt_MBOMTestConfig.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestConfig.TabIndex = 102;
+            // 
+            // lbl_MBOMTestLENS1
+            // 
+            this.lbl_MBOMTestLENS1.AutoSize = true;
+            this.lbl_MBOMTestLENS1.Location = new System.Drawing.Point(14, 43);
+            this.lbl_MBOMTestLENS1.Name = "lbl_MBOMTestLENS1";
+            this.lbl_MBOMTestLENS1.Size = new System.Drawing.Size(60, 17);
+            this.lbl_MBOMTestLENS1.TabIndex = 103;
+            this.lbl_MBOMTestLENS1.Text = "LENS[1]:";
+            // 
+            // txt_MBOMTestLENS1
+            // 
+            this.txt_MBOMTestLENS1.Location = new System.Drawing.Point(102, 40);
+            this.txt_MBOMTestLENS1.Name = "txt_MBOMTestLENS1";
+            this.txt_MBOMTestLENS1.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestLENS1.TabIndex = 104;
+            // 
+            // lbl_MBOMTestVCM1
+            // 
+            this.lbl_MBOMTestVCM1.AutoSize = true;
+            this.lbl_MBOMTestVCM1.Location = new System.Drawing.Point(14, 68);
+            this.lbl_MBOMTestVCM1.Name = "lbl_MBOMTestVCM1";
+            this.lbl_MBOMTestVCM1.Size = new System.Drawing.Size(58, 17);
+            this.lbl_MBOMTestVCM1.TabIndex = 107;
+            this.lbl_MBOMTestVCM1.Text = "VCM[1]:";
+            // 
+            // txt_MBOMTestVCM1
+            // 
+            this.txt_MBOMTestVCM1.Location = new System.Drawing.Point(102, 65);
+            this.txt_MBOMTestVCM1.Name = "txt_MBOMTestVCM1";
+            this.txt_MBOMTestVCM1.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestVCM1.TabIndex = 108;
+            // 
+            // lbl_MBOMTestFILTER1
+            // 
+            this.lbl_MBOMTestFILTER1.AutoSize = true;
+            this.lbl_MBOMTestFILTER1.Location = new System.Drawing.Point(14, 93);
+            this.lbl_MBOMTestFILTER1.Name = "lbl_MBOMTestFILTER1";
+            this.lbl_MBOMTestFILTER1.Size = new System.Drawing.Size(69, 17);
+            this.lbl_MBOMTestFILTER1.TabIndex = 112;
+            this.lbl_MBOMTestFILTER1.Text = "FILTER[1]:";
+            // 
+            // txt_MBOMTestFILTER1
+            // 
+            this.txt_MBOMTestFILTER1.Location = new System.Drawing.Point(102, 90);
+            this.txt_MBOMTestFILTER1.Name = "txt_MBOMTestFILTER1";
+            this.txt_MBOMTestFILTER1.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestFILTER1.TabIndex = 113;
+            // 
+            // lbl_MBOMTestFLEX1
+            // 
+            this.lbl_MBOMTestFLEX1.AutoSize = true;
+            this.lbl_MBOMTestFLEX1.Location = new System.Drawing.Point(14, 118);
+            this.lbl_MBOMTestFLEX1.Name = "lbl_MBOMTestFLEX1";
+            this.lbl_MBOMTestFLEX1.Size = new System.Drawing.Size(59, 17);
+            this.lbl_MBOMTestFLEX1.TabIndex = 116;
+            this.lbl_MBOMTestFLEX1.Text = "FLEX[1]:";
+            // 
+            // txt_MBOMTestFLEX1
+            // 
+            this.txt_MBOMTestFLEX1.Location = new System.Drawing.Point(102, 115);
+            this.txt_MBOMTestFLEX1.Name = "txt_MBOMTestFLEX1";
+            this.txt_MBOMTestFLEX1.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestFLEX1.TabIndex = 117;
+            // 
+            // lbl_MBOMTestSTIFFENER1
+            // 
+            this.lbl_MBOMTestSTIFFENER1.AutoSize = true;
+            this.lbl_MBOMTestSTIFFENER1.Location = new System.Drawing.Point(3, 143);
+            this.lbl_MBOMTestSTIFFENER1.Name = "lbl_MBOMTestSTIFFENER1";
+            this.lbl_MBOMTestSTIFFENER1.Size = new System.Drawing.Size(94, 17);
+            this.lbl_MBOMTestSTIFFENER1.TabIndex = 120;
+            this.lbl_MBOMTestSTIFFENER1.Text = "STIFFENER[1]:";
+            // 
+            // txt_MBOMTestSTIFFENER1
+            // 
+            this.txt_MBOMTestSTIFFENER1.Location = new System.Drawing.Point(102, 140);
+            this.txt_MBOMTestSTIFFENER1.Name = "txt_MBOMTestSTIFFENER1";
+            this.txt_MBOMTestSTIFFENER1.Size = new System.Drawing.Size(80, 25);
+            this.txt_MBOMTestSTIFFENER1.TabIndex = 121;
+            // 
+            // btn_MBOMTest
+            // 
+            this.btn_MBOMTest.Location = new System.Drawing.Point(57, 165);
+            this.btn_MBOMTest.Name = "btn_MBOMTest";
+            this.btn_MBOMTest.Size = new System.Drawing.Size(127, 25);
+            this.btn_MBOMTest.TabIndex = 111;
+            this.btn_MBOMTest.Text = "MBOM Test";
+            this.btn_MBOMTest.UseVisualStyleBackColor = true;
+            this.btn_MBOMTest.Click += new System.EventHandler(this.btn_MBOMTest_Click);
+            // 
             // pan_Debug
             // 
             this.pan_Debug.BackColor = System.Drawing.Color.Silver;
@@ -1057,6 +1202,7 @@ namespace Macro
             this.pan_Debug.Controls.Add(this.label43);
             this.pan_Debug.Controls.Add(this.groupBox7);
             this.pan_Debug.Controls.Add(this.grbTest);
+            this.pan_Debug.Controls.Add(this.grp_MBOMTest);
             this.pan_Debug.Location = new System.Drawing.Point(0, 0);
             this.pan_Debug.Name = "pan_Debug";
             this.pan_Debug.Size = new System.Drawing.Size(738, 429);
@@ -1068,7 +1214,7 @@ namespace Macro
             this.lbl_DoorOpen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_DoorOpen.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_DoorOpen.ForeColor = System.Drawing.Color.Black;
-            this.lbl_DoorOpen.Location = new System.Drawing.Point(355, 201);
+            this.lbl_DoorOpen.Location = new System.Drawing.Point(397, 76);
             this.lbl_DoorOpen.Name = "lbl_DoorOpen";
             this.lbl_DoorOpen.Size = new System.Drawing.Size(132, 22);
             this.lbl_DoorOpen.TabIndex = 1821;
@@ -1081,7 +1227,7 @@ namespace Macro
             this.label9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(279, 201);
+            this.label9.Location = new System.Drawing.Point(321, 76);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(75, 22);
             this.label9.TabIndex = 1820;
@@ -1094,7 +1240,7 @@ namespace Macro
             this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.Location = new System.Drawing.Point(471, 32);
+            this.label4.Location = new System.Drawing.Point(5, 215);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(144, 23);
             this.label4.TabIndex = 1818;
@@ -1107,7 +1253,7 @@ namespace Macro
             this.label28.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label28.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.Location = new System.Drawing.Point(279, 155);
+            this.label28.Location = new System.Drawing.Point(321, 30);
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(75, 22);
             this.label28.TabIndex = 1337;
@@ -1120,7 +1266,7 @@ namespace Macro
             this.lbl_Dgt_UPH.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Dgt_UPH.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Dgt_UPH.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Dgt_UPH.Location = new System.Drawing.Point(616, 32);
+            this.lbl_Dgt_UPH.Location = new System.Drawing.Point(150, 215);
             this.lbl_Dgt_UPH.Name = "lbl_Dgt_UPH";
             this.lbl_Dgt_UPH.Size = new System.Drawing.Size(111, 23);
             this.lbl_Dgt_UPH.TabIndex = 1517;
@@ -1133,7 +1279,7 @@ namespace Macro
             this.lbl_12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_12.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_12.ForeColor = System.Drawing.Color.Black;
-            this.lbl_12.Location = new System.Drawing.Point(471, 56);
+            this.lbl_12.Location = new System.Drawing.Point(5, 239);
             this.lbl_12.Name = "lbl_12";
             this.lbl_12.Size = new System.Drawing.Size(144, 23);
             this.lbl_12.TabIndex = 61;
@@ -1146,7 +1292,7 @@ namespace Macro
             this.lbl_Error.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Error.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_Error.ForeColor = System.Drawing.Color.Red;
-            this.lbl_Error.Location = new System.Drawing.Point(355, 178);
+            this.lbl_Error.Location = new System.Drawing.Point(397, 53);
             this.lbl_Error.Name = "lbl_Error";
             this.lbl_Error.Size = new System.Drawing.Size(132, 22);
             this.lbl_Error.TabIndex = 1340;
@@ -1159,7 +1305,7 @@ namespace Macro
             this.lbl_Dgt_UPH_Cycle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Dgt_UPH_Cycle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lbl_Dgt_UPH_Cycle.ForeColor = System.Drawing.Color.Green;
-            this.lbl_Dgt_UPH_Cycle.Location = new System.Drawing.Point(616, 56);
+            this.lbl_Dgt_UPH_Cycle.Location = new System.Drawing.Point(150, 239);
             this.lbl_Dgt_UPH_Cycle.Name = "lbl_Dgt_UPH_Cycle";
             this.lbl_Dgt_UPH_Cycle.Size = new System.Drawing.Size(111, 23);
             this.lbl_Dgt_UPH_Cycle.TabIndex = 62;
@@ -1172,7 +1318,7 @@ namespace Macro
             this.label36.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label36.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label36.ForeColor = System.Drawing.Color.Black;
-            this.label36.Location = new System.Drawing.Point(279, 178);
+            this.label36.Location = new System.Drawing.Point(321, 53);
             this.label36.Name = "label36";
             this.label36.Size = new System.Drawing.Size(75, 22);
             this.label36.TabIndex = 1338;
@@ -1185,7 +1331,7 @@ namespace Macro
             this.lbl_Idle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lbl_Idle.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_Idle.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Idle.Location = new System.Drawing.Point(355, 155);
+            this.lbl_Idle.Location = new System.Drawing.Point(397, 30);
             this.lbl_Idle.Name = "lbl_Idle";
             this.lbl_Idle.Size = new System.Drawing.Size(132, 22);
             this.lbl_Idle.TabIndex = 1339;
@@ -1200,7 +1346,7 @@ namespace Macro
             this.groupBox1.Controls.Add(this.txt_DryDelay_Align);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.txt_DryDelay_Marking);
-            this.groupBox1.Location = new System.Drawing.Point(575, 113);
+            this.groupBox1.Location = new System.Drawing.Point(377, 113);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(152, 98);
             this.groupBox1.TabIndex = 244;
@@ -1269,7 +1415,7 @@ namespace Macro
             // 
             // txt_Timer
             // 
-            this.txt_Timer.Location = new System.Drawing.Point(507, 119);
+            this.txt_Timer.Location = new System.Drawing.Point(289, 186);
             this.txt_Timer.Name = "txt_Timer";
             this.txt_Timer.Size = new System.Drawing.Size(62, 25);
             this.txt_Timer.TabIndex = 214;
@@ -1277,9 +1423,9 @@ namespace Macro
             // 
             // btn_DryRunTimer
             // 
-            this.btn_DryRunTimer.Location = new System.Drawing.Point(501, 146);
+            this.btn_DryRunTimer.Location = new System.Drawing.Point(286, 214);
             this.btn_DryRunTimer.Name = "btn_DryRunTimer";
-            this.btn_DryRunTimer.Size = new System.Drawing.Size(68, 59);
+            this.btn_DryRunTimer.Size = new System.Drawing.Size(68, 45);
             this.btn_DryRunTimer.TabIndex = 213;
             this.btn_DryRunTimer.Text = "DryRun Timer";
             this.btn_DryRunTimer.UseVisualStyleBackColor = true;
@@ -1961,8 +2107,8 @@ namespace Macro
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.pan_Main);
             this.tabPage3.Controls.Add(this.pan_Debug);
+            this.tabPage3.Controls.Add(this.pan_Main);
             this.tabPage3.Location = new System.Drawing.Point(4, 29);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(738, 429);
@@ -1972,6 +2118,8 @@ namespace Macro
             // tabPage2
             // 
             this.tabPage2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.tabPage2.Controls.Add(this.lbl_22);
+            this.tabPage2.Controls.Add(this.lbl_Tcp_Laser);
             this.tabPage2.Controls.Add(this.pan_InlineMode);
             this.tabPage2.Controls.Add(this.lbl_MarkingData);
             this.tabPage2.Controls.Add(this.lbl_2);
@@ -2014,6 +2162,31 @@ namespace Macro
             this.tabPage2.TabIndex = 6;
             this.tabPage2.Text = "설비 상태";
             // 
+            // lbl_22
+            // 
+            this.lbl_22.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(215)))), ((int)(((byte)(215)))), ((int)(((byte)(215)))));
+            this.lbl_22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_22.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_22.ForeColor = System.Drawing.Color.Black;
+            this.lbl_22.Location = new System.Drawing.Point(506, 153);
+            this.lbl_22.Name = "lbl_22";
+            this.lbl_22.Size = new System.Drawing.Size(136, 23);
+            this.lbl_22.TabIndex = 1825;
+            this.lbl_22.Text = "LASER";
+            this.lbl_22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Tcp_Laser
+            // 
+            this.lbl_Tcp_Laser.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Tcp_Laser.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Tcp_Laser.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_Tcp_Laser.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Tcp_Laser.Location = new System.Drawing.Point(644, 153);
+            this.lbl_Tcp_Laser.Name = "lbl_Tcp_Laser";
+            this.lbl_Tcp_Laser.Size = new System.Drawing.Size(90, 23);
+            this.lbl_Tcp_Laser.TabIndex = 1824;
+            this.lbl_Tcp_Laser.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // pan_InlineMode
             // 
             this.pan_InlineMode.Controls.Add(this.btn_Reset_InlineMode);
@@ -2026,9 +2199,9 @@ namespace Macro
             this.pan_InlineMode.Controls.Add(this.label11);
             this.pan_InlineMode.Controls.Add(this.label8);
             this.pan_InlineMode.Controls.Add(this.lbl_Serial_InlineNeck);
-            this.pan_InlineMode.Location = new System.Drawing.Point(504, 151);
+            this.pan_InlineMode.Location = new System.Drawing.Point(502, 200);
             this.pan_InlineMode.Name = "pan_InlineMode";
-            this.pan_InlineMode.Size = new System.Drawing.Size(232, 255);
+            this.pan_InlineMode.Size = new System.Drawing.Size(232, 226);
             this.pan_InlineMode.TabIndex = 1820;
             // 
             // btn_Reset_InlineMode
@@ -2281,6 +2454,8 @@ namespace Macro
             this.groupBox7.ResumeLayout(false);
             this.grbTest.ResumeLayout(false);
             this.grbTest.PerformLayout();
+            this.grp_MBOMTest.ResumeLayout(false);
+            this.grp_MBOMTest.PerformLayout();
             this.pan_Debug.ResumeLayout(false);
             this.pan_Debug.PerformLayout();
             this.groupBox1.ResumeLayout(false);
@@ -2456,5 +2631,21 @@ namespace Macro
         public Label lbl_20;
         private Button btn_Reset_InlineMode;
         public Label lbl_Build;
+        public Label lbl_22;
+        public Label lbl_Tcp_Laser;
+        private GroupBox grp_MBOMTest;
+        private Label lbl_MBOMTestConfig;
+        private TextBox txt_MBOMTestConfig;
+        private Label lbl_MBOMTestLENS1;
+        private TextBox txt_MBOMTestLENS1;
+        private Label lbl_MBOMTestVCM1;
+        private TextBox txt_MBOMTestVCM1;
+        private Label lbl_MBOMTestFILTER1;
+        private TextBox txt_MBOMTestFILTER1;
+        private Label lbl_MBOMTestFLEX1;
+        private TextBox txt_MBOMTestFLEX1;
+        private Label lbl_MBOMTestSTIFFENER1;
+        private TextBox txt_MBOMTestSTIFFENER1;
+        private Button btn_MBOMTest;
     }
 }

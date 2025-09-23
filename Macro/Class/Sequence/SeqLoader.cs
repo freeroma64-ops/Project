@@ -981,6 +981,11 @@ namespace Macro
                         m_LotStartLot.RecipeID = gMES.LOT_START.RECIPEID;
                         m_LotStartLot.EEEERCode = gMES.LOT_START.EEEERCODE;
                         m_LotStartLot.CompanyCode = gMES.LOT_START.COMPANYCODE;
+                        m_LotStartLot.LENSID = gMES.LOT_START.LENSID;
+                        m_LotStartLot.VCMID = gMES.LOT_START.VCMID;
+                        m_LotStartLot.FILTERID = gMES.LOT_START.FILTERID;
+                        m_LotStartLot.FLEXID = gMES.LOT_START.FLEXID;
+                        m_LotStartLot.STIFFENERID = gMES.LOT_START.STIFFENERID;
 
                         m_LotStartLot.MarkingData = new List<string>();
 
@@ -1029,6 +1034,13 @@ namespace Macro
                         }
                         catch
                         { }
+
+                        if (!CheckLotMBOM())
+                        {
+                            m_bLotStart = false;
+                            m_bReceiveDelay = false;
+                            return;
+                        }
 
                         if (gDevice.ModelCode != "" && m_LotStartLot.ModelCode != gDevice.ModelCode)
                         {
@@ -1233,6 +1245,81 @@ namespace Macro
             //    return true;
             //}
             return false;
+        }
+
+        public bool CheckLotMBOM()
+        {
+            if (!gUse.MBOMCheck)
+            {
+                return true;
+            }
+
+            if (string.IsNullOrEmpty(m_LotStartLot.ConfigCode))
+            {
+                return true;
+            }
+
+            if (gMBOM.Items == null)
+            {
+                try
+                {
+                    gMBOM.LoadFromXml();
+                }
+                catch (Exception ex)
+                {
+                    gData.SaveLog(string.Format("[MBOM] XML Load Error: {0}", ex.Message));
+                    return true;
+                }
+            }
+            if (gMBOM.Items.Count == 0)
+            {
+                gErr.ErrorMessage(85);
+                return false;
+            }
+
+            var mbomItem = gMBOM.FindMBOM(m_LotStartLot.ConfigCode);
+
+            gData.SaveLog(string.Format("[MBOM] Check Config: {0}, Found: {1}, Use: {2}",
+                m_LotStartLot.ConfigCode, !string.IsNullOrEmpty(mbomItem.ConfigCode), mbomItem.Use));
+
+            if (!mbomItem.Use && string.IsNullOrEmpty(mbomItem.ConfigCode))
+            {
+                gData.SaveLog(string.Format("[MBOM] Config Code '{0}' not found in MBOM data", m_LotStartLot.ConfigCode));
+                gErr.ErrorMessage(85);
+                return false;
+            }
+
+            if (!gMBOM.IsValidID(mbomItem.LENSID, m_LotStartLot.LENSID))
+            {
+                gErr.ErrorMessage(80);
+                return false;
+            }
+
+            if (!gMBOM.IsValidID(mbomItem.VCMID, m_LotStartLot.VCMID))
+            {
+                gErr.ErrorMessage(81);
+                return false;
+            }
+
+            if (!gMBOM.IsValidID(mbomItem.FILTERID, m_LotStartLot.FILTERID))
+            {
+                gErr.ErrorMessage(82);
+                return false;
+            }
+
+            if (!gMBOM.IsValidID(mbomItem.FLEXID, m_LotStartLot.FLEXID))
+            {
+                gErr.ErrorMessage(83);
+                return false;
+            }
+
+            if (!gMBOM.IsValidID(mbomItem.STIFFENERID, m_LotStartLot.STIFFENERID))
+            {
+                gErr.ErrorMessage(84);
+                return false;
+            }
+
+            return true;
         }
     }
 }

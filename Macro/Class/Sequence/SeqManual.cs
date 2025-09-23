@@ -48,6 +48,11 @@ namespace Macro
         private const int RETRY_LIMIT = 3;
         private const int MAX_TRANSFER_RATE_SAMPLES = 5;
 
+        public bool m_bKeyenceMarking;
+        public int m_nKeyenceMarkingStep;
+        Stopwatch m_KeyenceMarkingTimer = new Stopwatch();
+        XYT m_KeyenceOffset = new XYT();
+
         public double averageTransferRate = 0;
         public Stopwatch transferRateTimer = new Stopwatch();
         public Queue<double> transferRates = new Queue<double>();
@@ -58,7 +63,8 @@ namespace Macro
             AutoLevelDown();
             AutoDoorInterlock();
             NeckLotDataSend();
-            
+            KeyenceMarking();
+
             if (gMC.CurrMode != CurrModeID.ID_TEST) return;
 
             if (gManu.LDTest)
@@ -680,6 +686,110 @@ namespace Macro
                     gData.SaveLog("[Manual] NeckLotDataSend termination requested");
                 }
             }
+        }
+
+        public void KeyenceMarking(bool bRun, XYT xytOffset = new XYT())
+        {
+            if (bRun)
+            {
+                m_KeyenceOffset = xytOffset;
+                m_bKeyenceMarking = true;
+                m_nKeyenceMarkingStep = 0;
+                m_KeyenceMarkingTimer.Restart();
+            }
+            else
+            {
+                m_bKeyenceMarking = false;
+                m_nKeyenceMarkingStep = 0;
+            }
+        }
+
+        public void KeyenceMarking()
+        {
+            if (!m_bKeyenceMarking) return;
+
+            switch (m_nKeyenceMarkingStep)
+            {
+                case 0:
+                    string sLength = string.Format("D{0}", gDevice.LaserTextLength - 11);
+                    string sMarkingData = "MARKINGTEST" + DateTime.Now.ToString("HHmmss");
+
+                    gMC.Laser.m_Status = LaserResponse.WAIT;
+                    gMC.Laser.SendData(LaserCommand.CharacterString, string.Format("{0},{1},{2}", gDevice.LaserRecipe, gDevice.LaserBarcodeSelect, sMarkingData));
+                    m_KeyenceMarkingTimer.Restart();
+                    break;
+
+                case 1:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (m_KeyenceMarkingTimer.ElapsedMilliseconds < gDelay.Laser) return;
+                        gErr.ErrorMessage(45);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(45);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+                    break;
+
+                case 2:
+                    gMC.Laser.m_Status = LaserResponse.WAIT;
+                    string sAlignData = string.Format("{0:F3},{1:F3},{2:F3},{3}", m_KeyenceOffset.X, m_KeyenceOffset.Y, m_KeyenceOffset.T, 1);
+                    gMC.Laser.SendData(LaserCommand.GroupOffset, string.Format($"{gDevice.LaserRecipe},{gDevice.LaserBarcodeSelect},{sAlignData}"));
+                    m_KeyenceMarkingTimer.Restart();
+                    break;
+
+                case 3:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (m_KeyenceMarkingTimer.ElapsedMilliseconds < gDelay.Laser) return;
+                        gErr.ErrorMessage(45);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(45);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+                    break;
+
+                case 4:
+                    gMC.Laser.m_Status = LaserResponse.WAIT;
+                    gMC.Laser.SendData(LaserCommand.StartMarking);
+                    m_KeyenceMarkingTimer.Restart();
+                    break;
+
+                case 5:
+                    if (gMC.Laser.m_Status == LaserResponse.WAIT)
+                    {
+                        if (m_KeyenceMarkingTimer.ElapsedMilliseconds < gDelay.Laser) return;
+                        gErr.ErrorMessage(46);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+                    else if (gMC.Laser.m_Status != LaserResponse.OK)
+                    {
+                        gErr.ErrorMessage(46);
+                        m_bKeyenceMarking = false;
+                        m_nKeyenceMarkingStep = 0;
+                        return;
+                    }
+
+                    m_bKeyenceMarking = false;
+                    m_nKeyenceMarkingStep = 0;
+                    return;
+            }
+            m_nKeyenceMarkingStep++;
         }
 
     }

@@ -310,7 +310,7 @@ namespace Macro
             //02IN09
             get { return GetInPort(25); }
         }
-        public static bool I_02IN10
+        public static bool I_KeyenceLaserReady
         {
             //02IN10
             get { return GetInPort(26); }

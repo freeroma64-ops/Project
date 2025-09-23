@@ -60,7 +60,8 @@ namespace Macro
                                 chk_Use_RemoveCoverTray,
                                 chk_Use_NeckInlineReceivePopup,
                                 chk_Use_NeckInlineDataSend,
-                                chk_Use_EQPStateReportNew
+                                chk_Use_EQPStateReportNew,
+                                chk_UseMBOMCheck
                                 };
         }
 
@@ -85,6 +86,7 @@ namespace Macro
             tab_Tower.SelectedIndex = 0;
             TowerDisplay(0);
             btn_SetUp.Visible = gMC.WorkLevel > 2 ? true : false;
+            btn_Mbom.Visible = (gMC.WorkLevel >= 1 && gUse.MBOMCheck) ? true : false;
 
             gData.SaveLog("[Window] Config Window");
         }
@@ -539,6 +541,9 @@ namespace Macro
             rad_TcpMode_Client_0.Checked = (gTCPIP.ServerMode == 1) ? true : false;
 
             txt_TcpAdd_1.Text = gTCPIP.LaserAdd[0];
+            cbo_LaserType.SelectedIndex = (int)gTCPIP.LaserType;
+            txt_TcpPort_1.Text = gTCPIP.LaserPort[0];
+            txt_TcpPort_1.Visible = (gTCPIP.LaserType == LaserType.Keyence);
 
             cobSerialPort_0.Text = gSerial.Light_Port[0].ToString();
             txt_SerialBaudrate_0.Text = gSerial.Light_Baudrate[0].ToString();
@@ -571,6 +576,7 @@ namespace Macro
             chk_Use_NeckInlineReceivePopup.Checked = gUse.ShowReceivePopup;
             chk_Use_RemoveCoverTray.Checked = gUse.RemoveCoverTray;
             chk_Use_EQPStateReportNew.Checked = gUse.EQPStateReportNew;
+            chk_UseMBOMCheck.Checked = gUse.MBOMCheck;
 
             txt_Delay_Laser.Text = gDelay.Laser.ToString();
             txt_Delay_MES.Text = gDelay.MES.ToString();
@@ -646,6 +652,8 @@ namespace Macro
                 gTCPIP.ServerMode = (rad_TcpMode_Server_0.Checked ? 0 : 1);
 
                 gTCPIP.LaserAdd[0] = txt_TcpAdd_1.Text;
+                gTCPIP.LaserType = (LaserType)cbo_LaserType.SelectedIndex;
+                gTCPIP.LaserPort[0] = txt_TcpPort_1.Text;
 
                 gSerial.Light_Port[0] = cobSerialPort_0.Text;
                 gSerial.Light_Baudrate[0] = Convert.ToInt32(txt_SerialBaudrate_0.Text);
@@ -677,6 +685,7 @@ namespace Macro
                 gUse.ShowReceivePopup = chk_Use_NeckInlineReceivePopup.Checked;
                 gUse.RemoveCoverTray = chk_Use_RemoveCoverTray.Checked;
                 gUse.EQPStateReportNew = chk_Use_EQPStateReportNew.Checked;
+                gUse.MBOMCheck = chk_UseMBOMCheck.Checked;
 
                 gDelay.Laser = Convert.ToInt64(txt_Delay_Laser.Text);
                 gDelay.MES = Convert.ToInt64(txt_Delay_MES.Text);
@@ -1043,6 +1052,29 @@ namespace Macro
             {
 
             }
+        }
+
+        private void cbo_LaserType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txt_TcpPort_1.Visible = (cbo_LaserType.SelectedIndex == (int)LaserType.Keyence);
+        }
+
+        private void btn_Mbom_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var mbomForm = new frmMBOM();
+                mbomForm.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                gUtil.MsgBox($"MBOM Load Fail: {ex.Message}", 0, TitleType.MsgCaution, FormType.Modal, BtnType.OkOnly);
+            }
+        }
+
+        private void chk_UseMBOMCheck_CheckedChanged(object sender, EventArgs e)
+        {
+            btn_Mbom.Visible = (gMC.WorkLevel >= 1 && chk_UseMBOMCheck.Checked) ? true : false;
         }
     }
 }

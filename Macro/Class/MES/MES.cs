@@ -1159,6 +1159,26 @@ namespace Macro
                                         {
                                             LOT_START.OPERATORID = CP.Element("CPVAL").Attribute("VALUE").Value;
                                         }
+                                        else if (sCPName == "LENSID")
+                                        {
+                                            LOT_START.LENSID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                        }
+                                        else if (sCPName == "VCMID")
+                                        {
+                                            LOT_START.VCMID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                        }
+                                        else if (sCPName == "FILTERID")
+                                        {
+                                            LOT_START.FILTERID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                        }
+                                        else if (sCPName == "FLEXID")
+                                        {
+                                            LOT_START.FLEXID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                        }
+                                        else if (sCPName == "STIFFENERID")
+                                        {
+                                            LOT_START.STIFFENERID = CP.Element("CPVAL").Attribute("VALUE").Value;
+                                        }
                                     }
                                 }
 

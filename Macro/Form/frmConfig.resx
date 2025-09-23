@@ -188,6 +188,29 @@
   <metadata name="ToolTip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="btn_Mbom.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAA/RJREFUWEe9
+        l9tPm3UYx39/wy6mc3qBGOMBhODQ1SnZFCmMcnCs4/Sy1oELmHGYc41TKFCmGzi2ydgYZnHJ7C7Yonl1
+        gATjDh42l5odbAcyfyXl1DF6eL3b4qKP+b7MH+9br2y7Pskn+eVJns+nKb2BMc04vlRWtwwoJ2wnFfdO
+        p+K1ORUeD1TXScXdPKCc6PhCWa1timk7rcjV/SHafCRMlr4HA9w1/SFqPa3Iurj9VFiWDgXJ0heiN48+
+        WNCQeoNkHwgvfoiWgbDB2hcgy+EgWROE2uoLUPOpsIHZnCFnZc8CWQ7jQyQOqWeBdjpDTtZwPOip6Jkn
+        qVdPUZef1u+ND3BF+tHc9lnQw+qOBbzln9wi6dC8oLBzjqYDf1K8Bi44tQ003z4W8LLaTxd4+QE/VR68
+        JTB2zEY6Yp7cjlldA020Wc3R27x0/xyVHfQLXnfMRN7HPHBqG2iizbYcmeeb9s1QWfeswOiYonv3/op0
+        RD1wwaltoIk2s/b6+cZ9U2Tu1pPr8FFJ1xRt6IwNOOCK9KNp6fVzVtUzx0s6fWT+eEpHTtskrW3xxgW4
+        Iv1oos0qDszwN/ZOUknnEtmtnHzzd+9/gX/HCJHv9l3VqW2giTYr7Z7mRR95qXjPpODlXRO6v2E8Bk5t
+        A020mbnLx4t2/07FH3LBGtu4OKzvnyajfUIF72j3cGobaG7s8nG2Yc8kL3BMUGHHTYHh3Rvi8PkmD+W3
+        T6jgHe0eTm0DTbRZ0W7O89vGydT+m+DFd9xLwsZfxR7vaPdwahtoos1M7Td5nv0GrW8dE6xqvC4OC9rH
+        KKPhmgre0e7h1DbQRJvl2ce58QM35TZ7BBnbrorDxVn6RUe7h1PbQBNtlv2+h+e8d41ydi2RXuvSHcdj
+        4NQ20ESbrbVd56/ZrtCrtquClLcui8Pq/WNkaHSp4B3tHk5tA0202Svbr/B1O1y0bscvgme2/CQOn9j8
+        I2Vtd6ngHe0eTm0DTbSZod7Fs5p+pqymy4InLd+Lw2TpgtjjHe0eTm0DTbRZZu0lvqb+Ir2kIbnynDjM
+        arhISRVnVfCOdg+ntoFmZt0lztJrfuCGugtkqF0iadOoOFyc//6q/+8eTm0DTbRZivW894WtZylz6zlB
+        ctkIBf64oxPEMgHljurUNtB8znrey56SvvOsqv6WIkkyD9GjxYNxAa5IP0CbPW4edWZYRyk9waCJNltR
+        8I0hVRqmtKoRSpMSRNUIoflI4bBB/e9ohWlITpMGKbVyOCGg9bBpSP//4UN5Z+SnS7+m1IpBSikfpGfj
+        DJxwo7E874w+/u8sy/7KsNwof74yX3avNMnex0wyjwdwwQn3smx58Wu/P/8AjZFmwa/md1wAAAAASUVO
+        RK5CYII=
+</value>
+  </data>
   <data name="btn_SetUp.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAABp9JREFUWEe9

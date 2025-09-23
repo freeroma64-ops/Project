@@ -85,6 +85,8 @@
             this.lbl_5 = new System.Windows.Forms.Label();
             this.lbl_9 = new System.Windows.Forms.Label();
             this.Grp_Process = new System.Windows.Forms.GroupBox();
+            this.chk_UseMBOMCheck = new System.Windows.Forms.CheckBox();
+            this.chk_Use_EQPStateReportNew = new System.Windows.Forms.CheckBox();
             this.chk_Use_RemoveCoverTray = new System.Windows.Forms.CheckBox();
             this.chk_Use_CheckCTQ = new System.Windows.Forms.CheckBox();
             this.chk_Use_AutoRunLotIDCompare = new System.Windows.Forms.CheckBox();
@@ -186,6 +188,10 @@
             this.rad_TcpMode_Server_0 = new System.Windows.Forms.RadioButton();
             this.rad_TcpMode_Client_0 = new System.Windows.Forms.RadioButton();
             this.tabPage_TCP_1 = new System.Windows.Forms.TabPage();
+            this.txt_TcpPort_1 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.lbl_LaserType = new System.Windows.Forms.Label();
+            this.cbo_LaserType = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.txt_TcpAdd_1 = new System.Windows.Forms.TextBox();
             this.lbl_4 = new System.Windows.Forms.Label();
@@ -211,13 +217,13 @@
             this.btn_TowerRed_On = new System.Windows.Forms.Button();
             this.ToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.Pan_Bottom = new System.Windows.Forms.Panel();
+            this.btn_Mbom = new System.Windows.Forms.Button();
             this.btn_SetUp = new System.Windows.Forms.Button();
             this.btn_Return = new System.Windows.Forms.Button();
             this.btn_Save = new System.Windows.Forms.Button();
             this.lbl_3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-            this.chk_Use_EQPStateReportNew = new System.Windows.Forms.CheckBox();
             this.Grp_gDelay.SuspendLayout();
             this.Grp_Option.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -894,6 +900,7 @@
             // 
             // Grp_Process
             // 
+            this.Grp_Process.Controls.Add(this.chk_UseMBOMCheck);
             this.Grp_Process.Controls.Add(this.chk_Use_EQPStateReportNew);
             this.Grp_Process.Controls.Add(this.chk_Use_RemoveCoverTray);
             this.Grp_Process.Controls.Add(this.chk_Use_CheckCTQ);
@@ -941,6 +948,32 @@
             this.Grp_Process.Size = new System.Drawing.Size(471, 534);
             this.Grp_Process.TabIndex = 8;
             this.Grp_Process.TabStop = false;
+            // 
+            // chk_UseMBOMCheck
+            // 
+            this.chk_UseMBOMCheck.AutoSize = true;
+            this.chk_UseMBOMCheck.ForeColor = System.Drawing.Color.White;
+            this.chk_UseMBOMCheck.Location = new System.Drawing.Point(229, 354);
+            this.chk_UseMBOMCheck.Name = "chk_UseMBOMCheck";
+            this.chk_UseMBOMCheck.Size = new System.Drawing.Size(129, 21);
+            this.chk_UseMBOMCheck.TabIndex = 1857;
+            this.chk_UseMBOMCheck.Text = "MBOM 검사 사용";
+            this.chk_UseMBOMCheck.UseVisualStyleBackColor = true;
+            this.chk_UseMBOMCheck.CheckedChanged += new System.EventHandler(this.chk_UseMBOMCheck_CheckedChanged);
+            // 
+            // chk_Use_EQPStateReportNew
+            // 
+            this.chk_Use_EQPStateReportNew.AutoSize = true;
+            this.chk_Use_EQPStateReportNew.Checked = true;
+            this.chk_Use_EQPStateReportNew.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_Use_EQPStateReportNew.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chk_Use_EQPStateReportNew.ForeColor = System.Drawing.Color.White;
+            this.chk_Use_EQPStateReportNew.Location = new System.Drawing.Point(229, 297);
+            this.chk_Use_EQPStateReportNew.Name = "chk_Use_EQPStateReportNew";
+            this.chk_Use_EQPStateReportNew.Size = new System.Drawing.Size(177, 21);
+            this.chk_Use_EQPStateReportNew.TabIndex = 1856;
+            this.chk_Use_EQPStateReportNew.Text = "NEW 설비 상태 보고 사용";
+            this.chk_Use_EQPStateReportNew.UseVisualStyleBackColor = true;
             // 
             // chk_Use_RemoveCoverTray
             // 
@@ -2258,6 +2291,10 @@
             // tabPage_TCP_1
             // 
             this.tabPage_TCP_1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.tabPage_TCP_1.Controls.Add(this.txt_TcpPort_1);
+            this.tabPage_TCP_1.Controls.Add(this.label5);
+            this.tabPage_TCP_1.Controls.Add(this.lbl_LaserType);
+            this.tabPage_TCP_1.Controls.Add(this.cbo_LaserType);
             this.tabPage_TCP_1.Controls.Add(this.label6);
             this.tabPage_TCP_1.Controls.Add(this.txt_TcpAdd_1);
             this.tabPage_TCP_1.ForeColor = System.Drawing.Color.Black;
@@ -2267,6 +2304,53 @@
             this.tabPage_TCP_1.Size = new System.Drawing.Size(317, 99);
             this.tabPage_TCP_1.TabIndex = 2;
             this.tabPage_TCP_1.Text = "레이저 TCP";
+            // 
+            // txt_TcpPort_1
+            // 
+            this.txt_TcpPort_1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_TcpPort_1.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txt_TcpPort_1.Location = new System.Drawing.Point(103, 41);
+            this.txt_TcpPort_1.Name = "txt_TcpPort_1";
+            this.txt_TcpPort_1.Size = new System.Drawing.Size(89, 25);
+            this.txt_TcpPort_1.TabIndex = 1933;
+            this.txt_TcpPort_1.Text = "5003";
+            this.txt_TcpPort_1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label5
+            // 
+            this.label5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.Location = new System.Drawing.Point(9, 41);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(88, 23);
+            this.label5.TabIndex = 1932;
+            this.label5.Text = "Port";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_LaserType
+            // 
+            this.lbl_LaserType.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_LaserType.ForeColor = System.Drawing.Color.White;
+            this.lbl_LaserType.Location = new System.Drawing.Point(9, 70);
+            this.lbl_LaserType.Name = "lbl_LaserType";
+            this.lbl_LaserType.Size = new System.Drawing.Size(88, 23);
+            this.lbl_LaserType.TabIndex = 1931;
+            this.lbl_LaserType.Text = "Laser Type";
+            this.lbl_LaserType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // cbo_LaserType
+            // 
+            this.cbo_LaserType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbo_LaserType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cbo_LaserType.FormattingEnabled = true;
+            this.cbo_LaserType.Items.AddRange(new object[] {
+            "Rayxion",
+            "Keyence"});
+            this.cbo_LaserType.Location = new System.Drawing.Point(103, 70);
+            this.cbo_LaserType.Name = "cbo_LaserType";
+            this.cbo_LaserType.Size = new System.Drawing.Size(197, 23);
+            this.cbo_LaserType.TabIndex = 1930;
+            this.cbo_LaserType.SelectedIndexChanged += new System.EventHandler(this.cbo_LaserType_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -2557,6 +2641,7 @@
             // Pan_Bottom
             // 
             this.Pan_Bottom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Pan_Bottom.Controls.Add(this.btn_Mbom);
             this.Pan_Bottom.Controls.Add(this.btn_SetUp);
             this.Pan_Bottom.Controls.Add(this.btn_Return);
             this.Pan_Bottom.Controls.Add(this.btn_Save);
@@ -2566,6 +2651,26 @@
             this.Pan_Bottom.Size = new System.Drawing.Size(1274, 72);
             this.Pan_Bottom.TabIndex = 11;
             this.Pan_Bottom.Paint += new System.Windows.Forms.PaintEventHandler(this.Panel_Paint);
+            // 
+            // btn_Mbom
+            // 
+            this.btn_Mbom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btn_Mbom.FlatAppearance.BorderColor = System.Drawing.Color.DodgerBlue;
+            this.btn_Mbom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_Mbom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Mbom.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_Mbom.ForeColor = System.Drawing.Color.White;
+            this.btn_Mbom.Image = ((System.Drawing.Image)(resources.GetObject("btn_Mbom.Image")));
+            this.btn_Mbom.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Mbom.Location = new System.Drawing.Point(149, 4);
+            this.btn_Mbom.Name = "btn_Mbom";
+            this.btn_Mbom.Size = new System.Drawing.Size(127, 60);
+            this.btn_Mbom.TabIndex = 32;
+            this.btn_Mbom.TabStop = false;
+            this.btn_Mbom.Text = "MBOM SETTING";
+            this.btn_Mbom.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Mbom.UseVisualStyleBackColor = false;
+            this.btn_Mbom.Click += new System.EventHandler(this.btn_Mbom_Click);
             // 
             // btn_SetUp
             // 
@@ -2654,20 +2759,6 @@
             this.groupBox1.Size = new System.Drawing.Size(338, 325);
             this.groupBox1.TabIndex = 347;
             this.groupBox1.TabStop = false;
-            // 
-            // chk_Use_EQPStateReportNew
-            // 
-            this.chk_Use_EQPStateReportNew.AutoSize = true;
-            this.chk_Use_EQPStateReportNew.Checked = true;
-            this.chk_Use_EQPStateReportNew.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chk_Use_EQPStateReportNew.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chk_Use_EQPStateReportNew.ForeColor = System.Drawing.Color.White;
-            this.chk_Use_EQPStateReportNew.Location = new System.Drawing.Point(229, 275);
-            this.chk_Use_EQPStateReportNew.Name = "chk_Use_EQPStateReportNew";
-            this.chk_Use_EQPStateReportNew.Size = new System.Drawing.Size(177, 21);
-            this.chk_Use_EQPStateReportNew.TabIndex = 1856;
-            this.chk_Use_EQPStateReportNew.Text = "NEW 설비 상태 보고 사용";
-            this.chk_Use_EQPStateReportNew.UseVisualStyleBackColor = true;
             // 
             // frmConfig
             // 
@@ -2915,5 +3006,11 @@
         internal System.Windows.Forms.Label lbl_27;
         private System.Windows.Forms.GroupBox groupBox2;
         internal System.Windows.Forms.CheckBox chk_Use_EQPStateReportNew;
+        public System.Windows.Forms.TextBox txt_TcpPort_1;
+        public System.Windows.Forms.Label label5;
+        public System.Windows.Forms.Label lbl_LaserType;
+        public System.Windows.Forms.ComboBox cbo_LaserType;
+        private System.Windows.Forms.CheckBox chk_UseMBOMCheck;
+        public System.Windows.Forms.Button btn_Mbom;
     }
 }

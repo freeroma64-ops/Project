@@ -3,6 +3,7 @@ using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -59,7 +60,8 @@ namespace Macro
                                 lbl_20, lbl_21, lbl_22, lbl_23, lbl_24, lbl_25, lbl_26, lbl_27, lbl_28, lbl_29,
                                 lbl_30, lbl_31, lbl_32, lbl_33, lbl_34, lbl_35, lbl_36, lbl_37, lbl_38, lbl_39,
                                 lbl_40, lbl_41, lbl_42, lbl_43, lbl_44, lbl_45, lbl_46, lbl_47, lbl_48, lbl_49,
-                                lbl_50, lbl_51, lbl_52, lbl_53, lbl_54, lbl_55, lbl_56, lbl_57, lbl_58, lbl_59 };
+                                lbl_50, lbl_51, lbl_52, lbl_53, lbl_54, lbl_55, lbl_56, lbl_57, lbl_58, lbl_59,
+                                lbl_60, lbl_61};
 
             btn = new Button[] {btn_Save, btn_Return,
                                 btn_Mixing_0, btn_Mixing_1, btn_Mixing_2,
@@ -683,6 +685,24 @@ namespace Macro
 
                     txt_MasterROISpec_X.Text = gVis.TeachInfo[nCamID].MasterROISpec.X.ToString();
                     txt_MasterROISpec_Y.Text = gVis.TeachInfo[nCamID].MasterROISpec.Y.ToString();
+
+                    if (gTCPIP.LaserType == LaserType.Keyence)
+                    {
+                        lbl_60.Visible = true;
+                        lbl_61.Visible = true;
+                        txt_RotateCenterX.Visible = true;
+                        txt_RotateCenterY.Visible = true;
+                        btn_KeyenceManual.Visible = true;
+                        UpdateRotateCenterDisplay();
+                    }
+                    else
+                    {
+                        lbl_60.Visible = false;
+                        lbl_61.Visible = false;
+                        txt_RotateCenterX.Visible = false;
+                        txt_RotateCenterY.Visible = false;
+                        btn_KeyenceManual.Visible = false;
+                    }
 
                     pic_Model.Image = null;
 
@@ -2370,7 +2390,14 @@ namespace Macro
 
         private void btn_MKSELECT_Click(object sender, EventArgs e)
         {
-            gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
+            if (gTCPIP.LaserType == LaserType.Rayxion)
+            {
+                gMC.Laser.SendData(LaserCommand.MKSELECT, gDevice.LaserBarcodeSelect);
+            }
+            else if (gTCPIP.LaserType == LaserType.Keyence)
+            {
+                gMC.Laser.SendData(LaserCommand.Ready);
+            }
         }
         private void btn_MKSTART_Click(object sender, EventArgs e)
         {
@@ -2406,21 +2433,78 @@ namespace Macro
                 xyRotateRefPos.Y = (gVis.TeachInfo[(int)eCam.Marking].BarcodeSize.Y / 2 + gVis.TeachInfo[(int)eCam.Marking].Dimension.Y) * -1;
             }
 
-            gMC.Laser.SendData(LaserCommand.MKMSTART, string.Format("1,{0:F3},{1:F3},{2:F3},{3:F3},{4:F3}",
-                xyRotateRefPos.X,
-                xyRotateRefPos.Y,
-                xytOffset.T,
-                xytOffset.X,
-                xytOffset.Y));
+            if (gTCPIP.LaserType == LaserType.Rayxion)
+            {
+                gMC.Laser.SendData(LaserCommand.MKMSTART, string.Format("1,{0:F3},{1:F3},{2:F3},{3:F3},{4:F3}",
+                    xyRotateRefPos.X,
+                    xyRotateRefPos.Y,
+                    xytOffset.T,
+                    xytOffset.X,
+                    xytOffset.Y));
+            }
+            else if (gTCPIP.LaserType == LaserType.Keyence)
+            {
+                gSeq.Manual.KeyenceMarking(true, xytOffset);
+            }
         }
         private void btn_MKSTOP_Click(object sender, EventArgs e)
         {
-            gMC.Laser.SendData(LaserCommand.MKSTOP);
+            if (gTCPIP.LaserType == LaserType.Rayxion)
+            {
+                gMC.Laser.SendData(LaserCommand.MKSTOP);
+            }
+            else if (gTCPIP.LaserType == LaserType.Keyence)
+            {
+                gMC.Laser.SendData(LaserCommand.StopMarking);
+                gSeq.Manual.KeyenceMarking(false);
+            }
         }
 
         private void btn_MKOPEN_Click(object sender, EventArgs e)
         {
-            gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
+            if (gTCPIP.LaserType == LaserType.Rayxion)
+            {
+                gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
+            }
+            else if (gTCPIP.LaserType == LaserType.Keyence)
+            {
+                gMC.Laser.SendData(LaserCommand.ProgramNo, gDevice.LaserRecipe.ToString());
+            }
+        }
+
+        private void btn_KeyenceManual_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string fileName = gMC.Language == eLanguage.Korean ? "KeyenceLaser_KOR.pdf" : "KeyenceLaser_ENG.pdf";
+                string filePath = Path.Combine(Application.StartupPath, fileName);
+
+                if (File.Exists(filePath))
+                {
+                    try
+                    {
+                        Process.Start(filePath);
+                    }
+                    catch
+                    {
+                        Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
+                    }
+                }
+                else
+                {
+                    string msg = gMC.Language == eLanguage.Korean ?
+                        $"매뉴얼 파일을 찾을 수 없습니다: {fileName}" :
+                        $"Manual file not found: {fileName}";
+                    gUtil.MsgBox(msg, 0, TitleType.MsgCaution, FormType.Modal, BtnType.OkOnly);
+                }
+            }
+            catch (Exception ex)
+            {
+                string msg = gMC.Language == eLanguage.Korean ?
+                    $"매뉴얼 파일 열기 실패: {ex.Message}" :
+                    $"Failed to open manual file: {ex.Message}";
+                gUtil.MsgBox(msg, 0, TitleType.MsgCaution, FormType.Modal, BtnType.OkOnly);
+            }
         }
 
         private void btn_PosMove_Click(object sender, EventArgs e)
@@ -3005,6 +3089,42 @@ namespace Macro
 
                 lbl_L.Visible = lbl_T.Visible = gVis.UseXY2LineResult;
             }
+            
+            UpdateRotateCenterDisplay();
+        }
+
+        private void UpdateRotateCenterDisplay()
+        {
+            if (nCamID != (int)eCam.Marking || gTCPIP.LaserType != LaserType.Keyence)
+                return;
+
+            double rotateX = 0;
+            double rotateY = 0;
+
+            //회전 중심점 계산
+            if (cob_OriginDir.SelectedIndex == (int)eOriginDir.LeftTop)
+            {
+                rotateX = (gVis.TeachInfo[nCamID].BarcodeSize.X / 2 + gVis.TeachInfo[nCamID].Dimension.X) * -1;
+                rotateY = (gVis.TeachInfo[nCamID].BarcodeSize.Y / 2 + gVis.TeachInfo[nCamID].Dimension.Y);
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.LeftBottom)
+            {
+                rotateX = (gVis.TeachInfo[nCamID].BarcodeSize.X / 2 + gVis.TeachInfo[nCamID].Dimension.X) * -1;
+                rotateY = (gVis.TeachInfo[nCamID].BarcodeSize.Y / 2 + gVis.TeachInfo[nCamID].Dimension.Y) * -1;
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightTop)
+            {
+                rotateX = (gVis.TeachInfo[nCamID].BarcodeSize.X / 2 + gVis.TeachInfo[nCamID].Dimension.X);
+                rotateY = (gVis.TeachInfo[nCamID].BarcodeSize.Y / 2 + gVis.TeachInfo[nCamID].Dimension.Y);
+            }
+            else if (cob_OriginDir.SelectedIndex == (int)eOriginDir.RightBottom)
+            {
+                rotateX = (gVis.TeachInfo[nCamID].BarcodeSize.X / 2 + gVis.TeachInfo[nCamID].Dimension.X);
+                rotateY = (gVis.TeachInfo[nCamID].BarcodeSize.Y / 2 + gVis.TeachInfo[nCamID].Dimension.Y) * -1;
+            }
+
+            txt_RotateCenterX.Text = rotateX.ToString("F3");
+            txt_RotateCenterY.Text = rotateY.ToString("F3");
         }
 
         private void rdo_RefModel_0_CheckedChanged(object sender, EventArgs e)
@@ -3012,6 +3132,18 @@ namespace Macro
             if (bDataLoading) return;
 
             LoadData();
+        }
+
+        private void txt_Dimension_Leave(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+            UpdateRotateCenterDisplay();
+        }
+
+        private void txt_BarcodeSize_Leave(object sender, EventArgs e)
+        {
+            if (bDataLoading) return;
+            UpdateRotateCenterDisplay();
         }
     }
 }

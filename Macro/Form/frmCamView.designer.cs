@@ -85,6 +85,10 @@
             this.tabPage_Teach_0 = new System.Windows.Forms.TabPage();
             this.tab_MarkingInspection = new System.Windows.Forms.TabControl();
             this.tabPage_Marking_0 = new System.Windows.Forms.TabPage();
+            this.txt_RotateCenterY = new System.Windows.Forms.TextBox();
+            this.txt_RotateCenterX = new System.Windows.Forms.TextBox();
+            this.lbl_60 = new System.Windows.Forms.Label();
+            this.lbl_61 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
             this.lbl_R = new System.Windows.Forms.Label();
             this.lbl_L = new System.Windows.Forms.Label();
@@ -294,6 +298,7 @@
             this.txt_Light_1 = new System.Windows.Forms.TextBox();
             this.btn_AllOff = new System.Windows.Forms.Button();
             this.chk_Use_DisplayResult = new System.Windows.Forms.CheckBox();
+            this.btn_KeyenceManual = new System.Windows.Forms.Button();
             this.tab_TopInspection.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.GroupBox3.SuspendLayout();
@@ -1039,6 +1044,11 @@
             // 
             this.tabPage_Marking_0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.tabPage_Marking_0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tabPage_Marking_0.Controls.Add(this.btn_KeyenceManual);
+            this.tabPage_Marking_0.Controls.Add(this.txt_RotateCenterY);
+            this.tabPage_Marking_0.Controls.Add(this.txt_RotateCenterX);
+            this.tabPage_Marking_0.Controls.Add(this.lbl_60);
+            this.tabPage_Marking_0.Controls.Add(this.lbl_61);
             this.tabPage_Marking_0.Controls.Add(this.panel4);
             this.tabPage_Marking_0.Controls.Add(this.tab_Align);
             this.tabPage_Marking_0.Controls.Add(this.lbl_27);
@@ -1051,6 +1061,64 @@
             this.tabPage_Marking_0.TabIndex = 4;
             this.tabPage_Marking_0.Text = "얼라인 검사";
             // 
+            // txt_RotateCenterY
+            // 
+            this.txt_RotateCenterY.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.txt_RotateCenterY.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_RotateCenterY.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.txt_RotateCenterY.ForeColor = System.Drawing.SystemColors.Window;
+            this.txt_RotateCenterY.Location = new System.Drawing.Point(392, 62);
+            this.txt_RotateCenterY.Name = "txt_RotateCenterY";
+            this.txt_RotateCenterY.ReadOnly = true;
+            this.txt_RotateCenterY.Size = new System.Drawing.Size(59, 25);
+            this.txt_RotateCenterY.TabIndex = 1806;
+            this.txt_RotateCenterY.Tag = "1";
+            this.txt_RotateCenterY.Text = "0";
+            this.txt_RotateCenterY.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_RotateCenterX
+            // 
+            this.txt_RotateCenterX.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.txt_RotateCenterX.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_RotateCenterX.Font = new System.Drawing.Font("맑은 고딕", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.txt_RotateCenterX.ForeColor = System.Drawing.SystemColors.Window;
+            this.txt_RotateCenterX.Location = new System.Drawing.Point(392, 35);
+            this.txt_RotateCenterX.Name = "txt_RotateCenterX";
+            this.txt_RotateCenterX.ReadOnly = true;
+            this.txt_RotateCenterX.Size = new System.Drawing.Size(59, 25);
+            this.txt_RotateCenterX.TabIndex = 1805;
+            this.txt_RotateCenterX.Tag = "1";
+            this.txt_RotateCenterX.Text = "0";
+            this.txt_RotateCenterX.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lbl_60
+            // 
+            this.lbl_60.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_60.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.lbl_60.ForeColor = System.Drawing.Color.White;
+            this.lbl_60.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_60.Location = new System.Drawing.Point(292, 39);
+            this.lbl_60.Name = "lbl_60";
+            this.lbl_60.Size = new System.Drawing.Size(98, 24);
+            this.lbl_60.TabIndex = 1804;
+            this.lbl_60.Tag = "0";
+            this.lbl_60.Text = "회전 지정점 X:";
+            this.lbl_60.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_61
+            // 
+            this.lbl_61.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_61.Font = new System.Drawing.Font("맑은 고딕", 9.75F);
+            this.lbl_61.ForeColor = System.Drawing.Color.White;
+            this.lbl_61.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_61.Location = new System.Drawing.Point(294, 63);
+            this.lbl_61.Name = "lbl_61";
+            this.lbl_61.Size = new System.Drawing.Size(95, 17);
+            this.lbl_61.TabIndex = 1803;
+            this.lbl_61.Tag = "0";
+            this.lbl_61.Text = "회전 지정점 Y:";
+            this.lbl_61.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // panel4
             // 
             this.panel4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel4.BackgroundImage")));
@@ -1060,7 +1128,7 @@
             this.panel4.Controls.Add(this.lbl_L);
             this.panel4.Controls.Add(this.lbl_B);
             this.panel4.Controls.Add(this.lbl_T);
-            this.panel4.Location = new System.Drawing.Point(181, 10);
+            this.panel4.Location = new System.Drawing.Point(162, 10);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(127, 119);
             this.panel4.TabIndex = 1802;
@@ -2762,6 +2830,7 @@
             this.txt_Dimension_X.Tag = "1";
             this.txt_Dimension_X.Text = "0";
             this.txt_Dimension_X.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_Dimension_X.Leave += new System.EventHandler(this.txt_Dimension_Leave);
             // 
             // lbl_50
             // 
@@ -2891,6 +2960,7 @@
             this.txt_BarcodeSize_Y.Tag = "1";
             this.txt_BarcodeSize_Y.Text = "0";
             this.txt_BarcodeSize_Y.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_BarcodeSize_Y.Leave += new System.EventHandler(this.txt_BarcodeSize_Leave);
             // 
             // txt_MasterROISpec_X
             // 
@@ -2941,6 +3011,7 @@
             this.txt_BarcodeSize_X.Tag = "1";
             this.txt_BarcodeSize_X.Text = "0";
             this.txt_BarcodeSize_X.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_BarcodeSize_X.Leave += new System.EventHandler(this.txt_BarcodeSize_Leave);
             // 
             // lbl_25
             // 
@@ -3050,6 +3121,7 @@
             this.txt_Dimension_Y.Tag = "1";
             this.txt_Dimension_Y.Text = "0";
             this.txt_Dimension_Y.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_Dimension_Y.Leave += new System.EventHandler(this.txt_Dimension_Leave);
             // 
             // txt_BarcodeSizeOffset_Y
             // 
@@ -4010,6 +4082,23 @@
             this.chk_Use_DisplayResult.Text = "검사 결과 표시 사용";
             this.chk_Use_DisplayResult.UseVisualStyleBackColor = true;
             // 
+            // btn_KeyenceManual
+            // 
+            this.btn_KeyenceManual.BackColor = System.Drawing.Color.Gray;
+            this.btn_KeyenceManual.FlatAppearance.MouseDownBackColor = System.Drawing.Color.DodgerBlue;
+            this.btn_KeyenceManual.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_KeyenceManual.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btn_KeyenceManual.ForeColor = System.Drawing.Color.White;
+            this.btn_KeyenceManual.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_KeyenceManual.Location = new System.Drawing.Point(294, 95);
+            this.btn_KeyenceManual.Name = "btn_KeyenceManual";
+            this.btn_KeyenceManual.Size = new System.Drawing.Size(157, 32);
+            this.btn_KeyenceManual.TabIndex = 1807;
+            this.btn_KeyenceManual.Text = "Keyence Manual";
+            this.btn_KeyenceManual.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btn_KeyenceManual.UseVisualStyleBackColor = false;
+            this.btn_KeyenceManual.Click += new System.EventHandler(this.btn_KeyenceManual_Click);
+            // 
             // frmCamView
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -4055,6 +4144,7 @@
             this.tabPage_Teach_0.ResumeLayout(false);
             this.tab_MarkingInspection.ResumeLayout(false);
             this.tabPage_Marking_0.ResumeLayout(false);
+            this.tabPage_Marking_0.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.tab_Align.ResumeLayout(false);
@@ -4359,5 +4449,10 @@
         private System.Windows.Forms.Panel panIntersect;
         private System.Windows.Forms.CheckBox chk_Use_DataMatrixOrientation;
         private System.Windows.Forms.ComboBox cob_DataMatrixOrientation;
+        public System.Windows.Forms.Label lbl_60;
+        public System.Windows.Forms.Label lbl_61;
+        public System.Windows.Forms.TextBox txt_RotateCenterY;
+        public System.Windows.Forms.TextBox txt_RotateCenterX;
+        public System.Windows.Forms.Button btn_KeyenceManual;
     }
 }
