@@ -376,57 +376,27 @@ namespace Macro
 
         private void btn_Test_2_Click(object sender, EventArgs e)
         {
-            gSt.Shuttle = new TrayInfo();
-            gSt.Shuttle.StartTime = DateTime.Now;
-            gSt.Shuttle.Unit = new UnitInfo[(int)gDevice.XTray * (int)gDevice.YTray];
+            string testLotID = "VSY0T0AR9N77";
+            string testConfigCode = "0T0A";
 
-            if (!gUse.DryRun && !gManu.MarkingTest)
-            {
-                gSt.Shuttle.LotID = gMC.Lot.LotID;
-            }
-            else if (gUse.DryRun || gManu.MarkingTest)
-            {
-                if (gSeq.Manual.m_bMarkingTestUseLotMarkingData)
-                    gSt.Shuttle.LotID = gMC.Lot.LotID;
-                else
-                    gSt.Shuttle.LotID = string.Format("TEST{0}", DateTime.Now.ToString("yyHHmmss"));
-            }
+            var mbomItem = gMBOM.FindMBOMByLotID(testLotID);
 
-            int i = 0;
-
-            for (int y = 0; y < (int)gDevice.YTray; y++)
+            if (mbomItem.Use && !string.IsNullOrEmpty(mbomItem.ConfigCode))
             {
-                for (int x = 0; x < (int)gDevice.XTray; x++)
+                if (testConfigCode != mbomItem.ConfigCode)
                 {
-                    if (!gUse.DryRun)
-                        gSt.Shuttle.Unit[i].LotID = gSt.Shuttle.LotID;
-
-                    gSt.Shuttle.Unit[i].PocketID = gData.DirectionPocketID(i, PocketDir.RightTopY, (int)gDevice.XTray, (int)gDevice.YTray);
-                    gSt.Shuttle.Unit[i].DeviceNo = i;
-
-                    if (gManu.Remaining && gManu.RemainingMap.Length == (gDevice.XTray * gDevice.YTray))
-                    {
-                        if (gManu.RemainingMap.Substring(i, 1) == "1")
-                        {
-                            gSt.Shuttle.Unit[i].On = 1;
-                            gSt.Shuttle.Map += "1";
-                        }
-                        else
-                        {
-                            gSt.Shuttle.Unit[i].On = 0;
-                            gSt.Shuttle.Map += "0";
-                        }
-                    }
-                    else
-                    {
-                        gSt.Shuttle.Map += "1";
-                        gSt.Shuttle.Unit[i].On = 1;
-                    }
-
-                    i++;
+                    gErr.ErrorMessage(86);
+                }
+                else
+                {
+                    MessageBox.Show(string.Format("테스트 성공\n\nLOT ID: {0}\nConfigName: {1}\nMBOM ConfigCode: {2}\nMES ConfigCode: {3}",
+                        testLotID, testLotID.Substring(3, 4), mbomItem.ConfigCode, testConfigCode), "MBOM Test");
                 }
             }
-            gFrm.Main.UpdateViewStrip();
+            else
+            {
+                gErr.ErrorMessage(85);
+            }
         }
 
         private void btn_Test_3_Click(object sender, EventArgs e)

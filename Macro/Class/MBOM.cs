@@ -25,6 +25,31 @@ namespace Macro
         }
 
         /// <summary>
+        /// LOT ID에 해당하는 MBOM 항목을 찾습니다.
+        /// LOT ID의 4~7번째 문자(ConfigName)와 MBOM ConfigName이 일치하는지 확인하여 검색합니다.
+        /// </summary>
+        /// <param name="lotID">LOT ID</param>
+        /// <returns>해당하는 MBOM 항목 (없으면 새로운 빈 MBOM 반환)</returns>
+        public static MBOM FindMBOMByLotID(string lotID)
+        {
+            // LOT ID에서 ConfigName 추출 (4~7번째 문자)
+            if (string.IsNullOrEmpty(lotID) || lotID.Length < 7)
+                return new MBOM(true);
+
+            string configNameFromLotID = lotID.Substring(3, 4);
+
+            foreach (var mbom in Items)
+            {
+                if (mbom.Use)
+                {
+                    if (!string.IsNullOrEmpty(mbom.ConfigName) && mbom.ConfigName == configNameFromLotID)
+                        return mbom;
+                }
+            }
+            return new MBOM(true);
+        }
+
+        /// <summary>
         /// MBOM 배열에서 지정된 ID가 유효한지 확인합니다.
         /// </summary>
         /// <param name="mbomArray">검증할 MBOM 배열</param>

@@ -47,6 +47,7 @@ namespace Macro
                         dgv_MBOM.Rows.Add(
                             mbom.Use,
                             mbom.ConfigCode ?? string.Empty,
+                            mbom.ConfigName ?? string.Empty,
                             lensId.Length > 0 ? lensId[0] ?? string.Empty : string.Empty,
                             lensId.Length > 1 ? lensId[1] ?? string.Empty : string.Empty,
                             vcmId.Length > 0 ? vcmId[0] ?? string.Empty : string.Empty,
@@ -87,6 +88,7 @@ namespace Macro
                     var mbom = new MBOM(true);
                     mbom.Use = Convert.ToBoolean(row.Cells["Use"].Value ?? false);
                     mbom.ConfigCode = row.Cells["ConfigCode"].Value?.ToString()?.Trim() ?? string.Empty;
+                    mbom.ConfigName = row.Cells["ConfigName"].Value?.ToString()?.Trim() ?? string.Empty;
 
                     // ID 값 검증 및 할당 - 공백과 특수문자 제거
                     mbom.LENSID[0] = CleanIDValue(row.Cells["LENSID1"].Value?.ToString());
@@ -101,6 +103,18 @@ namespace Macro
                     mbom.STIFFENERID[1] = CleanIDValue(row.Cells["STIFFENERID2"].Value?.ToString());
 
                     if (string.IsNullOrWhiteSpace(mbom.ConfigCode)) continue;
+
+                    // ConfigCode와 ConfigName 입력 검증 
+                    if (mbom.Use && string.IsNullOrWhiteSpace(mbom.ConfigName))
+                    {
+                        string mandatoryMessage = gMC.Language == eLanguage.Korean
+                            ? $"Config Name은 필수 입력 항목입니다. (행 {i + 1})"
+                            : $"Config Name is mandatory. (Row {i + 1})";
+                        gUtil.MsgBox(mandatoryMessage, 0, TitleType.MsgCaution, FormType.Modal, BtnType.OkOnly);
+
+                        dgv_MBOM.CurrentCell = dgv_MBOM.Rows[i].Cells["ConfigName"];
+                        return;
+                    }
 
                     // 중복 ConfigCode 검증
                     foreach (var existingItem in tempItems)
@@ -171,7 +185,7 @@ namespace Macro
 
         private void btn_Add_Click(object sender, EventArgs e)
         {
-            dgv_MBOM.Rows.Add(false, "", "", "", "", "", "", "", "", "", "", "");
+            dgv_MBOM.Rows.Add(false, "", "", "", "", "", "", "", "", "", "", "", "");
         }
 
         private void btn_Delete_Click(object sender, EventArgs e)
@@ -288,6 +302,7 @@ namespace Macro
 
                 dgv_MBOM.Columns["Use"].HeaderText = "Use";
                 dgv_MBOM.Columns["ConfigCode"].HeaderText = "Config Code";
+                dgv_MBOM.Columns["ConfigName"].HeaderText = "Config Name";
                 dgv_MBOM.Columns["LENSID1"].HeaderText = "LENS ID [1]";
                 dgv_MBOM.Columns["LENSID2"].HeaderText = "LENS ID [2]";
                 dgv_MBOM.Columns["VCMID1"].HeaderText = "VCM ID [1]";
@@ -311,6 +326,7 @@ namespace Macro
 
                 dgv_MBOM.Columns["Use"].HeaderText = "사용";
                 dgv_MBOM.Columns["ConfigCode"].HeaderText = "Config Code";
+                dgv_MBOM.Columns["ConfigName"].HeaderText = "Config Name";
                 dgv_MBOM.Columns["LENSID1"].HeaderText = "LENS ID [1]";
                 dgv_MBOM.Columns["LENSID2"].HeaderText = "LENS ID [2]";
                 dgv_MBOM.Columns["VCMID1"].HeaderText = "VCM ID [1]";
@@ -346,6 +362,7 @@ namespace Macro
                     if (string.IsNullOrEmpty(configCode)) continue;
 
                     bool newUse = Convert.ToBoolean(row.Cells["Use"].Value ?? false);
+                    string newConfigName = row.Cells["ConfigName"].Value?.ToString() ?? string.Empty;
                     string newLensId1 = row.Cells["LENSID1"].Value?.ToString() ?? string.Empty;
                     string newLensId2 = row.Cells["LENSID2"].Value?.ToString() ?? string.Empty;
                     string newVcmId1 = row.Cells["VCMID1"].Value?.ToString() ?? string.Empty;
@@ -363,6 +380,9 @@ namespace Macro
 
                         if (existing.Use != newUse)
                             gData.SaveParameterChangeLog($"[MBOM] {configCode} Use : {existing.Use} -> {newUse}");
+
+                        if (existing.ConfigName != newConfigName)
+                            gData.SaveParameterChangeLog($"[MBOM] {configCode} ConfigName : {existing.ConfigName} -> {newConfigName}");
 
                         if (existing.LENSID[0] != newLensId1)
                             gData.SaveParameterChangeLog($"[MBOM] {configCode} LENSID1 : {existing.LENSID[0]} -> {newLensId1}");

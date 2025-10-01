@@ -82,6 +82,7 @@ namespace Macro
     {
         public bool Use;
         public string ConfigCode;
+        public string ConfigName;
         public string[] LENSID;
         public string[] VCMID;
         public string[] FILTERID;
@@ -92,6 +93,7 @@ namespace Macro
         {
             Use = false;
             ConfigCode = string.Empty;
+            ConfigName = string.Empty;
             LENSID = new string[2];
             VCMID = new string[2];
             FILTERID = new string[2];
@@ -676,6 +678,7 @@ namespace Macro
         public string ModelCode;
         public string CompanyCode;
         public string ConfigCode;
+        public string ConfigName;
         public string EEEERCode;
         public string TrayID;
         public string Coordinate;

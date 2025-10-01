@@ -1289,6 +1289,24 @@ namespace Macro
                 return false;
             }
 
+            if (!string.IsNullOrEmpty(gMES.LOT_START.LOTID) && gMES.LOT_START.LOTID.Length >= 7)
+            {
+                var mbomByLotID = gMBOM.FindMBOMByLotID(gMES.LOT_START.LOTID);
+                if (mbomByLotID.Use && !string.IsNullOrEmpty(mbomByLotID.ConfigCode))
+                {
+                    gData.SaveLog(string.Format("[MBOM] Found by LOT ID: {0}, ConfigName: {1}, ConfigCode: {2}", gMES.LOT_START.LOTID, mbomByLotID.ConfigName, mbomByLotID.ConfigCode));
+
+                    if (!string.IsNullOrEmpty(m_LotStartLot.ConfigCode) && m_LotStartLot.ConfigCode != mbomByLotID.ConfigCode)
+                    {
+                        gData.SaveLog(string.Format("[MBOM] ConfigCode mismatch - MES: {0}, MBOM: {1}", m_LotStartLot.ConfigCode, mbomByLotID.ConfigCode));
+                        gErr.ErrorMessage(86);
+                        return false;
+                    }
+
+                    mbomItem = mbomByLotID;
+                }
+            }
+
             if (!gMBOM.IsValidID(mbomItem.LENSID, m_LotStartLot.LENSID))
             {
                 gErr.ErrorMessage(80);

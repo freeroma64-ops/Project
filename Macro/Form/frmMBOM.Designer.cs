@@ -39,6 +39,7 @@ namespace Macro
             this.dgv_MBOM = new System.Windows.Forms.DataGridView();
             this.Use = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.ConfigCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ConfigName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.LENSID1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.LENSID2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.VCMID1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -65,7 +66,7 @@ namespace Macro
             this.grp_MBOMList.ForeColor = System.Drawing.Color.White;
             this.grp_MBOMList.Location = new System.Drawing.Point(12, 12);
             this.grp_MBOMList.Name = "grp_MBOMList";
-            this.grp_MBOMList.Size = new System.Drawing.Size(1155, 450);
+            this.grp_MBOMList.Size = new System.Drawing.Size(1120, 450);
             this.grp_MBOMList.TabIndex = 1;
             this.grp_MBOMList.TabStop = false;
             this.grp_MBOMList.Text = "MBOM 리스트";
@@ -124,6 +125,7 @@ namespace Macro
             this.dgv_MBOM.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Use,
             this.ConfigCode,
+            this.ConfigName,
             this.LENSID1,
             this.LENSID2,
             this.VCMID1,
@@ -143,7 +145,7 @@ namespace Macro
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgv_MBOM.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgv_MBOM.GridColor = System.Drawing.Color.Gray;
-            this.dgv_MBOM.Location = new System.Drawing.Point(5, 45);
+            this.dgv_MBOM.Location = new System.Drawing.Point(6, 45);
             this.dgv_MBOM.MultiSelect = false;
             this.dgv_MBOM.Name = "dgv_MBOM";
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -158,80 +160,86 @@ namespace Macro
             this.dgv_MBOM.RowTemplate.Height = 23;
             this.dgv_MBOM.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgv_MBOM.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgv_MBOM.Size = new System.Drawing.Size(1148, 355);
+            this.dgv_MBOM.Size = new System.Drawing.Size(1108, 355);
             this.dgv_MBOM.TabIndex = 0;
             // 
             // Use
             // 
             this.Use.HeaderText = "사용";
             this.Use.Name = "Use";
-            this.Use.Width = 60;
+            this.Use.Width = 50;
             // 
             // ConfigCode
             // 
             this.ConfigCode.HeaderText = "Config Code";
             this.ConfigCode.Name = "ConfigCode";
-            this.ConfigCode.Width = 110;
+            this.ConfigCode.Width = 88;
+            // 
+            // ConfigName
+            // 
+            this.ConfigName.HeaderText = "Config Name";
+            this.ConfigName.Name = "ConfigName";
+            this.ConfigName.Width = 88;
             // 
             // LENSID1
             // 
             this.LENSID1.HeaderText = "LENS ID [1]";
             this.LENSID1.Name = "LENSID1";
-            this.LENSID1.Width = 95;
+            this.LENSID1.Width = 86;
             // 
             // LENSID2
             // 
             this.LENSID2.HeaderText = "LENS ID [2]";
             this.LENSID2.Name = "LENSID2";
-            this.LENSID2.Width = 95;
+            this.LENSID2.Width = 86;
             // 
             // VCMID1
             // 
             this.VCMID1.HeaderText = "VCM ID [1]";
             this.VCMID1.Name = "VCMID1";
-            this.VCMID1.Width = 95;
+            this.VCMID1.Width = 86;
             // 
             // VCMID2
             // 
             this.VCMID2.HeaderText = "VCM ID [2]";
             this.VCMID2.Name = "VCMID2";
-            this.VCMID2.Width = 95;
+            this.VCMID2.Width = 86;
             // 
             // FILTERID1
             // 
             this.FILTERID1.HeaderText = "FILTER ID [1]";
             this.FILTERID1.Name = "FILTERID1";
-            this.FILTERID1.Width = 95;
+            this.FILTERID1.Width = 86;
             // 
             // FILTERID2
             // 
             this.FILTERID2.HeaderText = "FILTER ID [2]";
             this.FILTERID2.Name = "FILTERID2";
-            this.FILTERID2.Width = 95;
+            this.FILTERID2.Width = 86;
             // 
             // FLEXID1
             // 
             this.FLEXID1.HeaderText = "FLEX ID [1]";
             this.FLEXID1.Name = "FLEXID1";
-            this.FLEXID1.Width = 95;
+            this.FLEXID1.Width = 86;
             // 
             // FLEXID2
             // 
             this.FLEXID2.HeaderText = "FLEX ID [2]";
             this.FLEXID2.Name = "FLEXID2";
-            this.FLEXID2.Width = 95;
+            this.FLEXID2.Width = 86;
             // 
             // STIFFENERID1
             // 
             this.STIFFENERID1.HeaderText = "STIFFENER ID [1]";
             this.STIFFENERID1.Name = "STIFFENERID1";
-            this.STIFFENERID1.Width = 95;
+            this.STIFFENERID1.Width = 86;
             // 
             // STIFFENERID2
             // 
             this.STIFFENERID2.HeaderText = "STIFFENER ID [2]";
             this.STIFFENERID2.Name = "STIFFENERID2";
-            this.STIFFENERID2.Width = 95;
+            this.STIFFENERID2.Width = 86;
             // 
             // btn_Save
             // 
@@ -243,7 +251,7 @@ namespace Macro
             this.btn_Save.ForeColor = System.Drawing.Color.White;
             this.btn_Save.Image = ((System.Drawing.Image)(resources.GetObject("btn_Save.Image")));
             this.btn_Save.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Save.Location = new System.Drawing.Point(905, 470);
+            this.btn_Save.Location = new System.Drawing.Point(872, 470);
             this.btn_Save.Name = "btn_Save";
             this.btn_Save.Size = new System.Drawing.Size(127, 60);
             this.btn_Save.TabIndex = 21;
@@ -264,7 +272,7 @@ namespace Macro
             this.btn_Return.ForeColor = System.Drawing.Color.White;
             this.btn_Return.Image = ((System.Drawing.Image)(resources.GetObject("btn_Return.Image")));
             this.btn_Return.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Return.Location = new System.Drawing.Point(1038, 470);
+            this.btn_Return.Location = new System.Drawing.Point(1005, 470);
             this.btn_Return.Name = "btn_Return";
             this.btn_Return.Size = new System.Drawing.Size(127, 60);
             this.btn_Return.TabIndex = 22;
@@ -279,7 +287,7 @@ namespace Macro
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
-            this.ClientSize = new System.Drawing.Size(1176, 538);
+            this.ClientSize = new System.Drawing.Size(1144, 538);
             this.Controls.Add(this.btn_Return);
             this.Controls.Add(this.btn_Save);
             this.Controls.Add(this.grp_MBOMList);
@@ -308,6 +316,7 @@ namespace Macro
         private System.Windows.Forms.DataGridView dgv_MBOM;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Use;
         private System.Windows.Forms.DataGridViewTextBoxColumn ConfigCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ConfigName;
         private System.Windows.Forms.DataGridViewTextBoxColumn LENSID1;
         private System.Windows.Forms.DataGridViewTextBoxColumn LENSID2;
         private System.Windows.Forms.DataGridViewTextBoxColumn VCMID1;
