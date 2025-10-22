@@ -2014,6 +2014,9 @@ namespace Macro
                 case 0:
                     gData.SaveLog("[Manual] Laser Job Change Start");
 
+                    gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
+                    swJobChangeTime.Restart();
+
                     if (gTCPIP.LaserType == LaserType.Keyence)
                     {
                         m_nJobChangeStep = 10;
