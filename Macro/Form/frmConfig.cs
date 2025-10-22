@@ -87,6 +87,7 @@ namespace Macro
             TowerDisplay(0);
             btn_SetUp.Visible = gMC.WorkLevel > 2 ? true : false;
             btn_Mbom.Visible = (gMC.WorkLevel >= 1 && gUse.MBOMCheck) ? true : false;
+            chk_UseMBOMCheck.Enabled = gMC.WorkLevel >= 1 ? true : false;
 
             gData.SaveLog("[Window] Config Window");
         }

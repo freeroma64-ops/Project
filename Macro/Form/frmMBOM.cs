@@ -116,17 +116,17 @@ namespace Macro
                         return;
                     }
 
-                    // 중복 ConfigCode 검증
+                    // 중복 ConfigName 검증 (1개 모델당 1개의 ConfigName만 허용, 하지만 여러 ConfigCode 가능)
                     foreach (var existingItem in tempItems)
                     {
-                        if (existingItem.ConfigCode == mbom.ConfigCode)
+                        if (!string.IsNullOrEmpty(mbom.ConfigName) && existingItem.ConfigName == mbom.ConfigName)
                         {
                             string duplicateMessage = gMC.Language == eLanguage.Korean
-                                ? $"Config Code '{mbom.ConfigCode}'가 중복됩니다. (행 {i + 1})"
-                                : $"Duplicate Config Code '{mbom.ConfigCode}' found at row {i + 1}";
+                                ? $"Config Name '{mbom.ConfigName}'이 중복됩니다. (행 {i + 1})"
+                                : $"Duplicate Config Name '{mbom.ConfigName}' found at row {i + 1}";
                             gUtil.MsgBox(duplicateMessage, 0, TitleType.MsgCaution, FormType.Modal, BtnType.OkOnly);
 
-                            dgv_MBOM.CurrentCell = dgv_MBOM.Rows[i].Cells["ConfigCode"];
+                            dgv_MBOM.CurrentCell = dgv_MBOM.Rows[i].Cells["ConfigName"];
                             return;
                         }
                     }
