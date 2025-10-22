@@ -2014,14 +2014,14 @@ namespace Macro
                 case 0:
                     gData.SaveLog("[Manual] Laser Job Change Start");
 
-                    gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
-                    swJobChangeTime.Restart();
-
                     if (gTCPIP.LaserType == LaserType.Keyence)
                     {
                         m_nJobChangeStep = 10;
                         return;
                     }
+
+                    gMC.Laser.SendData(LaserCommand.MKOPEN, gDevice.LaserRecipe);
+                    swJobChangeTime.Restart();
                     break;
 
                 case 1:
@@ -2098,12 +2098,6 @@ namespace Macro
                     break;
 
                 case 11:
-                    if (LaserErrorCheck())
-                    {
-                        m_bJobChange = false;
-                        return;
-                    }
-
                     if (gMC.Laser.m_Status == LaserResponse.WAIT)
                     {
                         if (swJobChangeTime.ElapsedMilliseconds < 3000) return;
@@ -2120,12 +2114,6 @@ namespace Macro
                     break;
 
                 case 12:
-                    if (LaserErrorCheck())
-                    {
-                        m_bJobChange = false;
-                        return;
-                    }
-
                     gMC.Laser.SendData(LaserCommand.MarkingParameter, string.Format($"{gDevice.LaserRecipe},{gDevice.LaserBarcodeSelect}"));
                     swJobChangeTime.Restart();
                     break;
