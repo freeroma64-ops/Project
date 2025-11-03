@@ -2760,12 +2760,13 @@ namespace Macro
                 return false;
             }
         }
-        public static void SaveParameterChangeLog(string sMsg)
+        public static void SaveParameterChangeLog(string sMsg, eParameterType type = eParameterType.Model)
         {
             StreamWriter swFile;
 
             string sWriteData = string.Empty;
             string strSaveDate = DateTime.Now.ToString("yyyyMMdd");
+            string strDateTime = DateTime.Now.ToString("yyyyMMddHHmmss");
 
             try
             {
@@ -2785,12 +2786,46 @@ namespace Macro
 
                 swFile.WriteLine(sWriteData);
                 swFile.Close();
+
+                SaveParameterChangeCSV(sMsg, strDateTime, type == eParameterType.Model ? "ModelParameter" : "MachineParameter");
             }
             catch
             {
 
             }
         }
+
+        private static void SaveParameterChangeCSV(string sMsg, string strDateTime, string csvFileType)
+        {
+            try
+            {
+                if (!Directory.Exists(gDir.ELOG)) Directory.CreateDirectory(gDir.ELOG);
+
+                string lotID = string.IsNullOrEmpty(gMC.Lot.LotID) ? "OFFLINE" : gMC.Lot.LotID;
+
+                string csvFileName = $"{lotID}_{strDateTime}_{csvFileType}.csv";
+                string csvFilePath = Path.Combine(gDir.ELOG, csvFileName);
+
+                bool fileExists = File.Exists(csvFilePath);
+
+                using (StreamWriter sw = new StreamWriter(csvFilePath, true, Encoding.UTF8))
+                {
+                    if (!fileExists)
+                        sw.WriteLine("DateTime,ModelName,LotID,Message");
+
+                    string dateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    string modelName = string.IsNullOrEmpty(gMC.LastDevice) ? "NOMODEL" : gMC.LastDevice.Replace(".dat", "");
+
+                    string csvLine = $"\"{dateTime}\",\"{modelName}\",\"{lotID}\",\"{sMsg}\"";
+                    sw.WriteLine(csvLine);
+                }
+            }
+            catch (Exception ex)
+            {
+                SaveLog($"[Error] SaveParameterChangeCSV failed: {ex.Message}");
+            }
+        }
+
         public static void SaveStateChangeLog(object message)
         {
             string sFilePath;

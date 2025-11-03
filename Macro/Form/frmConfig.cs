@@ -628,6 +628,8 @@ namespace Macro
         {
             try
             {
+                LogMachineParameterChanges();
+
                 if (Convert.ToInt32(txt_MarkedDataStorageCnt.Text) > 1000000)
                 {
                     if (gMC.Language == eLanguage.Korean)
@@ -1076,6 +1078,253 @@ namespace Macro
         private void chk_UseMBOMCheck_CheckedChanged(object sender, EventArgs e)
         {
             btn_Mbom.Visible = (gMC.WorkLevel >= 1 && chk_UseMBOMCheck.Checked) ? true : false;
+        }
+
+        /// <summary>
+        /// Machine Parameter 변경사항을 로그로 기록
+        /// </summary>
+        private void LogMachineParameterChanges()
+        {
+            try
+            {
+                // ******************************************************
+                //  Delay 파라미터
+                // ******************************************************
+                if (gDelay.Laser != Convert.ToInt64(txt_Delay_Laser.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_Laser : {gDelay.Laser} -> {txt_Delay_Laser.Text}", eParameterType.Machine);
+
+                if (gDelay.MES != Convert.ToInt64(txt_Delay_MES.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_MES : {gDelay.MES} -> {txt_Delay_MES.Text}", eParameterType.Machine);
+
+                if (gDelay.ShuttleAlign != Convert.ToInt64(txt_Delay_ShuttleAlign.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_ShuttleAlign : {gDelay.ShuttleAlign} -> {txt_Delay_ShuttleAlign.Text}", eParameterType.Machine);
+
+                if (gDelay.LaserMove != Convert.ToInt64(txt_Delay_LaserMove.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_LaserMove : {gDelay.LaserMove} -> {txt_Delay_LaserMove.Text}", eParameterType.Machine);
+
+                if (gDelay.CamMove != Convert.ToInt64(txt_Delay_CamMove.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_CamMove : {gDelay.CamMove} -> {txt_Delay_CamMove.Text}", eParameterType.Machine);
+
+                if (gDelay.PushBarDown != Convert.ToInt64(txt_Delay_PushBar.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_PushBar : {gDelay.PushBarDown} -> {txt_Delay_PushBar.Text}", eParameterType.Machine);
+
+                if (gDelay.AutoLvlDown != Convert.ToInt64(txt_Delay_AutoLvlDown.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_AutoLvlDown : {gDelay.AutoLvlDown} -> {txt_Delay_AutoLvlDown.Text}", eParameterType.Machine);
+
+                if (gDelay.IdleReasonCase_ErrorRun != Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorRun.Text) * 1000)
+                    gData.SaveParameterChangeLog($"[Config] Delay_IdleReasonCase_ErrorRun : {gDelay.IdleReasonCase_ErrorRun} -> {Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorRun.Text) * 1000}", eParameterType.Machine);
+
+                if (gDelay.IdleReasonCase_ErrorIdleRun != Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorIdleRun.Text) * 1000)
+                    gData.SaveParameterChangeLog($"[Config] Delay_IdleReasonCase_ErrorIdleRun : {gDelay.IdleReasonCase_ErrorIdleRun} -> {Convert.ToInt64(txt_Delay_IdleReasonCase_ErrorIdleRun.Text) * 1000}", eParameterType.Machine);
+
+                if (gDelay.IdleReasonCase_IdleErrorRun != Convert.ToInt64(txt_Delay_IdleReasonCase_IdleErrorRun.Text) * 1000)
+                    gData.SaveParameterChangeLog($"[Config] Delay_IdleReasonCase_IdleErrorRun : {gDelay.IdleReasonCase_IdleErrorRun} -> {Convert.ToInt64(txt_Delay_IdleReasonCase_IdleErrorRun.Text) * 1000}", eParameterType.Machine);
+
+                if (gDelay.AutoEnableDoor != Convert.ToInt64(txt_Delay_AutoEnableDoor.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_AutoEnableDoor : {gDelay.AutoEnableDoor} -> {txt_Delay_AutoEnableDoor.Text}", eParameterType.Machine);
+
+                if (gDelay.NeckAck != Convert.ToInt64(txt_Delay_NeckAck.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_NeckAck : {gDelay.NeckAck} -> {txt_Delay_NeckAck.Text}", eParameterType.Machine);
+
+                if (gDelay.ModuleDetect != Convert.ToInt64(txt_Delay_ModuleDetect.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_ModuleDetect : {gDelay.ModuleDetect} -> {txt_Delay_ModuleDetect.Text}", eParameterType.Machine);
+
+                if (gDelay.NeckDataAck != Convert.ToInt64(txt_Delay_NeckDataAck.Text))
+                    gData.SaveParameterChangeLog($"[Config] Delay_NeckDataAck : {gDelay.NeckDataAck} -> {txt_Delay_NeckDataAck.Text}", eParameterType.Machine);
+
+                // ******************************************************
+                //  Retry 파라미터
+                // ******************************************************
+                if (gSet.Retry_Vision != Convert.ToInt32(txt_Retry_Vision.Text))
+                    gData.SaveParameterChangeLog($"[Config] Retry_Vision : {gSet.Retry_Vision} -> {txt_Retry_Vision.Text}", eParameterType.Machine);
+
+                if (gSet.Retry_MES != Convert.ToInt32(txt_Retry_MES.Text))
+                    gData.SaveParameterChangeLog($"[Config] Retry_MES : {gSet.Retry_MES} -> {txt_Retry_MES.Text}", eParameterType.Machine);
+
+                // ******************************************************
+                //  Use 옵션
+                // ******************************************************
+                if (gUse.Door != chk_Use_Door.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_Door : {gUse.Door} -> {chk_Use_Door.Checked}", eParameterType.Machine);
+
+                if (gUse.SaveImage != chk_Use_SaveImage.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_SaveImage : {gUse.SaveImage} -> {chk_Use_SaveImage.Checked}", eParameterType.Machine);
+
+                if (gUse.DryRun != chk_Use_DryRun.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_DryRun : {gUse.DryRun} -> {chk_Use_DryRun.Checked}", eParameterType.Machine);
+
+                if (gUse.MarkedDataCheck != chk_Use_MarkedDataCheck.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_MarkedDataCheck : {gUse.MarkedDataCheck} -> {chk_Use_MarkedDataCheck.Checked}", eParameterType.Machine);
+
+                if (gUse.PushBar != chk_Use_PushBar.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_PushBar : {gUse.PushBar} -> {chk_Use_PushBar.Checked}", eParameterType.Machine);
+
+                if (gUse.InlineMode != chk_Use_InlineMode.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_InlineMode : {gUse.InlineMode} -> {chk_Use_InlineMode.Checked}", eParameterType.Machine);
+
+                if (gUse.MBOMCheck != chk_UseMBOMCheck.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_MBOMCheck : {gUse.MBOMCheck} -> {chk_UseMBOMCheck.Checked}", eParameterType.Machine);
+
+                if (gUse.SaveOriginImage != chk_Use_SaveOriginImage.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_SaveOriginImage : {gUse.SaveOriginImage} -> {chk_Use_SaveOriginImage.Checked}", eParameterType.Machine);
+
+                if (gUse.SaveNGImage != rdo_SaveNGImage_0.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_SaveNGImage : {gUse.SaveNGImage} -> {rdo_SaveNGImage_0.Checked}", eParameterType.Machine);
+
+                if (gUse.LogStandardization != chk_Use_LogStandardization.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_LogStandardization : {gUse.LogStandardization} -> {chk_Use_LogStandardization.Checked}", eParameterType.Machine);
+
+                if (gUse.LASImage != chk_Use_LASImage.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_LASImage : {gUse.LASImage} -> {chk_Use_LASImage.Checked}", eParameterType.Machine);
+
+                if (gUse.LASLog != chk_Use_LASLog.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_LASLog : {gUse.LASLog} -> {chk_Use_LASLog.Checked}", eParameterType.Machine);
+
+                if (gUse.LASDoorLog != chk_Use_LASDoorLog.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_LASDoorLog : {gUse.LASDoorLog} -> {chk_Use_LASDoorLog.Checked}", eParameterType.Machine);
+
+                if (gUse.SensorShuttleTray != chk_Use_SensorShuttleTray.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_SensorShuttleTray : {gUse.SensorShuttleTray} -> {chk_Use_SensorShuttleTray.Checked}", eParameterType.Machine);
+
+                if (gUse.SensorPushBarBType != chk_Use_SensorPushBarBType.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_SensorPushBarBType : {gUse.SensorPushBarBType} -> {chk_Use_SensorPushBarBType.Checked}", eParameterType.Machine);
+
+                if (gUse.IdleReason != chk_Use_IdleReason.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_IdleReason : {gUse.IdleReason} -> {chk_Use_IdleReason.Checked}", eParameterType.Machine);
+
+                if (gUse.IdleReasonCase_ErrorRun != chk_Use_IdleReasonCase_ErrorRun.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_IdleReasonCase_ErrorRun : {gUse.IdleReasonCase_ErrorRun} -> {chk_Use_IdleReasonCase_ErrorRun.Checked}", eParameterType.Machine);
+
+                if (gUse.IdleReasonCase_ErrorIdleRun != chk_Use_IdleReasonCase_ErrorIdleRun.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_IdleReasonCase_ErrorIdleRun : {gUse.IdleReasonCase_ErrorIdleRun} -> {chk_Use_IdleReasonCase_ErrorIdleRun.Checked}", eParameterType.Machine);
+
+                if (gUse.IdleReasonCase_IdleErrorRun != chk_Use_IdleReasonCase_IdleErrorRun.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_IdleReasonCase_IdleErrorRun : {gUse.IdleReasonCase_IdleErrorRun} -> {chk_Use_IdleReasonCase_IdleErrorRun.Checked}", eParameterType.Machine);
+
+                if (gUse.NewLightController != chk_Use_NewLightController.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_NewLightController : {gUse.NewLightController} -> {chk_Use_NewLightController.Checked}", eParameterType.Machine);
+
+                if (gUse.CodeCompare != chk_Use_EEEERCodeCompare.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_EEEERCodeCompare : {gUse.CodeCompare} -> {chk_Use_EEEERCodeCompare.Checked}", eParameterType.Machine);
+
+                if (gUse.AutoRunLotIDCompare != chk_Use_AutoRunLotIDCompare.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_AutoRunLotIDCompare : {gUse.AutoRunLotIDCompare} -> {chk_Use_AutoRunLotIDCompare.Checked}", eParameterType.Machine);
+
+                if (gUse.CheckCTQ != chk_Use_CheckCTQ.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_CheckCTQ : {gUse.CheckCTQ} -> {chk_Use_CheckCTQ.Checked}", eParameterType.Machine);
+
+                if (gUse.NeckInlineDataSend != chk_Use_NeckInlineDataSend.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_NeckInlineDataSend : {gUse.NeckInlineDataSend} -> {chk_Use_NeckInlineDataSend.Checked}", eParameterType.Machine);
+
+                if (gUse.ShowReceivePopup != chk_Use_NeckInlineReceivePopup.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_NeckInlineReceivePopup : {gUse.ShowReceivePopup} -> {chk_Use_NeckInlineReceivePopup.Checked}", eParameterType.Machine);
+
+                if (gUse.RemoveCoverTray != chk_Use_RemoveCoverTray.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_RemoveCoverTray : {gUse.RemoveCoverTray} -> {chk_Use_RemoveCoverTray.Checked}", eParameterType.Machine);
+
+                if (gUse.EQPStateReportNew != chk_Use_EQPStateReportNew.Checked)
+                    gData.SaveParameterChangeLog($"[Config] Use_EQPStateReportNew : {gUse.EQPStateReportNew} -> {chk_Use_EQPStateReportNew.Checked}", eParameterType.Machine);
+
+                // ******************************************************
+                //  TCP/IP 설정
+                // ******************************************************
+                if (gTCPIP.ServerAdd != txt_TcpAdd_0.Text)
+                    gData.SaveParameterChangeLog($"[Config] ServerAdd : {gTCPIP.ServerAdd} -> {txt_TcpAdd_0.Text}", eParameterType.Machine);
+
+                if (gTCPIP.ServerPort != txt_TcpPort_0.Text)
+                    gData.SaveParameterChangeLog($"[Config] ServerPort : {gTCPIP.ServerPort} -> {txt_TcpPort_0.Text}", eParameterType.Machine);
+
+                if (gTCPIP.LaserAdd[0] != txt_TcpAdd_1.Text)
+                    gData.SaveParameterChangeLog($"[Config] LaserAdd : {gTCPIP.LaserAdd[0]} -> {txt_TcpAdd_1.Text}", eParameterType.Machine);
+
+                if (gTCPIP.LaserType != (LaserType)cbo_LaserType.SelectedIndex)
+                    gData.SaveParameterChangeLog($"[Config] LaserType : {gTCPIP.LaserType} -> {(LaserType)cbo_LaserType.SelectedIndex}", eParameterType.Machine);
+
+                if (gTCPIP.ServerMode != (rad_TcpMode_Server_0.Checked ? 0 : 1))
+                    gData.SaveParameterChangeLog($"[Config] ServerMode : {gTCPIP.ServerMode} -> {(rad_TcpMode_Server_0.Checked ? 0 : 1)}", eParameterType.Machine);
+
+                if (gTCPIP.LaserPort[0] != txt_TcpPort_1.Text)
+                    gData.SaveParameterChangeLog($"[Config] LaserPort : {gTCPIP.LaserPort[0]} -> {txt_TcpPort_1.Text}", eParameterType.Machine);
+
+                // ******************************************************
+                //  Serial 설정
+                // ******************************************************
+                if (gSerial.Light_Port[0] != cobSerialPort_0.Text)
+                    gData.SaveParameterChangeLog($"[Config] Light_Port : {gSerial.Light_Port[0]} -> {cobSerialPort_0.Text}", eParameterType.Machine);
+
+                if (gSerial.Light_Baudrate[0] != Convert.ToInt32(txt_SerialBaudrate_0.Text))
+                    gData.SaveParameterChangeLog($"[Config] Light_Baudrate : {gSerial.Light_Baudrate[0]} -> {txt_SerialBaudrate_0.Text}", eParameterType.Machine);
+
+                if (gSerial.InlineNeck_Port != cobSerialPort_3.Text)
+                    gData.SaveParameterChangeLog($"[Config] InlineNeck_Port : {gSerial.InlineNeck_Port} -> {cobSerialPort_3.Text}", eParameterType.Machine);
+
+                // ******************************************************
+                //  기타 설정
+                // ******************************************************
+                if (gMC.EQPID != txt_EQPID.Text)
+                    gData.SaveParameterChangeLog($"[Config] EQPID : {gMC.EQPID} -> {txt_EQPID.Text}", eParameterType.Machine);
+
+                if (gSet.MarkedDataStorageCnt != Convert.ToInt32(txt_MarkedDataStorageCnt.Text))
+                    gData.SaveParameterChangeLog($"[Config] MarkedDataStorageCnt : {gSet.MarkedDataStorageCnt} -> {txt_MarkedDataStorageCnt.Text}", eParameterType.Machine);
+
+                if (gSet.ProcessName != txt_ProcessName.Text)
+                    gData.SaveParameterChangeLog($"[Config] ProcessName : {gSet.ProcessName} -> {txt_ProcessName.Text}", eParameterType.Machine);
+
+                if (gSet.PCName != txt_PCName.Text)
+                    gData.SaveParameterChangeLog($"[Config] PCName : {gSet.PCName} -> {txt_PCName.Text}", eParameterType.Machine);
+
+                if (gSet.LineID != txt_LineID.Text)
+                    gData.SaveParameterChangeLog($"[Config] LineID : {gSet.LineID} -> {txt_LineID.Text}", eParameterType.Machine);
+
+                if (gSet.LASStation != txt_LASStation.Text)
+                    gData.SaveParameterChangeLog($"[Config] LASStation : {gSet.LASStation} -> {txt_LASStation.Text}", eParameterType.Machine);
+
+                if (gSet.LASSite != txt_LASSite.Text)
+                    gData.SaveParameterChangeLog($"[Config] LASSite : {gSet.LASSite} -> {txt_LASSite.Text}", eParameterType.Machine);
+
+                if (gDir.LASLOG != txt_LASLogDir.Text)
+                    gData.SaveParameterChangeLog($"[Config] LASLogDir : {gDir.LASLOG} -> {txt_LASLogDir.Text}", eParameterType.Machine);
+
+                if (gDir.LASImage != txt_LASImageDir.Text)
+                    gData.SaveParameterChangeLog($"[Config] LASImageDir : {gDir.LASImage} -> {txt_LASImageDir.Text}", eParameterType.Machine);
+
+                // ******************************************************
+                //  Camera 설정
+                // ******************************************************
+                if (gVis.CamInfo[0].Serial != txt_CamSerial_0.Text)
+                    gData.SaveParameterChangeLog($"[Config] Cam0_Serial : {gVis.CamInfo[0].Serial} -> {txt_CamSerial_0.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[0].ResolutionX != Convert.ToDouble(txt_CamResX_0.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam0_ResolutionX : {gVis.CamInfo[0].ResolutionX} -> {txt_CamResX_0.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[0].ResolutionY != Convert.ToDouble(txt_CamResY_0.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam0_ResolutionY : {gVis.CamInfo[0].ResolutionY} -> {txt_CamResY_0.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[0].Width != Convert.ToInt32(txt_CamWidth_0.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam0_Width : {gVis.CamInfo[0].Width} -> {txt_CamWidth_0.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[0].Height != Convert.ToInt32(txt_CamHeight_0.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam0_Height : {gVis.CamInfo[0].Height} -> {txt_CamHeight_0.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[1].Serial != txt_CamSerial_1.Text)
+                    gData.SaveParameterChangeLog($"[Config] Cam1_Serial : {gVis.CamInfo[1].Serial} -> {txt_CamSerial_1.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[1].ResolutionX != Convert.ToDouble(txt_CamResX_1.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam1_ResolutionX : {gVis.CamInfo[1].ResolutionX} -> {txt_CamResX_1.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[1].ResolutionY != Convert.ToDouble(txt_CamResY_1.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam1_ResolutionY : {gVis.CamInfo[1].ResolutionY} -> {txt_CamResY_1.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[1].Width != Convert.ToInt32(txt_CamWidth_1.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam1_Width : {gVis.CamInfo[1].Width} -> {txt_CamWidth_1.Text}", eParameterType.Machine);
+
+                if (gVis.CamInfo[1].Height != Convert.ToInt32(txt_CamHeight_1.Text))
+                    gData.SaveParameterChangeLog($"[Config] Cam1_Height : {gVis.CamInfo[1].Height} -> {txt_CamHeight_1.Text}", eParameterType.Machine);
+            }
+            catch (Exception ex)
+            {
+                gData.SaveLog($"[Error] LogMachineParameterChanges failed: {ex.Message}");
+            }
         }
     }
 }

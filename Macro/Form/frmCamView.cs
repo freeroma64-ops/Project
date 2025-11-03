@@ -748,7 +748,7 @@ namespace Macro
             try
             {
                 nCamID = tab_Cam.SelectedIndex;
-                PameterChangeLog();
+                ParameterChangeLog();
 
                 gVis.UseDisplayResult = chk_Use_DisplayResult.Checked;
                 gVis.TeachInfo[nCamID].ExposureTime = Convert.ToDouble(txt_ExposureTime.Text);
@@ -877,7 +877,7 @@ namespace Macro
             }
         }
 
-        public void PameterChangeLog()
+        public void ParameterChangeLog()
         {
             try
             {
@@ -975,6 +975,9 @@ namespace Macro
                     if (gVis.TeachInfo[nCamID].BarcodeSizeSpec != Convert.ToDouble(txt_BarcodeSizeSpec.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeSpec  : {gVis.TeachInfo[nCamID].BarcodeSizeSpec} -> {txt_BarcodeSizeSpec.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.X != Convert.ToDouble(txt_BarcodeSizeOffset_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.X  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.X} -> {txt_BarcodeSizeOffset_X.Text}");
                     if (gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y != Convert.ToDouble(txt_BarcodeSizeOffset_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} BarcodeSizeOffset.Y  : {gVis.TeachInfo[nCamID].BarcodeSizeOffset.Y} -> {txt_BarcodeSizeOffset_Y.Text}");
+
+                    if (gVis.TeachInfo[nCamID].DimensionLineLength.X != Convert.ToDouble(txt_DimensionLineLength_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionLineLength.X  : {gVis.TeachInfo[nCamID].DimensionLineLength.X} -> {txt_DimensionLineLength_X.Text}");
+                    if (gVis.TeachInfo[nCamID].DimensionLineLength.Y != Convert.ToDouble(txt_DimensionLineLength_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} DimensionLineLength.Y  : {gVis.TeachInfo[nCamID].DimensionLineLength.Y} -> {txt_DimensionLineLength_Y.Text}");
 
                     if (gVis.TeachInfo[nCamID].MasterROISpec.X != Convert.ToDouble(txt_MasterROISpec_X.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.X  : {gVis.TeachInfo[nCamID].MasterROISpec.X} -> {txt_MasterROISpec_X.Text}");
                     if (gVis.TeachInfo[nCamID].MasterROISpec.Y != Convert.ToDouble(txt_MasterROISpec_Y.Text)) gData.SaveParameterChangeLog($"[Vision] {sCamInfo} MasterROISpec.Y  : {gVis.TeachInfo[nCamID].MasterROISpec.Y} -> {txt_MasterROISpec_Y.Text}");

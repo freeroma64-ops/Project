@@ -15,6 +15,11 @@ namespace Macro
         public string GetHistory()
         {
             StringBuilder Revision = new StringBuilder();
+            Revision.Append("Ver.6.3.53 SY Lee" + Environment.NewLine);
+            Revision.Append("파라미터 변경 CSV 저장 추가 - Added parameter change CSV save" + Environment.NewLine);
+            Revision.Append("인라인 시퀀스 Ver 44로 복원 - Restore Inline Sequence to Ver 44 " + Environment.NewLine);
+            Revision.Append(Environment.NewLine);
+
             Revision.Append("Ver.6.3.52 SY Lee" + Environment.NewLine);
             Revision.Append("MBOM 중복 체크 로직 수정 (ConfigCode → ConfigName) - Fixed MBOM duplicate check logic (ConfigCode → ConfigName)" + Environment.NewLine);
             Revision.Append("MBOM ON/OFF 권한 제어 추가 (OP 레벨 제한) - Added MBOM ON/OFF permission control (OP level restriction)" + Environment.NewLine);

@@ -77,7 +77,7 @@ namespace Macro
         {
             try
             {
-                PameterChangeLog();
+                ParameterChangeLog();
 
                 var tempItems = new List<MBOM>();
                 for (int i = 0; i < dgv_MBOM.Rows.Count; i++)
@@ -344,7 +344,7 @@ namespace Macro
         /// MBOM 데이터의 변경 사항을 추적하여 로그에 기록합니다.
         /// 기존 데이터와 현재 DataGridView의 데이터를 비교하여 추가, 수정, 삭제된 항목을 식별합니다.
         /// </summary>
-        public void PameterChangeLog()
+        public void ParameterChangeLog()
         {
             try
             {

@@ -247,6 +247,8 @@ namespace Macro
         RightBottomYZigZag,
     }
     public enum eSequencePart { LD, LASER, ULD, CYCLE_TIME };
+    public enum eParameterType { Model = 0, Machine = 1 };
+
     public struct SYSTEMTIME
     {
         public ushort wYear;
@@ -940,6 +942,7 @@ namespace Macro
         public static string LotLog = @"D:\EVMS\TP\LOT";
         public static string ErrorLog = @"D:\EVMS\TP\Error";
         public static string ParameterChangeLog = @"D:\EVMS\TP\ParameterChange";
+        public static string ELOG = @"D:\EVMS\TP\ELOG";
         public static string LASTempLOG = @"D:\EVMS\TMP";
         public static string LASImage = @"D:\EVMS\TP\LOGT";
         public static string LASLOG = @"D:\EVMS\LOGAC";
